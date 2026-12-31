@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-31T00:00:00Z",
+  "records": [
+    {
+      "record_id": "geosite:v2fly:google",
+      "dataset_kind": "geosite",
+      "record_kind": "base-label",
+      "source_label": "google",
+      "base_label": "google",
+      "attribute": null,
+      "source_snapshot": {
+        "source_id": "geosite.v2fly.domain-list-community",
+        "snapshot_id": "v2fly-master-a54b319844636541ebe75d7b0d35cf390cd631a6",
+        "upstream_repository": "v2fly/domain-list-community",
+        "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+        "source_path": "data/google",
+        "git_blob_sha": "414ceafe639961932fe4d4024c83bc6b37c9a7ba",
+        "content_sha256": null,
+        "content_state": "not-collected",
+        "license_status": "approved",
+        "license_scope": "repository",
+        "license_evidence_refs": [
+          "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE"
+        ]
+      },
+      "mapping": {
+        "status": "unmapped",
+        "normalized_label_id": null,
+        "normalized_label": null,
+        "evidence_refs": []
+      },
+      "license_obligation_ids": [],
+      "public_export_allowed": false
+    },
+    {
+      "record_id": "geosite:sing-stable:google@ads",
+      "dataset_kind": "geosite",
+      "record_kind": "attribute-variant",
+      "source_label": "google@ads",
+      "base_label": "google",
+      "attribute": "ads",
+      "source_snapshot": {
+        "source_id": "geosite.sagernet.sing-geosite-stable",
+        "snapshot_id": "sing-rule-set-5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+        "upstream_repository": "SagerNet/sing-geosite",
+        "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+        "source_path": "geosite-google@ads.srs",
+        "git_blob_sha": "4f232fc4e15ea7fdcacb5649b8a9ac083c03ccd3",
+        "content_sha256": null,
+        "content_state": "not-collected",
+        "license_status": "approved",
+        "license_scope": "repository",
+        "license_evidence_refs": [
+          "https://github.com/SagerNet/sing-geosite/blob/5bc9041258ec02e28d4a92d26524bdb3cbb3097f/LICENSE"
+        ]
+      },
+      "mapping": {
+        "status": "unmapped",
+        "normalized_label_id": null,
+        "normalized_label": null,
+        "evidence_refs": []
+      },
+      "license_obligation_ids": [],
+      "public_export_allowed": false
+    },
+    {
+      "record_id": "geosite:metacubex:config:geosite.yaml:biliintl",
+      "dataset_kind": "geosite",
+      "record_kind": "generator-config-key",
+      "source_label": "biliintl",
+      "base_label": "biliintl",
+      "attribute": null,
+      "source_snapshot": {
+        "source_id": "geosite.metacubex.meta-rules-dat-config-files",
+        "snapshot_id": "metacubex-master-1c2632157e3aa3e80c66d0ac74a9bc620a61e18d",
+        "upstream_repository": "MetaCubeX/meta-rules-dat",
+        "upstream_commit": "1c2632157e3aa3e80c66d0ac74a9bc620a61e18d",
+        "source_path": "configs/geosite.yaml",
+        "git_blob_sha": "6323b1e797130401227094311e8971e9c93b43da",
+        "content_sha256": null,
+        "content_state": "not-collected",
+        "license_status": "approved",
+        "license_scope": "repository",
+        "license_evidence_refs": [
+          "https://github.com/MetaCubeX/meta-rules-dat/blob/1c2632157e3aa3e80c66d0ac74a9bc620a61e18d/LICENSE"
+        ]
+      },
+      "mapping": {
+        "status": "not-applicable",
+        "normalized_label_id": null,
+        "normalized_label": null,
+        "evidence_refs": []
+      },
+      "license_obligation_ids": [],
+      "public_export_allowed": false
+    }
+  ]
+}

@@ -91,3 +91,16 @@
 - [ ] 之后再做 SRS 二进制解析、域名规则标准化、内容去重和冲突审查。
 
 本阶段 importer 已通过合成 fixture 端到端 CI，但尚未消费 Source 真实全量 artifact；不标记真实数据 ingestion 完成。
+
+
+
+## Source Raw Manifest 全量 GeoSite 标签导入（2026-12-31）
+- [x] Source 按 source_id + commit SHA 发布 7 个不可变 file-level JSONL，合计 5,646 行；重复发布只校验不覆盖。
+- [x] Database 从 Raw 下载 v2fly、sing stable、sing unstable 三份固定 JSONL，导入 5,636 条实际标签元数据。
+- [x] 记录构成：base-label 4,710；attribute-variant 926；content_sha256 全部 null；mapping 全部 unmapped；public_export_allowed 全部 false。
+- [x] Run 52976238093 success，26/26 tests；Artifact 18333947250（287,645 bytes，90 天保留）。
+- [ ] MetaCubeX YAML 34 个 generator-config-key 专用导入和依赖许可映射。
+- [ ] v2fly 域名规则文本解析、sing SRS 二进制解析、规则级 provenance、语义去重与冲突审查。
+- [ ] 生产 Database snapshot 与 Rules handoff；当前仍未实现。
+
+注意：本阶段完成的是全量标签文件级元数据导入，不包含域名规则内容，也不代表可公开分发。

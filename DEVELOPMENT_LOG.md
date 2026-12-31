@@ -35,3 +35,80 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 本轮仅设计文档，无 Schema/代码/CI 变更；不得声称已实现数据库义务验证器。
 - 本轮无执行错误。
 - 后续：将设计转为版本化 JSON Schema、样例 fixture、校验器和单元测试；与 Source file-level manifest 字段对齐。
+
+
+## 2026-12-31：Database 来源追溯 Schema 与许可门禁实现（第一批）
+
+### 1. 变更目标与文件
+将此前仅存在于设计文档中的 source snapshot / provenance / license obligations 模型转为机器可校验契约。
+
+新增：
+- schemas/database-input-manifest.schema.json：JSON Schema Draft 2020-12，版本 1.0.0。
+- tools/validate_database_manifest.py：JSON Schema + 跨对象语义校验 CLI。
+- tests/fixtures/database_manifest_internal_review.json：review 来源仅用于内部审查的合成样例。
+- tests/fixtures/database_manifest_dbip_public.json：DB-IP CC BY 4.0 两项义务的合成公开样例。
+- tests/test_database_manifest.py：许可门禁、provenance 和 retention 测试。
+- requirements-dev.txt：固定 jsonschema==4.25.1。
+- .github/workflows/validate-database-manifest.yml：GitHub Actions 自动校验工作流。
+- docs/DATABASE_INPUT_MANIFEST_SCHEMA.md：字段、约束和当前实现边界说明。
+
+更新：
+- docs/DATA_MODEL.md：将来源追溯与义务覆盖机器字段指向 Schema 1.0.0。
+- docs/PIPELINE.md：增加自动校验命令、CI 和发布门禁说明。
+- DEVELOPMENT_PLAN.md：将 Schema / validator / fixtures / tests / workflow 标记为已写入，CI 结果保持待核验。
+
+### 2. 校验器行为
+- 校验 schema_version、source snapshot 必填字段、URL/时间格式、SHA256 格式、许可状态、义务字段和保留策略。
+- (source_id, snapshot_id) 必须唯一。
+- 每条记录的 provenance 必须引用已登记 source snapshot。
+- provenance 不得引用未知 obligation，也不得遗漏该 source snapshot 的任何 obligation ID。
+- temporary-processing-only 必须提供 delete_after。
+- publication_target=public 时，只允许 approved / approved-with-obligations 且 public_distribution_allowed=true。
+- 对所有来源义务逐项要求 coverage；缺少 coverage、pending 或没有 evidence_ref 均阻断公开目标。
+- review / restricted / blocked 在 Schema 层就不能将 public_distribution_allowed 设为 true。
+
+### 3. 测试设计
+当前测试覆盖：
+1. review 来源可用于 internal manifest；
+2. DB-IP 两项义务全部覆盖时合成 public manifest 通过；
+3. review 来源不能公开；
+4. 缺少 obligation coverage 阻断；
+5. pending obligation 阻断；
+6. provenance 必须解析到 snapshot；
+7. provenance 不得引用未知 obligation；
+8. provenance 不得丢失来源已有 obligation；
+9. snapshot identity 不得重复；
+10. temporary snapshot 必须有 delete_after。
+
+### 4. GitHub 提交
+- Schema：da7c4c7918be5b9e07d9c1d32510e5e654129d06
+- Validator 初版：2c2f369a0424c3bb8bd1e0f390f9e0019aad601a
+- internal fixture：1681b34482f5090810b69bddfe0b0537990dcdf0
+- DB-IP fixture：f3e6cd529021e58bf35a76877e03796e79003697
+- 测试初版：d619b6451690d6ea1a264e2c254af9eca063b37e
+- requirements：486f19370b2f19db4e3866b12ce087b5a0a2ce01
+- provenance 义务完整性修复：5754b7fb6228a74b5171498771c9fe61cf48a8b4
+- 义务丢失回归测试：f245ebcbf84970cf5b58297af442fe1173347ee9
+- CI workflow：b77b33da0c6ecf381640164207aedff7085f3902
+
+### 5. 执行错误与恢复
+- 首次查询 Source Schema 时误用了不存在的 schemas/file-level-manifest.schema.json 路径，GitHub 返回 404；未产生写入。随后从真实 Source Git tree 确认正确文件为 schemas/source-manifest.schema.json，并读取实际 DB-IP file-level manifest 对齐字段。
+- 首次查询 Database tree 与 Source tree 时，其中一个并行请求因错误路径失败，导致该批并行结果整体未返回；无写入。拆分并行查询后成功取得两仓库 tree。
+- 检查 Database Actions runs 时暂时返回 total_count=0；不能据此声称 CI 成功或失败。随后确认 workflow 文件存在于 main，仍需继续核验是否触发。
+- 编写本轮文档的首次脚本因 JS template literal 内嵌 Markdown 反引号导致 SyntaxError；错误发生在 API 调用之前，无仓库副作用。改用不含反引号的普通文档文本后重新执行。
+- 本轮没有改动 Source 或 Rules 仓库；没有下载或保留新的上游数据。
+
+### 6. 当前验收状态
+- Schema、validator、fixture、测试和 workflow 已写入 Database main。
+- 当前 main HEAD（workflow 创建提交）为 b77b33da0c6ecf381640164207aedff7085f3902。
+- GitHub Actions 运行状态：截至本日志更新时，尚未取得本 workflow 的 run ID / jobs / logs；因此 10 项测试只是代码中定义的测试，不得报告为已运行通过。
+- 尚未接入真实 Source manifest 批量导入，也没有生产数据库快照。
+- DB-IP public fixture 是合成门禁测试，不代表真实 DB-IP 产物已经获准或 Rules 已完成署名。
+- Source 中 Potaroo/RIR/Cloudflare/Google/Fastly/Telegram/Tor 等 review 来源继续受隔离，不得进入公开 Database / Rules。
+
+### 7. 后续安排
+1. 回读 Validate Database manifest workflow 的 Actions run、job 与完整日志；如未触发，排查 Actions 状态并用后续代码提交触发，不得虚报通过。
+2. 若 CI 失败，逐条读取日志，修复后重新运行，并记录失败 run 与修复 run。
+3. 将 Source 的真实 file-level manifest 映射为 Database source snapshot；先做只读导入和 fixture 测试，不抓取未获准数据。
+4. 在不改变许可状态的前提下，扩展 GeoIP / GeoSite 记录 Schema 与冲突模型。
+5. Rules 后续接入时复用同一 obligation IDs 与 coverage evidence，不得只依赖 attribution sidecar。

@@ -77,3 +77,23 @@ Source 在固定 commit 下的名称审计结果：
 - 生产数据库快照和 Rules 客户端分发。
 
 本轮 3 条 fixture 仅用于验证基础标签、属性变体和生成器配置键三种记录形态，不代表全量索引已导入。
+
+
+## 8. Source file-level manifest importer（初版）
+
+- 工具：`tools/import_source_geosite_labels.py`。
+- 输入：Source `build_file_manifest.py` 生成的 file-level JSONL（重复传入 `--input` 可组合多个 JSONL）。
+- 输出：符合本 Schema 的 metadata-only label index JSON。
+- 当前支持：v2fly `data/<label>` 基础标签；sing-geosite `geosite-<label>[@attribute].srs` 文件名和属性变体。
+- 当前不支持：MetaCubeX generator-config-key、dnsmasq/GFWList/WindowsSpyBlocker 等非 GeoSite 标签文件、SRS 内容解析。遇到未支持 source_id 会打印 SKIP 并跳过，不会将其错误转为规则标签。
+- 对 approved-with-obligations，如果 Source manifest 没有稳定 obligation IDs，导入会失败关闭；不能把自由文本义务描述伪造成 ID。
+- CLI 示例：
+
+```bash
+python tools/import_source_geosite_labels.py \
+  --input reports/file-manifests/geosite.v2fly.domain-list-community.jsonl \
+  --input reports/file-manifests/geosite.sagernet.sing-geosite-stable.jsonl \
+  --output reports/geosite-label-index.json
+```
+
+当前 CI 使用三条合成 Source file-level manifest fixture，成功导入 2 条受支持标签记录，并明确跳过许可证 review 的 xishang 输入。尚未接入 Source Actions artifact 的真实全量 JSONL，因此不能声称已导入 1,572 / 4,064 条实际标签。

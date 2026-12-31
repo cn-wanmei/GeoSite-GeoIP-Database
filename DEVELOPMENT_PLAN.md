@@ -49,3 +49,14 @@
 2. 扩展 GeoSite / GeoIP 业务记录 Schema，并保留多来源 provenance。
 3. 设计并实现冲突记录、人工 override 和质量报告。
 4. 在真实来源数据导入前继续执行来源许可状态门禁；review/restricted/blocked 仍不得公开。
+
+
+## CI 审计与真实数据接入边界（2026-12-31）
+- [x] 复核本仓库全部 1 次 Actions run：1 success / 0 failure，10/10 tests。
+- [x] 确认关联 Source 及 Rules 的历史失败已分别记录在各自根目录 DEVELOPMENT_LOG.md 与 Source CI_FAILURE_AUDIT.md。
+- [ ] 实现 Source file-level manifest 到 Database source snapshot 的只读映射器。
+- [ ] 扩展 GeoSite / GeoIP 业务记录 schema，保留多来源 provenance 和许可证义务。
+- [ ] 实现 parser、normalizer、去重、冲突队列、人工 override 和质量审计。
+- [ ] 在真实输入导入前继续执行 license_status 与 public_distribution_allowed 门禁。
+
+本仓库当前 CI 仅证明合成 fixture 的 manifest 许可门禁逻辑通过，不代表已导入真实 Source 文件或构建生产数据库。

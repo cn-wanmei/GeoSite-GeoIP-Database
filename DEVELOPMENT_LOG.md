@@ -463,3 +463,12 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 发现 parser workflows 原始 paths filter 只列出 parser 本体和原 parser tests，没有列入新增加的 include/diff analyzer 及其 tests。
 - 修复：v2fly workflow 增加 analyze_v2fly_includes.py 与 test_analyze_v2fly_includes.py；sing workflow 增加 compare_sing_geosite_snapshots.py 与 test_compare_sing_geosite_snapshots.py。
 - 后续只修改分析器或分析器测试时，也会触发对应全量审计。
+
+
+## v2fly include 语义核实与展开器首版
+- 核验固定 v2fly commit a54b319844636541ebe75d7b0d35cf390cd631a6 的 README「Structure of data」原文：include 属性是 selective inclusion（筛选），不是给被引入规则追加属性；正属性要求命中，@-属性要求不命中；多个过滤条件同时满足。
+- 新增 tools/expand_v2fly_includes.py：先调用全量依赖图检查，只有缺失目标=0、循环=0 才允许展开；递归展开并保留原始规则 attributes、origin record_id、原始 source snapshot、include record_id/line 和完整 include chain。
+- 当前只生成 expanded contributions，不做去重/归一化/分类；重复贡献显式计数，避免静默删除 provenance。
+- 新增 6 项测试：正负属性筛选、属性不被追加、嵌套 include lineage、缺失目标/循环失败关闭、重复贡献保留。
+- v2fly workflow 增加真实 1,572 标签 include 展开和 summary artifact。
+- 真实全量扩展数量尚未由 CI 验收，不能预报具体数字；所有输出 public_export_allowed=false。

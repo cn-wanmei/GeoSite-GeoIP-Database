@@ -27,7 +27,9 @@ Database 接收 Source 提供的固定版本输入，完成解析、规范化、
 - [x] sing-geosite stable/unstable 全量解码：4,064 个 SRS、258,044 条规则；Run 52983369772 success，47/47 tests。
 - [x] MetaCubeX 34 个配置键首轮人工依赖审计。
 - [x] MetaCubeX YAML 自动审计器已提交：核验两个固定配置文件的 SHA256 / Git blob SHA，输出逐键依赖和许可状态；CI 待验收。
-- [x] include graph 与 stable/unstable 差异分析器已接入全量解析 CI，真实结果待本轮 CI 验收。
+- [x] v2fly include graph 全量审计：1,572 节点、1,836 边、0 missing、0 cycles。
+- [x] 按上游 selective inclusion 语义新增递归展开器，保留 lineage，真实全量展开 CI 待验收。
+- [x] sing stable/unstable 语义比较器已接入全量解析 CI；比较签名排除二进制格式版本和树路径元数据。
 - [ ] GeoSite normalizer、去重与冲突处理。
 - [ ] 生产级数据库快照、质量报告和 Rules 下游接口。
 

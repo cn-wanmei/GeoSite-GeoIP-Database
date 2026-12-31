@@ -154,3 +154,13 @@
 - [x] 新增独立测试和 GitHub Actions 工作流。
 - [ ] 等待真实 CI 验证 36 个配置定义、34 个唯一键和依赖图。
 - [ ] 将 config-key records 纳入 Database label index，增加配置键与 source snapshot / dependency provenance 关联。
+
+
+## v2fly include 选择性展开
+- [x] 从固定上游 README 核实 include 属性语义：正属性必须存在，@-属性必须不存在；这是筛选而非属性追加。
+- [x] 依赖图 1,572 节点 / 1,836 边 / 0 missing / 0 cycles。
+- [x] 新增递归展开器，保留原始属性和完整 include lineage；仅在依赖图无缺失/循环时执行。
+- [x] 重复贡献不静默去重，作为后续 canonicalization 的审计输入。
+- [x] 新增 6 项单元测试并接入 v2fly 全量 CI。
+- [ ] 等待真实 1,572 标签全量展开 CI，记录 expanded contributions、每标签数量和 artifact。
+- [ ] 后续独立实现语义去重、source provenance 合并与冲突审计。

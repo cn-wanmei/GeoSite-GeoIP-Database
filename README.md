@@ -20,8 +20,9 @@ Database 接收 Source 提供的固定版本输入，完成解析、规范化、
 - [x] Python manifest validator 与公开发布许可门禁。
 - [x] internal review、DB-IP attribution 合成 fixture。
 - [x] GeoSite label index Schema 1.0.0、validator、三类合成 fixture。
-- [x] GitHub Actions Run 52974349884：18/18 tests passed；Run 52974349791：完整 manifest workflow 18/18 tests passed。
-- [ ] Source file-level manifest 真实导入与映射。
+- [x] Source GeoSite file-level JSONL importer（v2fly / sing 标签名路径解析，metadata-only）。
+- [x] GitHub Actions Run 52975217829：26/26 tests passed，CLI 导入 2 条合成标签记录并跳过 review-only 来源。
+- [ ] Source file-level manifest 真实全量导入与映射（当前仅合成 JSONL fixture）。
 - [ ] GeoSite / GeoIP parser、normalizer、去重与冲突处理。
 - [ ] 生产级数据库快照、质量报告和 Rules 下游接口。
 

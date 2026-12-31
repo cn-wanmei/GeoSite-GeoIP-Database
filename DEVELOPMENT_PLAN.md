@@ -196,3 +196,13 @@
 - [ ] 等待全量 383,330 输入规则的 canonical candidate CI 验收。
 - [ ] 评估跨源 exact candidate groups，建立 label mapping 和冲突队列。
 - [ ] 质量门禁、生产 Database snapshot、Rules handoff。
+
+
+## Canonical candidate 全量验收与跨来源重叠
+- [x] Run 52987344126 success：383,330 输入记录 -> 251,107 canonical candidates；81/81 tests。
+- [x] 精确去重合并 132,223 个重复贡献，保留 380,255 snapshot references 和 383,330 provenance references。
+- [x] stable/unstable 合并语义相同记录时保留双快照 provenance；v2fly 与 sing 来源族隔离。
+- [x] 首轮发现 102,193 组跨来源 exact candidates；没有自动合并。
+- [x] 新增跨来源候选分析器和回归测试。
+- [ ] 通过新 CI 验证 1,569 shared labels、3 v2fly-only labels、463 sing-only attribute variants 和 exact candidate counts。
+- [ ] 建立 label mapping 审核和 source-family conflict queue。

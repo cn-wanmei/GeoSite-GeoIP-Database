@@ -559,3 +559,14 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 失败值：\`.alibaba\`。根因：sing domain_suffix 允许前导点表示后缀匹配范围，首版 normalizer 将整个值直接送入 IDNA codec，IDNA 不接受前导点。
 - 修复：仅对 domain_suffix 单个前导点后的 DNS 名称做 IDNA/lowercase/trailing-dot normalization，再保留原始前导点；多个前导点仍失败关闭；domain exact 不接受此特殊处理。
 - 新增 \`.alibaba\` 回归测试，后续 CI 重跑完整 383,330 条输入。
+
+
+## GeoSite canonical candidate 全量 CI 验收与跨来源候选审计首版
+- Run 52987344126 / Job 164060998426 completed/success；81/81 tests。
+- 全量固定输入：v2fly include-expanded 125,286 contributions；sing stable/unstable 258,044 records；合计 383,330。
+- canonicalizer 输出 251,107 个 canonical candidates；合并重复贡献 132,223；保留 380,255 个 source snapshot references、383,330 条 provenance references。
+- source-family counts：v2fly 122,085 canonical candidates；sing-geosite 129,022。
+- 102,193 组跨来源 exact candidate groups；v2fly 与 sing 仍隔离，不自动合并。候选相同不等于许可证、语义或维护状态完全等价。
+- Artifact 18337764235，22,222,506 bytes，SHA256 digest b43ea42328beaf011296b0ad7cbe79dc4c8681891893e27552764b9383dc4d4c，expires 2027-03-31。
+- 首次 canonicalizer CI Run 52986971709 在 domain_suffix 前导点 .alibaba 处失败；修复保留单个前导点后，Run 52987344126 完整通过。
+- 新增跨来源候选分析器与 5 项测试，计算精确候选组、标签覆盖差异和 matcher 分布；本次提交后 CI 待复验。

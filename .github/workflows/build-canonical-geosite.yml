@@ -2,7 +2,7 @@ name: Build canonical GeoSite candidate snapshot
 on:
  push:
   branches: [main]
-  paths: ['tools/canonicalize_geosite_candidates.py','tools/validate_geosite_canonical_candidates.py','schemas/geosite-canonical-candidate.schema.json','tests/test_canonicalize_geosite_candidates.py','.github/workflows/build-canonical-geosite.yml']
+  paths: ['tools/canonicalize_geosite_candidates.py','tools/audit_cross_source_candidates.py','tools/validate_geosite_canonical_candidates.py','schemas/geosite-canonical-candidate.schema.json','tests/test_canonicalize_geosite_candidates.py','tests/test_audit_cross_source_candidates.py','.github/workflows/build-canonical-geosite.yml']
  pull_request:
   paths: ['tools/canonicalize_geosite_candidates.py','tools/validate_geosite_canonical_candidates.py','schemas/geosite-canonical-candidate.schema.json','tests/test_canonicalize_geosite_candidates.py','.github/workflows/build-canonical-geosite.yml']
  workflow_dispatch:
@@ -56,6 +56,8 @@ jobs:
      run: |
       python tools/canonicalize_geosite_candidates.py --v2fly /tmp/v2fly-expanded.jsonl --sing /tmp/sing-rules.jsonl --output /tmp/geosite-canonical-candidates.jsonl --summary reports/geosite-canonical-candidate-summary.json
       python tools/validate_geosite_canonical_candidates.py /tmp/geosite-canonical-candidates.jsonl
+   - name: Audit exact cross-source candidates without merging
+     run: python tools/audit_cross_source_candidates.py --jsonl /tmp/geosite-canonical-candidates.jsonl --json reports/geosite-cross-source-candidate-audit.json --markdown reports/GEOSITE_CROSS_SOURCE_CANDIDATE_AUDIT.md
    - name: Verify full source coverage and publication gate
      run: |
       python - <<'PY'
@@ -66,7 +68,10 @@ jobs:
       assert v['source_label_count']==1572 and v['expanded_contribution_count']==125286, v
       assert s['source_file_count']==4064 and s['parsed_record_count']==258044, s
       assert c['input_record_count']==383330, c
+      with open('reports/geosite-cross-source-candidate-audit.json', encoding='utf-8') as f: x=json.load(f)
       assert c['cross_source_auto_merge_performed'] is False and c['public_export_allowed'] is False, c
+      assert x['cross_source_exact_candidate_group_count']==102193, x
+      assert x['shared_label_count']==1569 and x['v2fly_only_label_count']==3 and x['sing_only_attribute_variant_count']==463, x
       print('CANONICAL GEOSITE CANDIDATES VERIFIED:', c)
       PY
    - name: Upload canonical candidates
@@ -76,6 +81,8 @@ jobs:
       path: |
        /tmp/geosite-canonical-candidates.jsonl
        reports/geosite-canonical-candidate-summary.json
+       reports/geosite-cross-source-candidate-audit.json
+       reports/GEOSITE_CROSS_SOURCE_CANDIDATE_AUDIT.md
        /tmp/v2fly-expanded-summary.json
        /tmp/sing-summary.json
       retention-days: 90

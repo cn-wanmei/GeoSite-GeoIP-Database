@@ -34,7 +34,8 @@ Database 接收 Source 提供的固定版本输入，完成解析、规范化、
 - [x] v2fly include graph 与选择性展开：1,836 引用展开为 125,286 contributions，0 missing / 0 cycles。
 - [x] sing stable/unstable 语义比较：两侧各 129,022 条规则，语义完全相同，0 新增 / 0 删除 / 0 变化标签。
 - [x] MetaCubeX 36 个 generator-config-key 元数据记录入库验证，34 个唯一键，effective license status approved 29 / review 7。
-- [x] GeoSite canonical candidate normalizer 首版已提交：保留来源族隔离、stable/unstable 双快照 provenance；全量 CI 待验收。
+- [x] GeoSite canonical candidate 全量构建通过：383,330 输入 -> 251,107 候选记录，合并 132,223 重复贡献，保留全部 provenance。
+- [x] 首轮跨来源精确候选重叠：102,193 组；不自动合并，来源族隔离。
 - [ ] 跨源映射、冲突队列、生产 Database snapshot 和 Rules handoff。
 - [ ] 生产级数据库快照、质量报告和 Rules 下游接口。
 

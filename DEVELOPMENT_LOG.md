@@ -495,3 +495,49 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - mapping 固定 not-applicable；public_export_allowed 固定 false；配置键不会伪装成已解析的域名规则。
 - Workflow 新增调用既有 GeoSite label index validator，验证 Schema 和 generator-config-key 语义；Artifact 同时上传依赖审计报告与 36 条元数据索引。
 - 新增索引 Schema 回归测试。该提交后的真实 CI 尚待验收。
+
+
+## 2026-12-31：GeoSite 全量解析后的依赖展开、版本差异和 MetaCubeX 配置索引验收
+
+### 1. v2fly include 依赖图与展开
+- Run 52984623130：include graph 首次真实全量验收成功，1,572 标签节点、1,836 include 边、0 缺失目标、0 循环、0 自环；58/58 tests。
+- 核对固定上游 README：include 属性为选择性筛选，不是给引入规则追加属性；正属性必须全部存在，@-属性必须全部不存在。
+- Run 52985766736 / Job 164055772267：全量解析 + include graph + include expansion completed/success；72/72 tests。
+- 固定 v2fly commit a54b319844636541ebe75d7b0d35cf390cd631a6，1,572 文件、43,754 原始记录，1,836 include 引用。
+- 展开结果：125,286 条 expanded contributions；按目标标签内 rule_type/value/attributes 计算 122,085 条唯一规则贡献；3,201 条重复贡献保留在输出中，未静默去重。
+- 所有展开记录保留 origin record_id、source snapshot、原始行、include record id/line 和完整 include chain。
+- Artifact 18337099156，9,834,574 bytes，SHA256 digest 97648d00e3c810d1e66650d9e41f320bf98607dbbdf4ed5e94bf866d3ee3d23d，expires 2027-03-31。
+- include 展开不是最终 canonical database；尚未去重、规范化、跨源合并或公开发布。
+
+### 2. sing-geosite stable / unstable 语义差异审计
+- stable：2,032 SRS、129,022 parsed records、rule-set format version 1。
+- unstable：2,032 SRS、129,022 parsed records、rule-set format version 2。
+- 首版 comparator 把 binary format version 和 logical tree path index 放进语义签名，错误地将 129,022 条记录全报为新增、全报为删除；首轮结果不作为有效差异结论。
+- 修复后签名保留 source_label/base_label/attribute、rule_type/value、logical mode/invert、rule-level invert；排除二进制格式版本和 path index。
+- Run 52985496842 / Job 164054868359 completed/success；66/66 tests；stable=129,022、unstable=129,022、common=129,022、added=0、removed=0、changed labels=0。
+- 结论：这两个固定快照的域名规则语义完全相同；stable 与 unstable 的 SRS 容器/格式版本分别为 1 和 2，不能因此覆盖或合并其独立 provenance。
+- Artifact 18337384218，4,260,192 bytes，digest SHA256 d77ecf6480c24dd910b4ac4fb29e1bc319ee93fae44fc26a565a6e772b2934b5，expires 2027-03-31。
+
+### 3. MetaCubeX 34 个唯一 generator config keys 入库
+- 固定 MetaCubeX commit 1c2632157e3aa3e80c66d0ac74a9bc620a61e18d；两个 YAML 文件的 Source manifest size、SHA256、Git blob SHA 全部通过。
+- 2 个配置文件有 36 个 key definitions，去重后 34 个唯一 key；两个重名键分别是 cn、biliintl；4 条 generator config include edges，0 unresolved。
+- 依赖许可证传递闭包修复后，36 个定义有效状态为 approved 29、review 7。被 review 的第三方输入不能因 MetaCubeX 自身 GPL-3.0 而自动获批。
+- Run 52986175805 / Job 164057165815：依赖闭包审计 success，73/73 tests。
+- Run 52986406816 / Job 164057958728：配置依赖审计 + GeoSite label index 验证 success，74/74 tests；CLI 输出 36 source label records，metadata-only，public export disabled。
+- 36 条 generator-config-key 元数据分别保留 config path、Source ID、upstream commit、Git blob SHA、SHA256、GPL-3.0 许可证证据；mapping=not-applicable。
+- Artifact 18338861971，5,386 bytes，digest SHA256 24fb6f05e062b82466db8944cdd1b7657996c08a751f68634a976e3eaaee9a27，expires 2027-03-31。
+
+### 4. 本轮失败与修复
+- Run 52984476228：v2fly include graph step 因 workflow 新增命令使用两个反斜杠而不是一个 shell line continuation 失败；修复两个 workflow 的命令续行。
+- Run 52984476239：sing 全量解析完成后，新增 diff step 同样受双反斜杠问题影响；修复后 Run 52985496842 成功。
+- Run 52984623127：首次 stable/unstable comparator 语义签名错误，误把 rule-set version 1/2 当作规则内容差异；新增两项回归测试并修复后 Run 52985496842 66/66 tests、0 semantic diff。
+- Run 52986060517（MetaCubeX audit）和配套 Run 52986060495（Database manifest）因遗漏 collections.defaultdict import 而在单元测试阶段失败；补充 import 后 Run 52986175805、52986175817 成功。
+- MetaCubeX 首次审计 Run 52985162899 发现 include dependency 的 review 状态未向调用方传递；修复 effective license closure 后最终状态为 approved 29 / review 7。
+- 所有失败的根因、修复提交与成功复验均在本日志记录；没有将失败 run 计为成功。
+
+### 5. 当前数据库边界
+- v2fly：43,754 原始规则记录 + 125,286 include 展开贡献（含重复来源贡献）。
+- sing-geosite：258,044 原始规则记录；stable/unstable 语义相同但快照身份独立。
+- MetaCubeX：36 条 generator-config-key 元数据记录，不是域名规则。
+- 尚未完成统一 canonical record、跨源精确去重、冲突队列、人工 override、质量评分、正式 Database snapshot 和 Rules handoff。
+- 所有原始、展开、标签和 generator config 元数据仍 public_export_allowed=false。

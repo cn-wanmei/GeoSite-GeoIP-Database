@@ -31,6 +31,9 @@ Database 接收 Source 提供的固定版本输入，完成解析、规范化、
 - [x] v2fly include graph 全量审计：1,572 节点、1,836 边、0 missing、0 cycles。
 - [x] 按上游 selective inclusion 语义新增递归展开器，保留 lineage，真实全量展开 CI 待验收。
 - [x] sing stable/unstable 语义比较器已接入全量解析 CI；比较签名排除二进制格式版本和树路径元数据。
+- [x] v2fly include graph 与选择性展开：1,836 引用展开为 125,286 contributions，0 missing / 0 cycles。
+- [x] sing stable/unstable 语义比较：两侧各 129,022 条规则，语义完全相同，0 新增 / 0 删除 / 0 变化标签。
+- [x] MetaCubeX 36 个 generator-config-key 元数据记录入库验证，34 个唯一键，effective license status approved 29 / review 7。
 - [ ] GeoSite normalizer、去重与冲突处理。
 - [ ] 生产级数据库快照、质量报告和 Rules 下游接口。
 

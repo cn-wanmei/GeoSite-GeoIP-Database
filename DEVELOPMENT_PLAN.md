@@ -172,3 +172,16 @@
 - [x] 将 36 个配置定义生成 generator-config-key label-index records，重名键按不同配置路径保留独立 provenance。
 - [x] 使用现有 geosite-label-index Schema / validator 验证；公开导出固定 false。
 - [ ] 等待本轮完整 CI 验收和 artifact。
+
+
+## 2026-12-31：GeoSite 全量解析后处理阶段验收
+- [x] v2fly include graph：1,572 labels / 1,836 edges / 0 missing / 0 cycles。
+- [x] 按上游 selective inclusion 语义展开 v2fly include；125,286 contributions、122,085 target-label unique contributions、3,201 duplicate contributions，保留 lineage，不静默去重。
+- [x] sing stable/unstable 比较器修正：忽略 SRS binary version/path index 的非语义差异；两快照各 129,022 条，语义共同 129,022，新增/删除/变更标签均为 0。
+- [x] MetaCubeX 两份配置：36 definitions / 34 unique keys / 4 includes / 0 unresolved。
+- [x] MetaCubeX effective license closure：approved 29 / review 7；review 第三方依赖不进入公开规则。
+- [x] 36 个 MetaCubeX generator-config-key records 已由现有 GeoSite label index Schema/validator 验证。
+- [ ] 统一 canonical GeoSite rule schema，定义 domain/full/keyword/regexp/sing domain matchers 之间可比语义。
+- [ ] 按 target label 做精确去重并合并 provenance，生成 duplicate/collision audit。
+- [ ] 建立跨源候选映射、冲突队列和人工 override。
+- [ ] 质量门禁、可复现 Database snapshot、Rules handoff；public export 保持关闭。

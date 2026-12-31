@@ -267,4 +267,4 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 新增 `reports/GEOSITE_LABEL_INDEX_IMPORT.md`，记录真实 Raw 输入、来源固定 commit、5,636 条记录构成、门禁核验和未完成边界。
 - 新增 `reports/geosite-label-index-import-summary.json`，提供机器可读来源计数、记录类型、artifact ID、输入 Raw URLs 和公开导出门禁。
 - README 已链接报告与 Actions Run 52976238093。
-- 当前 Database main HEAD 在本次文档同步后为 dcd815321b28a0b50644f401981fc2184933050d；测试通过的代码提交为 72303978078c0968a3730fb12fb3253c0a5122dd，之后均为文档/报告提交。
+- 文档/报告同步前核验的 Database main HEAD 为 dcd815321b28a0b50644f401981fc2184933050d；测试通过的代码提交为 72303978078c0968a3730fb12fb3253c0a5122dd，后续提交仅更新文档与报告。最终 main HEAD 以 GitHub ref 最新复核值为准。

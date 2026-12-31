@@ -135,3 +135,13 @@
 - [ ] 建立 MetaCubeX generator-config-key schema/importer 和 34 键依赖图。
 - [ ] include 依赖图、stable/unstable 内容差异报告、跨源语义去重与冲突审查。
 - [ ] 生产 Database snapshot、质量门禁与 Rules handoff；公开导出仍关闭。
+
+
+## include 依赖与 sing-geosite 版本差异审计（2026-12-31）
+- [x] 新增 v2fly include 依赖图工具：manifest 全标签节点、引用边、缺失目标、循环/自环和孤立节点检测。
+- [x] include attributes、来源行号和 record_id 保留；不对属性继承/展开语义作未经证实的假设。
+- [x] 新增 stable/unstable 语义多重集比较器，签名包含标签、属性、rule-set version、规则类型和值、logical context、invert。
+- [x] 新增 include graph 与 stable/unstable diff 单元测试，并接入各自全量解析 workflow。
+- [ ] 等待新 CI 完成；取得真实 include 缺失/循环数量、stable/unstable 新增/删除记录和 artifact 后，补写审计报告。
+- [ ] 依据上游规范研究 include 属性继承语义，决定是否能安全展开。
+- [ ] 再进入跨源规范化、去重、冲突队列和生产 Database snapshot；公开导出保持关闭。

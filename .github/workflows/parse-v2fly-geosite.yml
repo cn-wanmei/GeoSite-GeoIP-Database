@@ -50,6 +50,12 @@ jobs:
       assert s['include_reference_count'] > 0, s
       print('V2FLY FULL PARSE VERIFIED:', s['source_file_count'], 'files;', s['parsed_record_count'], 'records;', s['rule_type_counts'])
       PY
+   - name: Build include dependency graph (no expansion)
+     run: |
+      python tools/analyze_v2fly_includes.py \\
+       --jsonl /tmp/v2fly-geosite-rules.jsonl \\
+       --manifest /tmp/v2fly-manifest/UPSTREAM_MANIFEST.json \\
+       --output reports/geosite-v2fly-include-graph.json
    - name: Upload parsed rules and summary
      uses: actions/upload-artifact@v4
      with:
@@ -57,4 +63,5 @@ jobs:
       path: |
        /tmp/v2fly-geosite-rules.jsonl
        reports/geosite-v2fly-rule-parse-summary.json
+       reports/geosite-v2fly-include-graph.json
       retention-days: 90

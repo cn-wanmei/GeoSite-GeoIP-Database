@@ -414,3 +414,20 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - Run 52982234067 / Job 164043959319（Validate Database manifest）在 Run unit tests 步骤失败，与同一提交的 parser workflow Run 52982234252 属于相同的 1,572 fixture 文件数硬编码问题。
 - Run 52982495151 / Job 164044826594（Validate Database manifest）在 Run unit tests 步骤失败，与同一提交的 parser workflow Run 52982495066 属于相同的测试源码字面 \`\\n\` 转义导致的 SyntaxError。
 - 两次配套 workflow 均在后续提交中由相同修复闭环；修复后的 manifest workflow Run 52982610599 与后续 Run 52983369880 均 success。
+
+
+## 2026-12-31：include 依赖图与 stable/unstable 差异分析工具首版
+### 本轮实现
+- 新增 \`tools/analyze_v2fly_includes.py\`：从 v2fly 全量规则 JSONL 和固定 Source manifest 构建 1,572 标签节点、include 边、目标缺失检查、Tarjan 强连通分量/循环检测、自环、孤立标签统计；保留 include 属性、行号和 record_id。
+- include 属性（例如 \`@ads\`）只作为边元数据保留，不猜测其展开语义；本轮不展开 include，不生成合并规则。
+- 新增 \`tests/test_analyze_v2fly_includes.py\`，覆盖边、属性、缺失目标、循环、自环和未知来源标签。
+- 新增 \`tools/compare_sing_geosite_snapshots.py\`：按稳定语义签名比较 stable/unstable 规则多重集；签名保留 label、base label、attribute、rule-set version、rule_type/value、logical context 和 invert；输出新增/移除规则、重复数量差异和逐标签汇总。
+- 新增 \`tests/test_compare_sing_geosite_snapshots.py\`，覆盖相同规则、增删、属性差异、逻辑上下文差异、重复数量和未知来源失败关闭。
+- 更新两个全量解析 workflow：解析成功后自动生成 include graph 与 stable/unstable diff，并把报告上传为 Actions artifact。
+### 本地静态验证边界
+- 本次提交前完成代码结构与 workflow 插入点检查；未在此处声称已运行 GitHub Actions，也未声称已得到真实 include 缺失/循环数量或 stable/unstable 变化数量。
+- 真实全量结果以本次新提交触发的两个 GitHub Actions run 为准。任何缺失目标或循环都只报告证据，不擅自展开或删除。
+### 安全约束
+- 所有解析数据仍 public_export_allowed=false。
+- stable 与 unstable 继续独立保留，不覆盖、不自动替换。
+- include 图不等于 include 展开；在明确 v2fly include 语义及属性继承前，不进行扁平化。

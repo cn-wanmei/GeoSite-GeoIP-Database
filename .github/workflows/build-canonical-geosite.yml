@@ -1,0 +1,81 @@
+name: Build canonical GeoSite candidate snapshot
+on:
+ push:
+  branches: [main]
+  paths: ['tools/canonicalize_geosite_candidates.py','tools/validate_geosite_canonical_candidates.py','schemas/geosite-canonical-candidate.schema.json','tests/test_canonicalize_geosite_candidates.py','.github/workflows/build-canonical-geosite.yml']
+ pull_request:
+  paths: ['tools/canonicalize_geosite_candidates.py','tools/validate_geosite_canonical_candidates.py','schemas/geosite-canonical-candidate.schema.json','tests/test_canonicalize_geosite_candidates.py','.github/workflows/build-canonical-geosite.yml']
+ workflow_dispatch:
+permissions:
+ contents: read
+jobs:
+ build:
+  runs-on: ubuntu-latest
+  steps:
+   - name: Checkout Database
+     uses: actions/checkout@v4
+   - name: Checkout pinned sing-box decompiler
+     uses: actions/checkout@v4
+     with:
+      repository: SagerNet/sing-box
+      ref: 6ce13cc0689d78a035b90d350103a7a5ac3f592c
+      path: sing-box-src
+      fetch-depth: 1
+   - name: Set up Go
+     uses: actions/setup-go@v6
+     with:
+      go-version-file: sing-box-src/go.mod
+      cache: true
+      cache-dependency-path: sing-box-src/go.sum
+   - name: Build pinned sing-box decompiler
+     run: cd sing-box-src && go build -o "$RUNNER_TEMP/sing-box" ./cmd/sing-box
+   - name: Set up Python
+     uses: actions/setup-python@v5
+     with:
+      python-version: '3.12'
+   - name: Install dependencies
+     run: python -m pip install -r requirements-dev.txt
+   - name: Run unit tests
+     run: python -m unittest discover -s tests -v
+   - name: Download pinned Source archive
+     run: |
+      set -euo pipefail
+      mkdir -p /tmp/geosite-source
+      curl -fsSL --retry 3 'https://codeload.github.com/cn-wanmei/GeoSite-GeoIP-Source/tar.gz/01ee1ce13b483a5b9c0458e11b367379bab6fc39' -o /tmp/geosite-source.tar.gz
+      tar -xzf /tmp/geosite-source.tar.gz -C /tmp/geosite-source --strip-components=1
+   - name: Parse and expand v2fly rules
+     run: |
+      python tools/parse_v2fly_geosite.py --data-root /tmp/geosite-source/sources/geosite/v2fly/domain-list-community/data --manifest /tmp/geosite-source/sources/geosite/v2fly/domain-list-community/UPSTREAM_MANIFEST.json --output /tmp/v2fly-rules.jsonl --summary /tmp/v2fly-summary.json
+      python tools/validate_geosite_rule_records.py /tmp/v2fly-rules.jsonl
+      python tools/expand_v2fly_includes.py --jsonl /tmp/v2fly-rules.jsonl --manifest /tmp/geosite-source/sources/geosite/v2fly/domain-list-community/UPSTREAM_MANIFEST.json --output /tmp/v2fly-expanded.jsonl --summary /tmp/v2fly-expanded-summary.json
+   - name: Parse stable and unstable sing-geosite rules
+     run: |
+      python tools/parse_sing_geosite_srs.py --source-root /tmp/geosite-source/sources/geosite/sagernet/sing-geosite --stable-manifest /tmp/geosite-source/sources/geosite/sagernet/sing-geosite/rule-set/UPSTREAM_MANIFEST.json --unstable-manifest /tmp/geosite-source/sources/geosite/sagernet/sing-geosite/rule-set-unstable/UPSTREAM_MANIFEST.json --sing-box "$RUNNER_TEMP/sing-box" --output /tmp/sing-rules.jsonl --summary /tmp/sing-summary.json
+      python tools/validate_sing_geosite_rule_records.py /tmp/sing-rules.jsonl
+   - name: Build canonical source-isolated candidates
+     run: |
+      python tools/canonicalize_geosite_candidates.py --v2fly /tmp/v2fly-expanded.jsonl --sing /tmp/sing-rules.jsonl --output /tmp/geosite-canonical-candidates.jsonl --summary reports/geosite-canonical-candidate-summary.json
+      python tools/validate_geosite_canonical_candidates.py /tmp/geosite-canonical-candidates.jsonl
+   - name: Verify full source coverage and publication gate
+     run: |
+      python - <<'PY'
+      import json
+      with open('/tmp/v2fly-expanded-summary.json', encoding='utf-8') as f: v=json.load(f)['summary']
+      with open('/tmp/sing-summary.json', encoding='utf-8') as f: s=json.load(f)
+      with open('reports/geosite-canonical-candidate-summary.json', encoding='utf-8') as f: c=json.load(f)
+      assert v['source_label_count']==1572 and v['expanded_contribution_count']==125286, v
+      assert s['source_file_count']==4064 and s['parsed_record_count']==258044, s
+      assert c['input_record_count']==383330, c
+      assert c['cross_source_auto_merge_performed'] is False and c['public_export_allowed'] is False, c
+      print('CANONICAL GEOSITE CANDIDATES VERIFIED:', c)
+      PY
+   - name: Upload canonical candidates
+     uses: actions/upload-artifact@v4
+     with:
+      name: geosite-canonical-candidate-snapshot
+      path: |
+       /tmp/geosite-canonical-candidates.jsonl
+       reports/geosite-canonical-candidate-summary.json
+       /tmp/v2fly-expanded-summary.json
+       /tmp/sing-summary.json
+      retention-days: 90

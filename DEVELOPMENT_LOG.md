@@ -541,3 +541,14 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - MetaCubeX：36 条 generator-config-key 元数据记录，不是域名规则。
 - 尚未完成统一 canonical record、跨源精确去重、冲突队列、人工 override、质量评分、正式 Database snapshot 和 Rules handoff。
 - 所有原始、展开、标签和 generator config 元数据仍 public_export_allowed=false。
+
+
+## GeoSite canonical candidate normalizer（首版待 CI）
+- 新增统一 matcher 映射：v2fly domain -> domain_suffix、full -> domain、keyword -> domain_keyword、regexp -> domain_regex；sing domain matcher 保持 sing 语义。
+- 对 domain/domain_suffix 进行 IDNA ASCII + lowercase + trailing-dot normalization；keyword casefold；regex 保留原值。
+- 以 source family + target label + matcher/value + rule/label attributes + logical mode/invert 为精确去重签名。
+- stable/unstable 相同语义规则合并为一个 canonical candidate，但两个独立 source snapshots 和全部 provenance 都保留。
+- v2fly 与 sing 来源族隔离，不做跨源自动合并；只计算 exact candidate groups，后续需要映射证据和人工审查。
+- 生成 canonical candidate Schema、JSONL validator、6 项测试和完整重建 workflow（固定 Source commit + 固定 sing-box decompiler）。
+- 输出仅是 canonical candidates，不是生产数据库；public_export_allowed=false。
+- 该提交后的真实全量 CI 尚待运行，记录数以 CI 实际结果为准。

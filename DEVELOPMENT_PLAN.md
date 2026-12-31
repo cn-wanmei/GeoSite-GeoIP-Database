@@ -185,3 +185,14 @@
 - [ ] 按 target label 做精确去重并合并 provenance，生成 duplicate/collision audit。
 - [ ] 建立跨源候选映射、冲突队列和人工 override。
 - [ ] 质量门禁、可复现 Database snapshot、Rules handoff；public export 保持关闭。
+
+
+## GeoSite canonical normalization 与 provenance-preserving dedup
+- [x] 定义 v2fly / sing matcher 类型映射，不混淆 exact domain 与 suffix semantics。
+- [x] 定义 IDNA/lowercase/trailing-dot normalization；keyword casefold；regex 保留原值。
+- [x] stable/unstable 完全相同规则合并候选记录时保留两个 snapshot provenance。
+- [x] v2fly 与 sing source families 暂不自动合并，防止未经标签映射证据的跨源污染。
+- [x] 新增 canonical candidate Schema、validator、测试和完整重建 workflow。
+- [ ] 等待全量 383,330 输入规则的 canonical candidate CI 验收。
+- [ ] 评估跨源 exact candidate groups，建立 label mapping 和冲突队列。
+- [ ] 质量门禁、生产 Database snapshot、Rules handoff。

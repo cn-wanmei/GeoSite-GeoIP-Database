@@ -487,3 +487,11 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 根因：新增依赖传递闭包时使用 defaultdict，但遗漏 collections.defaultdict import；属于实现缺失，不是上游 YAML/manifest 问题。
 - 修复：补充 from collections import Counter,defaultdict；原有依赖传播逻辑与失败关闭策略不变。
 - 修复后必须重跑完整测试和 MetaCubeX 固定 Source archive 审计。
+
+
+## MetaCubeX generator-config-key 元数据正式接入 GeoSite label index
+- 在自动审计器中增加 build_label_index()，将两个配置文件中的 36 个 key definition 转为 36 条 generator-config-key 元数据记录；同名键在不同配置文件中分别保留来源。
+- 每条记录保留配置文件 Source ID、MetaCubeX 固定 commit、config path、Git blob SHA、SHA256、GPL-3.0 许可证证据 URL。
+- mapping 固定 not-applicable；public_export_allowed 固定 false；配置键不会伪装成已解析的域名规则。
+- Workflow 新增调用既有 GeoSite label index validator，验证 Schema 和 generator-config-key 语义；Artifact 同时上传依赖审计报告与 36 条元数据索引。
+- 新增索引 Schema 回归测试。该提交后的真实 CI 尚待验收。

@@ -1,7 +1,7 @@
 import json,sys,tempfile,unittest,hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/"tools"))
-from audit_metacubex_geosite_configs import audit,git_blob_sha
+from audit_metacubex_geosite_configs import audit,build_label_index,git_blob_sha
 COMMIT="1c2632157e3aa3e80c66d0ac74a9bc620a61e18d"
 class MetaCubeXConfigAuditTests(unittest.TestCase):
  def setUp(self):
@@ -31,6 +31,12 @@ class MetaCubeXConfigAuditTests(unittest.TestCase):
   mf=json.loads(self.manifest.read_text());item=next(x for x in mf["files"] if x["path"]=="configs/geosite.yaml");item.update(size_bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),git_blob_sha=git_blob_sha(data));self.manifest.write_text(json.dumps(mf),encoding="utf-8")
   r=audit(self.root,self.manifest);geo=next(e for c in r["configs"] for e in c["entries"] if e["key"]=="geo")
   self.assertEqual(geo["direct_license_status"],"approved");self.assertEqual(geo["license_status"],"review")
+ def test_generator_config_keys_emit_valid_metadata_index(self):
+  from validate_geosite_label_index import validate_index
+  r=audit(self.root,self.manifest);index=build_label_index(r)
+  schema=json.loads((ROOT/"schemas"/"geosite-label-index.schema.json").read_text(encoding="utf-8"))
+  self.assertEqual(len(index["records"]),4);self.assertEqual(validate_index(index,schema),[])
+  self.assertTrue(all(x["record_kind"]=="generator-config-key" and x["public_export_allowed"] is False for x in index["records"]))
  def test_unexpected_manifest_commit_fails(self):
   mf=json.loads(self.manifest.read_text());mf["commit_sha"]="b"*40;self.manifest.write_text(json.dumps(mf),encoding="utf-8")
   with self.assertRaisesRegex(ValueError,"identity/commit mismatch"):audit(self.root,self.manifest)

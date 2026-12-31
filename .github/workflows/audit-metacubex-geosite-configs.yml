@@ -27,7 +27,9 @@ jobs:
       curl -fsSL --retry 3 'https://codeload.github.com/cn-wanmei/GeoSite-GeoIP-Source/tar.gz/01ee1ce13b483a5b9c0458e11b367379bab6fc39' -o /tmp/geosite-source.tar.gz
       tar -xzf /tmp/geosite-source.tar.gz -C /tmp/geosite-source --strip-components=1
    - name: Audit MetaCubeX config keys and dependencies
-     run: python tools/audit_metacubex_geosite_configs.py --source-root /tmp/geosite-source/sources/geosite/metacubex/meta-rules-dat --manifest /tmp/geosite-source/sources/geosite/metacubex/meta-rules-dat/UPSTREAM_MANIFEST.json --json reports/metacubex-geosite-config-dependencies.json --markdown reports/METACUBEX_GEOSITE_CONFIG_DEPENDENCIES.md
+     run: python tools/audit_metacubex_geosite_configs.py --source-root /tmp/geosite-source/sources/geosite/metacubex/meta-rules-dat --manifest /tmp/geosite-source/sources/geosite/metacubex/meta-rules-dat/UPSTREAM_MANIFEST.json --json reports/metacubex-geosite-config-dependencies.json --markdown reports/METACUBEX_GEOSITE_CONFIG_DEPENDENCIES.md --index reports/metacubex-generator-config-label-index.json
+   - name: Validate generator config keys in GeoSite label index
+     run: python tools/validate_geosite_label_index.py reports/metacubex-generator-config-label-index.json
    - name: Verify expected key coverage and publication gate
      run: |
       python - <<'PY'
@@ -46,4 +48,5 @@ jobs:
       path: |
        reports/metacubex-geosite-config-dependencies.json
        reports/METACUBEX_GEOSITE_CONFIG_DEPENDENCIES.md
+       reports/metacubex-generator-config-label-index.json
       retention-days: 90

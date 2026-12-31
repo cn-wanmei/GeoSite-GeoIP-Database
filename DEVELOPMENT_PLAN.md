@@ -164,3 +164,11 @@
 - [x] 新增 6 项单元测试并接入 v2fly 全量 CI。
 - [ ] 等待真实 1,572 标签全量展开 CI，记录 expanded contributions、每标签数量和 artifact。
 - [ ] 后续独立实现语义去重、source provenance 合并与冲突审计。
+
+
+## MetaCubeX generator-config-key 入库
+- [x] 依赖审计 Run 52985162899 首轮发现 license status 传递问题，已修复 effective license closure。
+- [x] Run 52986175805 success：2 配置文件、36 个定义、34 唯一键、4 include edges、0 unresolved；有效状态 approved 29 / review 7。
+- [x] 将 36 个配置定义生成 generator-config-key label-index records，重名键按不同配置路径保留独立 provenance。
+- [x] 使用现有 geosite-label-index Schema / validator 验证；公开导出固定 false。
+- [ ] 等待本轮完整 CI 验收和 artifact。

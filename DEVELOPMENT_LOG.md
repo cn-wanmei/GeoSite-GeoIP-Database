@@ -185,3 +185,12 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 
 ### 跨仓库状态更新
 - Source GeoSite 标签审计 Run 52973165702 success，报告已归档；Source Actions 全量更新为 234 次，138 success、96 historical failure。详情见 Source 根目录 CI_FAILURE_AUDIT.md。
+
+
+
+## 2026-12-31：GeoSite 标签索引阶段最终 CI 与运行统计
+- 本轮 Database Actions 累计 8 次运行：6 success、2 historical failure。新增两次失败均来自 GeoSite label index 首次 Schema JSON 括号错误，已由 Schema 重建和最终成功运行闭环。
+- 最新 GeoSite label index workflow：Run 52974349884 / Job 164017779895，completed / success；CLI 3 records 校验通过，18/18 tests。
+- 最新 Database manifest workflow：Run 52974349791 / Job 164017779050，completed / success；internal/public 合成 manifest 均通过，18/18 tests。
+- 两次最终 CI 均针对代码提交 d689bc46f93d0d3cc6bb133e57cecb8681090c8a；后续 README、开发日志和开发计划为文档更新，不改变上述测试代码。
+- 当前标签索引仍是 metadata-only：三条 fixture，不含规则内容，public_export_allowed 固定 false。真实 Source manifest ingestion 和全量标签导入仍未实现。

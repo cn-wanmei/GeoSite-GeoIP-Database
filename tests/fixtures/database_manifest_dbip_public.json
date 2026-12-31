@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "build_id": "fixture-dbip-attribution-001",
+  "generated_at": "2026-12-31T12:00:00Z",
+  "publication_target": "public",
+  "source_snapshots": [
+    {
+      "source_id": "geoip.dbip.lite",
+      "snapshot_id": "dbip-country-lite-2026-12",
+      "source_manifest_id": "manifests/file-level/geoip.dbip-country-lite.2026-12.json",
+      "source_url": "https://download.db-ip.com/free/dbip-country-lite-2026-12.mmdb.gz",
+      "captured_at": "2026-12-31T09:29:22Z",
+      "content_sha256": "377db6bea7629904eace4bfc84291d1bf9008bc05c71a1b24af2ffa37b10c521",
+      "record_locator": "mmdb:country",
+      "license_status": "approved-with-obligations",
+      "license_evidence_ref": "https://db-ip.com/db/download/ip-to-country-lite",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution_text": "IP Geolocation by DB-IP — https://db-ip.com",
+      "obligations": [
+        {
+          "obligation_id": "dbip-attribution",
+          "description": "明确署名 DB-IP.com，并保留许可证与来源链接。",
+          "required_for": ["redistribution", "client-output", "notice"]
+        },
+        {
+          "obligation_id": "dbip-web-link",
+          "description": "Web 应用展示或使用数据库结果的页面提供 DB-IP 链接。",
+          "required_for": ["web-display"]
+        }
+      ],
+      "retention_policy": "retain-immutable",
+      "delete_after": null,
+      "public_distribution_allowed": true
+    }
+  ],
+  "records": [
+    {
+      "record_id": "geoip-dbip-fixture-record",
+      "dataset_kind": "geoip",
+      "normalized_value": "192.0.2.0/24",
+      "provenance": [
+        {
+          "source_id": "geoip.dbip.lite",
+          "snapshot_id": "dbip-country-lite-2026-12",
+          "record_locator": "fixture:record-1",
+          "obligation_ids": ["dbip-attribution", "dbip-web-link"]
+        }
+      ]
+    }
+  ],
+  "obligation_coverage": [
+    {
+      "source_id": "geoip.dbip.lite",
+      "snapshot_id": "dbip-country-lite-2026-12",
+      "obligation_id": "dbip-attribution",
+      "status": "fulfilled",
+      "evidence_ref": "artifacts/ATTRIBUTION.md#dbip"
+    },
+    {
+      "source_id": "geoip.dbip.lite",
+      "snapshot_id": "dbip-country-lite-2026-12",
+      "obligation_id": "dbip-web-link",
+      "status": "fulfilled",
+      "evidence_ref": "tests/fixtures/web-attribution-evidence.json"
+    }
+  ]
+}

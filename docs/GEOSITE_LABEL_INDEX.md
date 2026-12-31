@@ -71,7 +71,7 @@ Source 在固定 commit 下的名称审计结果：
 ## 7. 尚未实现
 
 - Source file-level manifest 自动导入与 source snapshot 映射。
-- 对 1,572 个 v2fly 标签和 4,064 个 sing SRS 文件生成完整索引记录。
+- [x] 已从 Source 固定 commit JSONL 导入 v2fly 1,572 条、sing stable 2,032 条、sing unstable 2,032 条，共 5,636 条 metadata-only 标签记录。
 - SRS 内容解析、v2fly 域名规则解析、属性语义核验。
 - 跨源内容去重、语义映射、冲突审查、人工 override。
 - 生产数据库快照和 Rules 客户端分发。
@@ -96,4 +96,4 @@ python tools/import_source_geosite_labels.py \
   --output reports/geosite-label-index.json
 ```
 
-当前 CI 使用三条合成 Source file-level manifest fixture，成功导入 2 条受支持标签记录，并明确跳过许可证 review 的 xishang 输入。尚未接入 Source Actions artifact 的真实全量 JSONL，因此不能声称已导入 1,572 / 4,064 条实际标签。
+Source 已将固定 commit 的 file-level JSONL 发布到不可变 Raw 路径；Database Run 52976238093 成功下载并导入真实 5,636 条标签元数据，按来源计数 1,572 / 2,032 / 2,032。生成 artifact 18333947250（287,645 bytes，保留至 2027-03-31）。本次导入仍不包含域名规则内容，content_sha256 全部为空，public_export_allowed 全部为 false；这不是生产规则数据库。

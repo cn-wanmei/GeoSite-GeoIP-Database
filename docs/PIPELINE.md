@@ -47,3 +47,13 @@ Ingestion 阶段必须同时读取 Source Catalog 与 file-level manifest；Pars
 - 每条记录必须携带其来源快照的全部 obligation IDs，防止去重或合并时静默丢弃许可义务。
 
 当前仅有合成 fixture；CI 结果以 GitHub Actions 实际运行记录为准。DB-IP fixture 的履约证据路径是测试数据，不可作为真实客户端或网页已完成履约的证明。
+
+## GeoSite 标签元数据索引阶段（新增）
+
+在规则内容 Parsing 前新增 Label Index Ingestion：从 Source file-level manifests 读取固定版本文件路径、Git blob SHA、许可状态和 provenance，建立 metadata-only 标签索引。此阶段只登记标签名称、属性变体和 generator-config-key，不声称已下载或解析规则内容。
+
+- Schema：`schemas/geosite-label-index.schema.json`。
+- Validator：`tools/validate_geosite_label_index.py`。
+- CLI：`python tools/validate_geosite_label_index.py tests/fixtures/geosite_label_index.json`。
+- 所有记录 `public_export_allowed=false`；标签目录不能直接作为 Rules 分发输入。
+- 下一阶段再实现 Source manifest ingestion，验证索引记录中的 source_id、commit、path、blob SHA 和 license status 与 Source 实际清单一致。

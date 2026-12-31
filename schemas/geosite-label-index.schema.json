@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Database/main/schemas/geosite-label-index.schema.json",
+  "title": "GeoSite Source Label Index",
+  "description": "Metadata-only source label index. It does not contain parsed domain rules and never authorizes rule publication.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "generated_at", "records"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "records": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/labelRecord" }
+    }
+  },
+  "$defs": {
+    "labelRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id", "dataset_kind", "record_kind", "source_label", "base_label",
+        "attribute", "source_snapshot", "mapping", "license_obligation_ids",
+        "public_export_allowed"
+      ],
+      "properties": {
+        "record_id": { "type": "string", "minLength": 1 },
+        "dataset_kind": { "const": "geosite" },
+        "record_kind": { "enum": ["base-label", "attribute-variant", "generator-config-key", "derived-label"] },
+        "source_label": { "type": "string", "minLength": 1 },
+        "base_label": { "type": "string", "minLength": 1 },
+        "attribute": { "type": ["string", "null"], "minLength": 1 },
+        "source_snapshot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_id", "snapshot_id", "upstream_repository", "upstream_commit",
+            "source_path", "git_blob_sha", "content_sha256", "content_state",
+            "license_status", "license_scope", "license_evidence_refs"
+          ],
+          "properties": {
+            "source_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$" },
+            "snapshot_id": { "type": "string", "minLength": 1 },
+            "upstream_repository": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+            "upstream_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+            "source_path": { "type": "string", "minLength": 1 },
+            "git_blob_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+            "content_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+            "content_state": { "enum": ["not-collected", "collected", "derived"] },
+            "license_status": { "enum": ["approved", "approved-with-obligations", "review", "restricted", "blocked"] },
+            "license_scope": { "enum": ["repository", "dataset", "unknown"] },
+            "license_evidence_refs": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "type": "string", "format": "uri" }
+            }
+          }
+        },
+        "mapping": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "normalized_label_id", "normalized_label", "evidence_refs"],
+          "properties": {
+            "status": { "enum": ["not-applicable", "unmapped", "candidate", "approved", "conflict"] },
+            "normalized_label_id": { "type": ["string", "null"] },
+            "normalized_label": { "type": ["string", "null"] },
+            "evidence_refs": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "type": "string", "format": "uri" }
+            }
+          }
+        },
+        "license_obligation_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "public_export_allowed": { "const": false }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "record_kind": { "const": "base-label" } }, "required": ["record_kind"] },
+          "then": { "properties": { "attribute": { "type": "null" } } }
+        },
+        {
+          "if": { "properties": { "record_kind": { "const": "attribute-variant" } }, "required": ["record_kind"] },
+          "then": { "properties": { "attribute": { "type": "string", "minLength": 1 } } }
+        },
+        {
+          "if": { "properties": { "record_kind": { "const": "generator-config-key" } }, "required": ["record_kind"] },
+          "then": { "properties": { "mapping": { "properties": { "status": { "const": "not-applicable" } } } } }
+        },
+        {
+          "if": { "properties": { "source_snapshot": { "properties": { "content_state": { "const": "not-collected" } } } }, "required": ["source_snapshot"] },
+          "then": { "properties": { "source_snapshot": { "properties": { "content_sha256": { "type": "null" } } } }
+        },
+        {
+          "if": { "properties": { "source_snapshot": { "properties": { "content_state": { "enum": ["collected", "derived"] } } } }, "required": ["source_snapshot"] },
+          "then": { "properties": { "source_snapshot": { "properties": { "content_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" } } } }
+        },
+        {
+          "if": { "properties": { "source_snapshot": { "properties": { "license_status": { "const": "approved-with-obligations" } } } }, "required": ["source_snapshot"] },
+          "then": { "properties": { "license_obligation_ids": { "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "mapping": { "properties": { "status": { "const": "approved" } } } }, "required": ["mapping"] },
+          "then": { "properties": { "mapping": { "properties": { "normalized_label_id": { "type": "string", "minLength": 1 }, "normalized_label": { "type": "string", "minLength": 1 }, "evidence_refs": { "minItems": 1 } } } }
+        }
+      ]
+    }
+  }
+}

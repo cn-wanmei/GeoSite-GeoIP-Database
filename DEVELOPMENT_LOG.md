@@ -231,3 +231,32 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - Database manifest workflow 最新 Run 52975210348 success；GeoSite label index workflow 最新 Run 52975217829 success。
 - 重新分页读取本仓库全部 Actions runs：共 15 次，13 success、2 failure。两次失败均为初版 Schema JSON 括号错误，最终 Schema 修复后全部最新工作流通过。
 - 当前 importer 仍使用合成 Source JSONL fixture；Source 真实全量 file-level JSONL artifact 的自动交接尚未建立，不能报告为真实全量 ingestion。
+
+
+
+## 2026-12-31：Source 不可变 Raw Manifest 交接与 5,636 条真实 GeoSite 标签元数据导入
+
+### Source 侧交接
+- Source 新增 `tools/publish_geosite_file_manifests.py` 与 `.github/workflows/publish-geosite-file-manifests.yml`，在 Source manifest CI 成功后按固定上游 commit 发布不可变 JSONL。
+- Source publisher Run 52975864361 success：首次发布 7 个版本化 JSONL，合计 5,646 条文件级元数据；其中 v2fly 1,572、sing stable 2,032、sing unstable 2,032，其他四类已批准外部源合计 10。
+- Source publisher Run 52975867069 success：再次执行时检测 7 个版本均已存在且内容身份一致，0 个覆盖写入；证明相同 commit 不会被新生成时间戳改写。
+- 版本路径位于 Source `manifests/generated/geosite/`，文件名包含 source_id 和完整上游 commit SHA；Git blob SHA、路径、许可证状态保留在 JSONL 中。该数据是元数据清单，不是原始规则内容。
+
+### Database 实际导入
+- Database workflow 通过 GitHub Raw 下载 Source 三份固定 JSONL：v2fly、sing-geosite stable、sing-geosite unstable。
+- Run 52976238093 / Job 164024082988 completed / success：导入真实 5,636 条 GeoSite 标签元数据。
+- 来源计数：v2fly 1,572；sing stable 2,032；sing unstable 2,032。
+- record_kind：base-label 4,710；attribute-variant 926。
+- 全部记录 content_state=not-collected、content_sha256=null、mapping.status=unmapped、public_export_allowed=false；workflow 还验证所有记录没有内容 SHA256 声明、没有开启公开导出。
+- Database 全量标签索引 Artifact：18333947250，名称 geosite-label-index-full，287,645 bytes，保留至 2027-03-31。
+- 同次 workflow 的 Database tests：26/26 passed；合成 importer fixture 仍明确展示 review-only 来源的 SKIP 行为。
+
+### 当前边界
+- 这是真实 file-level manifest 的全量标签元数据导入，不是域名规则内容下载或解析。
+- 尚未计算实际文件内容 SHA256；Git blob SHA 仍只表示 Git 对象身份。
+- 尚未做跨来源语义映射、域名规则去重、冲突队列、人工 override 或生产数据库 snapshot。
+- MetaCubeX 34 个配置键尚未批量导入；仍需独立解析配置文件并建立第三方输入依赖矩阵。xishang 与 XIU2 继续 review。
+
+### CI 总量与后续
+- Database Actions 全量 17 次运行：15 success、2 historical failure；两次失败均为初版 GeoSite index Schema JSON 括号错误，已修复闭环。
+- 下一步：建立 MetaCubeX YAML generator-config-key 专用导入器，保留逐键依赖和许可证状态；随后设计 v2fly 文本规则解析和 sing SRS 解析，仍保持公开导出关闭。

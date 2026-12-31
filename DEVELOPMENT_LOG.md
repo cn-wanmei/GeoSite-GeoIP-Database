@@ -552,3 +552,10 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 生成 canonical candidate Schema、JSONL validator、6 项测试和完整重建 workflow（固定 Source commit + 固定 sing-box decompiler）。
 - 输出仅是 canonical candidates，不是生产数据库；public_export_allowed=false。
 - 该提交后的真实全量 CI 尚待运行，记录数以 CI 实际结果为准。
+
+
+### Canonical normalizer CI 失败与 domain_suffix 前导点修复
+- Run 52986971709：固定 Source 下载、v2fly 1,572 文件解析/include 展开、sing stable/unstable 4,064 SRS 解码全部成功；canonicalizer 在 IDNA normalization 失败关闭。
+- 失败值：\`.alibaba\`。根因：sing domain_suffix 允许前导点表示后缀匹配范围，首版 normalizer 将整个值直接送入 IDNA codec，IDNA 不接受前导点。
+- 修复：仅对 domain_suffix 单个前导点后的 DNS 名称做 IDNA/lowercase/trailing-dot normalization，再保留原始前导点；多个前导点仍失败关闭；domain exact 不接受此特殊处理。
+- 新增 \`.alibaba\` 回归测试，后续 CI 重跑完整 383,330 条输入。

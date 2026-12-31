@@ -14,6 +14,9 @@ class CanonicalGeoSiteTests(unittest.TestCase):
  def write(self,v,s):self.v.write_text("".join(json.dumps(x)+"\n" for x in v),encoding="utf-8");self.s.write_text("".join(json.dumps(x)+"\n" for x in s),encoding="utf-8")
  def test_v2fly_domain_maps_to_suffix_and_idna_lowercase(self):
   self.write([self.vrec("google","BÜCHER.example.")],[]);r,_=canonicalize(self.v,self.s);self.assertEqual(r[0]["matcher_type"],"domain_suffix");self.assertEqual(r[0]["matcher_value"],"xn--bcher-kva.example")
+ def test_leading_dot_domain_suffix_is_preserved(self):
+  self.write([], [self.srec("geosite.sagernet.sing-geosite-stable","a"*40,"example",".alibaba",1)])
+  r,_=canonicalize(self.v,self.s);self.assertEqual(r[0]["matcher_value"],".alibaba")
  def test_full_maps_to_exact_domain(self):
   x=self.vrec("x","example.com");x["rule_type"]="full";self.write([x],[]);r,_=canonicalize(self.v,self.s);self.assertEqual(r[0]["matcher_type"],"domain")
  def test_stable_and_unstable_merge_with_both_snapshots(self):

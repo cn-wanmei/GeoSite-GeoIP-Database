@@ -11,7 +11,12 @@ def norm_value(kind,value):
  value=value.strip()
  if kind in {"domain","domain_suffix"}:
   value=value.rstrip(".").lower()
-  try:value=value.encode("idna").decode("ascii")
+  prefix=""
+  if kind=="domain_suffix" and value.startswith("."):
+   prefix="."
+   value=value[1:]
+   if value.startswith("."):raise ValueError("domain_suffix has multiple leading dots")
+  try:value=prefix+value.encode("idna").decode("ascii")
   except UnicodeError as exc:raise ValueError(f"invalid IDNA domain value: {value}") from exc
  elif kind=="domain_keyword":value=value.casefold()
  return value

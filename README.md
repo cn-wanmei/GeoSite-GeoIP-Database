@@ -35,7 +35,7 @@ Database 接收 Source 提供的固定版本输入，完成解析、规范化、
 - [x] sing stable/unstable 语义比较：两侧各 129,022 条规则，语义完全相同，0 新增 / 0 删除 / 0 变化标签。
 - [x] MetaCubeX 36 个 generator-config-key 元数据记录入库验证，34 个唯一键，effective license status approved 29 / review 7。
 - [x] GeoSite canonical candidate 全量构建通过：383,330 输入 -> 251,107 候选记录，合并 132,223 重复贡献，保留全部 provenance。
-- [x] 首轮跨来源精确候选重叠：102,193 组；不自动合并，来源族隔离。
+- [x] 首轮跨来源精确候选重叠：102,193 组，涉及 1,536 个标签；domain_suffix 101,862、domain_regex 331；不自动合并。
 - [ ] 跨源映射、冲突队列、生产 Database snapshot 和 Rules handoff。
 - [ ] 生产级数据库快照、质量报告和 Rules 下游接口。
 

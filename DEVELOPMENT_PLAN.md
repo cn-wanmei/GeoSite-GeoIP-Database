@@ -206,3 +206,15 @@
 - [x] 新增跨来源候选分析器和回归测试。
 - [ ] 通过新 CI 验证 1,569 shared labels、3 v2fly-only labels、463 sing-only attribute variants 和 exact candidate counts。
 - [ ] 建立 label mapping 审核和 source-family conflict queue。
+
+
+## 跨来源候选审计与规范化候选（2026-12-31）
+- [x] 383,330 输入记录规范化为 251,107 canonical candidates。
+- [x] 合并 132,223 重复贡献，保留 380,255 snapshot references 和 383,330 provenance references。
+- [x] v2fly family 122,085 candidates；sing family 129,022 candidates。
+- [x] 精确跨来源候选 102,193 组，涉及 1,536 标签；matcher 为 domain_suffix 101,862、domain_regex 331。
+- [x] 1,569 同名标签；v2fly-only 3 个（kingdee/nfnews/xinhua）；sing-only 463 个，全部为属性变体。
+- [x] 不自动合并跨源候选；全部记录 public_export_allowed=false。
+- [ ] 建立 1,569 标签映射候选审查表，逐项核对标签定义、规则内容差异和来源许可。
+- [ ] 对 102,193 exact candidates 建立 source provenance 合并策略与冲突队列。
+- [ ] 质量门禁、正式 Database snapshot 和 Rules handoff。

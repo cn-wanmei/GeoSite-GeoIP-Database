@@ -575,3 +575,37 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 ### 跨来源候选审计器内存优化
 - 将 canonical JSONL 输入改为逐行流式读取，避免对约 375 MB 的全量候选文件执行 read_text().splitlines() 造成额外内存峰值。
 - 分组签名和候选计数逻辑不变；仅降低内存占用。
+
+
+## 2026-12-31：跨来源精确候选审计结果与规范化候选阶段验收
+
+### 1. canonical candidate 全量构建
+- Run 52988010375 / Job 164063235939 completed/success；86/86 tests。
+- 输入：v2fly include-expanded 125,286 contributions + sing stable/unstable 258,044 records = 383,330。
+- canonical candidates：251,107。
+- 合并重复贡献：132,223；保留 source snapshot references 380,255、provenance references 383,330。
+- 来源族候选数量：v2fly 122,085；sing-geosite 129,022。
+- 所有候选 public_export_allowed=false；没有构建客户端规则或开放分发。
+- Artifact 18338468897，22,226,890 bytes，digest SHA256 909e13ff1a624f806fe8aa5565d04de5f67011e3ef77634feefea3cdeaa03c5c，expires 2027-03-31。
+
+### 2. 跨来源 exact candidate 审计
+- v2fly 标签节点 1,572；sing-geosite 标签节点 2,032。
+- 同名标签 1,569；v2fly 独有 3 个：kingdee、nfnews、xinhua。
+- sing 独有 463 个，全部是属性变体标签；没有额外的 sing-only base label。
+- 精确跨源候选组 102,193，分布在 1,536 个标签。
+- matcher：domain_suffix 101,862；domain_regex 331。
+- 按 canonical family 候选数量计算，精确重叠约占 v2fly 83.71%、sing 79.21%。
+- 精确候选最多标签：geolocation-!cn 23,566；cn 8,092；geolocation-cn 8,091；category-companies 7,102；category-porn 6,654。
+- 候选签名要求 target_label、matcher type/value、label_attribute、rule_attributes、logical context 和 invert 全部相同。
+- 102,193 组只是候选重叠，不等于两个上游可互相替代；v2fly 与 sing 来源族不自动合并，需逐标签映射与许可/语义审查。
+- Audit workflow Run 52988010375 success；Artifact 18338468897 已包含 canonical candidates 与 cross-source report。
+
+### 3. 后续内存优化
+- 新增跨源审计器输入逐行读取，避免对约 375 MB canonical JSONL 进行 read_text().splitlines() 的额外内存复制。
+- 最新 main 对应 streaming audit workflow Run 52988083320 在本日志更新时仍在运行；此前 Run 52988010375 已成功验证同一分析逻辑和精确计数。待 Run 52988083320 结束后补记最终复验结果。
+
+### 4. 当前边界
+- 已有 canonical candidates，但仍不是生产 Database snapshot。
+- 102,193 个跨源候选尚未建立 approved label mapping；不能自动合并。
+- 未处理冲突队列、人工 override、质量分级和完整规则分类。
+- public_export_allowed 继续关闭；Rules 尚未接收生产数据。

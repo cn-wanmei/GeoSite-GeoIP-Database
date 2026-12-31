@@ -36,3 +36,11 @@ Database 接收 Source 提供的固定版本输入，完成解析、规范化、
 - 数据处理流水线：docs/PIPELINE.md
 
 当前尚无正式数据库产物。测试中的 DB-IP 公开样例是合成数据，不代表真实数据分发已经获准；所有来源仍受 Source 许可状态约束。
+
+
+## GeoSite 全量标签元数据导入报告
+
+- [导入报告](reports/GEOSITE_LABEL_INDEX_IMPORT.md)
+- [机器可读导入摘要](reports/geosite-label-index-import-summary.json)
+- [GitHub Actions Run 52976238093](https://github.com/cn-wanmei/GeoSite-GeoIP-Database/actions/runs/52976238093)
+- Artifact ID：18333947250（287,645 bytes，90 天保留）。

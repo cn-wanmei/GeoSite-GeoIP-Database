@@ -6,8 +6,11 @@ on:
     paths:
       - 'schemas/geosite-label-index.schema.json'
       - 'tools/validate_geosite_label_index.py'
+      - 'tools/import_source_geosite_labels.py'
       - 'tests/test_geosite_label_index.py'
+      - 'tests/test_source_geosite_importer.py'
       - 'tests/fixtures/geosite_label_index.json'
+      - 'tests/fixtures/source_geosite_file_manifests.jsonl'
       - '.github/workflows/validate-geosite-label-index.yml'
   pull_request:
     paths:

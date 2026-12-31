@@ -194,3 +194,32 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 最新 Database manifest workflow：Run 52974349791 / Job 164017779050，completed / success；internal/public 合成 manifest 均通过，18/18 tests。
 - 两次最终 CI 均针对代码提交 d689bc46f93d0d3cc6bb133e57cecb8681090c8a；后续 README、开发日志和开发计划为文档更新，不改变上述测试代码。
 - 当前标签索引仍是 metadata-only：三条 fixture，不含规则内容，public_export_allowed 固定 false。真实 Source manifest ingestion 和全量标签导入仍未实现。
+
+
+
+## 2026-12-31：Source GeoSite file-level manifest importer（初版）
+
+### 实现内容
+- 新增 `tools/import_source_geosite_labels.py`：读取 Source `build_file_manifest.py` 输出的 file-level JSONL，将支持的 GeoSite 文件名映射为 metadata-only label index 记录。
+- v2fly 仅支持 `data/<label>` 一级路径；sing-geosite 支持 `geosite-<label>.srs` 和 `geosite-<label>@<attribute>.srs`，原始属性和值均保留。
+- 未支持 source_id 会输出明确 SKIP，不会误把 MetaCubeX generator config、dnsmasq、GFWList、WindowsSpyBlocker 或 review 来源转为基础 GeoSite 标签。
+- approved-with-obligations 如果没有稳定 obligation IDs 会失败关闭；内容未采集时 content_sha256 保持 null；所有导入记录 public_export_allowed=false。
+- 新增 `tests/fixtures/source_geosite_file_manifests.jsonl` 和 `tests/test_source_geosite_importer.py`，覆盖 v2fly、sing 属性变体、review 来源跳过、SHA 缺失、无效 blob、路径约束、重复记录和 obligation ID 缺失。
+- 更新 GeoSite label index workflow：执行 Schema fixture CLI、Source manifest importer CLI、Database 全量单元测试。
+
+### CI 结果
+- Run 52975065418 / Job 164020169423：专项 workflow success，26/26 tests；Source importer CLI 初版已跑通。
+- Run 52975217829 / Job 164020673606：专项 workflow success，26/26 tests；CLI 输出导入 2 条标签记录，明确跳过 1 条 xishang review-only 输入；Schema 校验和输出文件生成成功。
+- 本轮没有 importer 功能失败；前序 GeoSite index Schema 的两次 JSON 语法失败已在 Run 52974349884 / 52974349791 中闭环。
+
+### 当前边界
+- 本轮使用合成 JSONL fixture，不是 Source 真实全量 file-level JSONL；尚未批量导入 v2fly 1,572 个标签或 sing stable/unstable 共 4,064 个文件。
+- importer 仅解析文件路径，不读取域名列表内容，不解析 SRS 二进制；不做跨来源语义归一化。
+- Source file-level JSONL 目前由 Source Actions 作为 artifact 生成，尚未建立 Database 对 Source artifact 的自动拉取/校验链路。
+- MetaCubeX generator-config-key 需要单独读取 YAML 内容并保留其第三方依赖图，不由文件名 importer 猜测。
+
+### 下一步
+1. 设计 Source artifact 或稳定 Raw manifest 交接方式，确保 Database 可取得完整 file-level JSONL，且验证输入 artifact/run/commit provenance。
+2. 将 v2fly 与 sing stable/unstable 的全量 JSONL 接入 importer，生成 5,636 条标签/文件元数据记录（按现有 dry-run 规模），并核对记录数与 Source 报告。
+3. 增加 MetaCubeX YAML 规则键专用解析器和逐键依赖/许可证状态映射；xishang、XIU2 仍保持 review。
+4. 完成后再开始 SRS 解析与域名规则内容处理；当前没有生产 Database snapshot。

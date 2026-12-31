@@ -57,6 +57,12 @@ class DatabaseManifestTests(unittest.TestCase):
         errors = validate_manifest(manifest, SCHEMA)
         self.assertTrue(any("unknown obligation" in error for error in errors))
 
+    def test_provenance_must_carry_all_source_obligations(self):
+        manifest = load_fixture("database_manifest_dbip_public.json")
+        manifest["records"][0]["provenance"][0]["obligation_ids"].remove("dbip-web-link")
+        errors = validate_manifest(manifest, SCHEMA)
+        self.assertTrue(any("drops source obligation dbip-web-link" in error for error in errors))
+
     def test_duplicate_snapshot_identity_is_rejected(self):
         manifest = load_fixture("database_manifest_internal_review.json")
         manifest["source_snapshots"].append(copy.deepcopy(manifest["source_snapshots"][0]))

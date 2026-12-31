@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-31T13:50:15Z",
+  "workflow_run_id": 52976238093,
+  "workflow_job_id": 164024082988,
+  "artifact": {
+    "id": 18333947250,
+    "name": "geosite-label-index-full",
+    "size_bytes": 287645,
+    "expires_at": "2027-03-31T13:50:06Z"
+  },
+  "record_count": 5636,
+  "record_kind_counts": {
+    "base-label": 4710,
+    "attribute-variant": 926
+  },
+  "sources": [
+    {
+      "source_id": "geosite.v2fly.domain-list-community",
+      "repository": "v2fly/domain-list-community",
+      "commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "records": 1572,
+      "raw_manifest": "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Source/main/manifests/generated/geosite/geosite.v2fly.domain-list-community@a54b319844636541ebe75d7b0d35cf390cd631a6.jsonl"
+    },
+    {
+      "source_id": "geosite.sagernet.sing-geosite-stable",
+      "repository": "SagerNet/sing-geosite",
+      "commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+      "records": 2032,
+      "raw_manifest": "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Source/main/manifests/generated/geosite/geosite.sagernet.sing-geosite-stable@5bc9041258ec02e28d4a92d26524bdb3cbb3097f.jsonl"
+    },
+    {
+      "source_id": "geosite.sagernet.sing-geosite-unstable",
+      "repository": "SagerNet/sing-geosite",
+      "commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+      "records": 2032,
+      "raw_manifest": "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Source/main/manifests/generated/geosite/geosite.sagernet.sing-geosite-unstable@8faf00604aab4e74f42767c5d8a221d75e1c47c6.jsonl"
+    }
+  ],
+  "gates": {
+    "content_state": "not-collected",
+    "content_sha256": null,
+    "mapping_status": "unmapped",
+    "public_export_allowed": false
+  },
+  "tests": {
+    "passed": 26,
+    "failed": 0
+  },
+  "scope_note": "Metadata-only label index; no domain rule content parsed; not a production database or publication approval."
+}

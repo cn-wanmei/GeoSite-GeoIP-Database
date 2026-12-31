@@ -639,3 +639,10 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 3 个 v2fly-only 基础标签与 21 个 v2fly-only attribute pairs 单独列为未匹配项。
 - approved_mapping_count 固定 0；不自动合并、不允许公开导出。
 - 新增 4 项单元测试并接入完整 canonical workflow；真实全量 CI 待验收。
+
+
+### Label mapping candidate CI 测试边界修复
+- Run 52990014532：92 项测试中 1 项失败，失败在 test_unmatched_base_and_attribute_pairs_remain_unmapped。
+- 根因：测试样例只有 sing 的 google@ads 属性变体，没有 sing 的 google 基础标签；因此从基础标签集合看，google 本来就应计入 v2fly-only base labels。测试原先只期望 kingdee，漏掉了这个样例自身的结构。
+- 修复：将预期 v2fly-only base labels 更新为 google、kingdee；生产映射逻辑不变。
+- 后续 CI 重新验证 2,032 个映射候选和完整全量 pipeline。

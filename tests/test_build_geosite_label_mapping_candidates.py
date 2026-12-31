@@ -18,7 +18,7 @@ class LabelMappingCandidateTests(unittest.TestCase):
   r=audit(self.path);x=r["candidates"][0];self.assertEqual(x["mapping_type"],"attribute-variant-to-base-label");self.assertEqual(x["attribute"],"ads");self.assertEqual(x["exact_overlap_count"],1)
  def test_unmatched_base_and_attribute_pairs_remain_unmapped(self):
   self.write([self.rec("v2fly/domain-list-community","kingdee","a.com"),self.rec("v2fly/domain-list-community","google","b.com",["telemetry"]),self.rec("SagerNet/sing-geosite","google@ads","c.com",label_attr="ads")])
-  s=audit(self.path)["summary"];self.assertEqual(s["v2fly_only_base_labels"],["kingdee"]);self.assertEqual(s["v2fly_only_attribute_pair_count"],1)
+  s=audit(self.path)["summary"];self.assertEqual(s["v2fly_only_base_labels"],["google","kingdee"]);self.assertEqual(s["v2fly_only_attribute_pair_count"],1)
  def test_rule_mismatch_stays_candidate_review(self):
   self.write([self.rec("v2fly/domain-list-community","google","a.com"),self.rec("SagerNet/sing-geosite","google","b.com")])
   x=audit(self.path)["candidates"][0];self.assertEqual(x["mapping_status"],"candidate-review");self.assertEqual(x["exact_overlap_count"],0);self.assertFalse(x["public_export_allowed"])

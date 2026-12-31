@@ -11,25 +11,16 @@
 - GeoIP 聚合数据存在多种第三方输入，不能按单一聚合仓库 LICENSE 推断所有数据可分发。
 
 ## 2026-12-31：Source Manifest 输入契约
-### 本次目标
-建立 Database 对 Source file-level manifest 的输入要求和准入门禁。
+- 新增 `docs/SOURCE_MANIFEST_CONTRACT.md`，规定 Database 必须消费 file-level manifest，记录 commit、路径、blob/tree SHA、SHA256、provenance、license_review 和 collection_policy。
+- review/restricted/blocked 不得进入默认可分发视图；approved-with-obligations 必须履行所有义务。
+- 混合数据中任何未放行输入都会阻止整体发布；GeoLite2 不得进入永久历史数据库快照。
+- 文档已提交并通过 GitHub Tree 回读验证。
 
-### 实际变更
-新增 `docs/SOURCE_MANIFEST_CONTRACT.md`，要求 Database 消费：
-- 固定 upstream commit、原始路径和 blob/tree SHA；
-- Source 计算的 SHA256 和内容留存策略；
-- 完整 provenance 输入关系；
-- license_review 状态、证据和义务；
-- collection_policy 的获取、留存、公开分发和期限字段。
-
-### 数据准入规则
-- review/restricted/blocked 不得进入默认可分发视图。
-- approved-with-obligations 必须履行署名、回链、ShareAlike、下游合同和时间限制。
-- 混合数据中任何未放行输入都会阻止整体发布。
-- GeoLite2 不得进入永久历史数据库快照。
-
-### 验证结果
-新增文件已写入并通过 GitHub Tree 回读验证。当前仅完成契约文档，schema validator、数据模型、parser、数据库表、质量门禁和 CI 均未实现。
+## 2026-12-31：Source Manifest 校验器接入状态同步
+- Source 已新增 JSON Schema、16 项 source-level catalog、manifest validator、6 项单元测试和 GitHub Actions 工作流。
+- Source Actions Run 52930377467 已成功：catalog/schema 检查通过，6 项测试全部通过。
+- Database 当前只定义了输入契约，尚未消费真实 file-level manifest；尚未实现 schema validator、数据库表、parser、normalizer、冲突处理或 CI。
+- 本次不将 Source CI 通过误报为 Database 流水线已完成。
 
 ### 下一步
-Source 的 file-level manifest 和 schema validator 完成后，建立 Database schema、来源关联表、许可约束表及最小解析流水线。
+Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Database 再实现 schema 兼容性校验、来源关联表、许可约束表和最小解析流水线。

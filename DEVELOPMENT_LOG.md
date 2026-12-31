@@ -260,3 +260,11 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 ### CI 总量与后续
 - Database Actions 全量 17 次运行：15 success、2 historical failure；两次失败均为初版 GeoSite index Schema JSON 括号错误，已修复闭环。
 - 下一步：建立 MetaCubeX YAML generator-config-key 专用导入器，保留逐键依赖和许可证状态；随后设计 v2fly 文本规则解析和 sing SRS 解析，仍保持公开导出关闭。
+
+
+
+### 2026-12-31 补充：全量导入报告归档
+- 新增 `reports/GEOSITE_LABEL_INDEX_IMPORT.md`，记录真实 Raw 输入、来源固定 commit、5,636 条记录构成、门禁核验和未完成边界。
+- 新增 `reports/geosite-label-index-import-summary.json`，提供机器可读来源计数、记录类型、artifact ID、输入 Raw URLs 和公开导出门禁。
+- README 已链接报告与 Actions Run 52976238093。
+- 当前 Database main HEAD 在本次文档同步后为 dcd815321b28a0b50644f401981fc2184933050d；测试通过的代码提交为 72303978078c0968a3730fb12fb3253c0a5122dd，之后均为文档/报告提交。

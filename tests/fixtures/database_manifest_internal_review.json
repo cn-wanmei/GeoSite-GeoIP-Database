@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "build_id": "fixture-internal-review-001",
+  "generated_at": "2026-12-31T12:00:00Z",
+  "publication_target": "internal",
+  "source_snapshots": [
+    {
+      "source_id": "geoip.example.review",
+      "snapshot_id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_manifest_id": "manifests/file-level/example.json",
+      "source_url": "https://example.invalid/prefixes.txt",
+      "captured_at": "2026-12-31T11:00:00Z",
+      "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "record_locator": "line:1",
+      "license_status": "review",
+      "license_evidence_ref": "docs/license-review.md",
+      "license_url": null,
+      "attribution_text": null,
+      "obligations": [],
+      "retention_policy": "metadata-only",
+      "delete_after": null,
+      "public_distribution_allowed": false
+    }
+  ],
+  "records": [
+    {
+      "record_id": "geoip-prefix-example-1",
+      "dataset_kind": "ip-prefix",
+      "normalized_value": "192.0.2.0/24",
+      "provenance": [
+        {
+          "source_id": "geoip.example.review",
+          "snapshot_id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "record_locator": "line:1",
+          "obligation_ids": []
+        }
+      ]
+    }
+  ],
+  "obligation_coverage": []
+}

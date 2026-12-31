@@ -77,3 +77,17 @@
 - [ ] 生产 Database snapshot 和 Rules handoff；当前未实现。
 
 当前标签索引 Schema 将 public_export_allowed 固定为 false。该阶段只建立来源可追溯的标签目录，不代表规则内容已经解析、归一化或获准公开。
+
+
+
+## Source GeoSite file-level manifest importer（2026-12-31）
+- [x] 新增 Source file-level JSONL importer，支持 v2fly 一级 data 标签和 sing-geosite SRS 基础/属性变体。
+- [x] 未支持 source_id 显式 SKIP；review 来源不自动导入；approved-with-obligations 缺少稳定 obligation IDs 时失败关闭。
+- [x] 内容 SHA256 未取得时保持 null，所有索引记录 public_export_allowed=false。
+- [x] 新增 importer fixtures 和测试；Run 52975217829 success，26/26 tests；CLI 导入 2 条记录并明确跳过 xishang review-only 输入。
+- [ ] 接入 Source Actions 真实 file-level JSONL artifact 或建立稳定 Raw manifest 交接，校验 run_id / head commit / artifact provenance。
+- [ ] 批量导入 v2fly 与 sing stable/unstable 全量元数据，核对 1,572 + 2,032 + 2,032 条规模。
+- [ ] 单独解析 MetaCubeX YAML generator config keys 和依赖许可矩阵。
+- [ ] 之后再做 SRS 二进制解析、域名规则标准化、内容去重和冲突审查。
+
+本阶段 importer 已通过合成 fixture 端到端 CI，但尚未消费 Source 真实全量 artifact；不标记真实数据 ingestion 完成。

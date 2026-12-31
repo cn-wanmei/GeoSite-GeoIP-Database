@@ -60,3 +60,20 @@
 - [ ] 在真实输入导入前继续执行 license_status 与 public_distribution_allowed 门禁。
 
 本仓库当前 CI 仅证明合成 fixture 的 manifest 许可门禁逻辑通过，不代表已导入真实 Source 文件或构建生产数据库。
+
+
+
+## GeoSite 标签索引 Schema 与校验器（2026-12-31）
+- [x] 新增 geosite-label-index.schema.json 1.0.0，区分 base-label、attribute-variant、generator-config-key、derived-label。
+- [x] 新增 Python validator，校验原始标签/属性关系、source identity、内容 SHA 状态、规范映射证据及许可状态。
+- [x] 新增 v2fly 基础标签、sing 属性变体、MetaCubeX 配置键三类 fixture。
+- [x] 新增 8 项标签索引测试和独立 GitHub Actions workflow。
+- [x] Run 52974349884 success；3 条 fixture CLI 校验通过；18/18 Database tests。
+- [x] Run 52974349791 success；原有 internal/public manifest fixture 均通过；18/18 Database tests。
+- [x] 增加 docs/GEOSITE_LABEL_INDEX.md，并更新 DATA_MODEL / PIPELINE。
+- [ ] 实现 Source file-level manifest 只读导入与 source snapshot 对齐校验。
+- [ ] 批量生成 v2fly 1,572 标签、sing-geosite 4,064 文件的 metadata-only 索引。
+- [ ] 解析域名规则内容、属性语义、跨源去重和冲突队列；当前未实现。
+- [ ] 生产 Database snapshot 和 Rules handoff；当前未实现。
+
+当前标签索引 Schema 将 public_export_allowed 固定为 false。该阶段只建立来源可追溯的标签目录，不代表规则内容已经解析、归一化或获准公开。

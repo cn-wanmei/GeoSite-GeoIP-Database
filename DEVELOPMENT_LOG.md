@@ -223,3 +223,11 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 2. 将 v2fly 与 sing stable/unstable 的全量 JSONL 接入 importer，生成 5,636 条标签/文件元数据记录（按现有 dry-run 规模），并核对记录数与 Source 报告。
 3. 增加 MetaCubeX YAML 规则键专用解析器和逐键依赖/许可证状态映射；xishang、XIU2 仍保持 review。
 4. 完成后再开始 SRS 解析与域名规则内容处理；当前没有生产 Database snapshot。
+
+
+
+### 2026-12-31 补充：Source importer 最终运行与 Actions 总量
+- Source GeoSite importer 的最新专项 Run 52975217829 / Job 164020673606 success：fixture CLI 校验通过、Source JSONL 导入 2 条支持记录、明确 SKIP 1 条 xishang review-only 输入、26/26 tests。
+- Database manifest workflow 最新 Run 52975210348 success；GeoSite label index workflow 最新 Run 52975217829 success。
+- 重新分页读取本仓库全部 Actions runs：共 15 次，13 success、2 failure。两次失败均为初版 Schema JSON 括号错误，最终 Schema 修复后全部最新工作流通过。
+- 当前 importer 仍使用合成 Source JSONL fixture；Source 真实全量 file-level JSONL artifact 的自动交接尚未建立，不能报告为真实全量 ingestion。

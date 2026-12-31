@@ -29,3 +29,8 @@ Rules
 ## 可复现性
 
 每次构建记录 Source manifest、schema 版本、处理配置版本、工具版本和构建时间。相同固定输入与配置应产生可解释且可比较的结果。
+
+
+## 许可义务传递
+
+Ingestion 阶段必须同时读取 Source Catalog 与 file-level manifest；Parsing / Normalization / Deduplication 不得丢弃 source snapshot、content hash、record locator 或 obligation references。Database snapshot manifest 应列出全部输入来源和许可义务，并生成机器可检查的 obligation coverage report。任何未解析的义务、来源状态 review/restricted/blocked、或 provenance 缺失，都必须阻断默认公开构建，而不是只产生 warning。

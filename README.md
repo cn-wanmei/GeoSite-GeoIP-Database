@@ -19,7 +19,8 @@ Database 接收 Source 提供的固定版本输入，完成解析、规范化、
 - [x] 来源快照 / provenance / obligation coverage Schema 1.0.0。
 - [x] Python manifest validator 与公开发布许可门禁。
 - [x] internal review、DB-IP attribution 合成 fixture。
-- [x] GitHub Actions Run 52958429164：10/10 tests passed。
+- [x] GeoSite label index Schema 1.0.0、validator、三类合成 fixture。
+- [x] GitHub Actions Run 52974349884：18/18 tests passed；Run 52974349791：完整 manifest workflow 18/18 tests passed。
 - [ ] Source file-level manifest 真实导入与映射。
 - [ ] GeoSite / GeoIP parser、normalizer、去重与冲突处理。
 - [ ] 生产级数据库快照、质量报告和 Rules 下游接口。
@@ -30,6 +31,7 @@ Database 接收 Source 提供的固定版本输入，完成解析、规范化、
 - 开发日志：DEVELOPMENT_LOG.md
 - 输入 Manifest Schema：docs/DATABASE_INPUT_MANIFEST_SCHEMA.md
 - 统一数据模型：docs/DATA_MODEL.md
+- GeoSite 标签索引：docs/GEOSITE_LABEL_INDEX.md
 - 数据处理流水线：docs/PIPELINE.md
 
 当前尚无正式数据库产物。测试中的 DB-IP 公开样例是合成数据，不代表真实数据分发已经获准；所有来源仍受 Source 许可状态约束。

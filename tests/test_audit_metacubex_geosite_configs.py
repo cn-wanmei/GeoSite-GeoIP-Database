@@ -25,6 +25,12 @@ class MetaCubeXConfigAuditTests(unittest.TestCase):
   data=b"rules:\n  proxy:\n    from: [{include: missing}]\n";(self.root/"configs/geosite.yaml").write_bytes(data)
   mf=json.loads(self.manifest.read_text());item=next(x for x in mf["files"] if x["path"]=="configs/geosite.yaml");item.update(size_bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),git_blob_sha=git_blob_sha(data));self.manifest.write_text(json.dumps(mf),encoding="utf-8")
   with self.assertRaisesRegex(ValueError,"unresolved generator config include"):audit(self.root,self.manifest)
+ def test_transitive_review_dependency_propagates(self):
+  data=b"rules:\n  gfw:\n    from: [{file: ./gfwlist2dnsmasq/temp-gfwlist.txt}]\n  geo:\n    from: [{include: gfw}]\n"
+  (self.root/"configs/geosite.yaml").write_bytes(data)
+  mf=json.loads(self.manifest.read_text());item=next(x for x in mf["files"] if x["path"]=="configs/geosite.yaml");item.update(size_bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),git_blob_sha=git_blob_sha(data));self.manifest.write_text(json.dumps(mf),encoding="utf-8")
+  r=audit(self.root,self.manifest);geo=next(e for c in r["configs"] for e in c["entries"] if e["key"]=="geo")
+  self.assertEqual(geo["direct_license_status"],"approved");self.assertEqual(geo["license_status"],"review")
  def test_unexpected_manifest_commit_fails(self):
   mf=json.loads(self.manifest.read_text());mf["commit_sha"]="b"*40;self.manifest.write_text(json.dumps(mf),encoding="utf-8")
   with self.assertRaisesRegex(ValueError,"identity/commit mismatch"):audit(self.root,self.manifest)

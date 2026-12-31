@@ -48,15 +48,30 @@ def audit(source_root:Path,manifest_path:Path):
    if not isinstance(key,str) or not isinstance(config,dict):raise ValueError(f"invalid rule config in {rel}: {key!r}")
    deps=[classify(x) for x in as_list(config.get("from"),f"{rel}:{key}:from")]
    includes=[d["reference"] for d in deps if d["kind"]=="generator-config-include"]
-   statuses=[d["license_status"] for d in deps]
-   aggregate="review" if "review" in statuses else ("inherits-dependency" if "inherits-dependency" in statuses else "approved")
-   entries.append({"key":key,"dependencies":deps,"includes":includes,"transformations":{"add":config.get("add",[]),"exclude":config.get("exclude",{}),"min_entries":config.get("min_entries")},"license_status":aggregate,"config_license":"GPL-3.0","public_export_allowed":False})
+   direct_status="review" if any(d["license_status"]=="review" for d in deps) else "approved"
+   entries.append({"key":key,"dependencies":deps,"includes":includes,"transformations":{"add":config.get("add",[]),"exclude":config.get("exclude",{}),"min_entries":config.get("min_entries")},"direct_license_status":direct_status,"license_status":direct_status,"config_license":"GPL-3.0","public_export_allowed":False})
   configs.append({"config_path":rel,"config_sha256":meta["sha256"],"config_git_blob_sha":meta["git_blob_sha"],"key_count":len(entries),"entries":entries})
  union=set().union(*keys_by_file.values())
+ by_key=defaultdict(list)
+ for cfg in configs:
+  for entry in cfg["entries"]:by_key[entry["key"]].append(entry)
  for cfg in configs:
   for entry in cfg["entries"]:
    for target in entry["includes"]:
     if target not in union:raise ValueError(f"unresolved generator config include {entry['key']} -> {target}")
+ cache={};active=set()
+ def effective_status(key):
+  if key in cache:return cache[key]
+  if key in active:raise ValueError(f"generator config include cycle at {key}")
+  active.add(key);statuses=[]
+  for definition in by_key[key]:
+   statuses.append(definition["direct_license_status"])
+   statuses.extend(effective_status(target) for target in definition["includes"])
+  active.remove(key)
+  result="review" if "review" in statuses else "approved"
+  cache[key]=result;return result
+ for cfg in configs:
+  for entry in cfg["entries"]:entry["license_status"]=effective_status(entry["key"])
  counts=Counter(x["license_status"] for c in configs for x in c["entries"])
  summary={"schema_version":"1.0.0","source_id":SOURCE_ID,"upstream_repository":REPOSITORY,"upstream_commit":COMMIT,"config_file_count":len(configs),"config_key_definition_count":sum(x["key_count"] for x in configs),"unique_config_key_count":len(union),"overlap_key_count":sum(1 for k in union if sum(k in s for s in keys_by_file.values())>1),"license_status_definition_counts":dict(sorted(counts.items())),"include_edge_count":sum(len(x["includes"]) for c in configs for x in c["entries"]),"unresolved_include_count":0,"public_export_allowed":False}
  return {"summary":summary,"configs":configs}

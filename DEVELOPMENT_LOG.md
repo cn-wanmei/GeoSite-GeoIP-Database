@@ -472,3 +472,11 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 新增 6 项测试：正负属性筛选、属性不被追加、嵌套 include lineage、缺失目标/循环失败关闭、重复贡献保留。
 - v2fly workflow 增加真实 1,572 标签 include 展开和 summary artifact。
 - 真实全量扩展数量尚未由 CI 验收，不能预报具体数字；所有输出 public_export_allowed=false。
+
+
+### MetaCubeX 配置依赖许可状态的传递闭包修复
+- 首轮审计 Run 52985162899 success：36 个配置定义、34 个唯一键、4 条 include 边；汇总为 approved 29、review 6、inherits-dependency 1。
+- 复核发现 geolocation-!cn include gfw，而 gfw 本身直接依赖 review 状态的 GFWList 派生文件。首版报告只标记 inherits-dependency，没有把被 include 配置的 review 状态传递给调用方。
+- 修复：为每个配置键计算 effective license status 的依赖传递闭包；若任意直接或间接依赖为 review，则调用方也为 review。配置 include 环若存在则失败关闭。
+- 新增回归测试：geo include gfw 时，gfw 直接 review，geo 即使直接 v2fly base 依赖 approved，effective status 仍必须为 review。
+- 原报告作为首轮结果保留；本次 CI 将重新生成最终依赖许可状态报告。

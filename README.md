@@ -9,18 +9,27 @@ Database 接收 Source 提供的固定版本输入，完成解析、规范化、
 ## 核心原则
 
 - 每条标准化记录必须保留来源追溯信息。
-- 相同内容可以去重，但不得删除来源证据。
+- 相同内容可以去重，但不得删除来源证据或来源许可义务。
 - 不同来源发生冲突时进入冲突审查，不静默覆盖。
 - GeoSite 与 GeoIP 分开处理。
 - 未通过授权门禁的数据不得进入公开分发构建。
 
 ## 当前进度（2026-12-31）
 
-- [x] 仓库已创建并核验可写。
-- [x] 初始化项目说明、开发规划和数据处理规范。
-- [ ] P0：等待 Source 上游清单与许可证审查结论。
-- [ ] P1：建立统一 schema 与来源映射。
-- [ ] P2：实现解析、规范化和冲突处理。
-- [ ] P3：建立数据库快照、质量报告和下游接口。
+- [x] 来源快照 / provenance / obligation coverage Schema 1.0.0。
+- [x] Python manifest validator 与公开发布许可门禁。
+- [x] internal review、DB-IP attribution 合成 fixture。
+- [x] GitHub Actions Run 52958429164：10/10 tests passed。
+- [ ] Source file-level manifest 真实导入与映射。
+- [ ] GeoSite / GeoIP parser、normalizer、去重与冲突处理。
+- [ ] 生产级数据库快照、质量报告和 Rules 下游接口。
 
-当前尚无正式数据库产物，所有处理流程均为规划。
+## 文档入口
+
+- 开发规划：DEVELOPMENT_PLAN.md
+- 开发日志：DEVELOPMENT_LOG.md
+- 输入 Manifest Schema：docs/DATABASE_INPUT_MANIFEST_SCHEMA.md
+- 统一数据模型：docs/DATA_MODEL.md
+- 数据处理流水线：docs/PIPELINE.md
+
+当前尚无正式数据库产物。测试中的 DB-IP 公开样例是合成数据，不代表真实数据分发已经获准；所有来源仍受 Source 许可状态约束。

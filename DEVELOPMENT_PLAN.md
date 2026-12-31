@@ -104,3 +104,15 @@
 - [ ] 生产 Database snapshot 与 Rules handoff；当前仍未实现。
 
 注意：本阶段完成的是全量标签文件级元数据导入，不包含域名规则内容，也不代表可公开分发。
+
+
+## 2026-12-31：GeoSite 原始采集验收与 v2fly 规则内容解析
+- [x] 核验 Source：v2fly 1,572 个文本文件、sing stable 2,032 个 SRS、sing unstable 2,032 个 SRS、其他已批准来源 10 个原始文件；共 5,646 个文件，7,243,170 bytes。
+- [x] 核验 v2fly 采集 Run 52964302868、sing-geosite 采集 Run 52965091138、不可变 manifest 二次发布 Run 52975867069 均成功。
+- [x] 明确 Database 5,636 条记录只是标签/文件元数据，不等于规则内容已经解析。
+- [x] 新增 v2fly 文本规则解析器、规则记录 Schema、JSONL validator 和 11 项单元测试。
+- [x] 解析器校验文件集合、文件大小、SHA256、Git blob SHA；保留 include 引用、规则类型、属性、原始行和来源定位。
+- [x] 所有解析记录继续固定 public_export_allowed=false。
+- [ ] GitHub Actions 首次真实 1,572 文件全量解析与完整性验证待运行；以实际 CI 结果验收。
+- [ ] 后续实现 include 依赖图/展开策略、sing SRS 解码、MetaCubeX 配置依赖审计、跨源语义映射和冲突队列。
+- [ ] 生产 Database snapshot、Rules Egern 等客户端分发仍未完成。

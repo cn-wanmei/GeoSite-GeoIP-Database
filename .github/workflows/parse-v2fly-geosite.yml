@@ -1,0 +1,60 @@
+name: Parse pinned v2fly GeoSite rules
+on:
+ push:
+  branches: [main]
+  paths: ['tools/parse_v2fly_geosite.py','tools/validate_geosite_rule_records.py','schemas/geosite-rule-record.schema.json','tests/test_parse_v2fly_geosite.py','.github/workflows/parse-v2fly-geosite.yml']
+ pull_request:
+  paths: ['tools/parse_v2fly_geosite.py','tools/validate_geosite_rule_records.py','schemas/geosite-rule-record.schema.json','tests/test_parse_v2fly_geosite.py','.github/workflows/parse-v2fly-geosite.yml']
+ workflow_dispatch:
+permissions:
+ contents: read
+jobs:
+ parse:
+  runs-on: ubuntu-latest
+  steps:
+   - name: Checkout Database
+     uses: actions/checkout@v4
+   - name: Set up Python
+     uses: actions/setup-python@v5
+     with:
+      python-version: '3.12'
+   - name: Install dependencies
+     run: python -m pip install -r requirements-dev.txt
+   - name: Run unit tests
+     run: python -m unittest discover -s tests -v
+   - name: Download pinned v2fly archive and Source manifest
+     run: |
+      set -euo pipefail
+      mkdir -p /tmp/v2fly-source /tmp/v2fly-manifest
+      curl -fsSL --retry 3 'https://codeload.github.com/v2fly/domain-list-community/tar.gz/a54b319844636541ebe75d7b0d35cf390cd631a6' -o /tmp/v2fly-source.tar.gz
+      tar -xzf /tmp/v2fly-source.tar.gz -C /tmp/v2fly-source --strip-components=1
+      curl -fsSL --retry 3 'https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Source/01ee1ce13b483a5b9c0458e11b367379bab6fc39/sources/geosite/v2fly/domain-list-community/UPSTREAM_MANIFEST.json' -o /tmp/v2fly-manifest/UPSTREAM_MANIFEST.json
+   - name: Parse all verified v2fly files
+     run: |
+      python tools/parse_v2fly_geosite.py \
+       --data-root /tmp/v2fly-source/data \
+       --manifest /tmp/v2fly-manifest/UPSTREAM_MANIFEST.json \
+       --output /tmp/v2fly-geosite-rules.jsonl \
+       --summary reports/geosite-v2fly-rule-parse-summary.json
+      python tools/validate_geosite_rule_records.py /tmp/v2fly-geosite-rules.jsonl
+   - name: Verify full source coverage and integrity
+     run: |
+      python - <<'PY'
+      import json
+      with open('reports/geosite-v2fly-rule-parse-summary.json', encoding='utf-8') as f:
+          s=json.load(f)
+      assert s['source_file_count']==1572, s
+      assert s['content_sha256_verified'] is True, s
+      assert s['git_blob_sha_verified'] is True, s
+      assert s['public_export_allowed'] is False, s
+      assert s['include_reference_count'] > 0, s
+      print('V2FLY FULL PARSE VERIFIED:', s['source_file_count'], 'files;', s['parsed_record_count'], 'records;', s['rule_type_counts'])
+      PY
+   - name: Upload parsed rules and summary
+     uses: actions/upload-artifact@v4
+     with:
+      name: geosite-v2fly-parsed-rules
+      path: |
+       /tmp/v2fly-geosite-rules.jsonl
+       reports/geosite-v2fly-rule-parse-summary.json
+      retention-days: 90

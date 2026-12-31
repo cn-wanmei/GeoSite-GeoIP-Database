@@ -268,3 +268,51 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 新增 `reports/geosite-label-index-import-summary.json`，提供机器可读来源计数、记录类型、artifact ID、输入 Raw URLs 和公开导出门禁。
 - README 已链接报告与 Actions Run 52976238093。
 - 文档/报告同步前核验的 Database main HEAD 为 dcd815321b28a0b50644f401981fc2184933050d；测试通过的代码提交为 72303978078c0968a3730fb12fb3253c0a5122dd，后续提交仅更新文档与报告。最终 main HEAD 以 GitHub ref 最新复核值为准。
+
+
+## 2026-12-31：GeoSite 全量原始归档复核与 v2fly 规则解析器首轮实现
+
+### 1. Source 全量采集状态
+- 重新读取三个仓库 main HEAD、Source 递归 Git tree、README、上游 manifest 和 Actions 运行记录。
+- Source main HEAD：\`01ee1ce13b483a5b9c0458e11b367379bab6fc39\`。
+- v2fly/domain-list-community 固定 commit \`a54b319844636541ebe75d7b0d35cf390cd631a6\`：1,572 个原始数据文件。
+- sing-geosite stable 固定 commit \`5bc9041258ec02e28d4a92d26524bdb3cbb3097f\`：2,032 个 SRS 文件。
+- sing-geosite unstable 固定 commit \`8faf00604aab4e74f42767c5d8a221d75e1c47c6\`：2,032 个 SRS 文件。
+- 其他已批准 GeoSite 原始来源：10 个文件。
+- 合计 5,646 个文件、7,243,170 bytes。Source README、递归 tree 与 UPSTREAM_MANIFEST 可交叉核验。
+- v2fly 采集 Run 52964302868 success；sing-geosite 采集 Run 52965091138 success；file-level publisher Run 52975864361、重复运行 Run 52975867069 success，重复运行 7/7 unchanged。
+- 结论：已批准来源的 GeoSite 原始文件全量采集完成；不包括尚未获许可的 review 来源，也不等于 Database 已解析规则内容。
+
+### 2. Database 现状
+- 本轮实现前 Database main HEAD：\`5aec601acbe8f6d1a7c68130cc5b8828d6ccb57b\`。
+- 已有 5,636 条标签元数据：v2fly 1,572、sing stable 2,032、sing unstable 2,032。
+- 标签元数据 content_state=not-collected、content_sha256=null、mapping=unmapped、public_export_allowed=false。not-collected 表示 Database 规则解析流水线尚未消费内容，不表示 Source 缺少原始文件。
+- Database 标签索引 Run 52976238093 success，26/26 tests。
+
+### 3. 新增 v2fly 规则解析器
+- \`tools/parse_v2fly_geosite.py\`：支持默认 domain、full、domain、keyword、regexp、include；保留属性、原始行、行号和 source label。
+- 对 Source UPSTREAM_MANIFEST 中的全部文件执行文件集合、size、SHA256、Git blob SHA 校验；任何差异均失败关闭。
+- \`schemas/geosite-rule-record.schema.json\`：规则记录 Schema 1.0.0，保存固定 commit、文件路径、行号、Git blob SHA、内容 SHA256 和 MIT 许可证据。
+- \`tools/validate_geosite_rule_records.py\`：逐行 JSONL Schema 与唯一 record_id 校验；公开导出固定关闭。
+- \`tests/test_parse_v2fly_geosite.py\`：11 项测试覆盖规则类型、include、属性、注释、未知 token、Git blob SHA、manifest 完整性、摘要失败和许可证失败关闭。
+- \`.github/workflows/parse-v2fly-geosite.yml\`：下载固定上游 commit 和 Source 固定 commit 的 UPSTREAM_MANIFEST，执行完整性验证、解析、Schema 校验和 artifact 上传。
+- \`docs/V2FLY_GEBSITE_PARSER.md\`：记录语法、字段、执行方式和边界。
+
+### 4. 本地验证与待验收项
+- 工作容器执行 \`python -m unittest discover -s tests -v\`，11/11 tests passed。
+- 本地环境无外网 DNS，未在本地拉取 1,572 个上游文件；真实全量解析交由 GitHub Actions 执行。
+- GitHub Actions 返回成功前，不声称全量规则解析完成；不得用 fixture 测试替代全量 CI。
+
+### 5. 安全边界
+- include 引用保留为独立记录，本阶段不展开。
+- 不做跨源去重、语义合并、规范化映射或客户端输出。
+- 所有规则记录 public_export_allowed=false；解析成功不自动开放公开分发。
+- sing SRS、MetaCubeX generator config 和 review 来源不由本解析器处理。
+
+### 6. 后续安排
+1. 检查 Parse pinned v2fly GeoSite rules workflow；若失败，读取 job logs、修复并重跑。
+2. 若成功，记录解析记录数、rule_type 分布、include 数量、artifact ID/大小和 SHA256。
+3. 实现 include 依赖图与循环/缺失引用检测。
+4. 研究 sing SRS 格式并建立独立 parser，stable/unstable 保持独立快照。
+5. 审计 MetaCubeX 34 个配置键的依赖和第三方许可。
+6. 最后进行多源规范化、去重、冲突审查和 Rules 客户端分发；Egern 必须纳入。

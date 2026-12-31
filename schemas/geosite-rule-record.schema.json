@@ -1,0 +1,27 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "$id":"https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Database/main/schemas/geosite-rule-record.schema.json",
+ "title":"GeoSite Source Rule Record","description":"Parsed v2fly source rule with immutable file and line provenance; never grants publication approval.",
+ "type":"object","additionalProperties":false,
+ "required":["schema_version","record_id","dataset_kind","record_kind","source_label","rule_type","rule_value","attributes","source_snapshot","raw_line","public_export_allowed"],
+ "properties":{
+  "schema_version":{"const":"1.0.0"},"record_id":{"type":"string","minLength":1},"dataset_kind":{"const":"geosite"},
+  "record_kind":{"enum":["domain-rule","include-reference"]},"source_label":{"type":"string","minLength":1},
+  "rule_type":{"enum":["domain","full","keyword","regexp","include"]},"rule_value":{"type":"string","minLength":1},
+  "attributes":{"type":"array","uniqueItems":true,"items":{"type":"string","minLength":1}},
+  "source_snapshot":{"type":"object","additionalProperties":false,
+   "required":["source_id","upstream_repository","upstream_commit","source_path","line_number","git_blob_sha","content_sha256","license","license_scope","license_status","license_evidence_url"],
+   "properties":{
+    "source_id":{"const":"geosite.v2fly.domain-list-community"},"upstream_repository":{"const":"v2fly/domain-list-community"},
+    "upstream_commit":{"type":"string","pattern":"^[0-9a-f]{40}$"},"source_path":{"type":"string","pattern":"^data/[^/]+$"},
+    "line_number":{"type":"integer","minimum":1},"git_blob_sha":{"type":"string","pattern":"^[0-9a-f]{40}$"},
+    "content_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"license":{"const":"MIT"},
+    "license_scope":{"const":"repository"},"license_status":{"const":"approved"},"license_evidence_url":{"type":"string","format":"uri"}
+   }},
+  "raw_line":{"type":"string"},"public_export_allowed":{"const":false}
+ },
+ "allOf":[
+  {"if":{"properties":{"rule_type":{"const":"include"}}},"then":{"properties":{"record_kind":{"const":"include-reference"}}}},
+  {"if":{"properties":{"rule_type":{"enum":["domain","full","keyword","regexp"]}}},"then":{"properties":{"record_kind":{"const":"domain-rule"}}}}
+ ]
+}

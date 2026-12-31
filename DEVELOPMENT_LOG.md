@@ -112,3 +112,22 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 3. 将 Source 的真实 file-level manifest 映射为 Database source snapshot；先做只读导入和 fixture 测试，不抓取未获准数据。
 4. 在不改变许可状态的前提下，扩展 GeoIP / GeoSite 记录 Schema 与冲突模型。
 5. Rules 后续接入时复用同一 obligation IDs 与 coverage evidence，不得只依赖 attribution sidecar。
+
+
+### 2026-12-31 补充：Database Manifest CI 实际结果
+
+前一版日志在 workflow 创建后首次回读 Actions API 时得到 total_count=0，因此暂时标记 CI 待核验。随后再次查询及按 workflow head commit 查询，确认该次 push 已生成并完成运行：
+
+- Workflow：Validate Database manifest。
+- Run：52958429164，run_number=1，event=push，head SHA=b77b33da0c6ecf381640164207aedff7085f3902。
+- 结论：completed / success。
+- Job：163965054983，validate，completed / success。
+- 步骤：依赖安装、internal fixture 校验、DB-IP public fixture 校验、单元测试全部 success。
+- CLI 输出：
+  - OK: Database manifest (1 source snapshots, 1 records, target=internal)
+  - OK: Database manifest (1 source snapshots, 1 records, target=public)
+- 单元测试：Ran 10 tests，OK，10/10 passed。
+- 日志未发现 ERROR、Traceback 或测试失败；出现 GitHub Actions Node.js 20 弃用警告（checkout@v4 / setup-python@v5 被 runner 强制迁移至 Node.js 24），非本次功能失败。
+- 该 CI 对应代码与 workflow 提交 b77b33da0c6ecf381640164207aedff7085f3902。其后的文档提交不在 workflow path filter 内，不声称由该次 CI 验证。
+- 因此 DEVELOPMENT_PLAN 中 CI 待核验状态已更正为通过。
+- 当前 Database main HEAD 在本次文档回写后为 a905c78b4d21faf0f18a7e0be24c6c1486996b3e；仍需区分 HEAD 与实际 CI head SHA。

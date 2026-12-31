@@ -2,7 +2,7 @@
 """Audit pinned MetaCubeX GeoSite generator configs and their external dependencies."""
 from __future__ import annotations
 import argparse,hashlib,json,sys
-from collections import Counter
+from collections import Counter,defaultdict
 from pathlib import Path
 import yaml
 SOURCE_ID="geosite.metacubex.meta-rules-dat-config-files"

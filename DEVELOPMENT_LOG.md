@@ -480,3 +480,10 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 修复：为每个配置键计算 effective license status 的依赖传递闭包；若任意直接或间接依赖为 review，则调用方也为 review。配置 include 环若存在则失败关闭。
 - 新增回归测试：geo include gfw 时，gfw 直接 review，geo 即使直接 v2fly base 依赖 approved，effective status 仍必须为 review。
 - 原报告作为首轮结果保留；本次 CI 将重新生成最终依赖许可状态报告。
+
+
+### MetaCubeX 许可传递修复 CI 失败与恢复
+- Run 52986060517 / Job 164056769325：unit tests 阶段失败，73 项测试中 5 项报错。
+- 根因：新增依赖传递闭包时使用 defaultdict，但遗漏 collections.defaultdict import；属于实现缺失，不是上游 YAML/manifest 问题。
+- 修复：补充 from collections import Counter,defaultdict；原有依赖传播逻辑与失败关闭策略不变。
+- 修复后必须重跑完整测试和 MetaCubeX 固定 Source archive 审计。

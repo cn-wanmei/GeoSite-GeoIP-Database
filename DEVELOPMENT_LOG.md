@@ -131,3 +131,11 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 该 CI 对应代码与 workflow 提交 b77b33da0c6ecf381640164207aedff7085f3902。其后的文档提交不在 workflow path filter 内，不声称由该次 CI 验证。
 - 因此 DEVELOPMENT_PLAN 中 CI 待核验状态已更正为通过。
 - 当前 Database main HEAD 在本次文档回写后为 a905c78b4d21faf0f18a7e0be24c6c1486996b3e；仍需区分 HEAD 与实际 CI head SHA。
+
+
+## 2026-12-31：三仓库 CI 历史审计复核
+- 本轮读取本仓库全部 Actions runs：共 1 次，Run 52958429164 / Job 163965054983，completed / success；未发现失败运行。
+- 日志确认 internal 与 public 两个合成 manifest fixture 校验通过，10/10 tests passed。该 public fixture 仅验证义务门禁逻辑，不代表任何真实 DB-IP 数据已获公开发布批准。
+- 重新核验 main HEAD：6b86537055bb3fb89c980a19fc7c6ab671fd11fd；本仓库本轮未修改业务代码。
+- Source 全量 218 次 workflow 审计见 Source 仓库根目录 CI_FAILURE_AUDIT.md；Rules 失败及修复也已在 Rules DEVELOPMENT_LOG 中记录。
+- 当前无 Database CI 待修复项。后续仍需实现真实 Source manifest 只读导入、业务 parser/normalizer、冲突处理和 snapshot builder；不得将当前 fixture CI 误报为生产流水线完成。

@@ -1,0 +1,25 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "$id":"https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Database/main/schemas/sing-geosite-rule-record.schema.json",
+ "title":"sing-geosite Decompiled Rule Record","description":"Rule extracted from pinned SRS binary using official sing-box decompiler; publication remains disabled.",
+ "type":"object","additionalProperties":false,
+ "required":["schema_version","record_id","dataset_kind","record_kind","source_label","base_label","attribute","rule_set_version","rule_type","rule_value","logical_context","invert","source_snapshot","public_export_allowed"],
+ "properties":{
+  "schema_version":{"const":"1.0.0"},"record_id":{"type":"string","minLength":1},"dataset_kind":{"const":"geosite"},
+  "record_kind":{"const":"domain-rule"},"source_label":{"type":"string","minLength":1},"base_label":{"type":"string","minLength":1},
+  "attribute":{"type":["string","null"],"minLength":1},"rule_set_version":{"type":"integer","minimum":1,"maximum":5},
+  "rule_type":{"enum":["domain","domain_suffix","domain_keyword","domain_regex"]},"rule_value":{"type":"string","minLength":1},
+  "logical_context":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["mode","invert","path"],"properties":{"mode":{"enum":["and","or"]},"invert":{"type":"boolean"},"path":{"type":"array","items":{"type":"integer","minimum":0}}}}},
+  "invert":{"type":"boolean"},
+  "source_snapshot":{"type":"object","additionalProperties":false,"required":["source_id","upstream_repository","upstream_commit","source_path","git_blob_sha","content_sha256","license","license_scope","license_status","license_commit","license_evidence_url"],
+   "properties":{
+    "source_id":{"enum":["geosite.sagernet.sing-geosite-stable","geosite.sagernet.sing-geosite-unstable"]},
+    "upstream_repository":{"const":"SagerNet/sing-geosite"},"upstream_commit":{"type":"string","pattern":"^[0-9a-f]{40}$"},
+    "source_path":{"type":"string","pattern":"^geosite-.+\\.srs$"},"git_blob_sha":{"type":"string","pattern":"^[0-9a-f]{40}$"},
+    "content_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"license":{"const":"GPL-3.0-or-later"},
+    "license_scope":{"const":"repository"},"license_status":{"const":"approved"},
+    "license_commit":{"type":"string","pattern":"^[0-9a-f]{40}$"},"license_evidence_url":{"type":"string","format":"uri"}
+   }},
+  "public_export_allowed":{"const":false}
+ }
+}

@@ -350,3 +350,20 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - [x] 两次早期失败均完成根因记录和修复：Run 52982234252（fixture 被硬编码 1,572 限制阻断）；Run 52982379992（include 属性语法未支持）；Run 52982495066（新增测试源码换行转义错误）。最终 Run 52982610604 全部通过。
 - [ ] include 1,836 条仍为独立引用，尚未构建依赖图或展开；不把它们计为已展开的终态规则。
 - [ ] sing stable/unstable 4,064 个 SRS 文件尚未解码；跨源规范化、去重、冲突审查和生产 snapshot 仍未完成。
+
+
+## 2026-12-31：sing-geosite SRS 解码器首版实现（等待 CI）
+### 技术核验
+- sing-geosite stable/unstable 共 4,064 个 SRS 文件，分别固定 commit \`5bc9041258ec02e28d4a92d26524bdb3cbb3097f\` 和 \`8faf00604aab4e74f42767c5d8a221d75e1c47c6\`。
+- Source manifests 明确 \`source_branch\`、\`source_id\`、\`license=GPL-3.0-or-later\`、\`license_commit_sha=dd64ae0ebf2ee69166c0510042b3e96c085f27df\`，各 2,032 files。
+- 官方 sing-box 源码存在 \`rule-set decompile\` 子命令；其实现通过 \`common/srs.Read(reader, true)\` 读取 SRS 并恢复 domain matcher。固定工具源码 commit \`6ce13cc0689d78a035b90d350103a7a5ac3f592c\`。
+### 实现内容
+- 新增 \`tools/parse_sing_geosite_srs.py\`：对 stable/unstable 独立校验文件集合、size、SHA256、Git blob SHA，再调用固定 sing-box decompiler。
+- 输出 domain/domain_suffix/domain_keyword/domain_regex 规则，保留 label、base label、attribute、rule-set version、logical context/invert 和逐文件 provenance。
+- 遇到非域名字段或 decompiler 不支持的结构直接失败关闭，不静默丢弃。
+- 新增规则记录 Schema、JSONL validator、10 项单元测试、GitHub Actions workflow 和本说明文档。
+- 所有输出记录 public_export_allowed=false。
+### 本地验证
+- 本地 10/10 tests passed；仅验证 decompiled JSON 转换、字段保留、Schema 和失败关闭逻辑，不代表 4,064 个 SRS 已真实解码。
+### 待验收
+- GitHub Actions 需构建固定 sing-box commit，下载 Source 固定 commit archive，逐文件解码 4,064 个 SRS；成功后记录规则数量、rule-set version 分布、artifact 和 SHA256。

@@ -116,3 +116,11 @@
 - [ ] GitHub Actions 首次真实 1,572 文件全量解析与完整性验证待运行；Run 52982234252 的 fixture 文件数问题已修复，Run 52982379992 暴露 include 属性语法边界；Run 52982495066 因新增测试文件换行转义错误失败，现已修复测试源码并等待复验。
 - [ ] 后续实现 1,836 条 include 引用依赖图/展开策略、sing SRS 解码、MetaCubeX 配置依赖审计、跨源语义映射和冲突队列。
 - [ ] 生产 Database snapshot、Rules Egern 等客户端分发仍未完成。
+
+
+## sing-geosite SRS 解码阶段（首版待验收）
+- [x] 确认 sing-box 官方 CLI 提供 rule-set decompile，采用固定源码 commit，不自行实现未验证的二进制解析。
+- [x] 新增 stable/unstable SRS 解码器、规则 Schema、validator 和 10 项测试。
+- [x] 保留 stable/unstable 两套 commit、文件 SHA、Git blob SHA、属性变体和 logical context。
+- [ ] 真实 CI 解码 4,064 个 SRS 文件并验收记录数、解码版本、失败文件和 artifact。
+- [ ] 完成 include 图、stable/unstable 差异分析、MetaCubeX 配置依赖审计和跨源冲突处理。

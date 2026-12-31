@@ -1,0 +1,74 @@
+name: Parse pinned sing-geosite SRS snapshots
+on:
+ push:
+  branches: [main]
+  paths: ['tools/parse_sing_geosite_srs.py','tools/validate_sing_geosite_rule_records.py','schemas/sing-geosite-rule-record.schema.json','tests/test_parse_sing_geosite_srs.py','.github/workflows/parse-sing-geosite-srs.yml']
+ pull_request:
+  paths: ['tools/parse_sing_geosite_srs.py','tools/validate_sing_geosite_rule_records.py','schemas/sing-geosite-rule-record.schema.json','tests/test_parse_sing_geosite_srs.py','.github/workflows/parse-sing-geosite-srs.yml']
+ workflow_dispatch:
+permissions:
+ contents: read
+jobs:
+ parse:
+  runs-on: ubuntu-latest
+  steps:
+   - name: Checkout Database
+     uses: actions/checkout@v4
+   - name: Checkout pinned sing-box decompiler
+     uses: actions/checkout@v4
+     with:
+      repository: SagerNet/sing-box
+      ref: 6ce13cc0689d78a035b90d350103a7a5ac3f592c
+      path: sing-box-src
+      fetch-depth: 1
+   - name: Set up Go
+     uses: actions/setup-go@v6
+     with:
+      go-version-file: sing-box-src/go.mod
+      cache: true
+      cache-dependency-path: sing-box-src/go.sum
+   - name: Build pinned sing-box decompiler
+     run: cd sing-box-src && go build -o "$RUNNER_TEMP/sing-box" ./cmd/sing-box
+   - name: Set up Python
+     uses: actions/setup-python@v5
+     with:
+      python-version: '3.12'
+   - name: Install Python dependencies
+     run: python -m pip install -r requirements-dev.txt
+   - name: Run unit tests
+     run: python -m unittest discover -s tests -v
+   - name: Download pinned Source archive
+     run: |
+      set -euo pipefail
+      mkdir -p /tmp/geosite-source
+      curl -fsSL --retry 3 'https://codeload.github.com/cn-wanmei/GeoSite-GeoIP-Source/tar.gz/01ee1ce13b483a5b9c0458e11b367379bab6fc39' -o /tmp/geosite-source.tar.gz
+      tar -xzf /tmp/geosite-source.tar.gz -C /tmp/geosite-source --strip-components=1
+   - name: Decompile and verify stable and unstable SRS snapshots
+     run: |
+      python tools/parse_sing_geosite_srs.py \
+       --source-root /tmp/geosite-source/sources/geosite/sagernet/sing-geosite \
+       --stable-manifest /tmp/geosite-source/sources/geosite/sagernet/sing-geosite/rule-set/UPSTREAM_MANIFEST.json \
+       --unstable-manifest /tmp/geosite-source/sources/geosite/sagernet/sing-geosite/rule-set-unstable/UPSTREAM_MANIFEST.json \
+       --sing-box "$RUNNER_TEMP/sing-box" \
+       --output /tmp/sing-geosite-rules.jsonl \
+       --summary reports/sing-geosite-srs-parse-summary.json
+      python tools/validate_sing_geosite_rule_records.py /tmp/sing-geosite-rules.jsonl
+   - name: Verify full snapshot coverage and publication gate
+     run: |
+      python - <<'PY'
+      import json
+      with open('reports/sing-geosite-srs-parse-summary.json', encoding='utf-8') as f:
+          s=json.load(f)
+      assert s['source_file_count']==4064, s
+      assert s['public_export_allowed'] is False, s
+      assert [x['source_file_count'] for x in s['snapshots']]==[2032,2032], s
+      print('SING-GEOSITE FULL PARSE VERIFIED:', s['source_file_count'], 'SRS files;', s['parsed_record_count'], 'records')
+      PY
+   - name: Upload parsed sing-geosite rules
+     uses: actions/upload-artifact@v4
+     with:
+      name: sing-geosite-parsed-rules
+      path: |
+       /tmp/sing-geosite-rules.jsonl
+       reports/sing-geosite-srs-parse-summary.json
+      retention-days: 90

@@ -6,7 +6,7 @@ class CrossSourceCandidateTests(unittest.TestCase):
  def setUp(self):self.tmp=tempfile.TemporaryDirectory();self.path=Path(self.tmp.name)/"canonical.jsonl"
  def tearDown(self):self.tmp.cleanup()
  def rec(self,family,label,value,attrs=None,matcher="domain_suffix"):
-  return {"source_family":family,"target_label":label,"matcher_type":matcher,"matcher_value":value,"label_attribute":None,"rule_attributes":attrs or [],"logical_context":[],"invert":False}
+  return {"source_family":family,"target_label":label,"matcher_type":matcher,"matcher_value":value,"label_attribute":label.split("@",1)[1] if family=="SagerNet/sing-geosite" and "@" in label else None,"rule_attributes":attrs or [],"logical_context":[],"invert":False}
  def write(self,rows):self.path.write_text("".join(json.dumps(x)+"\n" for x in rows),encoding="utf-8")
  def test_exact_cross_source_candidate(self):
   self.write([self.rec("v2fly/domain-list-community","google","google.com"),self.rec("SagerNet/sing-geosite","google","google.com")])

@@ -139,3 +139,49 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 重新核验 main HEAD：6b86537055bb3fb89c980a19fc7c6ab671fd11fd；本仓库本轮未修改业务代码。
 - Source 全量审计已更新至 224 次 Actions runs，其中 134 success、90 historical failure；新增外部 GeoSite 快照核验 workflow 的 3 次失败也已由 Run 52971563866 成功闭环。详情见 Source 仓库根目录 CI_FAILURE_AUDIT.md。
 - 当前无 Database CI 待修复项。后续仍需实现真实 Source manifest 只读导入、业务 parser/normalizer、冲突处理和 snapshot builder；不得将当前 fixture CI 误报为生产流水线完成。
+
+
+
+## 2026-12-31：GeoSite 标签索引 Schema 与校验器（metadata-only）
+
+### 目标
+根据 Source 全标签审计结果，先建立不丢失来源差异的标签元数据模型，再开展真实 Source manifest 导入和规则内容解析。避免把 v2fly、sing-geosite 和 MetaCubeX 的同名字符串当作同一条规则。
+
+### 新增文件
+- `schemas/geosite-label-index.schema.json`：Draft 2020-12，Schema 1.0.0，定义 base-label、attribute-variant、generator-config-key、derived-label 四类记录。
+- `tools/validate_geosite_label_index.py`：JSON Schema + 语义校验，检查标签/属性一致性、来源定位唯一性、内容 SHA 状态、规范映射证据和许可证门禁。
+- `tests/fixtures/geosite_label_index.json`：三条代表性 fixture，分别覆盖 v2fly google 基础标签、sing-geosite google@ads 属性变体、MetaCubeX geosite.yaml 的 biliintl generator-config-key。
+- `tests/test_geosite_label_index.py`：8 项测试。
+- `.github/workflows/validate-geosite-label-index.yml`：fixture CLI 校验与 Database 全量单元测试。
+- `docs/GEOSITE_LABEL_INDEX.md`：字段、映射状态、许可边界和当前未实现事项。
+
+### 模型关键约束
+- 保留 source_label 原值；属性变体同时保存 base_label 与 attribute，不能将 google@ads 折叠成 google。
+- 来源引用保留 source_id、snapshot_id、上游仓库/commit、source_path、Git blob SHA、内容 SHA256 状态及许可证据。
+- 未下载内容时 content_state=not-collected，content_sha256 必须为 null；Git blob SHA 不是内容 SHA256。
+- 规范化映射状态分为 not-applicable、unmapped、candidate、approved、conflict；approved 必须有 normalized_label_id、normalized_label 和证据。
+- generator-config-key 必须为 not-applicable，不能当作域名规则标签。
+- 本版 Schema 将 public_export_allowed 固定为 false；标签目录不含域名规则内容，不得直接交给 Rules 分发。
+- approved-with-obligations 必须保留 obligation IDs；review/restricted/blocked 继续隔离。
+
+### CI 失败与修复
+- Run 52974119454 / Job 164017018451 首次失败：Schema JSON 的 allOf 条件对象缺少闭合花括号，CLI 在读取 Schema 时返回 JSONDecodeError（line 99 column 9）。
+- Run 52974112385 / Job 164016995874 的完整 manifest workflow 也因导入新测试模块时读取同一份无效 Schema 而失败；日志为 ImportError / JSONDecodeError，11 项测试中 1 项导入错误。
+- 修复方式：重新构造 Schema JSON 对象并序列化，删除不必要的复杂 allOf 结构，把跨字段语义条件集中到 Python validator，避免手写嵌套 JSON 括号错误。
+- 最终专项 Run 52974349884 / Job 164017779895：completed / success；CLI 输出 3 source label records，metadata-only，public export disabled；18/18 tests passed。
+- 最终全量 Database manifest Run 52974349791 / Job 164017779050：completed / success；internal/public 合成 fixture 均通过；18/18 tests passed。
+
+### 真实 CI 验收边界
+- fixture 的三个上游 commit、path 和 Git blob SHA 与 Source 审计固定版本对应；没有把完整域名规则内容复制到 Database。
+- 当前仅验证 3 条标签元数据记录的结构和语义约束，不代表已导入全部 1,572 个 v2fly 标签或 4,064 个 sing-geosite SRS 文件。
+- 没有实现 Source file-level manifest 自动导入、SRS 解码、域名规则解析、跨源内容去重、语义映射或生产数据库快照。
+- 标签索引 public export 固定关闭，未批准来源和 MetaCubeX 编译产物继续受 Source 许可门禁约束。
+
+### 下一步
+1. 实现只读 Source file-level manifest ingestion，自动核对 source_id、commit、source_path、Git blob SHA 与 license status。
+2. 生成完整的 1,572 个 v2fly 基础标签和 4,064 个 sing-geosite 文件级标签索引，不下载或解析未授权内容。
+3. 对 463 个属性变体建立语义字典，先保留原值，映射需有上游证据。
+4. 为 MetaCubeX 34 个配置键建立逐键依赖图，补齐 community/data 与 temp-gfwlist 构建输入。
+
+### 跨仓库状态更新
+- Source GeoSite 标签审计 Run 52973165702 success，报告已归档；Source Actions 全量更新为 234 次，138 success、96 historical failure。详情见 Source 根目录 CI_FAILURE_AUDIT.md。

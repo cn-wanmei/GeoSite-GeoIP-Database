@@ -331,3 +331,10 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 根因：真实 v2fly 文件包含 \`include:36kr @ads\`，include 指令允许附带属性。首版解析器把 include target 后任何空格内容都判为非法，未覆盖上游实际语法。
 - 修复：include 解析改为拆分目标标签和属性列表，属性必须以 \`@\` 开头并逐项保留；未知尾随 token 仍失败关闭。增加 \`include:36kr @ads\` 回归测试。
 - 本次未产出全量规则 artifact；待新提交 CI 复验。
+
+
+### 2026-12-31：include 属性修复后的测试文件转义错误
+- Run 52982495066 / Job 164044826297：failure，失败发生在单元测试模块导入阶段。
+- 根因：更新测试文件时把换行转义序列 \`\\n\` 原样写入 Python 源码，导致 SyntaxError；解析器 include 属性逻辑本身尚未执行。
+- 修复：将测试方法恢复为真实 Python 多行定义，保留普通 include 与 \`include:36kr @ads\` 两个断言。
+- 下一次 CI 需先通过全部单元测试，再进入真实 1,572 文件解析。

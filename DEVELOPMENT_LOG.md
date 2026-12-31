@@ -367,3 +367,44 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 本地 10/10 tests passed；仅验证 decompiled JSON 转换、字段保留、Schema 和失败关闭逻辑，不代表 4,064 个 SRS 已真实解码。
 ### 待验收
 - GitHub Actions 需构建固定 sing-box commit，下载 Source 固定 commit archive，逐文件解码 4,064 个 SRS；成功后记录规则数量、rule-set version 分布、artifact 和 SHA256。
+
+
+## 2026-12-31：sing-geosite stable/unstable SRS 全量解码验收
+
+### 1. 固定输入
+- Source 仓库固定 commit：\`01ee1ce13b483a5b9c0458e11b367379bab6fc39\`。
+- stable：上游 commit \`5bc9041258ec02e28d4a92d26524bdb3cbb3097f\`，2,032 个 SRS。
+- unstable：上游 commit \`8faf00604aab4e74f42767c5d8a221d75e1c47c6\`，2,032 个 SRS。
+- 许可证：GPL-3.0-or-later，license commit \`dd64ae0ebf2ee69166c0510042b3e96c085f27df\`。
+- stable/unstable 文件路径集合相同，但文件 Git blob SHA 和内容不同，独立解析、独立保留。
+
+### 2. 解码实现
+- 固定 sing-box 源码 commit：\`6ce13cc0689d78a035b90d350103a7a5ac3f592c\`。
+- 使用官方 \`sing-box rule-set decompile\`，不自行猜测 SRS 二进制格式。
+- 对每个 SRS 文件先核验文件集合、size、SHA256、Git blob SHA，再 decompile。
+- 输出 domain、domain_suffix、domain_keyword、domain_regex；保留 label、base label、attribute、rule-set version、logical context/invert、source commit、文件 hash 和许可证据。
+- 遇到非域名字段时失败关闭，防止丢弃语义。
+
+### 3. CI 验收
+- Run 52983369772 / Job 164047736990 completed / success。
+- 构建固定 sing-box decompiler 成功。
+- stable + unstable 共 4,064 / 4,064 个 SRS 文件完整性核验并解码成功。
+- 输出 258,044 条规则记录；JSONL validator 全部通过；47/47 tests passed。
+- Artifact 18337343648，名称 \`sing-geosite-parsed-rules\`，4,258,667 bytes，expires 2027-03-31。
+- Artifact digest SHA256：\`3bf31d035baba64bfbb2edb9ee5c7644636e178def5e5f8324595813f7b33b61\`。
+- 所有记录 public_export_allowed=false。
+
+### 4. MetaCubeX 配置依赖审计
+- 核验 MetaCubeX/meta-rules-dat commit \`1c2632157e3aa3e80c66d0ac74a9bc620a61e18d\` 的完整 Git tree：22 个文件；没有 \`community/data\` 和 \`gfwlist2dnsmasq/temp-gfwlist.txt\`，它们由 workflow 另外 checkout/generate。
+- \`geosite.yaml\` 12 个配置键，\`geosite-lite.yaml\` 24 个键，union 34 个；21 个键名与 v2fly 基础标签一致，13 个键名不同。
+- README 和 workflow 明确 MetaCubeX 还会 checkout v2fly、meta-rules-converter、gfwlist2dnsmasq，并从 xishang、XIU2 等外部来源取数据。
+- workflow 的多个外部 checkout 使用默认分支，raw URL 使用 main/master/release，转换器/geo 工具也使用浮动分支；MetaCubeX commit 本身不足以复现最终构建输入。
+- 逐键依赖和许可证结论见 \`reports/METACUBEX_GEOSITE_DEPENDENCY_AUDIT.md\`。
+- xishang 的 biliintl/sharepoint 继续 review；XIU2 tracker list 混合第三方输入继续 review；GFWList 派生结果需保留 LGPL-2.1 数据来源和转换器版本；不把工具 GPL-3.0 误判为自动适用于所有输出数据。
+- MetaCubeX geosite.dat/geosite.db/MRS/SRS 编译产物仍不导入、不公开分发。
+
+### 5. 当前进度与下一步
+- v2fly 1,572 个文本文件已解析为 43,754 条规则。
+- sing-geosite stable/unstable 4,064 个 SRS 已解析为 258,044 条规则。
+- Source 已批准原始文件 5,646 个全部归档；Database 已解析两大主干共 301,798 条规则记录（43,754 + 258,044），但尚未做跨源去重、规范化合并和公开发布审批。
+- 下一步：MetaCubeX 34 个 generator-config-key 及依赖图入库；include 引用图；stable/unstable 差异审计；跨源去重与冲突队列。

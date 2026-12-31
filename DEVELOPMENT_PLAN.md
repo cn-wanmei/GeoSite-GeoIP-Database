@@ -124,3 +124,14 @@
 - [x] 保留 stable/unstable 两套 commit、文件 SHA、Git blob SHA、属性变体和 logical context。
 - [ ] 真实 CI 解码 4,064 个 SRS 文件并验收记录数、解码版本、失败文件和 artifact。
 - [ ] 完成 include 图、stable/unstable 差异分析、MetaCubeX 配置依赖审计和跨源冲突处理。
+
+
+## sing-geosite 全量 SRS 解码与 MetaCubeX 配置依赖审计（2026-12-31）
+- [x] stable 2,032 + unstable 2,032 个 SRS 文件完整性核验并解码。
+- [x] 固定 sing-box decompiler commit，保留 rule-set version、属性变体和 logical context。
+- [x] Run 52983369772 success：4,064 文件、258,044 条规则、47/47 tests、artifact 18337343648。
+- [x] 审计 MetaCubeX commit 的真实 tree、构建 workflow、README 和 34 个 generator config keys。
+- [x] 识别 21 个名称与 v2fly base label 相同、13 个不同；记录第三方依赖与许可状态。
+- [ ] 建立 MetaCubeX generator-config-key schema/importer 和 34 键依赖图。
+- [ ] include 依赖图、stable/unstable 内容差异报告、跨源语义去重与冲突审查。
+- [ ] 生产 Database snapshot、质量门禁与 Rules handoff；公开导出仍关闭。

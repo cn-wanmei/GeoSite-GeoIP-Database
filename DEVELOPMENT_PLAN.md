@@ -35,12 +35,17 @@
 
 不允许“最后写入者获胜”的隐式冲突策略。任何人工修正都必须记录理由、适用范围和依据。
 
-
 ## 来源许可义务传递模型
 - [x] 在数据模型草案中明确 source snapshot 独立实体、记录级多来源 provenance、许可证据和 attribution/retention obligations。
 - [x] 在处理流水线中规定去重/合并不得丢失来源许可义务，未解析义务必须阻断公开构建。
 - [x] 建立 schemas/database-input-manifest.schema.json（1.0.0），定义 source snapshot、record provenance、obligation coverage 与公开发布字段。
 - [x] 建立 tools/validate_database_manifest.py，实现 JSON Schema + 语义校验：snapshot 唯一性、provenance 引用完整性、义务不得丢失、公开目标许可状态及逐项义务证据门禁。
 - [x] 增加 internal-review 与 DB-IP attribution 两份合成 fixture、10 项单元测试、requirements-dev.txt 和 .github/workflows/validate-database-manifest.yml。
-- [ ] 本轮 CI 尚未取得真实 Actions run 结果；CI 通过前不标记自动化验收完成。
+- [x] GitHub Actions Run 52958429164 / Job 163965054983 success；两个 fixture CLI 校验通过，10/10 tests passed。
 - [ ] 尚未实现数据库迁移、真实 Source manifest 导入、parser、normalizer、去重或生产 snapshot builder。
+
+## 下一阶段
+1. 建立 Source file-level manifest 到 Database source snapshot 的只读映射器。
+2. 扩展 GeoSite / GeoIP 业务记录 Schema，并保留多来源 provenance。
+3. 设计并实现冲突记录、人工 override 和质量报告。
+4. 在真实来源数据导入前继续执行来源许可状态门禁；review/restricted/blocked 仍不得公开。

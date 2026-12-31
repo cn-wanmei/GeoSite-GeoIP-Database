@@ -1,6 +1,6 @@
 # 统一数据模型草案
 
-本文件定义初始设计原则，正式字段以版本化 schema 为准。
+本文件定义数据模型原则。来源快照、记录 provenance 与义务覆盖的机器字段以 schemas/database-input-manifest.schema.json 1.0.0 为准；其他 GeoSite / GeoIP 业务记录字段仍待后续 schema 化。
 
 ## GeoSite 记录
 

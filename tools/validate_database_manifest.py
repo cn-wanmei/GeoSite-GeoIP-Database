@@ -53,6 +53,13 @@ def validate_manifest(document: dict[str, Any], schema: dict[str, Any]) -> list[
                 )
                 continue
             known_obligations = {item["obligation_id"] for item in snapshot["obligations"]}
+            carried_obligations = set(provenance["obligation_ids"])
+            missing_obligations = known_obligations - carried_obligations
+            for obligation_id in sorted(missing_obligations):
+                errors.append(
+                    f"record {record['record_id']} drops source obligation "
+                    f"{obligation_id} for {key[0]} / {key[1]}"
+                )
             for obligation_id in provenance["obligation_ids"]:
                 if obligation_id not in known_obligations:
                     errors.append(

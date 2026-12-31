@@ -137,5 +137,5 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 本轮读取本仓库全部 Actions runs：共 1 次，Run 52958429164 / Job 163965054983，completed / success；未发现失败运行。
 - 日志确认 internal 与 public 两个合成 manifest fixture 校验通过，10/10 tests passed。该 public fixture 仅验证义务门禁逻辑，不代表任何真实 DB-IP 数据已获公开发布批准。
 - 重新核验 main HEAD：6b86537055bb3fb89c980a19fc7c6ab671fd11fd；本仓库本轮未修改业务代码。
-- Source 全量 218 次 workflow 审计见 Source 仓库根目录 CI_FAILURE_AUDIT.md；Rules 失败及修复也已在 Rules DEVELOPMENT_LOG 中记录。
+- Source 全量审计已更新至 224 次 Actions runs，其中 134 success、90 historical failure；新增外部 GeoSite 快照核验 workflow 的 3 次失败也已由 Run 52971563866 成功闭环。详情见 Source 仓库根目录 CI_FAILURE_AUDIT.md。
 - 当前无 Database CI 待修复项。后续仍需实现真实 Source manifest 只读导入、业务 parser/normalizer、冲突处理和 snapshot builder；不得将当前 fixture CI 误报为生产流水线完成。

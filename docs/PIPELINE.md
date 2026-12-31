@@ -34,3 +34,16 @@ Rules
 ## 许可义务传递
 
 Ingestion 阶段必须同时读取 Source Catalog 与 file-level manifest；Parsing / Normalization / Deduplication 不得丢弃 source snapshot、content hash、record locator 或 obligation references。Database snapshot manifest 应列出全部输入来源和许可义务，并生成机器可检查的 obligation coverage report。任何未解析的义务、来源状态 review/restricted/blocked、或 provenance 缺失，都必须阻断默认公开构建，而不是只产生 warning。
+
+
+## 自动化 Manifest / 许可门禁（Schema 1.0.0）
+
+- Schema：schemas/database-input-manifest.schema.json。
+- 校验器：tools/validate_database_manifest.py，先执行 JSON Schema Draft 2020-12 校验，再执行跨对象语义校验。
+- 单元测试：python -m unittest discover -s tests -v。
+- 本地校验示例：python tools/validate_database_manifest.py tests/fixtures/database_manifest_internal_review.json。
+- CI：.github/workflows/validate-database-manifest.yml，在 schema、工具、测试或依赖变更时执行。
+- 公开构建不仅检查 snapshot 许可状态和公开分发开关，还要求每个 obligation coverage 存在、状态非 pending 且具有 evidence_ref。
+- 每条记录必须携带其来源快照的全部 obligation IDs，防止去重或合并时静默丢弃许可义务。
+
+当前仅有合成 fixture；CI 结果以 GitHub Actions 实际运行记录为准。DB-IP fixture 的履约证据路径是测试数据，不可作为真实客户端或网页已完成履约的证明。

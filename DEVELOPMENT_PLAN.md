@@ -218,3 +218,12 @@
 - [ ] 建立 1,569 标签映射候选审查表，逐项核对标签定义、规则内容差异和来源许可。
 - [ ] 对 102,193 exact candidates 建立 source provenance 合并策略与冲突队列。
 - [ ] 质量门禁、正式 Database snapshot 和 Rules handoff。
+
+
+## GeoSite label mapping 候选注册表
+- [x] 生成 1,569 个同名基础标签映射候选。
+- [x] 生成 463 个 sing attribute-variant -> v2fly base-label + rule attribute 映射候选。
+- [x] 每条候选保留双方规则数量、精确重叠、各自独有规则和来源快照。
+- [x] 所有候选 mapping_status=candidate-review，approved_mapping_count=0。
+- [ ] 等待完整 CI 验证 2,032 个候选映射、未匹配标签和属性组合。
+- [ ] 对候选映射逐批审核，形成 approved mapping registry 与冲突队列。

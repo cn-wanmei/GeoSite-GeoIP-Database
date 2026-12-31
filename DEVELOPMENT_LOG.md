@@ -630,3 +630,12 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 修复：将 v2fly 和 sing 两条候选记录合并传给 write()；测试 helper 同时按 sing 标签名提取 label_attribute。
 - 顺便将跨来源审计器改为 with path.open() 上下文管理，消除流式读取 ResourceWarning，确保文件句柄正常关闭。
 - 修复后新 CI 需重新跑全量 4,064 SRS、1,572 v2fly labels、canonicalizer 和属性变体审计。
+
+
+## GeoSite label mapping candidate registry 首版（待 CI）
+- 新增 build_geosite_label_mapping_candidates.py，按 canonical candidates 生成 review-only mapping registry。
+- 预计候选包含 1,569 个同名基础标签映射和 463 个 sing base@attribute 到 v2fly base+rule-attribute 映射，总计 2,032。
+- 每条候选包含双方规则数量、精确重叠数、v2fly-only / sing-only 差异数、source snapshot commit 和 mapping_status=candidate-review。
+- 3 个 v2fly-only 基础标签与 21 个 v2fly-only attribute pairs 单独列为未匹配项。
+- approved_mapping_count 固定 0；不自动合并、不允许公开导出。
+- 新增 4 项单元测试并接入完整 canonical workflow；真实全量 CI 待验收。

@@ -145,3 +145,12 @@
 - [ ] 等待新 CI 完成；取得真实 include 缺失/循环数量、stable/unstable 新增/删除记录和 artifact 后，补写审计报告。
 - [ ] 依据上游规范研究 include 属性继承语义，决定是否能安全展开。
 - [ ] 再进入跨源规范化、去重、冲突队列和生产 Database snapshot；公开导出保持关闭。
+
+
+## MetaCubeX generator config 依赖自动审计
+- [x] 固定 MetaCubeX commit 和 Source manifest，核验 YAML 文件大小、SHA256、Git blob SHA。
+- [x] YAML 解析 2 个配置文件，保留 36 个配置定义、34 个唯一键、依赖边与 add/exclude/min_entries 变换。
+- [x] 按真实上游 URL 和来源审查状态区分 approved / review，不继承 MetaCubeX GPL-3.0 为第三方数据许可。
+- [x] 新增独立测试和 GitHub Actions 工作流。
+- [ ] 等待真实 CI 验证 36 个配置定义、34 个唯一键和依赖图。
+- [ ] 将 config-key records 纳入 Database label index，增加配置键与 source snapshot / dependency provenance 关联。

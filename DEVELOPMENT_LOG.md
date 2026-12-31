@@ -439,3 +439,13 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 修复：将 v2fly include graph 和 sing-geosite diff 两个 workflow 新增命令中的重复反斜杠统一改为单个 shell line-continuation 字符。
 - Run 52984476239（sing-geosite）在此修复提交前已进入全量 SRS decompile；其 diff step 也使用同一错误续行写法。需在后续 CI 验证修复后的 workflow。
 - 此失败不影响已完成的 v2fly 1,572 文件解析与 43,754 条规则；仅新增分析报告步骤未执行。修复后重新跑完整 workflow。
+
+
+## 2026-12-31：MetaCubeX GeoSite generator config 自动审计器
+- 新增 YAML 专用解析器，使用固定 PyYAML 版本，读取 Source 已归档的 geosite.yaml / geosite-lite.yaml。
+- 对两个 YAML 文件逐一核验 Source manifest 中的 file_count、size、SHA256 和 Git blob SHA，固定 MetaCubeX commit 不匹配则失败关闭。
+- 解析所有 generator config keys、from dependencies、include edges、add/exclude/min_entries transforms。
+- 依赖许可分类：v2fly MIT、dnsmasq-china-list WTFPL v2、WindowsSpyBlocker MIT 为 approved；xishang rules、XIU2 mixed list、GFWList 派生输入和未知 URL 保持 review。
+- MetaCubeX 配置本身 GPL-3.0 不会覆盖其引用的第三方数据许可；所有配置键 public_export_allowed=false。
+- 新增 6 项测试和独立 GitHub Actions workflow；预期验证 2 个配置文件、36 个配置定义、34 个唯一 key、无 unresolved config includes。
+- 此提交后真实 Actions 验证尚待运行；本日志不提前报告通过。

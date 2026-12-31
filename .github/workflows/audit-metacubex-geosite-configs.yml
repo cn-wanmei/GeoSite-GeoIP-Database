@@ -1,0 +1,49 @@
+name: Audit MetaCubeX GeoSite generator config dependencies
+on:
+ push:
+  branches: [main]
+  paths: ['tools/audit_metacubex_geosite_configs.py','tests/test_audit_metacubex_geosite_configs.py','.github/workflows/audit-metacubex-geosite-configs.yml','requirements-dev.txt']
+ pull_request:
+  paths: ['tools/audit_metacubex_geosite_configs.py','tests/test_audit_metacubex_geosite_configs.py','.github/workflows/audit-metacubex-geosite-configs.yml','requirements-dev.txt']
+ workflow_dispatch:
+permissions:
+ contents: read
+jobs:
+ audit:
+  runs-on: ubuntu-latest
+  steps:
+   - uses: actions/checkout@v4
+   - uses: actions/setup-python@v5
+     with:
+      python-version: '3.12'
+   - name: Install dependencies
+     run: python -m pip install -r requirements-dev.txt
+   - name: Run unit tests
+     run: python -m unittest discover -s tests -v
+   - name: Download pinned Source archive
+     run: |
+      set -euo pipefail
+      mkdir -p /tmp/geosite-source
+      curl -fsSL --retry 3 'https://codeload.github.com/cn-wanmei/GeoSite-GeoIP-Source/tar.gz/01ee1ce13b483a5b9c0458e11b367379bab6fc39' -o /tmp/geosite-source.tar.gz
+      tar -xzf /tmp/geosite-source.tar.gz -C /tmp/geosite-source --strip-components=1
+   - name: Audit MetaCubeX config keys and dependencies
+     run: python tools/audit_metacubex_geosite_configs.py --source-root /tmp/geosite-source/sources/geosite/metacubex/meta-rules-dat --manifest /tmp/geosite-source/sources/geosite/metacubex/meta-rules-dat/UPSTREAM_MANIFEST.json --json reports/metacubex-geosite-config-dependencies.json --markdown reports/METACUBEX_GEOSITE_CONFIG_DEPENDENCIES.md
+   - name: Verify expected key coverage and publication gate
+     run: |
+      python - <<'PY'
+      import json
+      with open('reports/metacubex-geosite-config-dependencies.json', encoding='utf-8') as f:
+          s=json.load(f)['summary']
+      assert s['config_file_count']==2, s
+      assert s['config_key_definition_count']==36, s
+      assert s['unique_config_key_count']==34, s
+      assert s['public_export_allowed'] is False, s
+      print('METACUBEX CONFIG AUDIT VERIFIED:', s)
+      PY
+   - uses: actions/upload-artifact@v4
+     with:
+      name: metacubex-geosite-config-dependency-audit
+      path: |
+       reports/metacubex-geosite-config-dependencies.json
+       reports/METACUBEX_GEOSITE_CONFIG_DEPENDENCIES.md
+      retention-days: 90

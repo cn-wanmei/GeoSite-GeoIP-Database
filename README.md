@@ -25,7 +25,8 @@ Database 接收 Source 提供的固定版本输入，完成解析、规范化、
 - [x] Source file-level manifest 全量 metadata-only 标签导入（5,636 条）；规则内容解析仍待实现。
 - [x] v2fly 固定版本全量规则解析：1,572 个文件通过 SHA256 / Git blob SHA 校验，解析 43,754 条规则记录；Run 52982610604 success，37/37 tests。
 - [x] sing-geosite stable/unstable 全量解码：4,064 个 SRS、258,044 条规则；Run 52983369772 success，47/47 tests。
-- [x] MetaCubeX 34 个配置键依赖与许可证首轮审计。
+- [x] MetaCubeX 34 个配置键首轮人工依赖审计。
+- [x] MetaCubeX YAML 自动审计器已提交：核验两个固定配置文件的 SHA256 / Git blob SHA，输出逐键依赖和许可状态；CI 待验收。
 - [x] include graph 与 stable/unstable 差异分析器已接入全量解析 CI，真实结果待本轮 CI 验收。
 - [ ] GeoSite normalizer、去重与冲突处理。
 - [ ] 生产级数据库快照、质量报告和 Rules 下游接口。

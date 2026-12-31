@@ -7,26 +7,27 @@ from pathlib import Path
 FAMILIES={"v2fly/domain-list-community","SagerNet/sing-geosite"}
 def audit(path:Path):
  families_by_signature={};labels_by_family={x:set() for x in FAMILIES};v2fly_attr_rules={};sing_variant_rules={}
- for no,line in enumerate(path.open(encoding="utf-8"),1):
-  if not line.strip():continue
-  try:r=json.loads(line)
-  except json.JSONDecodeError as exc:raise ValueError(f"invalid canonical JSONL line {no}: {exc}") from exc
-  family=r.get("source_family")
-  if family not in FAMILIES:raise ValueError(f"line {no}: unexpected source family {family}")
-  label=r["target_label"];labels_by_family[family].add(label)
-  sig=json.dumps({"target_label":label,"matcher_type":r["matcher_type"],"matcher_value":r["matcher_value"],
-   "label_attribute":r.get("label_attribute"),"rule_attributes":r.get("rule_attributes",[]),
-   "logical_context":r.get("logical_context",[]),"invert":r.get("invert",False)},
-   ensure_ascii=False,sort_keys=True,separators=(",",":"))
-  families_by_signature.setdefault(sig,set()).add(family)
-  rule_sig=json.dumps({"matcher_type":r["matcher_type"],"matcher_value":r["matcher_value"],
-   "logical_context":r.get("logical_context",[]),"invert":r.get("invert",False)},
-   ensure_ascii=False,sort_keys=True,separators=(",",":"))
-  if family=="v2fly/domain-list-community":
-   for attr in r.get("rule_attributes",[]):
-    v2fly_attr_rules.setdefault((label,attr),set()).add(rule_sig)
-  elif r.get("label_attribute"):
-   base=label.split("@",1)[0];sing_variant_rules.setdefault((base,r["label_attribute"]),set()).add(rule_sig)
+ with path.open(encoding="utf-8") as handle:
+  for no,line in enumerate(handle,1):
+   if not line.strip():continue
+   try:r=json.loads(line)
+   except json.JSONDecodeError as exc:raise ValueError(f"invalid canonical JSONL line {no}: {exc}") from exc
+   family=r.get("source_family")
+   if family not in FAMILIES:raise ValueError(f"line {no}: unexpected source family {family}")
+   label=r["target_label"];labels_by_family[family].add(label)
+   sig=json.dumps({"target_label":label,"matcher_type":r["matcher_type"],"matcher_value":r["matcher_value"],
+    "label_attribute":r.get("label_attribute"),"rule_attributes":r.get("rule_attributes",[]),
+    "logical_context":r.get("logical_context",[]),"invert":r.get("invert",False)},
+    ensure_ascii=False,sort_keys=True,separators=(",",":"))
+   families_by_signature.setdefault(sig,set()).add(family)
+   rule_sig=json.dumps({"matcher_type":r["matcher_type"],"matcher_value":r["matcher_value"],
+    "logical_context":r.get("logical_context",[]),"invert":r.get("invert",False)},
+    ensure_ascii=False,sort_keys=True,separators=(",",":"))
+   if family=="v2fly/domain-list-community":
+    for attr in r.get("rule_attributes",[]):
+     v2fly_attr_rules.setdefault((label,attr),set()).add(rule_sig)
+   elif r.get("label_attribute"):
+    base=label.split("@",1)[0];sing_variant_rules.setdefault((base,r["label_attribute"]),set()).add(rule_sig)
  matched=Counter();types=Counter()
  for sig,families in families_by_signature.items():
   if len(families)>1:
@@ -51,19 +52,18 @@ def audit(path:Path):
   "labels_with_exact_candidates":len(matched),"candidate_matcher_type_counts":dict(sorted(types.items())),
   "top_candidate_labels":[{"label":k,"exact_candidate_count":n} for k,n in matched.most_common(30)],
   "v2fly_attribute_pair_count":len(v2fly_attr_rules),"sing_attribute_variant_pair_count":len(sing_variant_rules),
-  "attribute_variant_pair_union_count":len(attr_keys),"attribute_variant_pairs_with_both_sides":sum(1 for x in attr_pairs if x["v2fly_filtered_rule_count"] and x["sing_attribute_variant_rule_count"]),
+  "attribute_variant_pair_union_count":len(attr_keys),
+  "attribute_variant_pairs_with_both_sides":sum(1 for x in attr_pairs if x["v2fly_filtered_rule_count"] and x["sing_attribute_variant_rule_count"]),
   "v2fly_only_attribute_pair_count":sum(1 for x in attr_pairs if x["v2fly_filtered_rule_count"] and not x["sing_attribute_variant_rule_count"]),
   "sing_only_attribute_pair_count":sum(1 for x in attr_pairs if x["sing_attribute_variant_rule_count"] and not x["v2fly_filtered_rule_count"]),
   "attribute_variant_v2fly_filtered_rule_count":sum(len(x) for x in v2fly_attr_rules.values()),
   "attribute_variant_sing_rule_count":sum(len(x) for x in sing_variant_rules.values()),
   "attribute_variant_exact_overlap_rule_count":attr_overlap,"attribute_variant_v2fly_only_rule_count":attr_v_only,
   "attribute_variant_sing_only_rule_count":attr_s_only,"attribute_variant_overlap_matcher_counts":dict(sorted(attr_matcher_counts.items())),
-  "top_attribute_variant_pairs":attr_pairs[:30],
-  "v2fly_only_labels":v_only,"sing_only_labels":s_only,
+  "top_attribute_variant_pairs":attr_pairs[:30],"v2fly_only_labels":v_only,"sing_only_labels":s_only,
   "cross_source_auto_merge_performed":False,"public_export_allowed":False,
-  "scope_note":"Exact candidate identity requires same target label, matcher type/value, label/rule attributes, logical mode/invert and rule invert. Candidate overlap is evidence for review, not proof of equivalent license or automatic permission to merge."}
- if any("@" not in x for x in s_only):summary["sing_only_attribute_variant_count_verified"]=False
- else:summary["sing_only_attribute_variant_count_verified"]=True
+  "scope_note":"Exact candidates are review evidence only. Attribute-variant comparison filters v2fly base-label rules by the named attribute, then compares matcher semantics with sing base@attribute labels. No cross-source auto-merge."}
+ summary["sing_only_attribute_variant_count_verified"]=all("@" in x for x in s_only)
  return summary
 def markdown(s):
  lines=["# GeoSite 跨来源精确候选重叠审计","","## 来源标签覆盖",

@@ -622,3 +622,11 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 本地从已通过的 canonical candidate artifact 做独立分析：v2fly 有 484 个 base/attribute 组合，sing 有 463 个属性变体组合；463 个组合两侧均存在，另有 21 个 v2fly-only 属性组合，sing-only 为 0。
 - 规则签名匹配结果：v2fly 侧 13,010 条 filtered rule signatures，sing 侧 10,224 条；exact overlap 7,028，v2fly-only 5,982，sing-only 3,196。
 - 新增属性变体候选审计字段、top pairs 报告和回归测试；真实 CI 待验收。该统计不批准自动合并。
+
+
+### 属性变体候选审计 CI 失败与修复
+- Run 52989204461 / Job 164062xxx（commit b22e3e7）：88 项测试中 2 项新增属性变体测试失败。
+- 根因：测试辅助函数 write() 接收单一 JSONL 记录列表，但新增测试误传入两个位置参数（v2fly list、sing list），测试没有按实际单文件混合来源输入模型编写。
+- 修复：将 v2fly 和 sing 两条候选记录合并传给 write()；测试 helper 同时按 sing 标签名提取 label_attribute。
+- 顺便将跨来源审计器改为 with path.open() 上下文管理，消除流式读取 ResourceWarning，确保文件句柄正常关闭。
+- 修复后新 CI 需重新跑全量 4,064 SRS、1,572 v2fly labels、canonicalizer 和属性变体审计。

@@ -18,10 +18,10 @@ class CrossSourceCandidateTests(unittest.TestCase):
   self.write([self.rec("v2fly/domain-list-community","google","google.com",["ads"]),self.rec("SagerNet/sing-geosite","google","google.com",["cn"])])
   self.assertEqual(audit(self.path)["cross_source_exact_candidate_group_count"],0)
  def test_attribute_variant_matches_v2fly_base_rule_attribute(self):
-  self.write([self.rec("v2fly/domain-list-community","google","a.com",["ads","cn"])],[self.rec("SagerNet/sing-geosite","google@ads","a.com")])
+  self.write([self.rec("v2fly/domain-list-community","google","a.com",["ads","cn"]),self.rec("SagerNet/sing-geosite","google@ads","a.com")])
   s=audit(self.path);self.assertEqual(s["attribute_variant_exact_overlap_rule_count"],1);self.assertEqual(s["attribute_variant_pairs_with_both_sides"],1)
  def test_attribute_variant_mismatch_is_counted_not_merged(self):
-  self.write([self.rec("v2fly/domain-list-community","google","a.com",["ads"])],[self.rec("SagerNet/sing-geosite","google@ads","b.com")])
+  self.write([self.rec("v2fly/domain-list-community","google","a.com",["ads"]),self.rec("SagerNet/sing-geosite","google@ads","b.com")])
   s=audit(self.path);self.assertEqual(s["attribute_variant_v2fly_only_rule_count"],1);self.assertEqual(s["attribute_variant_sing_only_rule_count"],1)
  def test_unexpected_family_fails_closed(self):
   self.write([self.rec("unknown","google","google.com")])

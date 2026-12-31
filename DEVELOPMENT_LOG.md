@@ -408,3 +408,9 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - sing-geosite stable/unstable 4,064 个 SRS 已解析为 258,044 条规则。
 - Source 已批准原始文件 5,646 个全部归档；Database 已解析两大主干共 301,798 条规则记录（43,754 + 258,044），但尚未做跨源去重、规范化合并和公开发布审批。
 - 下一步：MetaCubeX 34 个 generator-config-key 及依赖图入库；include 引用图；stable/unstable 差异审计；跨源去重与冲突队列。
+
+
+### 补充：同一测试问题触发的配套 manifest workflow 失败
+- Run 52982234067 / Job 164043959319（Validate Database manifest）在 Run unit tests 步骤失败，与同一提交的 parser workflow Run 52982234252 属于相同的 1,572 fixture 文件数硬编码问题。
+- Run 52982495151 / Job 164044826594（Validate Database manifest）在 Run unit tests 步骤失败，与同一提交的 parser workflow Run 52982495066 属于相同的测试源码字面 \`\\n\` 转义导致的 SyntaxError。
+- 两次配套 workflow 均在后续提交中由相同修复闭环；修复后的 manifest workflow Run 52982610599 与后续 Run 52983369880 均 success。

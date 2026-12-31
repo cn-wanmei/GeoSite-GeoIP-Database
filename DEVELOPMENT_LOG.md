@@ -646,3 +646,14 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 根因：测试样例只有 sing 的 google@ads 属性变体，没有 sing 的 google 基础标签；因此从基础标签集合看，google 本来就应计入 v2fly-only base labels。测试原先只期望 kingdee，漏掉了这个样例自身的结构。
 - 修复：将预期 v2fly-only base labels 更新为 google、kingdee；生产映射逻辑不变。
 - 后续 CI 重新验证 2,032 个映射候选和完整全量 pipeline。
+
+
+### sing 属性变体跨源匹配审计真实 CI 验收
+- Run 52989535456 / Job 164068351386 completed/success；88/88 tests；完整 4,064 SRS 解码和 1,572 标签 include expansion 均重跑成功。
+- 直接同名基础标签精确候选仍为 102,193 组，覆盖 1,536 标签。
+- 属性变体候选：v2fly 有 484 个 base/attribute 组合，sing 有 463 个属性变体；463 个组合两侧均有规则，21 个 v2fly-only，0 个 sing-only。
+- 属性规则签名：v2fly filtered 13,010；sing variant 10,224；交集 7,028；v2fly-only 5,982；sing-only 3,196。
+- 交集 matcher：domain_suffix 7,001；domain_regex 27。
+- 此审计只证明精确规则内容重叠；不同来源的属性模型仍需审核，不自动合并。
+- Artifact 18339968508，22,228,225 bytes，SHA256 digest 3c03e6b770ff9c7992691284d2e8dbc7ba402c1da5a1c7b2ce961a1abe8890a0，expires 2027-03-31。
+- 额外记录 Run 52989265517 与 52989204461：两者在相同测试辅助函数调用错误上失败；修复后 Run 52989535456 88/88 tests 通过。

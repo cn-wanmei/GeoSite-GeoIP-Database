@@ -227,3 +227,10 @@
 - [x] 所有候选 mapping_status=candidate-review，approved_mapping_count=0。
 - [ ] 等待完整 CI 验证 2,032 个候选映射、未匹配标签和属性组合。
 - [ ] 对候选映射逐批审核，形成 approved mapping registry 与冲突队列。
+
+
+## sing 属性变体到 v2fly attribute 规则对照
+- [x] v2fly 484 个 base/attribute 组合；sing 463 个 attribute variants；463 个两侧均有规则，21 个 v2fly-only，0 个 sing-only。
+- [x] 对照规则签名：13,010 v2fly filtered / 10,224 sing variant / 7,028 exact overlap / 5,982 v2fly-only / 3,196 sing-only。
+- [x] Run 52989535456 success，88/88 tests；不自动合并。
+- [ ] 完成 2,032 条 mapping candidate registry 全量生成与验收。

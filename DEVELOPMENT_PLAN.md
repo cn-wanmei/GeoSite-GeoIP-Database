@@ -114,5 +114,5 @@
 - [x] 解析器校验文件集合、文件大小、SHA256、Git blob SHA；保留 include 引用、规则类型、属性、原始行和来源定位。
 - [x] 所有解析记录继续固定 public_export_allowed=false。
 - [ ] GitHub Actions 首次真实 1,572 文件全量解析与完整性验证待运行；Run 52982234252 的 fixture 文件数问题已修复，Run 52982379992 暴露 include 属性语法边界；Run 52982495066 因新增测试文件换行转义错误失败，现已修复测试源码并等待复验。
-- [ ] 后续实现 include 依赖图/展开策略、sing SRS 解码、MetaCubeX 配置依赖审计、跨源语义映射和冲突队列。
+- [ ] 后续实现 1,836 条 include 引用依赖图/展开策略、sing SRS 解码、MetaCubeX 配置依赖审计、跨源语义映射和冲突队列。
 - [ ] 生产 Database snapshot、Rules Egern 等客户端分发仍未完成。

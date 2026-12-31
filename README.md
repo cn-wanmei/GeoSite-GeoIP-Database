@@ -23,7 +23,7 @@ Database 接收 Source 提供的固定版本输入，完成解析、规范化、
 - [x] Source 不可变 Raw JSONL 交接与 Database 全量 metadata-only 标签导入。
 - [x] GitHub Actions Run 52976238093：实际导入 5,636 条标签元数据，26/26 tests passed，artifact 18333947250。
 - [x] Source file-level manifest 全量 metadata-only 标签导入（5,636 条）；规则内容解析仍待实现。
-- [x] v2fly GeoSite 文本规则解析器首版、Schema、validator 和 11 项单元测试；真实全量解析 CI 待验收。
+- [x] v2fly 固定版本全量规则解析：1,572 个文件通过 SHA256 / Git blob SHA 校验，解析 43,754 条规则记录；Run 52982610604 success，37/37 tests。
 - [ ] sing SRS parser、MetaCubeX 依赖审计、GeoSite normalizer、去重与冲突处理。
 - [ ] 生产级数据库快照、质量报告和 Rules 下游接口。
 

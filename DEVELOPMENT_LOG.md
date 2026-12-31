@@ -338,3 +338,15 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 根因：更新测试文件时把换行转义序列 \`\\n\` 原样写入 Python 源码，导致 SyntaxError；解析器 include 属性逻辑本身尚未执行。
 - 修复：将测试方法恢复为真实 Python 多行定义，保留普通 include 与 \`include:36kr @ads\` 两个断言。
 - 下一次 CI 需先通过全部单元测试，再进入真实 1,572 文件解析。
+
+
+### v2fly 全量规则解析验收（Run 52982610604）
+- [x] 真实下载固定 v2fly commit \`a54b319844636541ebe75d7b0d35cf390cd631a6\` 和 Source 固定 commit \`01ee1ce13b483a5b9c0458e11b367379bab6fc39\` 的 UPSTREAM_MANIFEST。
+- [x] 1,572 / 1,572 个源文件通过文件集合、size、SHA256、Git blob SHA 校验。
+- [x] 解析 43,754 条规则记录；类型统计：domain 38,845、full 2,910、include 1,836、regexp 163。
+- [x] 37/37 tests passed；JSONL Schema / 唯一 record_id validator 通过。
+- [x] Run 52982610604 completed/success；Job 164045210114 success。
+- [x] Artifact 18337372167，geosite-v2fly-parsed-rules，1,088,671 bytes；Artifact digest SHA256 \`489f291e09b8a5b36b771cdb6f2151c219db71ba8c6070518e0c7c62cd6e8fce\`；expires 2027-03-31。
+- [x] 两次早期失败均完成根因记录和修复：Run 52982234252（fixture 被硬编码 1,572 限制阻断）；Run 52982379992（include 属性语法未支持）；Run 52982495066（新增测试源码换行转义错误）。最终 Run 52982610604 全部通过。
+- [ ] include 1,836 条仍为独立引用，尚未构建依赖图或展开；不把它们计为已展开的终态规则。
+- [ ] sing stable/unstable 4,064 个 SRS 文件尚未解码；跨源规范化、去重、冲突审查和生产 snapshot 仍未完成。

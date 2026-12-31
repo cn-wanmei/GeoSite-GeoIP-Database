@@ -21,3 +21,11 @@
 
 ## 执行
 GitHub Actions：\`.github/workflows/parse-v2fly-geosite.yml\`。工作流下载固定上游 commit，并读取 Source 固定 commit 的 UPSTREAM_MANIFEST，执行 1,572 文件完整性核验、解析、Schema 校验和 artifact 上传。
+
+
+## 全量验收结果
+- Run 52982610604：success。
+- 1,572 个文件完整性校验通过；43,754 条规则记录通过 Schema 校验。
+- 规则类型：domain 38,845、full 2,910、include 1,836、regexp 163。
+- Artifact 18337372167（1,088,671 bytes），SHA256：\`489f291e09b8a5b36b771cdb6f2151c219db71ba8c6070518e0c7c62cd6e8fce\`。
+- include 尚未展开；所有记录公开导出关闭。

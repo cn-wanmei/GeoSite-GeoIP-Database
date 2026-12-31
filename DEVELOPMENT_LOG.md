@@ -431,3 +431,11 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 所有解析数据仍 public_export_allowed=false。
 - stable 与 unstable 继续独立保留，不覆盖、不自动替换。
 - include 图不等于 include 展开；在明确 v2fly include 语义及属性继承前，不进行扁平化。
+
+
+### CI 失败记录：include graph workflow 命令续行符错误
+- Run 52984476228 / Job 164051426167：v2fly 全量文件解析、完整性校验和既有测试均成功；新增 include graph step 失败。
+- 根因：workflow 新增多行命令时，命令行尾部写入两个反斜杠而不是 shell 续行所需的一个反斜杠，导致参数行被当作独立命令，argparse 报缺少 --jsonl / --manifest / --output。
+- 修复：将 v2fly include graph 和 sing-geosite diff 两个 workflow 新增命令中的重复反斜杠统一改为单个 shell line-continuation 字符。
+- Run 52984476239（sing-geosite）在此修复提交前已进入全量 SRS decompile；其 diff step 也使用同一错误续行写法。需在后续 CI 验证修复后的 workflow。
+- 此失败不影响已完成的 v2fly 1,572 文件解析与 43,754 条规则；仅新增分析报告步骤未执行。修复后重新跑完整 workflow。

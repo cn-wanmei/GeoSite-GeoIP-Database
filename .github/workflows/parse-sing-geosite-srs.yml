@@ -55,9 +55,9 @@ jobs:
       python tools/validate_sing_geosite_rule_records.py /tmp/sing-geosite-rules.jsonl
    - name: Compare stable and unstable semantic rule snapshots
      run: |
-      python tools/compare_sing_geosite_snapshots.py \\
-       --jsonl /tmp/sing-geosite-rules.jsonl \\
-       --output reports/sing-geosite-stable-unstable-diff.json \\
+      python tools/compare_sing_geosite_snapshots.py \
+       --jsonl /tmp/sing-geosite-rules.jsonl \
+       --output reports/sing-geosite-stable-unstable-diff.json \
        --markdown reports/SING_GEBSITE_STABLE_UNSTABLE_DIFF.md
    - name: Verify full snapshot coverage and publication gate
      run: |

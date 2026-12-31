@@ -63,6 +63,7 @@ jobs:
           with open("reports/geosite-label-index-full.json", encoding="utf-8") as f:
               index = json.load(f)
           counts = Counter(x["source_snapshot"]["source_id"] for x in index["records"])
+          kinds = Counter(x["record_kind"] for x in index["records"])
           expected = {
               "geosite.v2fly.domain-list-community": 1572,
               "geosite.sagernet.sing-geosite-stable": 2032,
@@ -70,9 +71,15 @@ jobs:
           }
           if dict(counts) != expected:
               raise SystemExit(f"source label counts mismatch: {dict(counts)} != {expected}")
+          if dict(kinds) != {"base-label": 4710, "attribute-variant": 926}:
+              raise SystemExit(f"record kind counts mismatch: {dict(kinds)}")
           if any(x["public_export_allowed"] for x in index["records"]):
               raise SystemExit("public export gate unexpectedly enabled")
-          print(f"FULL GEOSITE LABEL INDEX OK: {len(index['records'])} records; {dict(counts)}")
+          if any(x["source_snapshot"]["content_state"] != "not-collected" or x["source_snapshot"]["content_sha256"] is not None for x in index["records"]):
+              raise SystemExit("metadata-only import must not claim collected content SHA256")
+          if any(x["mapping"]["status"] != "unmapped" for x in index["records"]):
+              raise SystemExit("source label mapping must remain unmapped pending semantic review")
+          print(f"FULL GEOSITE LABEL INDEX OK: {len(index['records'])} records; {dict(counts)}; kinds={dict(kinds)}; content SHA256 absent; export disabled")
           PY
       - name: Upload full metadata-only GeoSite index
         uses: actions/upload-artifact@v4

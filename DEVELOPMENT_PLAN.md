@@ -34,3 +34,9 @@
 ## 设计约束
 
 不允许“最后写入者获胜”的隐式冲突策略。任何人工修正都必须记录理由、适用范围和依据。
+
+
+## 来源许可义务传递模型
+- [x] 在数据模型草案中明确 source snapshot 独立实体、记录级多来源 provenance、许可证据和 attribution/retention obligations。
+- [x] 在处理流水线中规定去重/合并不得丢失来源许可义务，未解析义务必须阻断公开构建。
+- [ ] 尚未实现数据库 Schema、迁移、处理代码或 obligation coverage validator；本轮仅完成设计文档。

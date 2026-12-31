@@ -108,7 +108,9 @@ def import_jsonl(paths:list[Path])->dict[str,Any]:
    except json.JSONDecodeError as exc: raise ValueError(f"{path}:{line_number}: invalid JSON: {exc}") from exc
    if entry.get("dataset_kind")!="geosite": continue
    source_id=entry.get("source_id")
-   if source_id not in SUPPORTED_SOURCES: continue
+   if source_id not in SUPPORTED_SOURCES:
+    print(f"SKIP unsupported GeoSite source_id={source_id} path={entry.get('upstream',{}).get('source_path')}; no label parser or explicit import policy",file=sys.stderr)
+    continue
    records.append(convert_entry(entry))
  ids=[x["record_id"] for x in records]
  if len(ids)!=len(set(ids)): raise ValueError("duplicate record_id in imported Source manifests")

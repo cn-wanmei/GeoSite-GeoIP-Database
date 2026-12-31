@@ -316,3 +316,11 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 4. 研究 sing SRS 格式并建立独立 parser，stable/unstable 保持独立快照。
 5. 审计 MetaCubeX 34 个配置键的依赖和第三方许可。
 6. 最后进行多源规范化、去重、冲突审查和 Rules 客户端分发；Egern 必须纳入。
+
+
+### 2026-12-31：v2fly parser 首次 CI 失败与修复
+- 首次 parser workflow Run 52982234252 / Job 164043959670：failure。
+- 失败步骤：Run unit tests；37 项测试中 35 项通过，1 error、1 failure。
+- 根因：解析器在通用 \`parse_tree()\` 中硬编码要求 1,572 个文件，导致单文件 fixture 无法验证正常解析和 SHA256 mismatch 错误分支；这是测试层级设计错误，不是上游文件缺失。
+- 修复：从通用 parser 移除固定 1,572 数量限制；文件数完整性仍由 manifest file_count 与实际文件集合严格校验。正式全量工作流继续在独立 Verify full source coverage step 断言 source_file_count == 1572。
+- 修复提交后必须重跑全量 workflow；成功前，1,572 文件实际解析状态仍为 pending。

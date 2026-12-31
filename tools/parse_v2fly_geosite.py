@@ -49,7 +49,6 @@ def parse_tree(data_root:Path,manifest_path:Path):
  if not data_root.is_dir(): raise ValueError(f"data root missing: {data_root}")
  actual={p.name for p in data_root.iterdir() if p.is_file()}
  if actual!=set(expected): raise ValueError(f"data file set mismatch; missing={sorted(set(expected)-actual)[:10]}; extra={sorted(actual-set(expected))[:10]}")
- if len(expected)!=1572: raise ValueError(f"expected 1572 pinned v2fly files, found {len(expected)}")
  records=[];counts=Counter();includes=0
  for label in sorted(expected):
   meta=expected[label];payload=(data_root/label).read_bytes()

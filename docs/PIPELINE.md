@@ -67,4 +67,4 @@ Ingestion 阶段必须同时读取 Source Catalog 与 file-level manifest；Pars
 - 目前只解析文件路径命名：v2fly `data/<label>` 与 sing-geosite `geosite-<label>[@attribute].srs`。不解析 SRS 二进制内容。
 - 未支持的 GeoSite source_id 会明确输出 SKIP；不将 review 来源或 generator-config 自动转成基础标签。
 - approved-with-obligations 缺少稳定 obligation IDs 时失败关闭；内容未采集时不填充内容 SHA256。
-- CI 已运行 CLI，导入 2 条支持记录并跳过 1 条 xishang review fixture；当前仍为合成数据测试，真实全量 JSONL 尚未接入。
+- CI 已运行 CLI，导入 2 条支持记录并跳过 1 条 xishang review fixture；Source 已发布不可变 commit-scoped Raw JSONL；Database Run 52976238093 已实际导入 5,636 条标签元数据（v2fly 1,572、sing stable 2,032、sing unstable 2,032），并生成 artifact 18333947250。仍未解析域名规则内容，所有内容 SHA256 为空，公开导出关闭。

@@ -39,4 +39,8 @@
 ## 来源许可义务传递模型
 - [x] 在数据模型草案中明确 source snapshot 独立实体、记录级多来源 provenance、许可证据和 attribution/retention obligations。
 - [x] 在处理流水线中规定去重/合并不得丢失来源许可义务，未解析义务必须阻断公开构建。
-- [ ] 尚未实现数据库 Schema、迁移、处理代码或 obligation coverage validator；本轮仅完成设计文档。
+- [x] 建立 schemas/database-input-manifest.schema.json（1.0.0），定义 source snapshot、record provenance、obligation coverage 与公开发布字段。
+- [x] 建立 tools/validate_database_manifest.py，实现 JSON Schema + 语义校验：snapshot 唯一性、provenance 引用完整性、义务不得丢失、公开目标许可状态及逐项义务证据门禁。
+- [x] 增加 internal-review 与 DB-IP attribution 两份合成 fixture、10 项单元测试、requirements-dev.txt 和 .github/workflows/validate-database-manifest.yml。
+- [ ] 本轮 CI 尚未取得真实 Actions run 结果；CI 通过前不标记自动化验收完成。
+- [ ] 尚未实现数据库迁移、真实 Source manifest 导入、parser、normalizer、去重或生产 snapshot builder。

@@ -15,9 +15,13 @@ def parse_rule_line(line:str):
  raw=COMMENT_RE.sub("",line).strip()
  if not raw or raw.startswith("#"): return None
  if raw.startswith("include:"):
-  value=raw[len("include:"):].strip()
-  if not value or any(c.isspace() for c in value): raise ValueError(f"invalid include directive: {line.rstrip()}")
-  return "include",value,[]
+  parts=raw[len("include:"):].split()
+  if not parts: raise ValueError(f"invalid include directive: {line.rstrip()}")
+  value=parts[0];attrs=[]
+  for token in parts[1:]:
+   if not token.startswith("@") or len(token)==1: raise ValueError(f"unsupported include attribute {token!r}: {line.rstrip()}")
+   if token[1:] not in attrs: attrs.append(token[1:])
+  return "include",value,attrs
  kind="domain";body=raw
  for prefix in PREFIXES:
   marker=prefix+":"

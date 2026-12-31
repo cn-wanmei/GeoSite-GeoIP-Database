@@ -324,3 +324,10 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 根因：解析器在通用 \`parse_tree()\` 中硬编码要求 1,572 个文件，导致单文件 fixture 无法验证正常解析和 SHA256 mismatch 错误分支；这是测试层级设计错误，不是上游文件缺失。
 - 修复：从通用 parser 移除固定 1,572 数量限制；文件数完整性仍由 manifest file_count 与实际文件集合严格校验。正式全量工作流继续在独立 Verify full source coverage step 断言 source_file_count == 1572。
 - 修复提交后必须重跑全量 workflow；成功前，1,572 文件实际解析状态仍为 pending。
+
+
+### 2026-12-31：v2fly include 属性语法修复
+- 修复提交前的第二次真实解析 Run 52982379992 / Job 164044443354：unit tests 全部通过（37/37），固定上游归档与 Source manifest 下载成功；解析步骤失败。
+- 根因：真实 v2fly 文件包含 \`include:36kr @ads\`，include 指令允许附带属性。首版解析器把 include target 后任何空格内容都判为非法，未覆盖上游实际语法。
+- 修复：include 解析改为拆分目标标签和属性列表，属性必须以 \`@\` 开头并逐项保留；未知尾随 token 仍失败关闭。增加 \`include:36kr @ads\` 回归测试。
+- 本次未产出全量规则 artifact；待新提交 CI 复验。

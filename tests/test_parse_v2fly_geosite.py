@@ -7,7 +7,7 @@ class V2FlyRuleParserTests(unittest.TestCase):
  def test_plain_domain_default(self): self.assertEqual(parse_rule_line("example.com"),("domain","example.com",[]))
  def test_explicit_rule_types(self):
   self.assertEqual(parse_rule_line("full:example.com"),("full","example.com",[]));self.assertEqual(parse_rule_line("keyword:example"),("keyword","example",[]));self.assertEqual(parse_rule_line("regexp:^a[.]example$"),("regexp","^a[.]example$",[]))
- def test_include_preserved(self): self.assertEqual(parse_rule_line("include:child"),("include","child",[]))
+ def test_include_preserved(self):\n  self.assertEqual(parse_rule_line("include:child"),("include","child",[]))\n  self.assertEqual(parse_rule_line("include:36kr @ads"),("include","36kr",["ads"]))
  def test_attributes_preserved(self): self.assertEqual(parse_rule_line("example.cn @cn @ads"),("domain","example.cn",["cn","ads"]))
  def test_comments_and_blanks(self):
   self.assertIsNone(parse_rule_line(" # comment"));self.assertIsNone(parse_rule_line("  "));self.assertEqual(parse_rule_line("example.com # inline"),("domain","example.com",[]))

@@ -570,3 +570,8 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - Artifact 18337764235，22,222,506 bytes，SHA256 digest b43ea42328beaf011296b0ad7cbe79dc4c8681891893e27552764b9383dc4d4c，expires 2027-03-31。
 - 首次 canonicalizer CI Run 52986971709 在 domain_suffix 前导点 .alibaba 处失败；修复保留单个前导点后，Run 52987344126 完整通过。
 - 新增跨来源候选分析器与 5 项测试，计算精确候选组、标签覆盖差异和 matcher 分布；本次提交后 CI 待复验。
+
+
+### 跨来源候选审计器内存优化
+- 将 canonical JSONL 输入改为逐行流式读取，避免对约 375 MB 的全量候选文件执行 read_text().splitlines() 造成额外内存峰值。
+- 分组签名和候选计数逻辑不变；仅降低内存占用。

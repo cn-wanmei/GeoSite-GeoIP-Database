@@ -7,7 +7,7 @@ from pathlib import Path
 FAMILIES={"v2fly/domain-list-community","SagerNet/sing-geosite"}
 def audit(path:Path):
  families_by_signature={};labels_by_family={x:set() for x in FAMILIES}
- for no,line in enumerate(path.read_text(encoding="utf-8").splitlines(),1):
+ for no,line in enumerate(path.open(encoding="utf-8"),1):
   if not line.strip():continue
   try:r=json.loads(line)
   except json.JSONDecodeError as exc:raise ValueError(f"invalid canonical JSONL line {no}: {exc}") from exc

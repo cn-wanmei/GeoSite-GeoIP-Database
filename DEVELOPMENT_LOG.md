@@ -614,3 +614,11 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 ### 最新 main 完整复验
 - 当前分析器流式读取版本由 Run 52988083320 在提交 e7614f7deb9a26e9d2f2d8ec2e1f5a32bbf10eb2 上完成全量复验。
 - 86/86 tests；383,330 输入 -> 251,107 canonical candidates；102,193 exact cross-source candidates；全部 publication gates false。
+
+
+### 属性变体跨来源映射审计扩展（首版待 CI）
+- 观察到 463 个 sing-only 标签全部是 base@attribute 变体，且其 base label 均存在于 v2fly。
+- 增加第二种候选比较：将 v2fly base label 中含指定 rule attribute 的规则，与 sing 对应 base@attribute 标签的规则进行比较；v2fly 规则可同时带其他属性，不把其他属性误当作排除条件。
+- 本地从已通过的 canonical candidate artifact 做独立分析：v2fly 有 484 个 base/attribute 组合，sing 有 463 个属性变体组合；463 个组合两侧均存在，另有 21 个 v2fly-only 属性组合，sing-only 为 0。
+- 规则签名匹配结果：v2fly 侧 13,010 条 filtered rule signatures，sing 侧 10,224 条；exact overlap 7,028，v2fly-only 5,982，sing-only 3,196。
+- 新增属性变体候选审计字段、top pairs 报告和回归测试；真实 CI 待验收。该统计不批准自动合并。

@@ -72,6 +72,8 @@ jobs:
       assert c['cross_source_auto_merge_performed'] is False and c['public_export_allowed'] is False, c
       assert x['cross_source_exact_candidate_group_count']==102193, x
       assert x['shared_label_count']==1569 and x['v2fly_only_label_count']==3 and x['sing_only_attribute_variant_count']==463, x
+      assert x['attribute_variant_pairs_with_both_sides']==463 and x['v2fly_only_attribute_pair_count']==21 and x['sing_only_attribute_pair_count']==0, x
+      assert x['attribute_variant_exact_overlap_rule_count']==7028, x
       print('CANONICAL GEOSITE CANDIDATES VERIFIED:', c)
       PY
    - name: Upload canonical candidates

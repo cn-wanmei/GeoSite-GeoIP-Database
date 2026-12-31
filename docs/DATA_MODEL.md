@@ -67,3 +67,17 @@ Source 当前对 DB-IP Country Lite 标记为 `approved-with-obligations`，允�
 - obligations：在数据使用/分发时署名并保留许可证与来源链接；Web 应用展示或使用数据库结果的页面提供 DB-IP 链接。
 
 该示例不代表 Rules 已完成适配，也不代表仅添加 sidecar 文件就自动满足所有场景的 CC BY 4.0 义务。
+
+
+## GeoSite 标签索引模型 1.0.0
+
+GeoSite 标签元数据先独立建立 source label index，不与域名规则内容混为一张表。详细字段与状态见 `docs/GEOSITE_LABEL_INDEX.md` 和 `schemas/geosite-label-index.schema.json`。
+
+- `base-label`：原始基础标签。
+- `attribute-variant`：原始属性变体，分别保存 source_label、base_label、attribute。
+- `generator-config-key`：生成器配置输出键，不等于上游基础标签或规则内容。
+- `derived-label`：未来只有在存在构建证据时才建立。
+
+每条记录保留 source_id、snapshot_id、upstream commit、source_path、Git blob SHA、内容 SHA256 状态和许可证据。未采集文件内容时 content_sha256 必须为 null。标签名相同不证明规则内容相同；规范化映射 approved 必须提供证据引用。
+
+本版索引 Schema 固定 `public_export_allowed=false`，不包含域名规则内容。Source 的 review / restricted / blocked 来源继续隔离，MetaCubeX 配置键不得被当作可直接分发的域名规则。

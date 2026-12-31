@@ -12,6 +12,9 @@ on:
       - 'tests/fixtures/geosite_label_index.json'
       - 'tests/fixtures/source_geosite_file_manifests.jsonl'
       - '.github/workflows/validate-geosite-label-index.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '23 5 * * 1'
   pull_request:
     paths:
       - 'schemas/geosite-label-index.schema.json'
@@ -37,7 +40,45 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
       - name: Validate synthetic GeoSite label index fixture
         run: python tools/validate_geosite_label_index.py tests/fixtures/geosite_label_index.json
+      - name: Fetch immutable Source GeoSite file-level manifests
+        run: |
+          mkdir -p /tmp/source-geosite-manifests
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Source/main/manifests/generated/geosite/geosite.v2fly.domain-list-community@a54b319844636541ebe75d7b0d35cf390cd631a6.jsonl' -o /tmp/source-geosite-manifests/v2fly.jsonl
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Source/main/manifests/generated/geosite/geosite.sagernet.sing-geosite-stable@5bc9041258ec02e28d4a92d26524bdb3cbb3097f.jsonl' -o /tmp/source-geosite-manifests/sing-stable.jsonl
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Source/main/manifests/generated/geosite/geosite.sagernet.sing-geosite-unstable@8faf00604aab4e74f42767c5d8a221d75e1c47c6.jsonl' -o /tmp/source-geosite-manifests/sing-unstable.jsonl
       - name: Import supported Source GeoSite file manifests (metadata only)
         run: python tools/import_source_geosite_labels.py --input tests/fixtures/source_geosite_file_manifests.jsonl --output /tmp/geosite-label-index.json
+      - name: Import full approved Source GeoSite label metadata
+        run: |
+          python tools/import_source_geosite_labels.py \
+            --input /tmp/source-geosite-manifests/v2fly.jsonl \
+            --input /tmp/source-geosite-manifests/sing-stable.jsonl \
+            --input /tmp/source-geosite-manifests/sing-unstable.jsonl \
+            --output reports/geosite-label-index-full.json
+      - name: Verify full metadata-only index composition
+        run: |
+          python - <<'PY'
+          import json
+          from collections import Counter
+          with open("reports/geosite-label-index-full.json", encoding="utf-8") as f:
+              index = json.load(f)
+          counts = Counter(x["source_snapshot"]["source_id"] for x in index["records"])
+          expected = {
+              "geosite.v2fly.domain-list-community": 1572,
+              "geosite.sagernet.sing-geosite-stable": 2032,
+              "geosite.sagernet.sing-geosite-unstable": 2032,
+          }
+          if dict(counts) != expected:
+              raise SystemExit(f"source label counts mismatch: {dict(counts)} != {expected}")
+          if any(x["public_export_allowed"] for x in index["records"]):
+              raise SystemExit("public export gate unexpectedly enabled")
+          print(f"FULL GEOSITE LABEL INDEX OK: {len(index['records'])} records; {dict(counts)}")
+          PY
+      - name: Upload full metadata-only GeoSite index
+        uses: actions/upload-artifact@v4
+        with:
+          name: geosite-label-index-full
+          path: reports/geosite-label-index-full.json
+          retention-days: 90
       - name: Run Database unit tests
         run: python -m unittest discover -s tests -v

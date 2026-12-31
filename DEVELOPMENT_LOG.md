@@ -23,3 +23,15 @@
 
 ### 下一步
 Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Database 再实现 schema 兼容性校验、来源关联表、许可约束表和最小解析流水线。
+
+
+## 2026-12-31：Database 许可义务与来源快照追溯设计补强
+
+- 更新 `docs/DATA_MODEL.md`：增加 source snapshot 独立实体字段，包含 source_id、snapshot_id、file manifest、captured_at、content_sha256、record locator、license evidence、attribution、obligation refs 和 retention/delete policy。
+- 明确记录去重合并时必须合并 provenance refs，不得丢弃来源义务；多来源按最严格义务组合。
+- 以 DB-IP Lite 为字段示例：`IP Geolocation by DB-IP — https://db-ip.com`，CC BY 4.0 链接，以及 Web 展示/使用页面回链义务。说明仅有 sidecar 不自动代表所有场景均满足许可。
+- 更新 `docs/PIPELINE.md`：要求 obligation coverage report，review/restricted/blocked、provenance 缺失或义务未解决时阻断公开构建。
+- 更新 `DEVELOPMENT_PLAN.md` 和本日志。
+- 本轮仅设计文档，无 Schema/代码/CI 变更；不得声称已实现数据库义务验证器。
+- 本轮无执行错误。
+- 后续：将设计转为版本化 JSON Schema、样例 fixture、校验器和单元测试；与 Source file-level manifest 字段对齐。

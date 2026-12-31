@@ -457,3 +457,9 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 修复：从语义签名中移除 rule_set_version 和 logical_context.path；继续保留 source_label、base_label、attribute、rule_type/value、logical mode/invert、rule-level invert。原始记录仍完整保留 rule_set_version 和 path 以供溯源。
 - 新增两项回归测试：不同 rule-set version 的相同规则视为语义相同；logical child path 不同但 mode/invert 相同的规则视为语义相同。
 - 首轮报告保留为失败分析证据，不作为 stable/unstable 实际差异结论。修复后的比较报告必须由新 CI 重新生成。
+
+
+### CI 触发路径补充
+- 发现 parser workflows 原始 paths filter 只列出 parser 本体和原 parser tests，没有列入新增加的 include/diff analyzer 及其 tests。
+- 修复：v2fly workflow 增加 analyze_v2fly_includes.py 与 test_analyze_v2fly_includes.py；sing workflow 增加 compare_sing_geosite_snapshots.py 与 test_compare_sing_geosite_snapshots.py。
+- 后续只修改分析器或分析器测试时，也会触发对应全量审计。

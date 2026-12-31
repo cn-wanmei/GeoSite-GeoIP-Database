@@ -2,7 +2,7 @@ name: Parse pinned sing-geosite SRS snapshots
 on:
  push:
   branches: [main]
-  paths: ['tools/parse_sing_geosite_srs.py','tools/validate_sing_geosite_rule_records.py','schemas/sing-geosite-rule-record.schema.json','tests/test_parse_sing_geosite_srs.py','.github/workflows/parse-sing-geosite-srs.yml']
+  paths: ['tools/parse_sing_geosite_srs.py','tools/compare_sing_geosite_snapshots.py','tools/validate_sing_geosite_rule_records.py','schemas/sing-geosite-rule-record.schema.json','tests/test_parse_sing_geosite_srs.py','tests/test_compare_sing_geosite_snapshots.py','.github/workflows/parse-sing-geosite-srs.yml']
  pull_request:
   paths: ['tools/parse_sing_geosite_srs.py','tools/validate_sing_geosite_rule_records.py','schemas/sing-geosite-rule-record.schema.json','tests/test_parse_sing_geosite_srs.py','.github/workflows/parse-sing-geosite-srs.yml']
  workflow_dispatch:

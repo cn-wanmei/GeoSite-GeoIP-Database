@@ -2,7 +2,7 @@ name: Parse pinned v2fly GeoSite rules
 on:
  push:
   branches: [main]
-  paths: ['tools/parse_v2fly_geosite.py','tools/validate_geosite_rule_records.py','schemas/geosite-rule-record.schema.json','tests/test_parse_v2fly_geosite.py','.github/workflows/parse-v2fly-geosite.yml']
+  paths: ['tools/parse_v2fly_geosite.py','tools/analyze_v2fly_includes.py','tools/validate_geosite_rule_records.py','schemas/geosite-rule-record.schema.json','tests/test_parse_v2fly_geosite.py','tests/test_analyze_v2fly_includes.py','.github/workflows/parse-v2fly-geosite.yml']
  pull_request:
   paths: ['tools/parse_v2fly_geosite.py','tools/validate_geosite_rule_records.py','schemas/geosite-rule-record.schema.json','tests/test_parse_v2fly_geosite.py','.github/workflows/parse-v2fly-geosite.yml']
  workflow_dispatch:

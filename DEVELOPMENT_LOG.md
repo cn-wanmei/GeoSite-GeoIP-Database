@@ -602,10 +602,15 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 
 ### 3. 后续内存优化
 - 新增跨源审计器输入逐行读取，避免对约 375 MB canonical JSONL 进行 read_text().splitlines() 的额外内存复制。
-- 最新 main 对应 streaming audit workflow Run 52988083320 在本日志更新时仍在运行；此前 Run 52988010375 已成功验证同一分析逻辑和精确计数。待 Run 52988083320 结束后补记最终复验结果。
+- 最新 main 对应 streaming audit workflow Run 52988083320 / Job 164063477621 completed/success；86/86 tests，逐行读取审计通过，最终仍为 102,193 exact candidate groups across 1,536 labels。Artifact 18339097419，22,226,890 bytes，digest SHA256 c71e82739daed3dc5cc8eef2d63137303c60155aa6e94ae4b1063eb2a9c1deed，expires 2027-03-31。
 
 ### 4. 当前边界
 - 已有 canonical candidates，但仍不是生产 Database snapshot。
 - 102,193 个跨源候选尚未建立 approved label mapping；不能自动合并。
 - 未处理冲突队列、人工 override、质量分级和完整规则分类。
 - public_export_allowed 继续关闭；Rules 尚未接收生产数据。
+
+
+### 最新 main 完整复验
+- 当前分析器流式读取版本由 Run 52988083320 在提交 e7614f7deb9a26e9d2f2d8ec2e1f5a32bbf10eb2 上完成全量复验。
+- 86/86 tests；383,330 输入 -> 251,107 canonical candidates；102,193 exact cross-source candidates；全部 publication gates false。

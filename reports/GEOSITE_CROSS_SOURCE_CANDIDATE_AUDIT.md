@@ -1,6 +1,6 @@
 # GeoSite 跨来源精确候选审计报告
 
-CI：Run 52988010375，success。
+CI：Run 52988083320，success；86/86 tests。
 
 ## 标签覆盖
 

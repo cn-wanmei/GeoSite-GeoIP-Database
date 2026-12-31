@@ -204,7 +204,7 @@
 - [x] stable/unstable 合并语义相同记录时保留双快照 provenance；v2fly 与 sing 来源族隔离。
 - [x] 首轮发现 102,193 组跨来源 exact candidates；没有自动合并。
 - [x] 新增跨来源候选分析器和回归测试。
-- [ ] 通过新 CI 验证 1,569 shared labels、3 v2fly-only labels、463 sing-only attribute variants 和 exact candidate counts。
+- [x] Run 52988083320 success：流式读取版本通过 86/86 tests；1,569 shared labels、3 v2fly-only labels、463 sing-only attribute variants、102,193 exact candidate groups。
 - [ ] 建立 label mapping 审核和 source-family conflict queue。
 
 

@@ -39,6 +39,13 @@ Database 接收 Source 提供的固定版本输入，完成解析、规范化、
 - [ ] 跨源映射、冲突队列、生产 Database snapshot 和 Rules handoff。
 - [ ] 生产级数据库快照、质量报告和 Rules 下游接口。
 
+## GeoSite 处理报告
+
+- [Canonical candidate snapshot](reports/GEOSITE_CANONICAL_CANDIDATE_SNAPSHOT.md)
+- [Cross-source candidate audit](reports/GEOSITE_CROSS_SOURCE_CANDIDATE_AUDIT.md)
+- [v2fly include expansion](reports/GEOSITE_V2FLY_INCLUDE_EXPANSION.md)
+- [sing stable/unstable diff](reports/SING_GEBSITE_STABLE_UNSTABLE_DIFF.md)
+
 ## 文档入口
 
 - 开发规划：DEVELOPMENT_PLAN.md

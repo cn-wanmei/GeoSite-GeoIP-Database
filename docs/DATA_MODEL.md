@@ -33,3 +33,37 @@
 - 语义相近但不等价：保留独立记录。
 - 同一键值出现相互矛盾的分类或归属：生成冲突记录，等待策略或人工裁决。
 - 人工 override 必须有理由、证据、创建时间和适用范围。
+
+
+## 来源快照与许可义务模型（新增约束）
+
+来源追溯不应只保存一个字符串 source_id。建议将来源快照建模为独立实体，并由每条规范化记录引用一个或多个来源快照：
+
+- `source_id`：Source Catalog 中稳定的来源标识。
+- `snapshot_id`：不可变快照标识。
+- `source_manifest_id`：file-level manifest 的稳定引用。
+- `source_url`：原始文件或 feed URL。
+- `captured_at`：实际采集时间（UTC）。
+- `content_sha256`：实际输入内容摘要；缺失时不得声称输入内容已固定。
+- `record_locator`：原始文件路径、行号、JSON Pointer、记录键或 CIDR 等定位信息。
+- `license_status`、`license_evidence_ref`：采集时采用的许可判定及证据版本。
+- `attribution_text`、`license_url`、`obligation_ids`：需要下游履行的署名和许可义务。
+- `retention_policy`、`delete_after`：若上游条款存在期限或删除义务，必须可机器检查。
+
+### 许可义务不得在去重时丢失
+
+- 合并相同 CIDR 或域名记录时，合并 provenance refs，而不是只保留“主来源”。
+- 每个 provenance ref 独立携带其 source snapshot 和 obligation references。
+- 多来源输入的许可义务按最严格的适用义务组合执行；不能因某个来源允许公开分发而覆盖另一个来源的限制。
+- `review`、`restricted`、`blocked` 来源记录不得进入默认公开 Database snapshot。
+- `approved-with-obligations` 必须携带完整义务记录；下游 Rules 必须能够验证每项义务是否已落实。
+
+### DB-IP Lite 示例（仅作为字段约束）
+
+Source 当前对 DB-IP Country Lite 标记为 `approved-with-obligations`，允许受控获取和保留，但公开分发仍关闭，直到下游全部格式落实署名义务。来源快照应携带：
+
+- `attribution_text`: `IP Geolocation by DB-IP — https://db-ip.com`
+- `license_url`: `https://creativecommons.org/licenses/by/4.0/`
+- obligations：在数据使用/分发时署名并保留许可证与来源链接；Web 应用展示或使用数据库结果的页面提供 DB-IP 链接。
+
+该示例不代表 Rules 已完成适配，也不代表仅添加 sidecar 文件就自动满足所有场景的 CC BY 4.0 义务。

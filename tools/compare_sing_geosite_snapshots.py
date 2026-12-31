@@ -5,9 +5,12 @@ import argparse,json,sys
 from collections import Counter,defaultdict
 from pathlib import Path
 def signature(r):
+ # rule_set_version is a binary serialization/schema version, not domain semantics.
+ # Logical child path indexes are provenance/position metadata; mode and invert carry semantics.
+ contexts=[{"mode":x.get("mode"),"invert":x.get("invert",False)} for x in r.get("logical_context",[])]
  return json.dumps({"label":r.get("source_label"),"base_label":r.get("base_label"),"attribute":r.get("attribute"),
-  "version":r.get("rule_set_version"),"type":r.get("rule_type"),"value":r.get("rule_value"),
-  "logical_context":r.get("logical_context"),"invert":r.get("invert")},ensure_ascii=False,sort_keys=True,separators=(",",":"))
+  "type":r.get("rule_type"),"value":r.get("rule_value"),
+  "logical_context":contexts,"invert":r.get("invert")},ensure_ascii=False,sort_keys=True,separators=(",",":"))
 def compare(path:Path):
  stable=Counter();unstable=Counter();stable_records=unstable_records=0
  stable_labels=Counter();unstable_labels=Counter();versions={"stable":Counter(),"unstable":Counter()}
@@ -39,7 +42,7 @@ def compare(path:Path):
   "changed_label_count":len(changed),"changed_labels":changed,
   "duplicate_multiplicity_diff_count":sum(1 for k in stable.keys()&unstable.keys() if stable[k]!=unstable[k]),
   "public_export_allowed":False,"snapshots_merged":False,
-  "scope_note":"Semantic multiset comparison preserves attribute, rule-set version, logical context and invert. Snapshot identities and provenance remain separate; this report does not authorize replacing stable with unstable."}
+  "scope_note":"Semantic multiset comparison preserves attribute, rule type/value, logical mode/invert and rule-level invert; it intentionally excludes binary format version and child path indexes. Snapshot identities and provenance remain separate; this report does not authorize replacing stable with unstable."}
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument("--jsonl",type=Path,required=True);p.add_argument("--output",type=Path,required=True);p.add_argument("--markdown",type=Path,required=True);a=p.parse_args()
  try:r=compare(a.jsonl)

@@ -18,6 +18,10 @@ class SingSnapshotDiffTests(unittest.TestCase):
   self.write([self.rec("stable","a.com",ctx=[{"mode":"and","invert":False,"path":[0]}]),self.rec("unstable","a.com",ctx=[])]);r=compare(self.path);self.assertEqual(r["added_in_unstable_record_count"],1);self.assertEqual(r["removed_from_unstable_record_count"],1)
  def test_duplicate_multiplicity_is_preserved(self):
   self.write([self.rec("stable","a.com"),self.rec("stable","a.com"),self.rec("unstable","a.com")]);r=compare(self.path);self.assertEqual(r["duplicate_multiplicity_diff_count"],1);self.assertEqual(r["removed_from_unstable_record_count"],1)
+ def test_binary_format_version_is_not_semantic(self):
+  self.write([self.rec("stable","a.com",version=1),self.rec("unstable","a.com",version=2)]);r=compare(self.path);self.assertEqual(r["common_unique_rule_count"],1);self.assertEqual(r["added_in_unstable_record_count"],0)
+ def test_logical_path_index_is_not_semantic(self):
+  self.write([self.rec("stable","a.com",ctx=[{"mode":"and","invert":False,"path":[0]}]),self.rec("unstable","a.com",ctx=[{"mode":"and","invert":False,"path":[7]}])]);r=compare(self.path);self.assertEqual(r["common_unique_rule_count"],1);self.assertEqual(r["added_in_unstable_record_count"],0)
  def test_unknown_source_fails_closed(self):
   self.write([{"source_snapshot":{"source_id":"unknown"}}])
   with self.assertRaisesRegex(ValueError,"unknown or missing"):compare(self.path)

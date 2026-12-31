@@ -449,3 +449,11 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - MetaCubeX 配置本身 GPL-3.0 不会覆盖其引用的第三方数据许可；所有配置键 public_export_allowed=false。
 - 新增 6 项测试和独立 GitHub Actions workflow；预期验证 2 个配置文件、36 个配置定义、34 个唯一 key、无 unresolved config includes。
 - 此提交后真实 Actions 验证尚待运行；本日志不提前报告通过。
+
+
+### 差异比较器语义修正：sing rule-set binary version 不等于规则语义
+- 首轮比较 Run 52984623127 success，但报告显示 stable/unstable 0 条共同规则。进一步检查实际解析 summary 发现 stable 的 2,032 个文件全部是 rule-set version 1，unstable 的 2,032 个文件全部是 version 2。
+- 根因：首版比较器把 rule_set_version（SRS 二进制/JSON rule-set 格式版本）放进语义签名，导致同一域名规则即使内容相同，也因格式版本不同而被判定为新增/删除；同时 logical_context.path 是规则树位置元数据，不应作为语义相等的必要条件。
+- 修复：从语义签名中移除 rule_set_version 和 logical_context.path；继续保留 source_label、base_label、attribute、rule_type/value、logical mode/invert、rule-level invert。原始记录仍完整保留 rule_set_version 和 path 以供溯源。
+- 新增两项回归测试：不同 rule-set version 的相同规则视为语义相同；logical child path 不同但 mode/invert 相同的规则视为语义相同。
+- 首轮报告保留为失败分析证据，不作为 stable/unstable 实际差异结论。修复后的比较报告必须由新 CI 重新生成。

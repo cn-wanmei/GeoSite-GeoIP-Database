@@ -65,7 +65,14 @@ Source 已归档 ipverse 四个 CC0 产品共 294,806 个数据文件、172,032,
 - [x] mapping review queue 全量 CI 验收：Run 53088664433 success，99/99 tests；2,032 条候选分为 exact-set 1,401、partial-overlap 521、disjoint 110；全部待人工审查，批准数 0。
 
 
-## 最终 CI 状态（2027-01-01）
-- Database Actions：67 total / 49 success / 18 historical failure。
-- 最新 GeoSite pipeline：Run 53088664433 success，99/99 tests；Artifact 18380389283。
-- Mapping review queue：2,032 items，approved=0，public_export_allowed=false。
+## 最新审计与 CI 状态（2027-01-01）
+
+- Matcher 修复后的 2,032 项候选技术审计：24 disjoint + 1,654 exact-set + 354 partial-overlap，均已完成并行审计。
+- exact-set：22,725 组语义签名完全对应；partial-overlap：共同 92,766，v2fly residual 15,247，sing residual 11,988。
+- 所有 mapping 仍 pending：approved=0、override=0、production merge=0、public_export_allowed=false。
+- Source sing-geosite stable/unstable 的 license_status 已降为 review；旧 license_status=approved 的 canonical artifact 已作废，需重新构建并刷新所有审计证据。
+- 最新 Validate Database manifest：Run 53113727229，completed/success。
+- include provenance 独立回查：Run 53113727274 正在运行；前三次失败的根因和修复均记录于 DEVELOPMENT_LOG.md，尚未报告通过。
+- Source 已完成 ipverse 四产品全量归档；Database GeoIP importer、生产 snapshot 和 Rules handoff 尚未完成。
+
+公开导出门禁保持关闭；本仓库尚无正式生产数据库快照。

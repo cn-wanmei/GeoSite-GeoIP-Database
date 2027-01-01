@@ -424,3 +424,13 @@
 - [ ] 正式 mapping approval 仍为 0/110；110 项全部 pending，需继续并行完成 matcher 语义与许可证适用范围决策。
 - [ ] override、生产 canonical database 合并、Rules handoff 与 public export 继续关闭。
 - 下一阶段按 matcher 类型、属性语义、include 链和许可证组并行审查，不再按单候选串行推进。
+
+
+## 下一阶段：disjoint matcher 决策分组（2027-01-01）
+- [x] 100 项证据完成后，批量统计 matcher/value 重叠，不再按候选逐个取证。
+- [x] 建立 4 组决策队列：13 项完整 typed 集合、4 项部分集合、77 项同值但 matcher 不同、6 项无值重叠。
+- [ ] 批次 A：并行核验 13 项 rule_attributes、label_attribute、include chain 和许可证；不得因 matcher/value 完全一致而自动批准。
+- [ ] 批次 B：拆解 4 项部分重叠的共同子集与残差。
+- [ ] 批次 C：将 77 项按 domain/domain_suffix/domain_regex 等 matcher 转换关系聚类并统一评估。
+- [ ] 批次 D：对 6 项无值重叠候选集中评估拒绝直接映射或独立保留。
+- 所有决策必须保留来源证据和许可证门禁；正式批准仍为 0，公开导出保持关闭。

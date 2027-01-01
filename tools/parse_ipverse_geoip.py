@@ -92,6 +92,39 @@ def parse_prefix_document(product: str, source_path: str, data: bytes, commit: s
     if not isinstance(prefixes, dict):
         raise ValueError(f"{source_path}: missing prefixes object")
     result = []
+    if product == "as-ip-blocks":
+        result.append({
+            "schema_version": "1.0.0",
+            "record_id": record_id(source_id, commit, source_path, f"AS{asn}:metadata"),
+            "dataset_kind": "asn-metadata",
+            "semantics": "asn-origin-metadata",
+            "prefix": None,
+            "address_family": None,
+            "asn": asn,
+            "country_name": country_name,
+            "country_code": country_code,
+            "delegation_status": [],
+            "export_mode": None,
+            "metadata": metadata,
+            "source_file_id": source_file_id(source_id, commit, source_path),
+        })
+    else:
+        country_semantics = "rir-delegated-country-metadata" if product == "country-ip-blocks" else "network-registration-country-metadata"
+        result.append({
+            "schema_version": "1.0.0",
+            "record_id": record_id(source_id, commit, source_path, f"{country_code}:metadata"),
+            "dataset_kind": "country-metadata",
+            "semantics": country_semantics,
+            "prefix": None,
+            "address_family": None,
+            "asn": None,
+            "country_name": country_name,
+            "country_code": country_code,
+            "delegation_status": delegation_status,
+            "export_mode": export_mode,
+            "metadata": metadata,
+            "source_file_id": source_file_id(source_id, commit, source_path),
+        })
     for family, version in (("ipv4", 4), ("ipv6", 6)):
         values = prefixes.get(family, [])
         if not isinstance(values, list):

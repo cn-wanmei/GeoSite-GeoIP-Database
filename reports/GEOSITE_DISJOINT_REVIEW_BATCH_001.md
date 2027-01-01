@@ -103,3 +103,17 @@ v2fly 的 `full:` 在 canonical model 中为 `domain`；sing 的 SRS domain matc
 - sing 固定快照许可证仍 unresolved，原因与上一节相同。
 - 单项机器可读证据：`reports/geosite-mapping-review-evidence/acfun-telemetry.json`。
 - 处置：pending；不批准、不 override、不合并、不公开导出。
+
+
+## 11. 单项来源级审查：alibaba@cn（2027-01-01）
+
+- Mapping ID：`label-map-candidate:07cc2dfec423fa3d0b23a15a2ee62560c77d8ca2b8a1a2a6f2f4353fe31ea14d`。
+- v2fly 固定来源：基础标签 `alibaba` 在 `data/alibaba` 第 13 行通过 `include:alibabacloud` 引入子标签；四条候选记录实际来自 `data/alibabacloud` 第 11–14 行，文件 Git blob `e58462595980c15d4d5b23b35877701914a6bec1`，SHA256 `8e47f4b1c344c9b6836346a331d1f06129630e8eb2b5af8aa0c76443c7357b3d`。父文件 blob 为 `89445d3753ca64a3ec6ec0b9892a9f84e53413ce`。
+- 四条 v2fly 原始规则：`full:account-cn.alibabacloud.com @cn`、`full:api.alibabacloud.com @cn`、`full:cn.alibabacloud.com @cn`、`full:status.alibabacloud.com @cn`。其 canonical IDs 分别为 `d023c2af...`、`d492c61a...`、`34b0ad92...`、`a5ea5206...`（完整值见单项 JSON）。固定 commit 的 LICENSE 已核验为 MIT，blob `1f086538ba3a1d26f46ec44cfda12c2a0c4753a6`。
+- sing stable：`geosite-alibaba@cn.srs`，commit `5bc9041258ec02e28d4a92d26524bdb3cbb3097f`，Git blob `a195c77648653e6239d5039216b75124504babe9`，SHA256 `011454a999aac46e895da52d77f31ec638805fb1c076b70aed424132cb8e0968`。
+- sing unstable：同路径，commit `8faf00604aab4e74f42767c5d8a221d75e1c47c6`，Git blob `f22232779e86b4691c2ef821f5d2f8f6af01ee17`，SHA256 `4aad848bbd3fc303e0f5b64c3911802bd5fd4d5b5cb38981f358c4190ae2e284`。两份 SRS 原始字节均独立下载，长度各 79 bytes，SHA256 与 canonical manifest 一致。
+- 四个域名值在双方完全相同，但 v2fly matcher 为 `domain`（精确域名），sing matcher 为 `domain_suffix`（域名及子域后缀）；因此比较器报告 exact overlap=0 有明确语义原因，不能自动映射或合并。
+- 属性表示：v2fly 每条记录使用 `@cn` 规则属性；sing 使用 `alibaba@cn` 标签属性。规范化时必须保留属性来源及表示方式。
+- 许可证：v2fly 固定 commit 的 LICENSE 为 MIT；sing stable / unstable 固定 commit 的 LICENSE 路径均返回 404。sing 文件级许可证证据 unresolved，不能以较新版本 LICENSE 反推历史快照。
+- 单项机器可读证据：`reports/geosite-mapping-review-evidence/alibaba-cn.json`。
+- 处置：保持 pending；不批准、不 override、不合并、不公开导出。

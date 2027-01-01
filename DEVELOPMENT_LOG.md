@@ -977,3 +977,25 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 
 ### CI 状态补充：amd@cn
 - 对包含本轮计划更新的提交 `92e1c61ca375c70977c2bca38b16b16748ceda16` 查询 GitHub Actions push event，API 返回空 `workflow_runs` 数组；该提交未触发 push workflow，因此没有本轮 CI 通过或失败结果。四个关键文件已从 GitHub Contents API 回读，证据、批次报告、日志和计划均包含 amd@cn 审查记录。
+
+
+## 2027-01-01：disjoint 候选逐项来源审查推进——amp@cn
+
+### 执行过程
+- 从 Artifact 18380389283 中的完整 review queue 重新核实第八项为 `amp@cn`，mapping ID `label-map-candidate:b53e536bd792a0767fb37c547f7698563a8220df60c141f61be9534860cee314`；v2fly / sing 各 1 条，exact overlap=0。
+- 从 canonical JSONL 检索并核对双方全部 canonical records：v2fly ID `geosite-canonical:592cfaef542763fd81d035fd83b58b571e3e30bde6b4e0a838f4426b39043897`；sing ID `geosite-canonical:1ffd024d149e3d174f1c4b13cde1dcd72d722eb863fe421af6bcb91cc2e21d9e`。核对 source_record_ids、固定 commits、来源路径、blob SHA、content SHA256、matcher、属性和 include_chain。canonical JSONL SHA256 为 `bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6`。
+- 从 v2fly 固定 commit 读取 `data/amp`，确认第 6 行原文 `full:cdn.ampproject.org @cn`；blob SHA 和内容 SHA256 与 canonical manifest 一致。固定 commit LICENSE 可读，声明 MIT。
+- 从 sing stable / unstable 固定 commit 分别读取 `geosite-amp@cn.srs` 的 base64 原始字节，独立解码并计算 SHA256，与 canonical manifest 一致；两份文件均为 51 bytes，格式分别为 SRS v1 / v2。
+- 分别查询两个 sing 固定 commit 的 LICENSE 路径，均返回 GitHub API 404；没有使用其他 commit 的许可证替代历史快照证据。
+
+### 技术审查结论
+- 双方 matcher_value 均为 `cdn.ampproject.org`，但 v2fly 为 `domain`，sing 为 `domain_suffix`，语义不等价。
+- v2fly 原始规则属性为 `cn`，sing 标签属性为 `amp@cn`；canonical 证据保留两种来源表达。
+- stable / unstable 的 SRS 版本头不同，压缩载荷一致；不能据此覆盖 matcher 差异。
+- sing 固定快照许可证仍 unresolved；本项无 include 链。
+- 新增机器证据 `reports/geosite-mapping-review-evidence/amp-cn.json`，批次报告新增第 16 节。处置保持 pending，不批准、不 override、不合并、不公开导出。
+
+### 本轮状态
+- 本轮仅新增来源审查证据和文档，没有修改生产代码、canonical 规则或分发产物。
+- 当前 110 项中 8 项完成来源级技术证据审查，102 项仍待审；批准数 0，公开导出关闭。GeoIP 全量采集仍独立未完成。
+- 最终提交后的 Actions push workflow 状态以 API 实际查询为准；没有 workflow run 不得描述为 CI 通过。

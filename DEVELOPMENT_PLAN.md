@@ -399,3 +399,11 @@
 - [ ] matcher `domain` 与 `domain_suffix` 的语义差异及 sing 固定快照许可证 unresolved 尚未解决；approval、override、正式 Database snapshot 与 Rules handoff 保持关闭。
 
 当前进度：110 项中 10 项完成来源级技术证据审查，100 项待审；最终批准 0；公开导出关闭。GeoIP 全量采集独立未完成。
+
+
+## 2027-01-01：GeoSite disjoint 并行审查流水线（待运行）
+- [x] 新增批量审查脚本与 workflow；固定 Artifact 18380389283、canonical JSONL SHA256、Source commit。
+- [x] 设计一次处理剩余 100 项，按来源文件去重并校验文件大小、SHA256、Git blob SHA、matcher、属性和 include provenance。
+- [ ] 尚未触发实际 Actions run；初始 push commit 查询未返回 workflow run，需通过 workflow_dispatch 启动并以真实日志、证据文件和回读验收。
+- [ ] 批量执行成功前，进度仍为来源级技术证据 10/110，剩余 100；批准 0；公开导出关闭。
+- [ ] 完成 100 项来源证据后，再分组处理 matcher 语义、许可证适用范围和正式 mapping decision；不得自动批准。

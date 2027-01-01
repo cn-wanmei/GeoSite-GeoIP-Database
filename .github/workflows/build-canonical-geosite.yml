@@ -37,20 +37,41 @@ jobs:
      run: python -m pip install -r requirements-dev.txt
    - name: Run unit tests
      run: python -m unittest discover -s tests -v
-   - name: Download pinned Source archive
+   - name: Checkout pinned Source archive (sparse)
+     uses: actions/checkout@v4
+     with:
+      repository: cn-wanmei/GeoSite-GeoIP-Source
+      ref: a2296df63c076bd406ef5a0d1442e60d25c00cec
+      path: geosite-source
+      fetch-depth: 1
+      sparse-checkout: |
+       manifests/generated/geosite
+       sources/geosite/v2fly/domain-list-community
+       sources/geosite/sagernet/sing-geosite
+      sparse-checkout-cone-mode: true
+   - name: Verify current sing-geosite license policy pointer
      run: |
-      set -euo pipefail
-      mkdir -p /tmp/geosite-source
-      curl -fsSL --retry 3 'https://codeload.github.com/cn-wanmei/GeoSite-GeoIP-Source/tar.gz/ca35792ad4b45f8bcbe15b93edb9354a353fa3b4' -o /tmp/geosite-source.tar.gz
-      tar -xzf /tmp/geosite-source.tar.gz -C /tmp/geosite-source --strip-components=1
+      python - <<'PY'
+      import json
+      from pathlib import Path
+      root=Path("geosite-source")
+      index=json.loads((root/"manifests/generated/geosite/license-policy-index.json").read_text(encoding="utf-8"))
+      for source_id,branch in (("geosite.sagernet.sing-geosite-stable","rule-set"),("geosite.sagernet.sing-geosite-unstable","rule-set-unstable")):
+          entry=next(x for x in index["sources"] if x["source_id"]==source_id)
+          manifest=json.loads((root/"sources/geosite/sagernet/sing-geosite"/branch/"UPSTREAM_MANIFEST.json").read_text(encoding="utf-8"))
+          assert entry["license_status"]=="review" and entry["public_distribution_allowed"] is False, entry
+          assert manifest["license_status"]=="review" and manifest["public_distribution_allowed"] is False, manifest
+          assert manifest["commit_sha"]==entry["upstream_commit"], (manifest,entry)
+      print("CURRENT SING LICENSE POLICY VERIFIED: review / public=false")
+      PY
    - name: Parse and expand v2fly rules
      run: |
-      python tools/parse_v2fly_geosite.py --data-root /tmp/geosite-source/sources/geosite/v2fly/domain-list-community/data --manifest /tmp/geosite-source/sources/geosite/v2fly/domain-list-community/UPSTREAM_MANIFEST.json --output /tmp/v2fly-rules.jsonl --summary /tmp/v2fly-summary.json
+      python tools/parse_v2fly_geosite.py --data-root geosite-source/sources/geosite/v2fly/domain-list-community/data --manifest /tmp/geosite-source/sources/geosite/v2fly/domain-list-community/UPSTREAM_MANIFEST.json --output /tmp/v2fly-rules.jsonl --summary /tmp/v2fly-summary.json
       python tools/validate_geosite_rule_records.py /tmp/v2fly-rules.jsonl
       python tools/expand_v2fly_includes.py --jsonl /tmp/v2fly-rules.jsonl --manifest /tmp/geosite-source/sources/geosite/v2fly/domain-list-community/UPSTREAM_MANIFEST.json --output /tmp/v2fly-expanded.jsonl --summary /tmp/v2fly-expanded-summary.json
    - name: Parse stable and unstable sing-geosite rules
      run: |
-      python tools/parse_sing_geosite_srs.py --source-root /tmp/geosite-source/sources/geosite/sagernet/sing-geosite --stable-manifest /tmp/geosite-source/sources/geosite/sagernet/sing-geosite/rule-set/UPSTREAM_MANIFEST.json --unstable-manifest /tmp/geosite-source/sources/geosite/sagernet/sing-geosite/rule-set-unstable/UPSTREAM_MANIFEST.json --sing-box "$RUNNER_TEMP/sing-box" --output /tmp/sing-rules.jsonl --summary /tmp/sing-summary.json
+      python tools/parse_sing_geosite_srs.py --source-root geosite-source/sources/geosite/sagernet/sing-geosite --stable-manifest /tmp/geosite-source/sources/geosite/sagernet/sing-geosite/rule-set/UPSTREAM_MANIFEST.json --unstable-manifest /tmp/geosite-source/sources/geosite/sagernet/sing-geosite/rule-set-unstable/UPSTREAM_MANIFEST.json --sing-box "$RUNNER_TEMP/sing-box" --output /tmp/sing-rules.jsonl --summary /tmp/sing-summary.json
       python tools/validate_sing_geosite_rule_records.py /tmp/sing-rules.jsonl
    - name: Build canonical source-isolated candidates
      run: |

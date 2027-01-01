@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "artifact_id": 18389848552,
+  "workflow_run_id": 53110042532,
+  "canonical_jsonl_sha256": "8a000cb7919ea3d59db009a2a9a062ba0d134b84043988e9fa8905d35bd2bdd4",
+  "canonical_record_count": 251107,
+  "candidate_counts": {
+    "exact-set": 1654,
+    "partial-overlap": 354
+  },
+  "materialized_record_counts": {
+    "partial_common_pairs": 92766,
+    "partial_v2fly_residuals": 15247,
+    "partial_sing_residuals": 11988,
+    "exact_pairs": 22725
+  },
+  "materialized_files": {
+    "exact-set-proposals.jsonl.gz": {
+      "compressed_bytes": 4684455,
+      "compressed_sha256": "a7f0957fce2e0c0b68711492f6e767f6f75a91811942d1f76804bb94357d1a94"
+    },
+    "partial-common-pairs.jsonl.gz": {
+      "compressed_bytes": 18159203,
+      "compressed_sha256": "2f3deb54eb54edc1ee02c4d9921d68a0e59d786c357f72cd8f2a63df5ecfe271"
+    },
+    "partial-v2fly-residuals.jsonl.gz": {
+      "compressed_bytes": 2203015,
+      "compressed_sha256": "d3d0390df3de4405b6d8e60cd1e30ad8d89347d6439ebdc8c59a3af7db2be4d3"
+    },
+    "partial-sing-residuals.jsonl.gz": {
+      "compressed_bytes": 1361844,
+      "compressed_sha256": "c61f2b65e926503293e1b62f98596a0859fe35bc5897b26eaa313815a81a50f6"
+    }
+  },
+  "status": "pending-review-only",
+  "approved_mapping_count": 0,
+  "auto_merge_performed": false,
+  "public_export_allowed": false,
+  "notes": [
+    "exact-set proposals are source-paired but not merged",
+    "partial common and both residual sides remain separate",
+    "source snapshots and provenance are retained in each record",
+    "no production canonical records are changed"
+  ]
+}

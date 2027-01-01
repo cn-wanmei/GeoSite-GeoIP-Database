@@ -80,3 +80,34 @@ apple-pki@cn、apple-podcasts@cn、avito@ads、avito@telemetry、bilibili-cdn@!c
 - 批次 C：77 项 matcher 类型不一致，按 matcher 转换关系聚类，不再按服务名串行。
 - 批次 D：6 项无值重叠，集中作出拒绝直接映射/保留独立标签的判断。
 - 任何一组只有在语义与许可证证据完整后，才可进入批准；否则维持 pending。
+
+
+## 第二道门禁：17 项存在 typed matcher 重叠候选的属性核验
+
+对 13 项完整 matcher/value 集合和 4 项部分集合进一步读取逐条证据后，发现 **17 项的 v2fly rule_attributes 均非空，而 sing label_attribute 均为空**。因此即使 matcher/value 集合完全一致，也不能据此认定属性语义一致或批准直接映射。
+
+| 候选 | v2fly matcher 分布 | sing matcher 分布 | v2fly rule_attributes | sing label_attribute | include 链 |
+|---|---|---|---|---|---:|
+| adjust | domain_suffix 4 | domain_suffix 4 | ads | 空 | 0 |
+| aws-cn | domain_regex 2 + domain_suffix 26 | 相同 | cn | 空 | 0 |
+| bytedance-ai-!cn | domain_suffix 7 | domain_suffix 7 | !cn | 空 | 4 |
+| category-httpdns-cn | domain_suffix 49 | domain_suffix 49 | ads | 空 | 0 |
+| clearbit | domain_suffix 3 | domain_suffix 3 | ads | 空 | 0 |
+| cloudflare-cn | domain_suffix 19 | domain_suffix 19 | cn, telemetry | 空 | 0 |
+| ctexcel | domain_suffix 5 | domain_suffix 5 | !cn | 空 | 0 |
+| dola | domain_suffix 4 | domain_suffix 4 | !cn | 空 | 0 |
+| ogury | domain_suffix 3 | domain_suffix 3 | ads | 空 | 0 |
+| openx | domain_suffix 5 | domain_suffix 5 | ads | 空 | 0 |
+| segment | domain_suffix 4 | domain_suffix 4 | ads | 空 | 0 |
+| supersonic | domain_suffix 4 | domain_suffix 4 | ads | 空 | 0 |
+| webnovel | domain_suffix 1 | domain_suffix 1 | !cn | 空 | 0 |
+| alibabacloud | domain 4 + domain_suffix 9 | domain_suffix 13 | !cn, cn | 空 | 0 |
+| category-cn-expat | domain 10 + domain_suffix 384 | domain_suffix 392 | !cn, ads, telemetry | 空 | 394 |
+| category-ntp-cn | domain 19 + domain_suffix 4 | domain_suffix 23 | cn | 空 | 0 |
+| tiktok | domain 6 + domain_suffix 38 | domain_suffix 44 | !cn, ads, telemetry | 空 | 0 |
+
+### 当前决策
+- 13 项完整 typed matcher/value 集合：仅通过 matcher/value 层，未通过 attribute 层；不批准直接映射。
+- 4 项部分集合：matcher 残差和 attribute 差异并存；需要拆分共同规则与残差。
+- 其余 77 项仍按 matcher 类型差异分组；6 项无值重叠不具备直接映射基础。
+- sing-geosite GPL-3.0-or-later 许可证仍需确认对固定数据快照的适用范围。故本轮 100 项均不批准，全部保留 pending。

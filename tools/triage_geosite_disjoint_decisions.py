@@ -144,7 +144,7 @@ def main():
       "即使表达式集合一致，仍须保留 v2fly rule_attributes 与 sing label_attribute 的原始字段及标签作用域。","",
       "## B 组：部分 typed matcher 重叠（4）","",", ".join(names["B_partial_typed_overlap"]),"",
       "共同子集与残差必须分别保存，不得以整体重叠率批准整个标签。","",
-      "## C 组：同值但 matcher 类型不同（78）","",", ".join(names["C_same_value_different_matcher"]),"",
+      "## C 组：同值但 matcher 类型不同（86）","",", ".join(names["C_same_value_different_matcher"]),"",
       "domain 精确匹配与 domain_suffix 后缀匹配不得合并成同一 matcher；相同字符串不构成匹配语义等价。","",
       "## D 组：无 matcher_value 重叠（7）","",", ".join(names["D_no_value_overlap"]),"",
       "当前没有直接 alias 的值证据；保留独立标签。","",

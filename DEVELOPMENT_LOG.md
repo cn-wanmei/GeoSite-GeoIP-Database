@@ -1003,3 +1003,30 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 
 ### CI 状态补充：amp@cn
 - 对本轮计划更新提交 `2882163f13e354787eaac138213166ad1b057712` 查询 GitHub Actions push event，API 返回空 `workflow_runs` 数组；该提交未触发 push workflow，没有本轮 CI 通过或失败结果。证据、批次报告、日志和计划文件均已通过 GitHub Contents API 回读。
+
+
+## 2027-01-01：GeoSite disjoint 第 9 项来源级审查——anthropic@telemetry
+
+### 执行步骤与输入完整性
+1. 从 GitHub 读取当前 `DEVELOPMENT_LOG.md`、`DEVELOPMENT_PLAN.md` 和批次报告，确认上一轮已记录 8/110 项、批准数 0、GeoIP 全量采集未完成。
+2. 读取固定候选 Artifact 18380389283（本地 ZIP 22,730,087 bytes），重新解析 review queue，确认第 9 项为 `anthropic@telemetry`，mapping ID `label-map-candidate:725733d8ce3ca575231dba7b8ba51711d7f88343eb310b035969bcb6d28a60e7`。
+3. 从完整 canonical JSONL 而非 queue samples 提取本项全部 4 条记录；重新计算 JSONL SHA256 为 `bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6`，与队列摘要一致。核对 4 个 canonical IDs、所有 source_record_ids、source snapshots、路径、行号、blob SHA、content SHA256、matcher、属性和 include_chain。
+4. 通过 GitHub Contents API 固定 commit 读取 v2fly `data/anthropic` 和 `LICENSE`。原始文件 blob SHA 为 `a22014bbce13aa97e8b628ca9147f3fc37711449`；本地重算内容 SHA256 `59ad6a25a6d9759995777fe98f2cf30675199fad00546a0ffe027b95ec0776f0`，与 manifest 一致。第 24、25 行分别为两个 telemetry 域名规则；固定 LICENSE 声明 MIT，blob SHA `1f086538ba3a1d26f46ec44cfda12c2a0c4753a6`。
+5. 读取 sing stable / unstable 固定 commit 的 SRS base64 内容并解码，独立计算原始字节 SHA256：stable 95 bytes、SRS v1、`b1efc0f23f0a42ac43c096c3a4a548f3dd667d27340f6525110b8d1d11552987`；unstable 95 bytes、SRS v2、`f2d5bdd6802cea638d3521a1108b695b895f0eca5d04753fbabfea8c496d2eae`。均与 canonical manifest 一致。
+6. 分别查询 sing stable / unstable 两个固定 commit 的 `LICENSE`，GitHub API 均返回 404；未用其他 commit 的许可证代替，状态保持 unresolved。
+
+### 审查发现与处置
+- v2fly 与 sing 各 2 条候选，exact overlap=0；v2fly matcher 为 `domain`，sing matcher 为 `domain_suffix`。域名字符串相同不代表匹配范围相同，不能直接等价映射。
+- v2fly 原始规则在 `data/anthropic` 第 24、25 行以 `@telemetry` 表达规则属性；sing 通过标签 `anthropic@telemetry` 表达属性。两种原始来源语义均保留。
+- 无 include 链。v2fly 固定快照许可证 MIT；sing 固定快照许可证 unresolved。
+- 新增机器证据 `reports/geosite-mapping-review-evidence/anthropic-telemetry.json`；批次报告新增第 17 节；计划文档更新至 9/110。
+- 本项处置保持 pending：不批准、不创建 override、不合并、不公开导出。本轮未修改生产解析器、canonical 数据或 Rules 分发产物。
+
+### GitHub 提交与验证
+- 已通过 GitHub API 创建单项证据文件，并依次更新批次报告、计划文档和本日志；提交 SHA 及最终回读结果将在本节后续补记。
+- Actions push workflow 必须按最终文档提交 SHA 查询；若 API 返回空列表，记录为未触发，而非 CI 通过。
+
+### 当前状态与后续安排
+- disjoint 来源级技术证据审查：9/110 完成，101/110 待审；批准数 0；公开导出关闭。
+- 下一项按固定队列顺序为 `apple-music@cn`。
+- GeoIP 全量采集仍独立未完成。本轮未声称 GeoIP 已接入或完成；下一阶段需先建立独立 GeoIP 上游清单、许可证核验、数据格式/版本与哈希 manifest，再实现采集和完整性 CI。

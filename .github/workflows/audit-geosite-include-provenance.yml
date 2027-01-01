@@ -29,9 +29,9 @@ jobs:
       - name: Download compressed materialization artifact
         uses: actions/download-artifact@v4
         with:
-          artifact-ids: 18390450599
+          artifact-ids: 18391102556
           repository: cn-wanmei/GeoSite-GeoIP-Database
-          run-id: 53111008534
+          run-id: 53113122084
           github-token: ${{ github.token }}
           path: /tmp/materialization
       - name: Compile include provenance auditor

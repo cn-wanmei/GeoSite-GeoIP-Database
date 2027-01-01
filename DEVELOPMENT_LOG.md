@@ -2190,3 +2190,9 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 ### 后续安排
 1. 合并后核对 main runs 无一次性 workflow 被 push 触发、无新增 failure。
 2. pending 45 决策、真机抽查等遗留不变；公开导出仍须单独批准。
+
+### 回填（2027-01-02，治理合并核对）
+- 治理 PR #24 已合并，合并提交 `2e4a8fb327ec7e7561b7fd3b44a043a582f3c471`，head `b8d4231a4f815b78a20a4dcfbad9f1afb42ccc2b`。
+- PR CI 6/6 success：Validate Database manifest 53194594966、Validate GeoSite label index 53194594911、Parse v2fly 53194594942、Audit MetaCubeX 53194595046、Parse sing SRS 53194595031、Build canonical 53194594941。
+- 合并 push main 验证（head `2e4a8fb3…`）：仅触发 6 个只读常驻 workflow 且全部 success（Validate manifest 53195285366、Validate label index 53195285302、Parse v2fly 53195285342、Audit MetaCubeX 53195285372、Parse sing SRS 53195285437、Build canonical 53195285297）；7 个已归档一次性审计 workflow 均未被 push 触发，无新增 failure——治理目标达成。
+- 本回填仅 DEVELOPMENT_LOG.md，预计无 CI check，如实记录。public_export=false、sing review 隔离、approved 不变。

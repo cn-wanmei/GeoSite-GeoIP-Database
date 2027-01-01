@@ -193,3 +193,16 @@ v2fly 的 `full:` 在 canonical model 中为 `domain`；sing 的 SRS domain matc
 
 ### CI 状态补充：amd@cn（最终核验）
 - 对本轮最终文档提交 `92e1c61ca375c70977c2bca38b16b16748ceda16` 查询 Actions push event，API 返回空 `workflow_runs` 数组；未触发 push workflow，没有本轮 CI 通过或失败结果。审查证据与相关文档已通过 GitHub Contents API 回读验证。
+
+
+## 16. 单项来源级审查：amp@cn（2027-01-01）
+
+- Mapping ID：`label-map-candidate:b53e536bd792a0767fb37c547f7698563a8220df60c141f61be9534860cee314`；队列第 8 项，双方各 1 条，exact overlap=0。
+- v2fly 固定来源：`data/amp`，commit `a54b319844636541ebe75d7b0d35cf390cd631a6`，blob `060156fd2c4e824f2b139ce963ae72db60d33f16`，SHA256 `a586cbb380b62a4c7f21c4c8c78bd5e5ca895a2f13c5e14266f2ec75be473ea6`。候选位于第 6 行，原始规则为 `full:cdn.ampproject.org @cn`；canonical ID：`geosite-canonical:592cfaef542763fd81d035fd83b58b571e3e30bde6b4e0a838f4426b39043897`。
+- sing stable：`geosite-amp@cn.srs`，commit `5bc9041258ec02e28d4a92d26524bdb3cbb3097f`，blob `b1f50679c45f511059102c54c5fa3cf87a47e960`，SHA256 `1eb2f340cd88873b6788ad1d1ef05bf537c083bb51ee1003fb07597e0be37f39`，51 bytes，SRS v1。
+- sing unstable：同路径，commit `8faf00604aab4e74f42767c5d8a221d75e1c47c6`，blob `38642a28a0d6d803ef078f5a480cf147fb662176`，SHA256 `eda67f0c81afc5ddebd10830e257bd8cb6822567db2cefb2c1a951d154b2cba3`，51 bytes，SRS v2。两份 SRS 独立读取原始 base64 字节并重新计算 SHA256，与 canonical manifest 一致；对应 canonical ID：`geosite-canonical:1ffd024d149e3d174f1c4b13cde1dcd72d722eb863fe421af6bcb91cc2e21d9e`。
+- 双方 matcher_value 均为 `cdn.ampproject.org`，但 v2fly matcher 为 `domain`，sing matcher 为 `domain_suffix`，匹配语义不同，不得直接等价映射。
+- 属性表示不同：v2fly 原始规则携带 `@cn`，canonical `rule_attributes=["cn"]`；sing 以标签 `amp@cn` 的 `label_attribute="cn"` 表达，必须保留。
+- stable / unstable SRS 均为 51 bytes，格式版本分别为 v1 / v2，压缩载荷一致；该事实不消除 matcher 语义差异。
+- v2fly 固定 commit LICENSE 为 MIT，blob `1f086538ba3a1d26f46ec44cfda12c2a0c4753a6`；sing 两个固定 commit 的 LICENSE 路径均返回 404，许可证 unresolved。
+- 本项无 include 链。完整机器可读证据：`reports/geosite-mapping-review-evidence/amp-cn.json`。处置：pending，不批准、不 override、不合并、不公开导出。

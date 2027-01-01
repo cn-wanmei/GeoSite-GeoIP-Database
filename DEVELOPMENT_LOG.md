@@ -947,3 +947,7 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 ### CI 与状态
 - 本轮只新增审查证据和文档，未修改生产代码；Actions 状态将在提交后查询。
 - 当前 110 项中 6 项完成来源级技术证据审查，104 项仍待审；批准数 0，公开导出关闭。GeoIP 全量采集独立未完成。
+
+
+### CI 状态补充：alphabet@telemetry
+- 对计划更新提交 `8d7b9a10f6c6f9a799aecbe1b586df341c4e217c` 查询 GitHub Actions push event，API 返回空 workflow_runs 数组；该提交未触发 push workflow，本轮没有新的 CI 通过或失败结果。

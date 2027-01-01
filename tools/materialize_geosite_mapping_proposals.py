@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """物化 exact-set 可逆映射提案与 partial-overlap common/residual；不执行合并。"""
-import argparse,hashlib,json
+import argparse,gzip,hashlib,json
 from collections import Counter
 from pathlib import Path
 
 def sha(b):return hashlib.sha256(b).hexdigest()
+def file_sha(path):
+ h=hashlib.sha256()
+ with path.open("rb") as stream:
+  for chunk in iter(lambda:stream.read(1024*1024),b""):h.update(chunk)
+ return h.hexdigest()
 def semantic(r,with_attributes):
  d={"matcher_type":r.get("matcher_type"),"matcher_value":r.get("matcher_value"),
     "logical_context":r.get("logical_context",[]),"invert":r.get("invert",False)}
@@ -47,8 +52,8 @@ def main():
    r=json.loads(line)
    if r.get("target_label") in labels:by_label.setdefault(r["target_label"],[]).append(r)
  a.output_dir.mkdir(parents=True,exist_ok=True)
- files={name:(a.output_dir/name).open("w",encoding="utf-8",newline="\n") for name in (
-  "exact-set-proposals.jsonl","partial-common-pairs.jsonl","partial-v2fly-residuals.jsonl","partial-sing-residuals.jsonl")}
+ files={name:gzip.open(a.output_dir/name,"wt",encoding="utf-8",newline="\n",compresslevel=6) for name in (
+  "exact-set-proposals.jsonl.gz","partial-common-pairs.jsonl.gz","partial-v2fly-residuals.jsonl.gz","partial-sing-residuals.jsonl.gz")}
  totals=Counter();candidate_totals=Counter()
  try:
   for item in items:
@@ -66,32 +71,33 @@ def main():
      x={"schema_version":"1.0.0","proposal_kind":"source-preserving-exact-pair","mapping_id":item["mapping_id"],
       "sing_source_label":label,"v2fly_base_label":base,"attribute":attr,"semantic_sha256":sha(sig.encode()),
       "v2fly":compact(vm[sig]),"sing":compact(sm[sig]),"status":"pending","approved":False,"public_export_allowed":False}
-     files["exact-set-proposals.jsonl"].write(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\n")
+     files["exact-set-proposals.jsonl.gz"].write(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\n")
     totals["exact_pairs"]+=len(common);candidate_totals["exact_candidates"]+=1
    else:
     for sig in sorted(common):
      x={"schema_version":"1.0.0","record_kind":"partial-common-pair","mapping_id":item["mapping_id"],
       "sing_source_label":label,"v2fly_base_label":base,"attribute":attr,"semantic_sha256":sha(sig.encode()),
       "v2fly":compact(vm[sig]),"sing":compact(sm[sig]),"status":"pending","approved":False,"public_export_allowed":False}
-     files["partial-common-pairs.jsonl"].write(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\n")
+     files["partial-common-pairs.jsonl.gz"].write(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\n")
     for sig in sorted(vo):
      x={"schema_version":"1.0.0","record_kind":"v2fly-residual","mapping_id":item["mapping_id"],
       "sing_source_label":label,"v2fly_base_label":base,"attribute":attr,"semantic_sha256":sha(sig.encode()),
       "record":compact(vm[sig]),"status":"pending","approved":False,"public_export_allowed":False}
-     files["partial-v2fly-residuals.jsonl"].write(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\n")
+     files["partial-v2fly-residuals.jsonl.gz"].write(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\n")
     for sig in sorted(so):
      x={"schema_version":"1.0.0","record_kind":"sing-residual","mapping_id":item["mapping_id"],
       "sing_source_label":label,"v2fly_base_label":base,"attribute":attr,"semantic_sha256":sha(sig.encode()),
       "record":compact(sm[sig]),"status":"pending","approved":False,"public_export_allowed":False}
-     files["partial-sing-residuals.jsonl"].write(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\n")
+     files["partial-sing-residuals.jsonl.gz"].write(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\n")
     totals["partial_common_pairs"]+=len(common);totals["partial_v2fly_residuals"]+=len(vo);totals["partial_sing_residuals"]+=len(so);candidate_totals["partial_candidates"]+=1
  finally:
   for f in files.values():f.close()
  expected_totals={"exact_pairs":22725,"partial_common_pairs":92766,"partial_v2fly_residuals":15247,"partial_sing_residuals":11988}
  if dict(totals)!=expected_totals:raise SystemExit(f"materialized totals mismatch: {dict(totals)}")
+ file_manifests={name:{"compressed_bytes":(a.output_dir/name).stat().st_size,"compressed_sha256":file_sha(a.output_dir/name)} for name in ("exact-set-proposals.jsonl.gz","partial-common-pairs.jsonl.gz","partial-v2fly-residuals.jsonl.gz","partial-sing-residuals.jsonl.gz")}
  summary={"schema_version":"1.0.0","artifact_id":a.artifact_id,"workflow_run_id":a.workflow_run_id,
   "canonical_jsonl_sha256":canonical_sha,"canonical_record_count":canonical_count,
-  "candidate_counts":expected,"materialized_record_counts":dict(totals),
+  "candidate_counts":expected,"materialized_record_counts":dict(totals),"materialized_files":file_manifests,
   "status":"pending-review-only","approved_mapping_count":0,"auto_merge_performed":False,"public_export_allowed":False,
   "notes":["exact-set proposals are source-paired but not merged","partial common and both residual sides remain separate","source snapshots and provenance are retained in each record","no production canonical records are changed"]}
  (a.output_dir/"summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

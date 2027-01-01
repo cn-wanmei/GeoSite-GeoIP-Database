@@ -1129,3 +1129,10 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 代表性核验显示 apple-pki@cn、google@telemetry 的 v2fly matcher=domain、sing matcher=domain_suffix；值相同不代表匹配行为相同。
 - 本报告仅作并行决策分组，不批准任何候选。13 项完整 typed matcher 仍需核验 rule_attributes/label_attribute、include provenance 和许可证；4 项要拆共同子集与残差；77 项按 matcher 转换关系聚类；6 项评估拒绝直接映射或保留独立标签。
 - 当前总状态仍为来源级技术证据 110/110 完成，mapping approval 0/110，全部 pending，override 0，public export false。
+
+
+## 2027-01-01：17 项 typed matcher 候选属性层复核
+- 对 13 项完整 typed matcher/value 集合及 4 项部分集合逐份读取 evidence，发现 17 项的 v2fly rule_attributes 均非空，而 sing label_attribute 均为空。
+- 13 项完整 matcher/value 候选虽然表达式集合一致，但属性层不一致；4 项部分候选还存在 domain 与 domain_suffix 的 matcher 残差，category-cn-expat 包含 394 条 include provenance 引用。
+- 更新 `reports/GEOSITE_DISJOINT_DECISION_TRIAGE_001.md`（提交 `2c13744a53bb223c4d3ff4382ccbc8a0f0cf1fcf`），新增 17 项属性核验表。当前没有任何候选因此获批。
+- 该发现强化了禁止直接 alias 的门禁：必须先明确 rule_attributes 与 label_attribute 的映射/保留策略，并解决 sing GPL-3.0-or-later 许可适用范围。

@@ -2276,3 +2276,8 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 
 ### 后续
 - Rules 阶段按 `geosite/china-list-canonical.jsonl` + `counts.china_list` 消费渲染；下轮 snapshot 重建后刷新跨仓勾稽与 manifest 副本；公开导出仍须单独批准。
+
+### 回填（2027-01-02，PR CI）
+- Database PR #28（分支 `muse/china-list-database-20270102`，head `b77f99eb65f30d92691a7e4d44fd3601d05925de`）。
+- PR CI 3/3 success：Validate Database manifest 53211987989、Build canonical 53211988059、Build internal snapshot 53211988021（全量构建 `--assert-pinned-counts` 通过，含 china-list 107,645 真值；snapshot artifact build_id `20270101-a44bb2a0cd79d8a3`，manifest artifact 18430648514）。
+- 本回填仅 DEVELOPMENT_LOG.md；合并提交与 main push CI 以合并后核对为准，下一批次回填。`public_export=false`、sing review 隔离不变。

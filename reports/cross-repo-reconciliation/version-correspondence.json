@@ -1,228 +1,232 @@
 {
- "approval_scope": {
-  "active": 1987,
-  "active_batches": [
-   {
-    "batch_id": "stage2-exact-set-v2-20270101",
-    "item_count": 1465,
-    "items_sha256": "3786c476d942e424bcb6c078be70963375bea524069c43a298d5af9afd606a5f"
-   },
-   {
-    "batch_id": "stage2-attribute-subset-v2-20270101",
-    "item_count": 19,
-    "items_sha256": "fa247910b14be0d6cdb6c4f2b9218ba8ded474cc9df10fa405e48c674eca0412"
-   },
-   {
-    "batch_id": "stage2-matcher-equal-residual-v2-20270101",
-    "item_count": 430,
-    "items_sha256": "f338b001be1a0c2fd487b4f08c5798cbc95267a668a4a1d331e611914fbfa7c9"
-   },
-   {
-    "batch_id": "stage2-leading-dot-single-label-v2-20270102",
-    "item_count": 48,
-    "items_sha256": "e65695dbf7ef316afbe22bfbf1aa30371c74a168cfb46d2efadbc49a202fc66e"
-   },
-   {
-    "batch_id": "stage2-matcher-subset-small-v2-20270102",
-    "item_count": 25,
-    "items_sha256": "f0f8953fdf0d64b73af93a6e1d194cd66708ad9b09e1b019208cfec79bb86c61"
-   }
-  ],
+  "approval_scope": {
+    "active": 1987,
+    "active_batches": [
+      {
+        "batch_id": "stage2-exact-set-v2-20270101",
+        "item_count": 1465,
+        "items_sha256": "3786c476d942e424bcb6c078be70963375bea524069c43a298d5af9afd606a5f"
+      },
+      {
+        "batch_id": "stage2-attribute-subset-v2-20270101",
+        "item_count": 19,
+        "items_sha256": "fa247910b14be0d6cdb6c4f2b9218ba8ded474cc9df10fa405e48c674eca0412"
+      },
+      {
+        "batch_id": "stage2-matcher-equal-residual-v2-20270101",
+        "item_count": 430,
+        "items_sha256": "f338b001be1a0c2fd487b4f08c5798cbc95267a668a4a1d331e611914fbfa7c9"
+      },
+      {
+        "batch_id": "stage2-leading-dot-single-label-v2-20270102",
+        "item_count": 48,
+        "items_sha256": "e65695dbf7ef316afbe22bfbf1aa30371c74a168cfb46d2efadbc49a202fc66e"
+      },
+      {
+        "batch_id": "stage2-matcher-subset-small-v2-20270102",
+        "item_count": 25,
+        "items_sha256": "f0f8953fdf0d64b73af93a6e1d194cd66708ad9b09e1b019208cfec79bb86c61"
+      }
+    ],
+    "license_status": "review",
+    "pending": 45,
+    "pending_by_class": {
+      "disjoint": 7,
+      "partial-overlap": 38
+    },
+    "public_export_allowed": false
+  },
+  "as_of": "2027-01-02",
+  "expect": {
+    "approval_scope.active": 1987,
+    "approval_scope.pending": 45,
+    "record_reconciliation.canonical_total": 251107,
+    "record_reconciliation.dropped_approved_sing_records": 60554,
+    "record_reconciliation.merged_total": 190553,
+    "record_reconciliation.retained_pending_sing_labels": 45,
+    "rules_products.egern.file_count": 3433,
+    "rules_products.mihomo.file_count": 7684,
+    "rules_products.sing-box.file_count": 5130,
+    "version_correspondence.alias_file_sha256": "b3300c49793cabf91a94fc62f5827b7f258e699035367fb3c3f073daa88e365b",
+    "version_correspondence.base_snapshot_build_id": "20270101-4e4359531611fc91",
+    "version_correspondence.base_snapshot_manifest_sha256": "e30ed88289a93dff9aa3d0ebd8c6ab445ba8e0b35cc3c79dd955ad6ecfeb34bd",
+    "version_correspondence.canonical_full_sha256": "89defd3d9ab847f419b9519f3142fbd89b7866de0c847006510c484cc1967d48",
+    "version_correspondence.contract_version": "version-correspondence/1",
+    "version_correspondence.evidence_file_sha256": "f81ce4f3728994f32f427b0ef50db685ccfddf0eb3c1ceb01ed13efec53cd64b",
+    "version_correspondence.evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
+    "version_correspondence.merged_build_id": "20270101-4f7d51d50c0cf45b",
+    "version_correspondence.merged_manifest_sha256": "d146ce11dc43c174c0d4eb4239f2ca2e0e84be06ee6e042c98e93aac2dadcd36",
+    "version_correspondence.registry_canonical_json_sha256": "39ce53d92d620893ca56b454e9619a148d5fb3f5d144382c9b39bb540c7e8328",
+    "version_correspondence.registry_file_sha256": "90ed7d78ab14be50d6f9403aad13eefcde8a01d9dbeb0b55fe2b64e325e49756"
+  },
+  "kind": "cross-repo-version-correspondence",
   "license_status": "review",
-  "pending": 45,
-  "pending_by_class": {
-   "disjoint": 7,
-   "partial-overlap": 38
+  "merged_snapshot_gap": "resolved 2027-01-02: merged manifest schema 1.1.0 carries its own derived build_id 20270101-4f7d51d50c0cf45b and a version-correspondence/1 block binding the base snapshot manifest hash and Source/Database provenance commits; the audit recomputes the build_id and validates the block fail-closed",
+  "note": "Summary-only correspondence (updated 2027-01-02: classification independent audit + build_id/version-correspondence/1 unification). Per-item mapping detail, pending labels and record values stay in internal storage and are referenced by SHA256 only. This file does not authorize public export.",
+  "public_export": false,
+  "record_reconciliation": {
+    "canonical_by_family": {
+      "SagerNet/sing-geosite": 129022,
+      "v2fly/domain-list-community": 122085
+    },
+    "canonical_total": 251107,
+    "dropped_approved_sing_records": 60554,
+    "merged_by_family": {
+      "SagerNet/sing-geosite": 68468,
+      "v2fly/domain-list-community": 122085
+    },
+    "merged_total": 190553,
+    "retained_pending_sing_labels": 45
   },
-  "public_export_allowed": false
- },
- "as_of": "2027-01-02",
- "expect": {
-  "approval_scope.active": 1987,
-  "approval_scope.pending": 45,
-  "record_reconciliation.canonical_total": 251107,
-  "record_reconciliation.dropped_approved_sing_records": 60554,
-  "record_reconciliation.merged_total": 190553,
-  "record_reconciliation.retained_pending_sing_labels": 45,
-  "rules_products.egern.file_count": 3433,
-  "rules_products.mihomo.file_count": 7684,
-  "rules_products.sing-box.file_count": 5130,
-  "version_correspondence.alias_file_sha256": "b3300c49793cabf91a94fc62f5827b7f258e699035367fb3c3f073daa88e365b",
-  "version_correspondence.base_snapshot_build_id": "20270101-4e4359531611fc91",
-  "version_correspondence.base_snapshot_manifest_sha256": "e30ed88289a93dff9aa3d0ebd8c6ab445ba8e0b35cc3c79dd955ad6ecfeb34bd",
-  "version_correspondence.canonical_full_sha256": "89defd3d9ab847f419b9519f3142fbd89b7866de0c847006510c484cc1967d48",
-  "version_correspondence.evidence_file_sha256": "f81ce4f3728994f32f427b0ef50db685ccfddf0eb3c1ceb01ed13efec53cd64b",
-  "version_correspondence.evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
-  "version_correspondence.merged_manifest_sha256": "70a16097fc928ba7d7db7bb268a584db4386f581829527acf50886793e57920d",
-  "version_correspondence.registry_canonical_json_sha256": "39ce53d92d620893ca56b454e9619a148d5fb3f5d144382c9b39bb540c7e8328",
-  "version_correspondence.registry_file_sha256": "90ed7d78ab14be50d6f9403aad13eefcde8a01d9dbeb0b55fe2b64e325e49756"
- },
- "kind": "cross-repo-version-correspondence",
- "license_status": "review",
- "merged_snapshot_gap": "merged manifest has no build_id of its own and no repository commits; it binds base_snapshot_build_id, canonical/evidence/registry hashes. Adding a merged build_id + builder commit is a follow-up.",
- "note": "Summary-only correspondence established by the ChatGPT forced-audit item 1. Per-item mapping detail, pending labels and record values stay in internal storage and are referenced by SHA256 only. This file does not authorize public export.",
- "public_export": false,
- "record_reconciliation": {
-  "canonical_by_family": {
-   "SagerNet/sing-geosite": 129022,
-   "v2fly/domain-list-community": 122085
+  "repositories_at_audit": {
+    "database": {
+      "commit_bound_in_base_snapshot": "4d4da8bb951120dd3e866085443085c640eccc0f",
+      "main_commit": "e73be32f7c689317de82dcbe37ece83d59a48182",
+      "repository": "cn-wanmei/GeoSite-GeoIP-Database"
+    },
+    "rules": {
+      "gap": "legacy products built before version-correspondence/1 do not embed the Rules repository commit; correspondence for them is established here (product_build_commit) plus build_id + snapshot_manifest_sha256, and the audit records them as legacy-gap. New Rules product manifests must embed the version-correspondence/1 block (rules_repository commit + renderer_version); the Database audit validates it strictly when present (docs/VERSION_CORRESPONDENCE.md)",
+      "main_commit": "b70f1605ebefb0f8f8341578270dd08e8d1a95ad",
+      "product_build_commit": "68d071ed4db70ce42c2dd237291a6bb9e2322ea9",
+      "repository": "cn-wanmei/GeoSite-GeoIP-Rules"
+    },
+    "source": {
+      "commit_bound_in_base_snapshot": "750735a81f13f42cc97d17de410604e6f332dc0e",
+      "main_commit": "515e238080b0d4153f37dc01e3c5c92cbb85b5ec",
+      "repository": "cn-wanmei/GeoSite-GeoIP-Source"
+    }
   },
-  "canonical_total": 251107,
-  "dropped_approved_sing_records": 60554,
-  "merged_by_family": {
-   "SagerNet/sing-geosite": 68468,
-   "v2fly/domain-list-community": 122085
+  "rules_products": {
+    "egern": {
+      "accounting": {
+        "excluded": {
+          "asn-origin-prefix": 528156,
+          "country-metadata": 491
+        },
+        "excluded_records": 528647,
+        "input_records": 1823899,
+        "rendered_records": 1295252,
+        "unsupported_records": 0
+      },
+      "file_count": 3433,
+      "files_verified": 3433,
+      "product_manifest_sha256": "c9b8e06fb4eb647f00bf52d63616d1db73a93f5a1b3b47207a445facc106f45d",
+      "total_values": 1306659
+    },
+    "mihomo": {
+      "accounting": {
+        "excluded": {
+          "asn-origin-prefix": 528156,
+          "country-metadata": 491
+        },
+        "excluded_records": 528647,
+        "input_records": 1823899,
+        "rendered_records": 1295252,
+        "unsupported_records": 0
+      },
+      "file_count": 7684,
+      "files_verified": 7684,
+      "product_manifest_sha256": "d027a93d40e569284e3577f0f7f9e0e4720b72fd76f68f5e5a8922f79f71ca18",
+      "total_values": 3713975
+    },
+    "sing-box": {
+      "accounting": {
+        "excluded": {
+          "asn-origin-prefix": 528156,
+          "country-metadata": 491
+        },
+        "excluded_records": 528647,
+        "input_records": 1823899,
+        "rendered_records": 1070591,
+        "unsupported_records": 224661
+      },
+      "file_count": 5130,
+      "files_verified": 5130,
+      "product_manifest_sha256": "538ae374c330f96887aef04cb547b985ab48f705a6778e0c38f9bcd7eca8a54b",
+      "total_values": 2163996
+    }
   },
-  "merged_total": 190553,
-  "retained_pending_sing_labels": 45
- },
- "repositories_at_audit": {
-  "database": {
-   "commit_bound_in_base_snapshot": "4d4da8bb951120dd3e866085443085c640eccc0f",
-   "main_commit": "57fe5586ca17a0778ce4e0d7c672f1be45563c0d",
-   "repository": "cn-wanmei/GeoSite-GeoIP-Database"
-  },
-  "rules": {
-   "gap": "Rules product-manifest.json does not embed the Rules repository commit; correspondence is established here and via build_id + snapshot_manifest_sha256. Embedding the renderer commit in the product manifest is a follow-up.",
-   "main_commit": "47db3419ea1f95a09d68deb7decd392421bda12e",
-   "product_build_commit": "68d071ed4db70ce42c2dd237291a6bb9e2322ea9",
-   "repository": "cn-wanmei/GeoSite-GeoIP-Rules"
-  },
-  "source": {
-   "commit_bound_in_base_snapshot": "750735a81f13f42cc97d17de410604e6f332dc0e",
-   "main_commit": "c58065a1aad66ff31fd257b0b6cc54b42589c9d3",
-   "repository": "cn-wanmei/GeoSite-GeoIP-Source"
+  "schema_version": "1.0.0",
+  "summary_only": true,
+  "version_correspondence": {
+    "alias_file_sha256": "b3300c49793cabf91a94fc62f5827b7f258e699035367fb3c3f073daa88e365b",
+    "base_snapshot_build_id": "20270101-4e4359531611fc91",
+    "base_snapshot_manifest_sha256": "e30ed88289a93dff9aa3d0ebd8c6ab445ba8e0b35cc3c79dd955ad6ecfeb34bd",
+    "canonical_full_sha256": "89defd3d9ab847f419b9519f3142fbd89b7866de0c847006510c484cc1967d48",
+    "contract_version": "version-correspondence/1",
+    "database_repository": {
+      "commit_sha": "4d4da8bb951120dd3e866085443085c640eccc0f",
+      "repository": "cn-wanmei/GeoSite-GeoIP-Database"
+    },
+    "evidence_file_sha256": "f81ce4f3728994f32f427b0ef50db685ccfddf0eb3c1ceb01ed13efec53cd64b",
+    "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
+    "merged_build_id": "20270101-4f7d51d50c0cf45b",
+    "merged_manifest_sha256": "d146ce11dc43c174c0d4eb4239f2ca2e0e84be06ee6e042c98e93aac2dadcd36",
+    "merged_source_snapshots": [
+      {
+        "license": "GPL-3.0-or-later",
+        "license_status": "review",
+        "source_id": "geosite.sagernet.sing-geosite-stable",
+        "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+        "upstream_repository": "SagerNet/sing-geosite"
+      },
+      {
+        "license": "GPL-3.0-or-later",
+        "license_status": "review",
+        "source_id": "geosite.sagernet.sing-geosite-unstable",
+        "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+        "upstream_repository": "SagerNet/sing-geosite"
+      },
+      {
+        "license": "MIT",
+        "license_status": "approved",
+        "source_id": "geosite.v2fly.domain-list-community",
+        "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+        "upstream_repository": "v2fly/domain-list-community"
+      }
+    ],
+    "registry_canonical_json_sha256": "39ce53d92d620893ca56b454e9619a148d5fb3f5d144382c9b39bb540c7e8328",
+    "registry_file_sha256": "90ed7d78ab14be50d6f9403aad13eefcde8a01d9dbeb0b55fe2b64e325e49756",
+    "source_repository": {
+      "commit_sha": "750735a81f13f42cc97d17de410604e6f332dc0e",
+      "repository": "cn-wanmei/GeoSite-GeoIP-Source"
+    },
+    "upstream_sources": [
+      {
+        "license": "CC0-1.0",
+        "license_status": "approved",
+        "source_id": "geoip.ipverse.as-ip-blocks",
+        "upstream_commit": "5e04faf85910a460da324ac2fae514f890fc7d22",
+        "upstream_repository": "ipverse/as-ip-blocks"
+      },
+      {
+        "license": "CC0-1.0",
+        "license_status": "approved",
+        "source_id": "geoip.ipverse.as-metadata",
+        "upstream_commit": "88e788704a02e73521e64e092fc576ba3fd24787",
+        "upstream_repository": "ipverse/as-metadata"
+      },
+      {
+        "license": "CC0-1.0",
+        "license_status": "approved",
+        "source_id": "geoip.ipverse.country-ip-blocks",
+        "upstream_commit": "69be18f77c1e71c7875682ed4cd3702bb324109a",
+        "upstream_repository": "ipverse/country-ip-blocks"
+      },
+      {
+        "license": "CC0-1.0",
+        "license_status": "approved",
+        "source_id": "geoip.ipverse.geo-ip-blocks",
+        "upstream_commit": "3111af18fd633592809f0610378d726c6c9f7bc1",
+        "upstream_repository": "ipverse/geo-ip-blocks"
+      },
+      {
+        "license": "MIT",
+        "license_status": "approved",
+        "source_id": "geosite.v2fly.domain-list-community",
+        "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+        "upstream_repository": "v2fly/domain-list-community"
+      }
+    ]
   }
- },
- "rules_products": {
-  "egern": {
-   "accounting": {
-    "excluded": {
-     "asn-origin-prefix": 528156,
-     "country-metadata": 491
-    },
-    "excluded_records": 528647,
-    "input_records": 1823899,
-    "rendered_records": 1295252,
-    "unsupported_records": 0
-   },
-   "file_count": 3433,
-   "files_verified": 3433,
-   "product_manifest_sha256": "c9b8e06fb4eb647f00bf52d63616d1db73a93f5a1b3b47207a445facc106f45d",
-   "total_values": 1306659
-  },
-  "mihomo": {
-   "accounting": {
-    "excluded": {
-     "asn-origin-prefix": 528156,
-     "country-metadata": 491
-    },
-    "excluded_records": 528647,
-    "input_records": 1823899,
-    "rendered_records": 1295252,
-    "unsupported_records": 0
-   },
-   "file_count": 7684,
-   "files_verified": 7684,
-   "product_manifest_sha256": "d027a93d40e569284e3577f0f7f9e0e4720b72fd76f68f5e5a8922f79f71ca18",
-   "total_values": 3713975
-  },
-  "sing-box": {
-   "accounting": {
-    "excluded": {
-     "asn-origin-prefix": 528156,
-     "country-metadata": 491
-    },
-    "excluded_records": 528647,
-    "input_records": 1823899,
-    "rendered_records": 1070591,
-    "unsupported_records": 224661
-   },
-   "file_count": 5130,
-   "files_verified": 5130,
-   "product_manifest_sha256": "538ae374c330f96887aef04cb547b985ab48f705a6778e0c38f9bcd7eca8a54b",
-   "total_values": 2163996
-  }
- },
- "schema_version": "1.0.0",
- "summary_only": true,
- "version_correspondence": {
-  "alias_file_sha256": "a2620e3f6fd2749ba5b3fe9a168cab6c661cb5e95566da5a03218603d5f2e135",
-  "base_snapshot_build_id": "20270101-4e4359531611fc91",
-  "base_snapshot_manifest_sha256": "e30ed88289a93dff9aa3d0ebd8c6ab445ba8e0b35cc3c79dd955ad6ecfeb34bd",
-  "canonical_full_sha256": "89defd3d9ab847f419b9519f3142fbd89b7866de0c847006510c484cc1967d48",
-  "database_repository": {
-   "commit_sha": "4d4da8bb951120dd3e866085443085c640eccc0f",
-   "repository": "cn-wanmei/GeoSite-GeoIP-Database"
-  },
-  "evidence_file_sha256": "f81ce4f3728994f32f427b0ef50db685ccfddf0eb3c1ceb01ed13efec53cd64b",
-  "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
-  "merged_manifest_sha256": "b76e3b119de0cbfcf4a5914dbf9e686efc99b2de720d97628f192dfebaf93458",
-  "merged_source_snapshots": [
-   {
-    "license": "GPL-3.0-or-later",
-    "license_status": "review",
-    "source_id": "geosite.sagernet.sing-geosite-stable",
-    "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
-    "upstream_repository": "SagerNet/sing-geosite"
-   },
-   {
-    "license": "GPL-3.0-or-later",
-    "license_status": "review",
-    "source_id": "geosite.sagernet.sing-geosite-unstable",
-    "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
-    "upstream_repository": "SagerNet/sing-geosite"
-   },
-   {
-    "license": "MIT",
-    "license_status": "approved",
-    "source_id": "geosite.v2fly.domain-list-community",
-    "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-    "upstream_repository": "v2fly/domain-list-community"
-   }
-  ],
-  "registry_canonical_json_sha256": "4c1fde296a718a91fc6bc31b6241e6d1bcd6e954e14703d7d50bd32b85a451df",
-  "registry_file_sha256": "297167b738c4a62c5846b0cfd40f41a6232e00b48b1b381f426fae641d2bd775",
-  "source_repository": {
-   "commit_sha": "750735a81f13f42cc97d17de410604e6f332dc0e",
-   "repository": "cn-wanmei/GeoSite-GeoIP-Source"
-  },
-  "upstream_sources": [
-   {
-    "license": "CC0-1.0",
-    "license_status": "approved",
-    "source_id": "geoip.ipverse.as-ip-blocks",
-    "upstream_commit": "5e04faf85910a460da324ac2fae514f890fc7d22",
-    "upstream_repository": "ipverse/as-ip-blocks"
-   },
-   {
-    "license": "CC0-1.0",
-    "license_status": "approved",
-    "source_id": "geoip.ipverse.as-metadata",
-    "upstream_commit": "88e788704a02e73521e64e092fc576ba3fd24787",
-    "upstream_repository": "ipverse/as-metadata"
-   },
-   {
-    "license": "CC0-1.0",
-    "license_status": "approved",
-    "source_id": "geoip.ipverse.country-ip-blocks",
-    "upstream_commit": "69be18f77c1e71c7875682ed4cd3702bb324109a",
-    "upstream_repository": "ipverse/country-ip-blocks"
-   },
-   {
-    "license": "CC0-1.0",
-    "license_status": "approved",
-    "source_id": "geoip.ipverse.geo-ip-blocks",
-    "upstream_commit": "3111af18fd633592809f0610378d726c6c9f7bc1",
-    "upstream_repository": "ipverse/geo-ip-blocks"
-   },
-   {
-    "license": "MIT",
-    "license_status": "approved",
-    "source_id": "geosite.v2fly.domain-list-community",
-    "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-    "upstream_repository": "v2fly/domain-list-community"
-   }
-  ]
- }
 }

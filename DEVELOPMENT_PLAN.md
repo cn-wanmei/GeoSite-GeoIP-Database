@@ -234,3 +234,24 @@
 - [x] 对照规则签名：13,010 v2fly filtered / 10,224 sing variant / 7,028 exact overlap / 5,982 v2fly-only / 3,196 sing-only。
 - [x] Run 52989535456 success，88/88 tests；不自动合并。
 - [ ] 完成 2,032 条 mapping candidate registry 全量生成与验收。
+
+
+## 2027-01-01：当前权威状态（用于覆盖早期阶段待验收清单）
+
+### 已通过真实 CI
+- [x] v2fly 1,572 个源文件完整性核验与规则解析：43,754 条原始记录。
+- [x] v2fly include graph：1,572 nodes / 1,836 edges / 0 missing / 0 cycles；选择性展开 125,286 contributions。
+- [x] sing stable/unstable：4,064 个 SRS 完整性核验与解码，258,044 条规则。
+- [x] stable/unstable 语义差异：两侧各 129,022 条，语义共同 129,022，新增/删除/变化均为 0。
+- [x] MetaCubeX：2 YAML / 36 definitions / 34 unique keys / 4 includes / 0 unresolved；effective license approved 29 / review 7；36 metadata records 已通过验证。
+- [x] Canonical candidates：383,330 inputs -> 251,107 candidates；132,223 duplicate contributions 合并，全部 provenance 保留。
+- [x] Cross-source audit：102,193 exact candidate groups / 1,536 labels；source families 不自动合并。
+- [x] Label mapping registry：2,032 candidates（1,569 same-name base + 463 attribute variants），Run 52990324520 success，92/92 tests；approved mappings=0。
+- [x] 最新 candidate artifact：18340840953，22,369,179 bytes，expires 2027-03-31。
+- [ ] 逐标签 mapping 人工审查与 approved evidence registry。
+- [ ] source-family conflict queue、人工 override、质量分级与规则分类。
+- [ ] 生产 Database snapshot、完整 input manifest、Rules handoff。
+- [ ] GeoIP 真实来源接入仍单独排期，不与 GeoSite 完成度混算。
+
+### 安全门禁
+所有候选与解析记录仍 public_export_allowed=false；跨源自动合并关闭；没有任何 mapping 被自动批准。早期阶段中的“待 CI”项目如与本节冲突，以本节的最新真实 Actions 证据为准；历史日志只追加，不删除原始失败和当时状态。

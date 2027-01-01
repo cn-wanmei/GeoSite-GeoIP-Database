@@ -657,3 +657,49 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 此审计只证明精确规则内容重叠；不同来源的属性模型仍需审核，不自动合并。
 - Artifact 18339968508，22,228,225 bytes，SHA256 digest 3c03e6b770ff9c7992691284d2e8dbc7ba402c1da5a1c7b2ce961a1abe8890a0，expires 2027-03-31。
 - 额外记录 Run 52989265517 与 52989204461：两者在相同测试辅助函数调用错误上失败；修复后 Run 52989535456 88/88 tests 通过。
+
+
+## 2027-01-01：中断恢复后的三仓库状态核验与文档漂移修复
+
+### 一、核验范围和真实仓库状态
+- 逐一读取 Source / Database / Rules 的 main branch HEAD、GitHub Actions runs、根目录 README / DEVELOPMENT_PLAN.md / DEVELOPMENT_LOG.md。
+- Source HEAD：\`01ee1ce13b483a5b9c0458e11b367379bab6fc39\`。
+- Database 本次核验起始 HEAD：\`8f3a0a132c576eb30fbf457e4ae584344d6aa65c\`。
+- Rules HEAD：\`383e9fb2443684f62b0005c80c51d804f397e0b2\`。
+- Actions 总量：Source 238（142 success / 96 failure）；Database 63（45 success / 18 failure）；Rules 2（1 success / 1 failure）。失败均保留为历史记录，不把历史失败等同当前 workflow 失败。
+
+### 二、Database 最新全量候选构建验收
+- Run 52990324520 / Job 164070984277：completed / success；92/92 tests。
+- 固定 Source archive commit \`01ee1ce13b483a5b9c0458e11b367379bab6fc39\`。
+- v2fly：1,572 个文件，43,754 原始规则，1,836 include references，展开为 125,286 contributions。
+- sing-geosite：stable + unstable 4,064 个 SRS，258,044 条规则记录。
+- canonical 输入 383,330 条，输出 251,107 个 canonical candidates；合并重复贡献 132,223；保留 380,255 snapshot references、383,330 provenance references。
+- 跨来源 exact candidate groups 102,193，涉及 1,536 labels；没有跨来源自动合并。
+- mapping registry：2,032 个候选（1,569 同名基础标签 + 463 属性变体）；全部 candidate-review，approved_mapping_count=0。
+- publication gate：cross_source_auto_merge_performed=false，public_export_allowed=false。
+- Artifact 18340840953，22,369,179 bytes，SHA256 digest \`0cc72e47b6f1cde6bcf8b74b48abcc08694c092b2dd8e5ba870e4e08957db5ed\`，expires 2027-03-31。
+
+### 三、文档漂移发现与修正
+- 原 DEVELOPMENT_LOG / DEVELOPMENT_PLAN 末尾仍把 mapping registry 全量 CI 写为待验收，实际 Run 52990324520 已成功；本次补记真实验收数据。
+- README 中有旧阶段描述把 v2fly/sing 规则解析、include 展开写为待实现/待验收，与后续已通过 CI 的事实矛盾；本次统一修正。
+- canonical candidate 报告原指向较早 Artifact 18339097419；本次更新为最新全量重建 Run 52990324520 / Artifact 18340840953。
+- 当前 main HEAD 的最近提交 8f3a0a... 是文档同步提交；本次前的最新完整代码 pipeline Run 52990324520 位于父提交 e232195d42fab75c9ae90b49e1e32308a27eed07。其后仅文档变更，不影响已验证代码；本次文件句柄修复将触发新的全量 CI。
+
+### 四、CI 警告与代码质量修复
+- Run 52990324520 的 92 项测试和所有全量解析、canonicalization、mapping steps 均成功。
+- 日志在 \`build_geosite_label_mapping_candidates.py\` 的 JSONL 迭代器处出现 ResourceWarning：打开的文件句柄未显式关闭；这是非阻断警告，不影响本次记录数或 CI conclusion。
+- 修复：将 JSONL 输入迭代改为显式 \`with path.open(...) as handle\` 上下文管理，保证正常关闭文件句柄；不改变解析、候选签名、计数或许可门禁。
+- 本次提交后需由完整 canonical workflow 重新运行并检查 ResourceWarning 消失。
+
+### 五、Database 历史失败记录补充核对
+- Database 63 次 Actions runs 中 18 次历史 failure，最新 Build canonical GeoSite candidate snapshot Run 52990324520 success，最新 Validate Database manifest Run 52990324486 success。
+- 失败根因类别已在本日志前文记录：GeoSite label-index Schema JSON 括号错误；v2fly parser fixture 数量约束、include 属性语法和测试源码转义；workflow shell 续行符；sing stable/unstable comparator 将二进制格式版本误作语义差异；MetaCubeX 许可证闭包遗漏 defaultdict import；canonicalizer 未处理 domain_suffix 前导点；跨源属性变体测试辅助函数参数错误；mapping candidate fixture 对 v2fly-only label 的预期错误。
+- 补充配套 workflow 失败：Run 52989265512 与 Run 52989265517 在属性变体测试辅助函数问题上失败；Run 52990014723 与 Run 52990014532 在 mapping candidate fixture 预期错误上失败。后续修复提交的 Run 52989535456、Run 52990324520 均成功复验。
+- 所有 18 次失败均为历史失败；不删除、不改写 GitHub 记录。
+
+### 六、跨仓库当前边界
+- Source GeoSite 固定归档与 file-level manifests：5,646 文件已归档；GeoIP 全量采集仍未完成。
+- Database GeoSite：全量解析、include 展开、stable/unstable 差异、MetaCubeX generator-config metadata、canonical candidates、跨源候选和 mapping candidates 已完成首轮 CI 验收。
+- 仍未完成：逐项人工批准 label mappings、source-family conflict queue、override registry、质量分级、正式可复现 Database snapshot。
+- Rules 仍只有 attribution sidecar 合成验证；真实 Database ingestion、Egern 与其他客户端适配器、格式测试、Raw 分发均未完成。
+- 公开导出继续关闭；mapping approved 数量仍为 0。

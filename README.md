@@ -14,7 +14,7 @@ Database 接收 Source 提供的固定版本输入，完成解析、规范化、
 - GeoSite 与 GeoIP 分开处理。
 - 未通过授权门禁的数据不得进入公开分发构建。
 
-## 当前进度（2026-12-31）
+## 当前进度（2027-01-01）
 
 - [x] 来源快照 / provenance / obligation coverage Schema 1.0.0。
 - [x] Python manifest validator 与公开发布许可门禁。
@@ -22,21 +22,21 @@ Database 接收 Source 提供的固定版本输入，完成解析、规范化、
 - [x] GeoSite label index Schema 1.0.0、validator、三类合成 fixture。
 - [x] Source 不可变 Raw JSONL 交接与 Database 全量 metadata-only 标签导入。
 - [x] GitHub Actions Run 52976238093：实际导入 5,636 条标签元数据，26/26 tests passed，artifact 18333947250。
-- [x] Source file-level manifest 全量 metadata-only 标签导入（5,636 条）；规则内容解析仍待实现。
+- [x] Source file-level manifest 全量 metadata-only 标签导入（5,636 条）；v2fly 与 sing-geosite 规则内容全量解析已完成。
 - [x] v2fly 固定版本全量规则解析：1,572 个文件通过 SHA256 / Git blob SHA 校验，解析 43,754 条规则记录；Run 52982610604 success，37/37 tests。
 - [x] sing-geosite stable/unstable 全量解码：4,064 个 SRS、258,044 条规则；Run 52983369772 success，47/47 tests。
 - [x] MetaCubeX 34 个配置键首轮人工依赖审计。
 - [x] MetaCubeX YAML 自动审计通过：2 配置文件、36 个定义、34 唯一键、4 include edges、0 unresolved；effective license status approved 29 / review 7。
-- [x] 36 条 generator-config-key 元数据已接入 GeoSite label index 生成流程，Schema/validator CI 待复验。
+- [x] 36 条 generator-config-key 元数据已接入 GeoSite label index 生成流程；Run 52986406816 success，74/74 tests。
 - [x] v2fly include graph 全量审计：1,572 节点、1,836 边、0 missing、0 cycles。
-- [x] 按上游 selective inclusion 语义新增递归展开器，保留 lineage，真实全量展开 CI 待验收。
-- [x] sing stable/unstable 语义比较器已接入全量解析 CI；比较签名排除二进制格式版本和树路径元数据。
+- [x] 按上游 selective inclusion 语义全量展开 v2fly include：125,286 contributions，0 missing / 0 cycles。
+- [x] sing stable/unstable 语义比较：各 129,022 条规则，129,022 条共同，0 新增 / 0 删除 / 0 变化标签。
 - [x] v2fly include graph 与选择性展开：1,836 引用展开为 125,286 contributions，0 missing / 0 cycles。
 - [x] sing stable/unstable 语义比较：两侧各 129,022 条规则，语义完全相同，0 新增 / 0 删除 / 0 变化标签。
 - [x] MetaCubeX 36 个 generator-config-key 元数据记录入库验证，34 个唯一键，effective license status approved 29 / review 7。
 - [x] GeoSite canonical candidate 全量构建通过：383,330 输入 -> 251,107 候选记录，合并 132,223 重复贡献，保留全部 provenance。
 - [x] 首轮跨来源精确候选重叠：102,193 组，涉及 1,536 个标签；domain_suffix 101,862、domain_regex 331；不自动合并。
-- [x] 生成 2,032 条 label mapping candidates（1,569 同名基础标签 + 463 属性变体），全部待审，不自动批准。
+- [x] Run 52990324520 success：生成 2,032 条 label mapping candidates（1,569 同名基础标签 + 463 属性变体），全部 candidate-review，批准数 0。
 - [ ] 冲突队列、生产 Database snapshot 和 Rules handoff。
 - [ ] 生产级数据库快照、质量报告和 Rules 下游接口。
 

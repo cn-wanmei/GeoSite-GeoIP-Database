@@ -8,25 +8,26 @@ V2="v2fly/domain-list-community";SING="SagerNet/sing-geosite"
 def audit(path:Path):
  base_rules={V2:defaultdict(set),SING:defaultdict(set)}
  attr_rules=defaultdict(set);variant_rules=defaultdict(set);snapshots={}
- for no,line in enumerate(path.open(encoding="utf-8"),1):
-  if not line.strip():continue
-  try:r=json.loads(line)
-  except json.JSONDecodeError as exc:raise ValueError(f"invalid JSONL line {no}: {exc}") from exc
-  family=r["source_family"];label=r["target_label"]
-  if family not in {V2,SING}:raise ValueError(f"unexpected source family: {family}")
-  for snap in r.get("source_snapshots",[]):
-   snapshots[(snap["source_id"],snap["upstream_commit"],snap["upstream_repository"])]={
-    "source_id":snap["source_id"],"upstream_commit":snap["upstream_commit"],"upstream_repository":snap["upstream_repository"]}
-  semantic={"matcher_type":r["matcher_type"],"matcher_value":r["matcher_value"],
-   "logical_context":r.get("logical_context",[]),"invert":r.get("invert",False)}
-  sem=json.dumps(semantic,ensure_ascii=False,sort_keys=True,separators=(",",":"))
-  if family==V2:
-   base_rules[V2][label].add(json.dumps({**semantic,"rule_attributes":r.get("rule_attributes",[])},ensure_ascii=False,sort_keys=True,separators=(",",":")))
-   for attr in r.get("rule_attributes",[]):attr_rules[(label,attr)].add(sem)
-  elif r.get("label_attribute"):
-   base,attr=label.split("@",1);variant_rules[(base,attr)].add(sem)
-  else:
-   base_rules[SING][label].add(json.dumps({**semantic,"rule_attributes":r.get("rule_attributes",[])},ensure_ascii=False,sort_keys=True,separators=(",",":")))
+ with path.open(encoding="utf-8") as handle:
+  for no,line in enumerate(handle,1):
+   if not line.strip():continue
+   try:r=json.loads(line)
+   except json.JSONDecodeError as exc:raise ValueError(f"invalid JSONL line {no}: {exc}") from exc
+   family=r["source_family"];label=r["target_label"]
+   if family not in {V2,SING}:raise ValueError(f"unexpected source family: {family}")
+   for snap in r.get("source_snapshots",[]):
+    snapshots[(snap["source_id"],snap["upstream_commit"],snap["upstream_repository"])]={
+     "source_id":snap["source_id"],"upstream_commit":snap["upstream_commit"],"upstream_repository":snap["upstream_repository"]}
+   semantic={"matcher_type":r["matcher_type"],"matcher_value":r["matcher_value"],
+    "logical_context":r.get("logical_context",[]),"invert":r.get("invert",False)}
+   sem=json.dumps(semantic,ensure_ascii=False,sort_keys=True,separators=(",",":"))
+   if family==V2:
+    base_rules[V2][label].add(json.dumps({**semantic,"rule_attributes":r.get("rule_attributes",[])},ensure_ascii=False,sort_keys=True,separators=(",",":")))
+    for attr in r.get("rule_attributes",[]):attr_rules[(label,attr)].add(sem)
+   elif r.get("label_attribute"):
+    base,attr=label.split("@",1);variant_rules[(base,attr)].add(sem)
+   else:
+    base_rules[SING][label].add(json.dumps({**semantic,"rule_attributes":r.get("rule_attributes",[])},ensure_ascii=False,sort_keys=True,separators=(",",":")))
  vlabels=set(base_rules[V2]);slabels=set(base_rules[SING]);shared=sorted(vlabels&slabels)
  candidates=[]
  for label in shared:

@@ -1,7 +1,7 @@
 # GeoSite canonical candidate snapshot 报告
 
-- CI：Run 52988083320，success；86/86 tests。
-- 固定输入：v2fly commit a54b319844636541ebe75d7b0d35cf390cd631a6；sing stable 5bc9041258ec02e28d4a92d26524bdb3cbb3097f；sing unstable 8faf00604aab4e74f42767c5d8a221d75e1c47c6。
+- 最新 CI：Run 52990324520 / Job 164070984277，completed / success；92/92 tests。
+- 固定输入：Source commit \`01ee1ce13b483a5b9c0458e11b367379bab6fc39\`；v2fly commit \`a54b319844636541ebe75d7b0d35cf390cd631a6\`；sing stable \`5bc9041258ec02e28d4a92d26524bdb3cbb3097f\`；sing unstable \`8faf00604aab4e74f42767c5d8a221d75e1c47c6\`。
 
 | 指标 | 数值 |
 |---|---:|
@@ -14,7 +14,11 @@
 | provenance references | 383,330 |
 | v2fly canonical family | 122,085 |
 | sing canonical family | 129,022 |
+| 跨来源 exact candidate groups（仅审计，不合并） | 102,193 |
+| label mapping candidates | 2,032 |
 
 v2fly 和 sing 保持来源族隔离。stable/unstable 相同语义规则合并时，保留两套独立 snapshot references。所有候选 public_export_allowed=false。
 
-Artifact：18339097419，22,226,890 bytes，SHA256 digest c71e82739daed3dc5cc8eef2d63137303c60155aa6e94ae4b1063eb2a9c1deed，expires 2027-03-31。
+Mapping registry 分为 1,569 个同名基础标签候选和 463 个属性变体候选；全部 candidate-review，approved_mapping_count=0。
+
+Artifact：18340840953，22,369,179 bytes，SHA256 digest \`0cc72e47b6f1cde6bcf8b74b48abcc08694c092b2dd8e5ba870e4e08957db5ed\`，expires 2027-03-31。

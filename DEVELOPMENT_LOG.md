@@ -878,3 +878,22 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 ### CI 状态补充：alibaba@cn 审查文档提交
 - 对本轮最后一个文档更新提交 `18d2111c65a7e5abcb1b555412f38e33d04c10f0` 查询 GitHub Actions push event，API 返回空 workflow_runs 数组；本次提交未触发 push workflow，因此没有本轮 CI 通过/失败结果。
 - 四个新增/更新文件均已通过 GitHub Contents API 回读，内容包含 alibaba@cn 审查结论；证据 JSON、批次报告、DEVELOPMENT_LOG.md、DEVELOPMENT_PLAN.md 的 blob SHA 均已记录于本次执行上下文。
+
+
+## 2027-01-01：disjoint 候选逐项来源审查推进——alibabacloud@cn
+
+### 实际执行
+- 按已固定 Artifact 的 review queue 顺序确认第四项为 `alibabacloud@cn`，mapping ID `label-map-candidate:e1569fbcea7652eb422c4d8ca091c4e33dc153e4764bf0c6005a6bff554e6c51`，双方各 4 条、exact overlap=0。
+- 从完整 canonical JSONL 核对双方 8 个 canonical IDs、source_record_ids、源文件路径、固定 commits、blob SHA 和 content SHA256。
+- v2fly `data/alibabacloud` 第 11–14 行四条原始规则及文件 SHA256 与 canonical manifest 一致；固定 commit LICENSE 确认为 MIT。
+- sing stable / unstable `geosite-alibabacloud@cn.srs` 均独立下载并核验哈希与 canonical manifest 一致；两固定 commit 的 LICENSE 路径均返回 404。
+
+### 技术审查结论
+- 四个域名值完全一致，但 v2fly 为 `domain` 精确匹配，sing 为 `domain_suffix` 后缀匹配，语义不等价。
+- v2fly 规则以 `@cn` 表示属性，sing 以标签名 `alibabacloud@cn` 表示；两种来源表示均须保留。
+- 交叉比较上一项 `alibaba@cn`：stable 和 unstable SRS 哈希分别完全相同；这是相同编译 payload 的证据，不是标签/策略等价证明。
+- sing 固定快照许可证仍 unresolved；机器可读证据写入 `reports/geosite-mapping-review-evidence/alibabacloud-cn.json`，批次报告新增第 12 节。
+
+### CI 与状态
+- 本轮新增来源审查证据和文档，未修改生产代码；Actions 状态将在提交后按实际 commit 查询。
+- 当前 110 项中 4 项完成来源级技术证据审查，106 项仍待审；批准数 0，公开导出关闭。GeoIP 全量采集独立未完成。

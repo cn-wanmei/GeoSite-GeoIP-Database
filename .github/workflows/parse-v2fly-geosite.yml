@@ -28,7 +28,7 @@ jobs:
       mkdir -p /tmp/v2fly-source /tmp/v2fly-manifest
       curl -fsSL --retry 3 'https://codeload.github.com/v2fly/domain-list-community/tar.gz/a54b319844636541ebe75d7b0d35cf390cd631a6' -o /tmp/v2fly-source.tar.gz
       tar -xzf /tmp/v2fly-source.tar.gz -C /tmp/v2fly-source --strip-components=1
-      curl -fsSL --retry 3 'https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Source/01ee1ce13b483a5b9c0458e11b367379bab6fc39/sources/geosite/v2fly/domain-list-community/UPSTREAM_MANIFEST.json' -o /tmp/v2fly-manifest/UPSTREAM_MANIFEST.json
+      curl -fsSL --retry 3 'https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Source/ca35792ad4b45f8bcbe15b93edb9354a353fa3b4/sources/geosite/v2fly/domain-list-community/UPSTREAM_MANIFEST.json' -o /tmp/v2fly-manifest/UPSTREAM_MANIFEST.json
    - name: Parse all verified v2fly files
      run: |
       python tools/parse_v2fly_geosite.py \

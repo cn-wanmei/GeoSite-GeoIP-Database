@@ -145,7 +145,6 @@ def parse_as_metadata_csv(source_path: str, data: bytes, commit: str, item: dict
             "export_mode": None,
             "metadata": {"handle": row.get("handle") or None, "description": row.get("description") or None},
             "source_file_id": source_file_id(source_id, commit, source_path),
-            "provenance": {"git_blob_sha": item["git_blob_sha"], "sha256": item["sha256"], "size_bytes": item["size_bytes"]},
         })
     return result
 

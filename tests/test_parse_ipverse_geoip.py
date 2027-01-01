@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tools"))
-from parse_ipverse_geoip import parse_prefix_document, parse_as_metadata_csv, verify_file, build_source_file_record, source_file_id
+from parse_ipverse_geoip import parse_prefix_document, parse_as_metadata_csv, verify_file, build_source_file_record, source_file_id, check_as_metadata_parity
 
 def item(data):
  return {"size_bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"git_blob_sha":hashlib.sha1(b"blob "+str(len(data)).encode()+b"\\0"+data).hexdigest()}
@@ -56,6 +56,23 @@ class IpverseGeoIPParserTests(unittest.TestCase):
   self.assertEqual(rows[0]["metadata"]["handle"],"TEST-AS")
   self.assertEqual(rows[0]["semantics"],"asn-registration-metadata")
 
+ def test_as_metadata_parity_accepts_xx_null_mapping(self):
+  csv_data=b"asn,handle,description,country-code"+bytes([10])+b"64500,TEST-AS,Example Org,US"+bytes([10])+b"64501,UNKNOWN-AS,Unknown Org,XX"+bytes([10])
+  json_data=json.dumps([{"asn":64500,"metadata":{"handle":"TEST-AS","description":"Example Org","countryCode":"US"}},{"asn":64501,"metadata":{"handle":"UNKNOWN-AS","description":"Unknown Org","countryCode":None}}]).encode()
+  result=check_as_metadata_parity(csv_data,json_data)
+  self.assertEqual(result,{"row_count":2,"unknown_country_count":1})
+
+ def test_as_metadata_parity_rejects_tampered_json(self):
+  csv_data=b"asn,handle,description,country-code"+bytes([10])+b"64500,TEST-AS,Example Org,US"+bytes([10])
+  for payload in (
+   [{"asn":64500,"metadata":{"handle":"OTHER","description":"Example Org","countryCode":"US"}}],
+   [{"asn":64500,"metadata":{"handle":"TEST-AS","description":"Example Org","countryCode":"CN"}}],
+   [{"asn":64501,"metadata":{"handle":"TEST-AS","description":"Example Org","countryCode":"US"}}],
+   [],
+  ):
+   with self.assertRaisesRegex(ValueError,"parity"):
+    check_as_metadata_parity(csv_data,json.dumps(payload).encode())
+
  def test_verifies_file_hashes(self):
   import tempfile
   data=b"{}"
@@ -103,7 +120,7 @@ class IpverseGeoIPParserTests(unittest.TestCase):
      entries.append({"path":path,"git_blob_sha":hashlib.sha1(b"blob "+str(len(content)).encode()+bytes([0])+content).hexdigest(),"sha256":hashlib.sha256(content).hexdigest(),"size_bytes":len(content)})
     add_file(source_path,data)
     if product=="as-metadata":
-     add_file("as.json",b'{"records":[]}')
+     add_file("as.json",json.dumps([{"asn":64500,"metadata":{"handle":"TEST-AS","description":"Test Org","countryCode":"US"}}]).encode())
     else:
      if product=="as-ip-blocks":
       alternatives=[("as/1234/ipv4-aggregated.txt",b"# AS1234\\n192.0.2.0/24\\n"),("as/1234/ipv6-aggregated.txt",b"# AS1234\\n")]

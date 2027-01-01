@@ -1667,3 +1667,28 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 1. parity 门禁 PR（as.json/as.csv，XX↔null 映射）。
 2. 批准记录机制与证据清单、抽样审计；抽样发现实质错误按策略暂停整批并上报。
 3. 全程不开启公开导出、sing 保持 review 隔离、合并产物只进内部 snapshot。
+
+## 2027-01-01：阶段 2 PR-1 as.json/as.csv parity 门禁
+
+### 推进详情
+- 回填：决策包 PR #6 已合并（合并提交 cb65c07），用户已批准 §1 批量批准策略。
+- `tools/parse_ipverse_geoip.py` 新增 `check_as_metadata_parity()` 并接入导入流水线：as.csv 与 as.json 行数、ASN 序列（集合与顺序）、handle、description 必须严格相等；唯一允许差异为未知国家表达 CSV `XX` ↔ JSON `countryCode: null`；重复 ASN、字段篡改、行数不符一律 fail-closed 拒绝导入。parity 结果（row_count、unknown_country_count）记入 source-snapshots.json 的 as_metadata_parity 字段。
+- 维持只规范化 as.csv，as.json 继续 inventory+hash+parity 校验；JSON 独有字段规范化留阶段 3 决策（决策包 §2）。
+- 新增 2 项测试（XX↔null 映射接受、篡改拒绝）；修正两处 fixture 的 as.json 占位内容为与 CSV 一致的真实结构（parse CLI 测试与 snapshot 端到端 fixture），此前占位 `{}`/`{"records":[]}` 被新门禁正确拒绝。
+
+### 当前进度
+- 阶段 2 PR-1 完成；下一步批准记录机制（append-only）与证据清单/抽样审计。
+- mapping 仍全部 pending、approved=0；public_export=false；sing review 隔离。
+
+### 是否成功、失败与修复
+- 本次推进成功。失败记录：首跑全套测试 3 个 error，均因旧 fixture as.json 占位内容不满足 parity 门禁，属门禁按设计拦截；已将 fixture 改为真实一致结构后全绿，未放松门禁。
+
+### 测试结果
+- 本地：全套 136 tests OK（原 134 + 新增 2），Python 3.12.3。
+- 真实数据 parity 实测：Source 归档 as.csv/as.json（commit 88e78870）row_count=126,882、unknown_country_count=305，与决策包 §2 人工结论一致。
+- CI：以本 PR checks 为准，合并后下一次记录回填。提交 SHA 以 PR head 为准。
+
+### 后续安排
+1. 批准记录 schema + 批次留痕工具（只建机制）。
+2. exact-set 证据清单生成与 5% 分层抽样审计。
+3. 全程不开启公开导出、sing 保持 review 隔离。

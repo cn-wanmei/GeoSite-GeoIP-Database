@@ -69,7 +69,7 @@ def build_fixture_source(root: Path) -> None:
         },
         "as-metadata": {
             "as.csv": b"asn,handle,description,country-code\n64500,FIXTURE,Fixture AS,CN\n",
-            "as.json": b"{}\n",
+            "as.json": json.dumps([{"asn": 64500, "metadata": {"handle": "FIXTURE", "description": "Fixture AS", "countryCode": "CN"}}]).encode(),
         },
         "country-ip-blocks": {
             "cn/aggregated.json": prefix_doc({

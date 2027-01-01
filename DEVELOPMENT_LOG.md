@@ -1356,3 +1356,14 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 之后并行刷新 24 disjoint、1,654 exact-set、354 partial 的 license evidence 与 proposals/residuals；不按单项逐条串行。
 - 启动 Database GeoIP importer 与 schema 设计，消费 Source 已归档的四个 ipverse CC0 产品；GeoIP 与 GeoSite 独立处理。
 - 完成 license / attribute / include closure 决策前，不批准跨源 alias、不构建正式 canonical production snapshot、不开放 Rules Raw 发布。
+
+## 2027-01-01：include provenance auditor 第三轮修复——多来源 snapshot 与 provenance 对应关系
+
+- Run 53113553495 在路径和作用域修复后继续执行，暴露第三个真实逻辑问题：ValueError: origin snapshot provenance mismatch: bytedance:145。
+- 下载并解压实际 materialization artifact 18391102556，检查 partial-common-pairs.jsonl.gz 中的 bytedance canonical record，确认一个 canonical record 可合并多个 v2fly 来源文件贡献（例如 data/bytedance 与 data/lark），因此 source_snapshots 是多文件集合；每条 provenance 只对应其中一个来源文件。
+- 原 auditor 错误地要求每条 provenance 的 source_path 必须等于该条 provenance 的 origin_label，导致同一 canonical record 中其他合法来源 snapshot 被误判。该检查逻辑不符合 provenance 合并模型。
+- 修复提交 b8999cea86389d9f3811503f404e5a0489f6796d：先独立遍历 record.source_snapshots，逐个按其 source_path 重新读取原始文件并验证 commit / content SHA256 / Git blob SHA；再逐条遍历 provenance，按 source_record_id 回查对应标签和原始行。多来源记录不再要求所有 snapshots 指向同一 origin label。
+- 新的独立回查 Run 53113727274 已触发；截至本日志更新时，job 正在 checkout 固定 Source snapshot，尚未执行到 auditor，不能写成成功。
+- 之前三次失败均保留历史记录：第一次 artifact 路径错误；第二次计数器作用域 NameError；第三次多来源 snapshot 误判。修复均通过新的 commit 触发完整 workflow，而不是篡改旧 run 结论。
+- 下一步：等待 Run 53113727274。若通过，核验输出 summary 的 source files / provenance / include edge 数量并确认 workflow 自动提交报告；若失败，读取新的完整日志继续修复。
+- mapping approved=0；override=0；production merge=0；public export=false。

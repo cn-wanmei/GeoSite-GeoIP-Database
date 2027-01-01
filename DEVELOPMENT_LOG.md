@@ -1960,3 +1960,30 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 ### 后续安排
 1. 用户对 P1/P2/P3/P4 决策后，按批准范围 append-only 新批 + 抽样审计 + 合并 snapshot 重建对账；未批准类别继续 pending。
 2. 公开导出继续关闭；sing review 隔离不变。
+
+## 2027-01-01：ChatGPT 强制审计第 1 项——跨仓版本对应、记录级勾稽与公开反向扫描门禁
+
+### 推进详情
+- 回填：子集 19 项 + LICENSE PR #12 已合并（合并提交 fc020dc），CI validate Run 53157130180 success；pending 548 分类审查摘要 PR #13 已合并（合并提交 3026e44，全部保持 pending）；Source main c58065a、Rules main 47db341（阶段 3 内部适配 PR #6 合并）。
+- 新增审计工具 tools/audit_cross_repo_reconciliation.py（独立重实现 semantic-signature/2，不复用批准工具代码）：建立 Source→Database→Rules 版本对应（基础 snapshot build_id 20270101-4e4359531611fc91、manifest SHA256 e30ed882…、双仓绑定提交 Source 750735a8…/Database 4d4da8bb…、上游提交与许可证、canonical/evidence/registry/alias/merged 哈希链、Rules 三客户端产物绑定），公开摘要见 reports/cross-repo-reconciliation/version-correspondence.json 与 audit-summary.json，说明见 docs/CROSS_REPO_RECONCILIATION_AUDIT.md。报告只含计数/哈希/批次 ID，逐项明细、pending label 与记录值不入公开树。
+- 批准范围复核：active 1,484（exact-set 1,465 + attribute-subset 19）逐项验证只能为 exact-set 或已机器证明子集，disjoint 无一批准；pending 548（partial 424：small-diff 4/other 420；disjoint 124）；active+pending=候选 2,032 且 label 集不交；三字段解耦（approved/review/false）保持。
+- 234,737 含义记录级证实：canonical-full 251,107（v2fly 122,085 + sing 129,022）− 已批准 mapping 下去除 sing 记录 16,370 = merged 234,737（v2fly 122,085 + sing 112,652）；merged canonical_id 集恰为 canonical 全集减已批准 sing 集，保留 sing label 集恰为 548 pending 集——保留 sing 部分即 pending 范围，内部 review，绝不入公开产物。
+- 记录级勾稽全量：基础 snapshot 全部 data_files 逐文件 SHA256/size/record_count；evidence 从 canonical 独立重算全部 2,032 候选双侧语义集/计数/三组哈希/分类 0 不一致，sing 记录被候选完整划分（Σ=129,022）；registry 批次 items_sha256 与 active 绑定、alias 与 active 一致；merged manifest 绑定链与计数恒等式；公开摘要四文件 summary-only 无 pending 明细泄漏；Rules 三客户端（Mihomo 7,684/sing-box 5,130/Egern 3,433 文件）build_id、snapshot_manifest_sha256、attribution 白名单、accounting 恒等式（input 1,823,899）与逐文件哈希全量复验。共 35 项检查全过（约 74 秒）。
+- 公开产物反向扫描门禁（--scan-public-candidate）：未授权、pending 泄漏（文件名/内容/同名语境/结构化明细）、sing/review 来源、内部路径与标记、attribution 缺失或不一致、manifest build_id/哈希/public_export 不一致，任一命中即拒绝，违规只报类别计数。全量实测 merged 与三客户端内部产物树（共 16,284 文件）作拟公开候选均被拒绝；合成干净已授权候选通过，合成违规候选均拒绝。
+- 已知对应缺口如实记录：Rules product-manifest 未内嵌 Rules 仓库提交、merged manifest 无自身 build_id 与仓库提交，当前靠 correspondence JSON + build_id/哈希链对应，建议后续内嵌构建提交。
+
+### 当前进度
+- ChatGPT 强制审计第 1 项完成：版本对应、批准范围、234,737 含义、548 pending 反向扫描门禁均已工具化并全量实测通过。公开导出仍关闭，sing review 隔离不变。
+
+### 是否成功、失败与修复
+- 本次推进成功，35 项勾稽检查全过，审计结论 pass。
+- 失败与修复：首版反向扫描逐行 token 切分在 merged 全量（572MB）上过慢（>4 分钟未完成，主动终止），改为字节 token 集求交 + 语境行复核；variant 候选重算改为按 (label, attribute) 预分组；data_files 校验改为单遍读同时算哈希与行数。优化后全量约 74 秒。另修正同名 pending 语境判定，避免域名值含 sing 子串的误报（改为语境 token 判定）。
+
+### 测试结果
+- 新增单元测试 11 项全过（合成 fixture 全量勾稽、报告 summary-only、篡改 merged 失败、批准 disjoint 失败、correspondence 不一致失败；公开扫描干净通过与未授权/pending/sing+review+内部路径/manifest 不一致/attribution 缺失均拒绝）。
+- 全量实测：35 项检查 pass、errors 为空，四棵内部产物树反向扫描均 reject。CI 以本 PR checks 为准，无 check runs 时不宣称 CI 通过；提交 SHA 以 PR head 为准，合并后下一次记录回填。
+
+### 后续安排
+1. 后续每次 snapshot/批准/产物变更后重跑本审计并更新 correspondence 摘要；公开导出若获用户批准，拟公开产物必须先过反向扫描门禁（授权只是必要条件）。
+2. Rules product-manifest 内嵌渲染器仓库提交、merged manifest 增加自身 build_id 与构建提交，消除对应缺口。
+3. pending 548 项逐项审查节奏待定；全程 sing review 隔离、公开导出关闭。

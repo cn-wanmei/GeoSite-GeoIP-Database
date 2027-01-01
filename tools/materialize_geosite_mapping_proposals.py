@@ -109,10 +109,10 @@ def main():
   "- 每条物化记录保留 canonical_id、matcher、属性、logical context、invert、source snapshots 与 provenance。",
   "- 所有输出仅为 review proposal；不合并、不覆盖 canonical database、不批准 alias、不开放 public export。","",
   "## 输出文件","",
-  "- exact-set-proposals.jsonl",
-  "- partial-common-pairs.jsonl",
-  "- partial-v2fly-residuals.jsonl",
-  "- partial-sing-residuals.jsonl",
+  "- exact-set-proposals.jsonl.gz",
+  "- partial-common-pairs.jsonl.gz",
+  "- partial-v2fly-residuals.jsonl.gz",
+  "- partial-sing-residuals.jsonl.gz",
   "- summary.json","",
   "## 后续门禁","","必须完成属性语义、include provenance、许可证适用范围和维护责任审查后，才能提出正式批准。"]
  (a.output_dir/"README.md").write_text("\n".join(lines)+"\n",encoding="utf-8")

@@ -2,7 +2,7 @@
   "$id": "geosite-mapping-approval-registry.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "Batch approval records for technical mapping equivalence only. Approval never changes license_status and never enables public export. signature_version distinguishes semantic-signature/1 (legacy approved batches) from /2 (new evidence, label_attribute included). Approve batches must bind evidence/canonical hashes, source snapshots and sampling audit; sampling.audit_* fields record the R2 audit binding for batches approved after 2027-01-01 review remediation (absent in legacy batches).",
+  "description": "Batch approval records for technical mapping equivalence only. Approval never changes license_status and never enables public export. signature_version distinguishes semantic-signature/1 (legacy approved batches) from /2 (new evidence, label_attribute included). Approve batches must bind evidence/canonical hashes, source snapshots and sampling audit; sampling.audit_* fields record the R2 audit binding for batches approved after 2027-01-01 review remediation (absent in legacy batches). Matcher classes: matcher-equal-residual (P1, matcher-only sets equal, residual direction only equal/v2fly-superset, 100% verification + stratified sample >=46) and matcher-subset-small (P3-small, leading-dot-normalized sing matcher strict subset <=20 and <=5%, 100% audit) bind classification_sha256 and per-item proof fields (matcher counts/hashes, norm only counts, residual direction counts, source snapshot hash, proof_sha256).",
   "properties": {
     "batches": {
       "items": {
@@ -74,13 +74,61 @@
                 }
               }
             }
+          },
+          {
+            "if": {
+              "properties": {
+                "approval_class": {
+                  "enum": [
+                    "matcher-equal-residual",
+                    "matcher-subset-small"
+                  ]
+                }
+              },
+              "required": [
+                "approval_class"
+              ]
+            },
+            "then": {
+              "properties": {
+                "items": {
+                  "items": {
+                    "required": [
+                      "classification",
+                      "leading_dot_normalized",
+                      "sing_rule_count",
+                      "v2fly_rule_count",
+                      "sing_semantic_sha256",
+                      "v2fly_semantic_sha256",
+                      "v2fly_matcher_count",
+                      "sing_matcher_count",
+                      "v2fly_matcher_sha256",
+                      "sing_matcher_sha256",
+                      "matcher_v2fly_only_count",
+                      "matcher_sing_only_count",
+                      "residual_equal_count",
+                      "residual_v2fly_superset_count",
+                      "residual_other_count",
+                      "source_snapshot_count",
+                      "source_snapshot_sha256",
+                      "proof_sha256"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "classification_sha256"
+              ]
+            }
           }
         ],
         "properties": {
           "approval_class": {
             "enum": [
               "exact-set",
-              "attribute-subset"
+              "attribute-subset",
+              "matcher-equal-residual",
+              "matcher-subset-small"
             ]
           },
           "approved_at": {
@@ -96,6 +144,10 @@
             "type": "string"
           },
           "canonical_input_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "classification_sha256": {
             "pattern": "^[0-9a-f]{64}$",
             "type": "string"
           },
@@ -123,11 +175,43 @@
                     "null"
                   ]
                 },
+                "classification": {
+                  "enum": [
+                    "P1",
+                    "P3"
+                  ]
+                },
+                "leading_dot_normalized": {
+                  "type": "boolean"
+                },
                 "mapping_type": {
                   "enum": [
                     "same-name-base-label",
                     "attribute-variant-to-base-label"
                   ]
+                },
+                "matcher_sing_only_count": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "matcher_v2fly_only_count": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "proof_sha256": {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "residual_equal_count": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "residual_other_count": {
+                  "const": 0
+                },
+                "residual_v2fly_superset_count": {
+                  "minimum": 0,
+                  "type": "integer"
                 },
                 "rule_count": {
                   "minimum": 1,
@@ -137,8 +221,20 @@
                   "pattern": "^[0-9a-f]{64}$",
                   "type": "string"
                 },
+                "sing_matcher_count": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "sing_matcher_sha256": {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                },
                 "sing_only_count": {
                   "const": 0
+                },
+                "sing_rule_count": {
+                  "minimum": 1,
+                  "type": "integer"
                 },
                 "sing_semantic_sha256": {
                   "pattern": "^[0-9a-f]{64}$",
@@ -148,8 +244,24 @@
                   "minLength": 1,
                   "type": "string"
                 },
+                "source_snapshot_count": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "source_snapshot_sha256": {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                },
                 "v2fly_base_label": {
                   "minLength": 1,
+                  "type": "string"
+                },
+                "v2fly_matcher_count": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "v2fly_matcher_sha256": {
+                  "pattern": "^[0-9a-f]{64}$",
                   "type": "string"
                 },
                 "v2fly_rule_count": {
@@ -196,6 +308,10 @@
           "sampling": {
             "additionalProperties": false,
             "properties": {
+              "audit_classification_sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
               "audit_error_count": {
                 "minimum": 0,
                 "type": "integer"
@@ -213,6 +329,10 @@
               "audit_sample_keys_sha256": {
                 "pattern": "^[0-9a-f]{64}$",
                 "type": "string"
+              },
+              "full_verified_count": {
+                "minimum": 0,
+                "type": "integer"
               },
               "rate": {
                 "exclusiveMinimum": 0,

@@ -1988,3 +1988,27 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 2. Rules product-manifest 内嵌渲染器仓库提交、merged manifest 增加自身 build_id 与构建提交，消除对应缺口。
 3. pending 548 项逐项审查节奏待定；全程 sing review 隔离、公开导出关闭。
 - CI 首跑记录：validate Run 53159694849 failure（10 秒，annotations 仅 exit code 1，无步骤日志可查）；本地新增 11 项测试重复 20 次与不同 PYTHONHASHSEED 均通过，公开摘要扫描规则对新增摘要与 pending548 摘要复算均无违规。疑似外部下载步骤或偶发失败，推送本记录触发 CI 复跑确认；若复跑仍失败，再按失败步骤定位修复，不带病合并。
+
+## 2027-01-01：P1 matcher-equal-residual 430 项成批批准（收紧门禁）
+
+### 推进详情
+- 用户批准按推荐执行，独立审查后采纳更严门禁：本批仅批准 P1 430 项；P2 前导点 54 项暂缓先定 canonical 策略与三客户端行为测试；P3 62 项暂缓重新分档（与原推荐不同，以审查门禁为准）；P4 2 项永久分开。收紧不扩大批准范围。
+- 新增批准类别 matcher-equal-residual（机制含 matcher-subset-small 但本批未批准）：eligibility 从 canonical 记录复算且与 classification P1 逐项一致才可批；430/430 全量机器验证（matcher 集相等不做前导点归一化、属性残差方向、stable/unstable、来源快照哈希/pin）+ 分层抽样 46 项（small-diff 全查、特殊属性覆盖，种子=evidence SHA256），0 错误。首轮审计因独立输入缺来源快照字段全批暂停未写入，改以 canonical-full 分族复算后通过，如实记录。
+- append-only 新批 stage2-matcher-equal-residual-v2-20270101（items_sha256 f338b001…）：active 1,484→1,914，pending 548→118（P2 54/P3 62/P4 2）；三字段解耦（approved/review/false），明细只存内部，公开树只摘要。
+- 合并 snapshot 重建 210,912（251,107−40,195，保留 sing 88,827 恰为 pending 118 范围），移除范围验证不连带未批准/v2fly；内部备份+恢复演练通过（active=1,914）。
+- 勾稽审计适配新类别并复跑：37 项检查全过；审计工具补强反向扫描二进制盲区、manifest 全集校验（licenses 合法侧车放行）、路径穿越拒绝。分类独立审计、build_id 统一列后续 PR。
+- Claude 线索核实：Rules stage_raw 的 build_id 未校验可删任意目录属实，已在副本修复+回归（Rules 侧单独 PR）；Database 审计脚本缺口属实并已补强。
+
+### 当前进度
+- active 1,914、pending 118；公开导出仍关闭，sing review 隔离。
+- 遗留：P2 策略、P3 重新分档、Snapshot CI 403、真机抽查、公开导出单独批准。
+
+### 是否成功、失败与修复
+- 成功。失败记录：首轮审计输入口径错误致整批暂停（未写入），修正后 430/430 通过；备份首版漏子目录致 MANIFEST 核验失败，改整树备份后恢复演练通过。
+
+### 测试结果
+- 本地全量测试与 CI 以本 PR checks 为准；勾稽审计 37 项 pass。
+
+### 后续安排
+1. P2 canonical 前导点策略与三客户端行为测试；P3 阈值与候选名单重新分档后再决策。
+2. PR#14 补强剩余：分类独立审计、build_id 统一。

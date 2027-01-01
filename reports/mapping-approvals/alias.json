@@ -5,10 +5,10 @@
   "policy_version": "stage2-mapping-approval/1",
   "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
   "canonical_input_sha256": "89defd3d9ab847f419b9519f3142fbd89b7866de0c847006510c484cc1967d48",
-  "alias_count": 1484,
+  "alias_count": 1914,
   "mapping_type_counts": {
-    "attribute-variant-to-base-label": 272,
-    "same-name-base-label": 1212
+    "attribute-variant-to-base-label": 461,
+    "same-name-base-label": 1453
   },
   "batches": [
     {
@@ -34,6 +34,18 @@
       "mapping_decision": "approved",
       "license_status": "review",
       "public_export_allowed": false
+    },
+    {
+      "batch_id": "stage2-matcher-equal-residual-v2-20270101",
+      "alias_count": 430,
+      "mapping_type_counts": {
+        "attribute-variant-to-base-label": 189,
+        "same-name-base-label": 241
+      },
+      "aliases_sha256": "849054898aa6d1609e5eef94523e9ad387edbfbb6a891f8e1b47e2035b864e66",
+      "mapping_decision": "approved",
+      "license_status": "review",
+      "public_export_allowed": false
     }
   ],
   "conclusion": "approved mappings are an internal alias layer only; sing license_status stays review and public export stays closed",
@@ -41,8 +53,8 @@
   "public_export_allowed": false,
   "internal_detail_file": {
     "filename": "alias.json",
-    "sha256": "a2620e3f6fd2749ba5b3fe9a168cab6c661cb5e95566da5a03218603d5f2e135",
-    "byte_size": 668318,
+    "sha256": "7cc0983f86622e75a246d87b507b3866054c9a5bda04300f7aea7ba837f51432",
+    "byte_size": 1317270,
     "storage": "internal storage outside the public repository (identified by sha256 only; no detail in public tree)"
   }
 }

@@ -1,0 +1,201 @@
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from build_internal_snapshot import BuildError, IPVERSE_PINS, V2FLY_PIN, build_snapshot
+from validate_internal_snapshot import validate_snapshot
+
+NOW = datetime(2027, 1, 1, tzinfo=timezone.utc)
+
+
+def blob_sha(data: bytes) -> str:
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+
+def manifest_item(path: str, data: bytes) -> dict:
+    return {"path": path, "git_blob_sha": blob_sha(data),
+            "sha256": hashlib.sha256(data).hexdigest(), "size_bytes": len(data)}
+
+
+def write(path: Path, data: bytes) -> bytes:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    return data
+
+
+def build_fixture_source(root: Path) -> None:
+    # --- v2fly (2 labels, include with attribute filter) ---
+    v2fly = root / "sources/geosite/v2fly/domain-list-community"
+    files = {
+        "google": b"domain:example.com @cn\nfull:www.example.com\n",
+        "cn": b"include:google @cn\ndomain:example.cn\n",
+    }
+    entries = []
+    for label, data in sorted(files.items()):
+        write(v2fly / "data" / label, data)
+        entries.append(manifest_item(f"data/{label}", data))
+    commit = V2FLY_PIN["upstream_commit"]
+    write(v2fly / "LICENSE", b"MIT fixture license\n")
+    write(v2fly / "UPSTREAM_MANIFEST.json", json.dumps({
+        "schema_version": "1.0.0",
+        "source_id": "geosite.v2fly.domain-list-community",
+        "upstream_repository": "v2fly/domain-list-community",
+        "commit_sha": commit,
+        "license": "MIT",
+        "license_scope": "repository",
+        "license_status": "approved",
+        "license_evidence_url": f"https://github.com/v2fly/domain-list-community/blob/{commit}/LICENSE",
+        "captured_at": "2027-01-01T00:00:00Z",
+        "file_count": len(entries),
+        "files": entries,
+    }).encode())
+
+    # --- ipverse four products, one structured file each (+ alternatives) ---
+    prefix_doc = lambda extra: json.dumps({**extra, "prefixes": {"ipv4": ["192.0.2.0/24"], "ipv6": []}}).encode()
+    product_files = {
+        "as-ip-blocks": {
+            "as/64500/aggregated.json": prefix_doc({
+                "asn": 64500,
+                "metadata": {"handle": "FIXTURE", "description": "Fixture AS",
+                             "country": "China", "countryCode": "CN"},
+            }),
+            "as/64500/ipv4-aggregated.txt": b"192.0.2.0/24\n",
+        },
+        "as-metadata": {
+            "as.csv": b"asn,handle,description,country-code\n64500,FIXTURE,Fixture AS,CN\n",
+            "as.json": b"{}\n",
+        },
+        "country-ip-blocks": {
+            "cn/aggregated.json": prefix_doc({
+                "country": "China", "countryCode": "CN", "delegationStatus": ["allocated"],
+            }),
+            "cn/ipv4-aggregated.txt": b"192.0.2.0/24\n",
+        },
+        "geo-ip-blocks": {
+            "cn/aggregated.json": prefix_doc({"country": "China", "countryCode": "CN"}),
+            "cn/ipv4-aggregated.txt": b"192.0.2.0/24\n",
+        },
+    }
+    validation_counts = {"as-ip-blocks": 2, "as-metadata": 2, "country-ip-blocks": 2, "geo-ip-blocks": 2}
+    for product, pin in IPVERSE_PINS.items():
+        commit = pin["upstream_commit"]
+        base = root / f"sources/geoip/ipverse/{product}/{commit}"
+        license_data = write(base / "LICENSE", b"CC0 fixture license\n")
+        readme_data = write(base / "README.md", b"fixture readme\n")
+        items = []
+        total = 0
+        for relative, data in sorted(product_files[product].items()):
+            write(base / relative, data)
+            items.append(manifest_item(relative, data))
+            total += len(data)
+        summary_dir = root / f"manifests/generated/geoip/ipverse/{product}"
+        manifest_jsonl = f"manifests/generated/geoip/ipverse/{product}/{commit}.jsonl"
+        write(root / manifest_jsonl,
+              "".join(json.dumps(item) + "\n" for item in items).encode())
+        write(summary_dir / f"{commit}.json", json.dumps({
+            "schema_version": "1.0.0",
+            "source_id": pin["source_id"],
+            "product": product,
+            "upstream_repository": pin["upstream_repository"],
+            "commit_sha": commit,
+            "tree_sha": "1" * 40,
+            "captured_at": "2027-01-01T00:00:00Z",
+            "data_file_count": len(items),
+            "data_total_bytes": total,
+            "validation_record_count": validation_counts[product],
+            "metadata_warning_count": 0,
+            "manifest_jsonl": manifest_jsonl,
+            "manifest_record_count": len(items),
+            "license": "CC0-1.0",
+            "license_scope": pin["license_scope"],
+            "license_file_sha256": hashlib.sha256(license_data).hexdigest(),
+            "license_file_blob_sha": blob_sha(license_data),
+            "readme_sha256": hashlib.sha256(readme_data).hexdigest(),
+            "readme_blob_sha": blob_sha(readme_data),
+            "public_distribution_allowed": True,
+        }).encode())
+
+
+class BuildInternalSnapshotTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        base = Path(self.tmp.name)
+        self.source = base / "source"
+        self.output = base / "snapshots"
+        build_fixture_source(self.source)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def build(self, **kwargs):
+        kwargs.setdefault("source_commit", "f" * 40)
+        kwargs.setdefault("database_commit", "0" * 40)
+        kwargs.setdefault("min_free_bytes", 0)
+        kwargs.setdefault("now", NOW)
+        return build_snapshot(self.source, self.output, **kwargs)
+
+    def test_end_to_end_fixture_build(self):
+        result = self.build()
+        snapshot = Path(result["path"])
+        self.assertFalse(result["idempotent"])
+        self.assertEqual(validate_snapshot(snapshot), [])
+        self.assertEqual((self.output / "current").resolve(), snapshot.resolve())
+        manifest = json.loads((snapshot / "manifest.json").read_text(encoding="utf-8"))
+        self.assertIs(manifest["public_export"], False)
+        self.assertEqual(manifest["publication_target"], "internal")
+        self.assertEqual(len(manifest["sources"]), 5)
+        self.assertTrue(all(s["license_status"] == "approved" for s in manifest["sources"]))
+        self.assertEqual(manifest["counts"]["v2fly"], {
+            "source_files": 2, "parsed_records": 4, "include_refs": 1,
+            "expanded_contributions": 4, "canonical_records": 4, "labels": 2,
+            "expanded_records_with_attributes": 2,
+        })
+        self.assertEqual(manifest["counts"]["ipverse"]["source_files"], 8)
+        self.assertEqual(manifest["counts"]["ipverse"]["normalized_records"], 7)
+        self.assertEqual(manifest["counts"]["ipverse"]["by_semantics"]["asn-origin-prefix"], 1)
+        self.assertFalse((snapshot / "work").exists(), "intermediates must not be published")
+        self.assertTrue((snapshot / "licenses" / "v2fly-LICENSE").is_file())
+
+    def test_idempotent_rerun_reuses_snapshot(self):
+        first = self.build()
+        manifest_before = (Path(first["path"]) / "manifest.json").read_bytes()
+        second = self.build()
+        self.assertTrue(second["idempotent"])
+        self.assertEqual(first["build_id"], second["build_id"])
+        self.assertEqual((Path(second["path"]) / "manifest.json").read_bytes(), manifest_before)
+
+    def test_failure_preserves_previous_snapshot(self):
+        first = self.build()
+        current_before = (self.output / "current").resolve()
+        # Corrupt one ipverse data file (hash mismatch) and force a new build_id
+        # via a different date so the idempotent path cannot mask the failure.
+        target = next(self.source.glob("sources/geoip/ipverse/as-ip-blocks/*/as/64500/aggregated.json"))
+        target.write_bytes(target.read_bytes() + b" ")
+        with self.assertRaises(BuildError):
+            self.build(now=datetime(2027, 1, 2, tzinfo=timezone.utc))
+        self.assertEqual((self.output / "current").resolve(), current_before)
+        self.assertEqual(validate_snapshot(Path(first["path"])), [])
+        self.assertTrue(list(self.output.glob(".failed-*")), "failed staging must be preserved")
+
+    def test_pin_drift_refused(self):
+        summary = next(self.source.glob("manifests/generated/geoip/ipverse/as-metadata/*.json"))
+        data = json.loads(summary.read_text(encoding="utf-8"))
+        data["license"] = "CC-BY-4.0"
+        summary.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(BuildError, "pin drift"):
+            self.build()
+        self.assertFalse((self.output / "current").exists())
+
+    def test_space_precheck_fails_closed(self):
+        with self.assertRaisesRegex(BuildError, "insufficient free space"):
+            self.build(min_free_bytes=10**18)
+
+
+if __name__ == "__main__":
+    unittest.main()

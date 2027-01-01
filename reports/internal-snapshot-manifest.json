@@ -1,0 +1,300 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_kind": "internal-production",
+  "build_id": "20270101-4e4359531611fc91",
+  "generated_at": "2027-01-01T10:47:08Z",
+  "publication_target": "internal",
+  "public_export": false,
+  "source_repository": {
+    "repository": "cn-wanmei/GeoSite-GeoIP-Source",
+    "commit_sha": "750735a81f13f42cc97d17de410604e6f332dc0e"
+  },
+  "database_repository": {
+    "repository": "cn-wanmei/GeoSite-GeoIP-Database",
+    "commit_sha": "4d4da8bb951120dd3e866085443085c640eccc0f"
+  },
+  "sources": [
+    {
+      "source_id": "geosite.v2fly.domain-list-community",
+      "upstream_repository": "v2fly/domain-list-community",
+      "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "license": "MIT",
+      "license_scope": "repository",
+      "license_status": "approved",
+      "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE",
+      "attribution_text": "Domain List Community by v2fly contributors (MIT)",
+      "captured_at": "2026-12-31T12:28:17Z",
+      "file_count": 1572,
+      "total_bytes": 835107,
+      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2"
+    },
+    {
+      "source_id": "geoip.ipverse.as-ip-blocks",
+      "upstream_repository": "ipverse/as-ip-blocks",
+      "upstream_commit": "5e04faf85910a460da324ac2fae514f890fc7d22",
+      "license": "CC0-1.0",
+      "license_scope": "dataset",
+      "license_status": "approved",
+      "license_evidence_url": "https://github.com/ipverse/as-ip-blocks/blob/5e04faf85910a460da324ac2fae514f890fc7d22/LICENSE",
+      "attribution_text": "ipverse/as-ip-blocks (CC0-1.0)",
+      "captured_at": "2027-01-01T07:42:04.757772+00:00",
+      "file_count": 293337,
+      "total_bytes": 58982501,
+      "tree_sha": "2203da170367cd3ed7aace2b1dab2baea54db006",
+      "license_file_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "readme_sha256": "3ab567362fcf6795b51d8d5e012be9df558d302dad33512e3a7478987f476777"
+    },
+    {
+      "source_id": "geoip.ipverse.as-metadata",
+      "upstream_repository": "ipverse/as-metadata",
+      "upstream_commit": "88e788704a02e73521e64e092fc576ba3fd24787",
+      "license": "CC0-1.0",
+      "license_scope": "dataset",
+      "license_status": "approved",
+      "license_evidence_url": "https://github.com/ipverse/as-metadata/blob/88e788704a02e73521e64e092fc576ba3fd24787/LICENSE",
+      "attribution_text": "ipverse/as-metadata (CC0-1.0)",
+      "captured_at": "2027-01-01T07:39:58.738304+00:00",
+      "file_count": 2,
+      "total_bytes": 78996337,
+      "tree_sha": "8bdb49255c9e9f46d4589014c0efe99f4c07dd67",
+      "license_file_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "readme_sha256": "0caf781bd368c06626da73d27748d2d7619d7ab09fdc45065d1b3adb1cc1f650"
+    },
+    {
+      "source_id": "geoip.ipverse.country-ip-blocks",
+      "upstream_repository": "ipverse/country-ip-blocks",
+      "upstream_commit": "69be18f77c1e71c7875682ed4cd3702bb324109a",
+      "license": "CC0-1.0",
+      "license_scope": "dataset",
+      "license_status": "approved",
+      "license_evidence_url": "https://github.com/ipverse/country-ip-blocks/blob/69be18f77c1e71c7875682ed4cd3702bb324109a/LICENSE",
+      "attribution_text": "ipverse/country-ip-blocks (CC0-1.0)",
+      "captured_at": "2027-01-01T07:39:42.625567+00:00",
+      "file_count": 708,
+      "total_bytes": 8736648,
+      "tree_sha": "fb2e43c4e761297c9f437128281e774060c5e55f",
+      "license_file_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "readme_sha256": "025a84626d4501d896e43a82ab474e61992f5cdf07ae1c12e435dfc2b5d68472"
+    },
+    {
+      "source_id": "geoip.ipverse.geo-ip-blocks",
+      "upstream_repository": "ipverse/geo-ip-blocks",
+      "upstream_commit": "3111af18fd633592809f0610378d726c6c9f7bc1",
+      "license": "CC0-1.0",
+      "license_scope": "repository",
+      "license_status": "approved",
+      "license_evidence_url": "https://github.com/ipverse/geo-ip-blocks/blob/3111af18fd633592809f0610378d726c6c9f7bc1/LICENSE",
+      "attribution_text": "ipverse/geo-ip-blocks (CC0-1.0)",
+      "captured_at": "2027-01-01T07:39:43.270875+00:00",
+      "file_count": 759,
+      "total_bytes": 25317274,
+      "tree_sha": "df45ca9d82425fd28d10986e5eba9921086e220e",
+      "license_file_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "readme_sha256": "c232b06c274492fe90710a21dbb537459feacbdd3eedb35848a8c74eafc9271d"
+    }
+  ],
+  "data_files": [
+    {
+      "path": "geosite/v2fly-canonical.jsonl",
+      "role": "geosite-canonical",
+      "source_id": "geosite.v2fly.domain-list-community",
+      "record_count": 122085,
+      "size_bytes": 184861981,
+      "sha256": "c570cff80f17a8089f7d571a896de11bb19a983d51b9a3fb7c868f16e53d87a7",
+      "schema": "schemas/geosite-canonical-candidate.schema.json"
+    },
+    {
+      "path": "geosite/v2fly-summary.json",
+      "role": "geosite-summary",
+      "source_id": "geosite.v2fly.domain-list-community",
+      "record_count": 1,
+      "size_bytes": 2848,
+      "sha256": "84d17d5bd0692c48936fa4fb376a9c2d619b8134867f99ba6ac20da31303db36",
+      "schema": null
+    },
+    {
+      "path": "geoip/source-snapshots.json",
+      "role": "geoip-source-snapshots",
+      "source_id": null,
+      "record_count": 1,
+      "size_bytes": 7964125,
+      "sha256": "8fe8f55f14e4f833f93183a4eeccc86847faf4ba5917d3771e724d6c6095a6be",
+      "schema": null
+    },
+    {
+      "path": "geoip/as-ip-blocks.records.jsonl",
+      "role": "geoip-records",
+      "source_id": "geoip.ipverse.as-ip-blocks",
+      "record_count": 625935,
+      "size_bytes": 389752988,
+      "sha256": "686da105f634ff9520e5c7af6c28b2eb86e853021139e93a3fe64b226652fb57",
+      "schema": "schemas/geoip-source-record.schema.json"
+    },
+    {
+      "path": "geoip/as-ip-blocks.source-files.jsonl",
+      "role": "geoip-source-files",
+      "source_id": "geoip.ipverse.as-ip-blocks",
+      "record_count": 293337,
+      "size_bytes": 277976134,
+      "sha256": "a40680b7dbf4e17c2c04fcb816f5352e1b878c6617a9c505cd6a6fbba0359252",
+      "schema": "schemas/geoip-source-file.schema.json"
+    },
+    {
+      "path": "geoip/as-metadata.records.jsonl",
+      "role": "geoip-records",
+      "source_id": "geoip.ipverse.as-metadata",
+      "record_count": 126882,
+      "size_bytes": 58065708,
+      "sha256": "bfb0d496c1f186520bee3e2fc68d9b184ecc8cec8cc51bc509136b42fa38a089",
+      "schema": "schemas/geoip-source-record.schema.json"
+    },
+    {
+      "path": "geoip/as-metadata.source-files.jsonl",
+      "role": "geoip-source-files",
+      "source_id": "geoip.ipverse.as-metadata",
+      "record_count": 2,
+      "size_bytes": 1858,
+      "sha256": "5e8631cf0cb720c09585273f7ffd969c016ed61e5a6bfcde8c9e0254c66da982",
+      "schema": "schemas/geoip-source-file.schema.json"
+    },
+    {
+      "path": "geoip/country-ip-blocks.records.jsonl",
+      "role": "geoip-records",
+      "source_id": "geoip.ipverse.country-ip-blocks",
+      "record_count": 250989,
+      "size_bytes": 117593176,
+      "sha256": "773c258ca9103bf61cc35a2e23d8b17826279adc18e796ffaa629796a58028ab",
+      "schema": "schemas/geoip-source-record.schema.json"
+    },
+    {
+      "path": "geoip/country-ip-blocks.source-files.jsonl",
+      "role": "geoip-source-files",
+      "source_id": "geoip.ipverse.country-ip-blocks",
+      "record_count": 708,
+      "size_bytes": 683501,
+      "sha256": "f2183ab578352bd014ec40b7986ac40e0cbdafcfa9003e3a14aeb28b7f496345",
+      "schema": "schemas/geoip-source-file.schema.json"
+    },
+    {
+      "path": "geoip/geo-ip-blocks.records.jsonl",
+      "role": "geoip-records",
+      "source_id": "geoip.ipverse.geo-ip-blocks",
+      "record_count": 698008,
+      "size_bytes": 316753519,
+      "sha256": "65570e94510b6a056d9c838f702bfa1178762ace06943a895a13f682d33d4e90",
+      "schema": "schemas/geoip-source-record.schema.json"
+    },
+    {
+      "path": "geoip/geo-ip-blocks.source-files.jsonl",
+      "role": "geoip-source-files",
+      "source_id": "geoip.ipverse.geo-ip-blocks",
+      "record_count": 759,
+      "size_bytes": 720098,
+      "sha256": "9ea01ae9314fd2e81d2a27e9d31d4c651cd3473c28c34ced4bae779754ddb01f",
+      "schema": "schemas/geoip-source-file.schema.json"
+    }
+  ],
+  "license_files": [
+    {
+      "path": "licenses/v2fly-LICENSE",
+      "source_id": "geosite.v2fly.domain-list-community",
+      "size_bytes": 1067,
+      "sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2"
+    },
+    {
+      "path": "licenses/ipverse-as-ip-blocks-LICENSE",
+      "source_id": "geoip.ipverse.as-ip-blocks",
+      "size_bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "licenses/ipverse-as-metadata-LICENSE",
+      "source_id": "geoip.ipverse.as-metadata",
+      "size_bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "licenses/ipverse-country-ip-blocks-LICENSE",
+      "source_id": "geoip.ipverse.country-ip-blocks",
+      "size_bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "licenses/ipverse-geo-ip-blocks-LICENSE",
+      "source_id": "geoip.ipverse.geo-ip-blocks",
+      "size_bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    }
+  ],
+  "counts": {
+    "v2fly": {
+      "source_files": 1572,
+      "parsed_records": 43754,
+      "include_refs": 1836,
+      "expanded_contributions": 125286,
+      "canonical_records": 122085,
+      "labels": 1572,
+      "expanded_records_with_attributes": 11970
+    },
+    "ipverse": {
+      "source_files": 294806,
+      "normalized_records": 1701814,
+      "by_product": {
+        "as-ip-blocks": 625935,
+        "as-metadata": 126882,
+        "country-ip-blocks": 250989,
+        "geo-ip-blocks": 698008
+      },
+      "by_semantics": {
+        "asn-origin-prefix": 528156,
+        "asn-origin-metadata": 97779,
+        "rir-delegated-country": 250751,
+        "rir-delegated-country-metadata": 238,
+        "network-registration-country": 697755,
+        "network-registration-country-metadata": 253,
+        "asn-registration-metadata": 126882
+      }
+    }
+  },
+  "excluded_from_client": [
+    {
+      "semantics": "asn-origin-prefix",
+      "record_count": 528156,
+      "reason": "per-ASN client files (~190k) are out of stage-1 scope; data is fully retained in the snapshot for a stage-3 presentation decision"
+    },
+    {
+      "semantics": "country-metadata",
+      "record_count": 491,
+      "reason": "country metadata produces no client rules (renderer skips it)"
+    }
+  ],
+  "generation": {
+    "builder": "tools/build_internal_snapshot.py",
+    "commands": [
+      "python tools/parse_v2fly_geosite.py --data-root <source-root>/sources/geosite/v2fly/domain-list-community/data --manifest <source-root>/sources/geosite/v2fly/domain-list-community/UPSTREAM_MANIFEST.json --output <staging>/work/v2fly-rules.jsonl --summary <staging>/work/v2fly-parse-summary.json",
+      "python tools/validate_geosite_rule_records.py <staging>/work/v2fly-rules.jsonl",
+      "python tools/expand_v2fly_includes.py --jsonl <staging>/work/v2fly-rules.jsonl --manifest <source-root>/sources/geosite/v2fly/domain-list-community/UPSTREAM_MANIFEST.json --output <staging>/work/v2fly-expanded.jsonl --summary <staging>/work/v2fly-expand-summary.json",
+      "python tools/canonicalize_geosite_candidates.py --v2fly <staging>/work/v2fly-expanded.jsonl --output <staging>/geosite/v2fly-canonical.jsonl --summary <staging>/work/v2fly-canonical-summary.json  # no --sing: review data excluded",
+      "python tools/validate_geosite_canonical_candidates.py <staging>/geosite/v2fly-canonical.jsonl",
+      "python tools/parse_ipverse_geoip.py --source-root <source-root> --summary-dir <source-root>/manifests/generated/geoip/ipverse --output-dir <staging>/geoip --schema schemas/geoip-source-record.schema.json --source-file-schema schemas/geoip-source-file.schema.json",
+      "python tools/validate_internal_snapshot.py <snapshot-dir>"
+    ],
+    "tool_versions": {
+      "python": "3.12.3",
+      "jsonschema": "4.25.1",
+      "builder": "1.0.0"
+    }
+  },
+  "validation": {
+    "status": "passed",
+    "checks": [
+      "schema",
+      "const",
+      "allowlist",
+      "sha256",
+      "counts",
+      "referential",
+      "licenses"
+    ]
+  }
+}

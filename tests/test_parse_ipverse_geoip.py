@@ -1,0 +1,55 @@
+import hashlib
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"tools"))
+from parse_ipverse_geoip import parse_prefix_document, parse_as_metadata_csv, verify_file
+
+def item(data):
+ return {"size_bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"git_blob_sha":hashlib.sha1(b"blob "+str(len(data)).encode()+b"\\0"+data).hexdigest()}
+
+class IpverseGeoIPParserTests(unittest.TestCase):
+ def test_as_ip_blocks_semantics_and_nullable_country(self):
+  data=json.dumps({"asn":1234,"metadata":{"handle":"TEST","description":"Example","countryCode":None,"origin":"authoritative"},"prefixes":{"ipv4":["192.0.2.0/24"],"ipv6":["2001:db8::/32"]}}).encode()
+  rows=parse_prefix_document("as-ip-blocks","as/1234/aggregated.json",data,"a"*40,item(data))
+  self.assertEqual([x["address_family"] for x in rows],[4,6])
+  self.assertEqual(rows[0]["semantics"],"asn-origin-prefix")
+  self.assertIsNone(rows[0]["country_code"])
+
+ def test_country_delegation_is_distinct_from_registration_country(self):
+  data=json.dumps({"country":"Example","countryCode":"EX","delegationStatus":["allocated"],"prefixes":{"ipv4":["192.0.2.0/24"],"ipv6":[]}}).encode()
+  rows=parse_prefix_document("country-ip-blocks","country/ex/aggregated.json",data,"b"*40,item(data))
+  self.assertEqual(rows[0]["semantics"],"rir-delegated-country")
+  self.assertEqual(rows[0]["delegation_status"],["allocated"])
+
+ def test_geo_registration_country_has_separate_semantics(self):
+  data=json.dumps({"country":"Example","countryCode":"EX","exportMode":"aggregated","prefixes":{"ipv4":[],"ipv6":["2001:db8::/32"]}}).encode()
+  rows=parse_prefix_document("geo-ip-blocks","country/ex/ex.json",data,"c"*40,item(data))
+  self.assertEqual(rows[0]["semantics"],"network-registration-country")
+
+ def test_rejects_asn_path_mismatch(self):
+  data=json.dumps({"asn":1234,"metadata":{},"prefixes":{"ipv4":[],"ipv6":[]}}).encode()
+  with self.assertRaisesRegex(ValueError,"ASN does not match"):
+   parse_prefix_document("as-ip-blocks","as/4321/aggregated.json",data,"a"*40,item(data))
+
+ def test_rejects_noncanonical_prefix(self):
+  data=json.dumps({"country":"Example","countryCode":"EX","prefixes":{"ipv4":["192.0.2.1/24"],"ipv6":[]}}).encode()
+  with self.assertRaises(ValueError):
+   parse_prefix_document("geo-ip-blocks","country/ex/ex.json",data,"c"*40,item(data))
+
+ def test_as_metadata_csv(self):
+  data=b"asn,handle,description,country-code\\n64500,TEST-AS,Example Org,US\\n"
+  rows=parse_as_metadata_csv("as.csv",data,"d"*40,item(data))
+  self.assertEqual(rows[0]["asn"],64500)
+  self.assertEqual(rows[0]["metadata"]["handle"],"TEST-AS")
+  self.assertEqual(rows[0]["semantics"],"asn-registration-metadata")
+
+ def test_verifies_file_hashes(self):
+  data=b"{}"
+  with self.assertRaisesRegex(ValueError,"SHA256 mismatch"):
+   verify_file(Path(__file__),{"size_bytes":len(data),"sha256":"0"*64,"git_blob_sha":"0"*40})
+
+if __name__=="__main__": unittest.main()

@@ -873,3 +873,8 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 本轮仅新增来源审查证据和文档，未修改生产解析器或映射逻辑；本轮提交后是否触发 workflow 以 Actions API 实际结果为准，不以历史 CI 代替。
 - 当前 110 项中 3 项完成来源级技术证据审查，107 项仍待审；批准数 0，公开导出关闭。
 - GeoIP 全量采集仍独立未完成。
+
+
+### CI 状态补充：alibaba@cn 审查文档提交
+- 对本轮最后一个文档更新提交 `18d2111c65a7e5abcb1b555412f38e33d04c10f0` 查询 GitHub Actions push event，API 返回空 workflow_runs 数组；本次提交未触发 push workflow，因此没有本轮 CI 通过/失败结果。
+- 四个新增/更新文件均已通过 GitHub Contents API 回读，内容包含 alibaba@cn 审查结论；证据 JSON、批次报告、DEVELOPMENT_LOG.md、DEVELOPMENT_PLAN.md 的 blob SHA 均已记录于本次执行上下文。

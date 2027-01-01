@@ -99,3 +99,9 @@ Source 已归档 ipverse 四个 CC0 产品共 294,806 个数据文件、172,032,
 - [ ] Run 53119692827 正在运行；当前仍在 Source checkout 阶段，尚未确认全量解析成功。
 - [ ] 预期导入 294,806 个文件，完整性与 prefix count reconciliation 成功后才会上传 artifact。
 - as.json 暂不标准化，仅验证 hash 并保留在 source file inventory。
+
+## GeoSite canonical build 最新状态（2027-01-01）
+
+- [x] canonical build 已改为固定读取最新 Source policy revision commit，并增加 sing review preflight。
+- [ ] Run 53120388894 已排队，等待重新生成候选与 2,032 项 review queue。
+- 公开审批仍为 0，自动跨源合并关闭。

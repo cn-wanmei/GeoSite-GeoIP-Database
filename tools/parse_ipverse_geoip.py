@@ -35,7 +35,7 @@ def verify_file(path: Path, item: dict[str, Any]) -> bytes:
     return data
 
 def source_file_id(source_id: str, commit: str, source_path: str) -> str:
-    return hashlib.sha256(f"{source_id}\\0{commit}\\0{source_path}".encode()).hexdigest()
+    return hashlib.sha256((source_id + chr(0) + commit + chr(0) + source_path).encode()).hexdigest()
 
 def build_source_file_record(product: str, source_path: str, commit: str, item: dict[str, Any], summary: dict[str, Any]) -> dict[str, Any]:
     source_id, repository, _ = PRODUCTS[product]
@@ -114,7 +114,6 @@ def parse_prefix_document(product: str, source_path: str, data: bytes, commit: s
                 "export_mode": export_mode,
                 "metadata": metadata,
                 "source_file_id": source_file_id(source_id, commit, source_path),
-                "provenance": {"git_blob_sha": item["git_blob_sha"], "sha256": item["sha256"], "size_bytes": item["size_bytes"]},
             })
     return result
 
@@ -173,20 +172,23 @@ def main() -> int:
     file_schema = json.loads(args.source_file_schema.read_text(encoding="utf-8"))
     file_validator = Draft202012Validator(file_schema)
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    total = 0
+    total_records = 0
+    total_files = 0
+    snapshots = []
     for product, (source_id, repository, semantics) in PRODUCTS.items():
         summary_files = sorted((args.summary_dir / product).glob("*.json"))
         if len(summary_files) != 1:
             raise ValueError(f"{product}: expected exactly one pinned summary JSON, found {len(summary_files)}")
-        summary_path = summary_files[0]
-        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        summary = json.loads(summary_files[0].read_text(encoding="utf-8"))
         if summary.get("license") != "CC0-1.0" or summary.get("public_distribution_allowed") is not True:
             raise ValueError(f"{product}: Source license/public policy is not approved")
         commit = summary["commit_sha"]
         manifest_path = args.source_root / summary["manifest_jsonl"]
-        out_path = args.output_dir / f"{product}.jsonl"
-        count = 0
-        with out_path.open("w", encoding="utf-8", newline="\n") as output:
+        records_path = args.output_dir / f"{product}.records.jsonl"
+        files_path = args.output_dir / f"{product}.source-files.jsonl"
+        record_count = 0
+        file_count = 0
+        with records_path.open("w", encoding="utf-8", newline="\n") as records_output, files_path.open("w", encoding="utf-8", newline="\n") as files_output:
             for item in load_manifest(manifest_path):
                 source_file = args.source_root / "sources" / "geoip" / "ipverse" / product / commit / item["path"]
                 data = verify_file(source_file, item)
@@ -194,24 +196,50 @@ def main() -> int:
                 file_errors = list(file_validator.iter_errors(file_record))
                 if file_errors:
                     raise ValueError(f"{product}/{item['path']}: source file schema validation failed: {file_errors[0].message}")
-                file_output.write(json.dumps(file_record, ensure_ascii=False, sort_keys=True) + "\\n")
+                files_output.write(json.dumps(file_record, ensure_ascii=False, sort_keys=True) + chr(10))
+                file_count += 1
                 if product in {"as-ip-blocks", "country-ip-blocks", "geo-ip-blocks"}:
                     records = parse_prefix_document(product, item["path"], data, commit, item)
                 elif item["path"] == "as.csv":
                     records = parse_as_metadata_csv(item["path"], data, commit, item)
                 else:
-                    # Preserve as.json as an independently hash-verified source artifact until its shape is separately modeled.
-                    count += 0
+                    # as.json is fully hash-verified and inventoried; semantic normalization awaits CSV parity review.
                     continue
                 for record in records:
                     errors = list(validator.iter_errors(record))
                     if errors:
-                        raise ValueError(f"{product}/{item['path']}: schema validation failed: {errors[0].message}")
-                    output.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
-                    count += 1
-        print(f"{product}: {count} normalized records -> {out_path}; file inventory -> {file_out_path}")
-        total += count
-    print(f"IPVERSE GEOIP PARSE OK: {total} normalized records; source-file inventories emitted; as.json preserved but not normalized")
+                        raise ValueError(f"{product}/{item['path']}: record schema validation failed: {errors[0].message}")
+                    records_output.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + chr(10))
+                    record_count += 1
+        snapshots.append({
+            "source_id": source_id,
+            "product": product,
+            "repository": repository,
+            "commit_sha": commit,
+            "tree_sha": summary["tree_sha"],
+            "captured_at": summary["captured_at"],
+            "license": summary["license"],
+            "license_scope": summary["license_scope"],
+            "license_file_sha256": summary["license_file_sha256"],
+            "license_file_blob_sha": summary["license_file_blob_sha"],
+            "readme_sha256": summary["readme_sha256"],
+            "readme_blob_sha": summary["readme_blob_sha"],
+            "data_file_count": summary["data_file_count"],
+            "data_total_bytes": summary["data_total_bytes"],
+            "metadata_warning_count": summary["metadata_warning_count"],
+            "source_files_inventory": files_path.name,
+            "normalized_records": records_path.name,
+            "source_files_verified": file_count,
+            "normalized_record_count": record_count,
+        })
+        total_files += file_count
+        total_records += record_count
+        print(f"{product}: {file_count} source files verified; {record_count} normalized records")
+    (args.output_dir / "source-snapshots.json").write_text(
+        json.dumps({"schema_version": "1.0.0", "sources": snapshots}, ensure_ascii=False, indent=2) + chr(10),
+        encoding="utf-8",
+    )
+    print(f"IPVERSE GEOIP PARSE OK: {total_files} source files verified; {total_records} normalized records; as.json retained but not normalized")
     return 0
 
 if __name__ == "__main__":

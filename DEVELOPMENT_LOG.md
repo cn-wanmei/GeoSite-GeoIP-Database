@@ -1035,3 +1035,27 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 ### anthropic@telemetry 提交核验补充
 - 最终文档提交 `f142e7b77688c2e77f8c69da10eefceac38ab68d` 的 Actions push event 查询返回空 `workflow_runs`；本轮未触发 push workflow，没有新的 CI 通过/失败结果。
 - GitHub Contents API 回读验证：单项证据 blob `4fcec643d4e9f2a2a237b225429364fb78c4e881`、批次报告 blob `b32071bb24cc923d82818e4d2e8b87302c2cae8e`、计划 blob `052dec4c2dea8f9b42b15fae299cad7de737b766`、本日志 blob `f027c9892c6e98848d040d13519818752327610a`；四个文件均已回读并确认包含本项审查记录。
+
+
+## 2027-01-01：GeoSite disjoint 第 10 项来源级审查——apple-music@cn
+
+### 执行步骤
+1. 先从 GitHub main 回读 Database 的 `DEVELOPMENT_LOG.md`、`DEVELOPMENT_PLAN.md`、批次报告及证据目录，确认当前已记录 9/110 项，批准数为 0。
+2. 读取固定 Artifact 18380389283（本地 ZIP 22,730,087 bytes），重新解析 `reports/geosite-mapping-review-queue.json`，确认第 10 项为 `apple-music@cn`，mapping ID 为 `label-map-candidate:e5e10944b7bd03a47e31ede947789615bcd0e06545f35682e0f6f670cd6e1558`。
+3. 从完整 canonical JSONL（251,107 条记录，SHA256 `bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6`）筛选 `target_label=apple-music` 且 `rule_attributes` 含 `cn` 的 v2fly 记录，以及 `target_label=apple-music@cn` 的 sing 记录。确认双方各 8 条，共 16 个 canonical IDs，exact overlap=0。未将基础标签中其他非 CN 规则误纳入候选。
+4. 固定 v2fly commit `a54b319844636541ebe75d7b0d35cf390cd631a6` 读取 `data/apple-music`：Git blob SHA `b21186110c925d528d29422406579353165faf23`，canonical content SHA256 `1c0d05ca8bb82644c9da541cf30e57b16747da3d6e0b0f80d046729b6f725d15`。原文件第 15–22 行逐条为 `full:<domain> @cn`。固定 commit 的 LICENSE 文件可读，blob SHA `1f086538ba3a1d26f46ec44cfda12c2a0c4753a6`，声明 MIT。
+5. 读取 sing stable 固定 commit `5bc9041258ec02e28d4a92d26524bdb3cbb3097f` 的 `geosite-apple-music@cn.srs`，Git blob SHA `2b910d34b27ff1df6fb36a28505fe0e88cbddbe9`，manifest content SHA256 `21e69784e983ddddddd8bf74d1b2a461188fa949af9ee20cc262c5df4571214d`，SRS v1。
+6. 读取 sing unstable 固定 commit `8faf00604aab4e74f42767c5d8a221d75e1c47c6` 同路径，Git blob SHA `7370b53abbe45a16b15d51cf4e8043ee17ca706c`，manifest content SHA256 `e1d46ce26051490b95fd4ebadd90c305d73d72bf1829f2647c89f4743854bbd3`，SRS v2。两个固定 commit 的 `LICENSE` 查询均返回 404；没有用其他版本许可证替代。
+7. 对 8 组 matcher value 逐一比对：字符串全部相同，但 v2fly matcher_type 为 `domain`，sing 为 `domain_suffix`。前者精确域名匹配，后者后缀匹配，行为不等价。v2fly 的 `cn` 是规则属性；sing 的 `cn` 是标签属性。全部 include_chain 为空。
+
+### 审查发现与处置
+- 这不是可以自动批准的同义标签映射。虽然八个域名字符串逐一相同，但 matcher 语义不同，规则匹配范围可能发生变化。
+- 只审查八条 CN full-domain 规则；不把 `apple-music` 基础标签内其他 domain_suffix 记录混入候选。
+- v2fly 固定快照许可证为 MIT；sing 两个固定快照许可证 unresolved。
+- 新增 `reports/geosite-mapping-review-evidence/apple-music-cn.json`，包含 16 个 canonical IDs、来源快照、blob SHA、content SHA256、规则值、属性、include_chain、许可证状态及处置结论；批次报告新增第 18 节，计划更新至 10/110。
+- 本项保持 pending：不批准、不 override、不合并、不公开导出；不改动生产规则数据库或 Rules 分发文件。
+
+### 当前进度与后续安排
+- disjoint 来源级技术证据审查：10/110 完成，100/110 待审；批准 0；公开导出关闭。
+- 下一候选按固定队列为 `apple-pki@cn`。
+- GeoIP 全量采集仍独立未完成；本轮没有下载或归档 GeoIP 数据。

@@ -116,3 +116,16 @@ as.json 当前仅验证原始文件完整性并保留；待 schema 和 CSV 一�
 - `source-snapshots.json`：记录每个产品固定 commit/tree、许可证、数据文件数量、总字节、warning count、inventory 与 normalized records 文件名及实际处理数量。
 
 Schema：`schemas/geoip-source-file.schema.json`、`schemas/geoip-source-record.schema.json`。Parser：`tools/parse_ipverse_geoip.py`。四产品小型端到端 fixture 已在 Run 53119444470 验证通过；尚未执行全量 Source 数据导入。
+
+## GeoIP metadata record 语义补充（2027-01-01）
+
+ipverse JSON 文件不仅包含 prefix arrays，还携带一条 ASN 或 country 级 metadata。Database 在每个结构化 JSON 中输出一条独立 metadata record，再输出 IPv4/IPv6 prefix records；TXT 替代文件只做 inventory 与 hash 校验，不生成重复 prefix。
+
+| 产品 | metadata record semantics | prefix record semantics |
+|---|---|---|
+| as-ip-blocks | asn-origin-metadata | asn-origin-prefix |
+| country-ip-blocks | rir-delegated-country-metadata | rir-delegated-country |
+| geo-ip-blocks | network-registration-country-metadata | network-registration-country |
+| as-metadata CSV | asn-registration-metadata | 不产生 prefix |
+
+该拆分使 normalized record count 与 Source validation_record_count 对齐，同时不混淆 ASN metadata、RIR country、network registration country 和实际 IP geolocation。

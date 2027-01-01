@@ -325,6 +325,49 @@ def build_alias_layer(evidence: dict, registry: dict) -> dict:
             "alias_count": len(aliases), "aliases": aliases,
             "license_status": "review", "public_export_allowed": False}
 
+def classify_partial_disjoint(evidence: dict, records) -> dict:
+    """Tier partial-overlap items and list disjoint items for review.
+
+    Tiers (decision pack §1.2): attribute-subset machine-provable (one side's
+    semantic set is a strict subset of the other; separate batch approval
+    required, not executed here), small-diff (diff <= 1% of smaller set and
+    <= 10 rules; per-item review), other (stay pending). Disjoint items get
+    per-item reports; a conclusion of permanent separation is valid.
+    """
+    tiers = {"attribute-subset": [], "small-diff": [], "other": []}
+    disjoint = []
+    for item in evidence["items"]:
+        if item["review_class"] == "partial-overlap":
+            diff = item["v2fly_only_count"] + item["sing_only_count"]
+            smaller = min(item["v2fly_rule_count"], item["sing_rule_count"])
+            subset = item["v2fly_only_count"] == 0 or item["sing_only_count"] == 0
+            if subset:
+                tier = "attribute-subset"
+            elif diff <= 10 and smaller > 0 and diff <= 0.01 * smaller:
+                tier = "small-diff"
+            else:
+                tier = "other"
+            tiers[tier].append({**{k: item[k] for k in
+                ("mapping_type", "sing_source_label", "v2fly_base_label", "attribute",
+                 "v2fly_rule_count", "sing_rule_count", "exact_overlap_count",
+                 "v2fly_only_count", "sing_only_count")}, "tier": tier,
+                "decision": "pending"})
+        elif item["review_class"] == "disjoint":
+            vk, sk = semantic_sets_for(records, item)
+            def matcher_counts(keys):
+                return dict(Counter(json.loads(k)["matcher_type"] for k in keys))
+            disjoint.append({**{k: item[k] for k in
+                ("mapping_type", "sing_source_label", "v2fly_base_label", "attribute",
+                 "v2fly_rule_count", "sing_rule_count")},
+                "v2fly_matcher_counts": matcher_counts(vk),
+                "sing_matcher_counts": matcher_counts(sk),
+                "decision": "pending",
+                "note": "逐项审查标签定义/matcher/来源范围；可结论为永久分开维护"})
+    return {"schema_version": "1.0.0", "evidence_sha256": evidence["evidence_sha256"],
+            "partial_tier_counts": {k: len(v) for k, v in tiers.items()},
+            "partial_tiers": tiers, "disjoint_count": len(disjoint), "disjoint": disjoint,
+            "public_export_allowed": False}
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="command", required=True)
@@ -339,6 +382,8 @@ def main() -> int:
     ap.add_argument("--registry", type=Path, required=True); ap.add_argument("--batch-id", required=True)
     ap.add_argument("--approved-by", required=True); ap.add_argument("--approved-at", required=True)
     v = sub.add_parser("validate-registry"); v.add_argument("--registry", type=Path, required=True)
+    rp = sub.add_parser("report-partial-disjoint"); rp.add_argument("--evidence", type=Path, required=True)
+    rp.add_argument("--canonical", type=Path, required=True); rp.add_argument("--output", type=Path, required=True)
     al = sub.add_parser("alias"); al.add_argument("--evidence", type=Path, required=True)
     al.add_argument("--registry", type=Path, required=True); al.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
@@ -393,6 +438,14 @@ def main() -> int:
             print(json.dumps({"valid": not errors, "errors": errors,
                               "active_approvals": len(active_approvals(registry))}, ensure_ascii=False))
             return 0 if not errors else 3
+        elif a.command == "report-partial-disjoint":
+            evidence = json.loads(a.evidence.read_text(encoding="utf-8"))
+            records, _ = load_canonical(a.canonical)
+            report = classify_partial_disjoint(evidence, records)
+            a.output.parent.mkdir(parents=True, exist_ok=True)
+            a.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(json.dumps({"partial_tier_counts": report["partial_tier_counts"],
+                              "disjoint_count": report["disjoint_count"]}, ensure_ascii=False))
         elif a.command == "alias":
             evidence = json.loads(a.evidence.read_text(encoding="utf-8"))
             registry = json.loads(a.registry.read_text(encoding="utf-8"))

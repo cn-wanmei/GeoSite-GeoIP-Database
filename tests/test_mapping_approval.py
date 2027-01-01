@@ -7,7 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from mapping_approval import (build_alias_layer, build_batch, build_evidence,
-                              audit_sample, eligible_exact, mapping_key,
+                              audit_sample, classify_partial_disjoint,
+                              eligible_exact, mapping_key,
                               stratified_sample, validate_registry)
 
 def snap(source_id, repo, commit="a" * 40, license_status="approved"):
@@ -136,6 +137,41 @@ class MappingApprovalTests(unittest.TestCase):
         bad = json.loads(json.dumps(registry))
         bad["public_export_allowed"] = True
         self.assertTrue(list(Draft202012Validator(schema).iter_errors(bad)))
+
+    def test_partial_disjoint_classification(self):
+        ev = self.evidence()
+        report = classify_partial_disjoint(ev, fixture_records())
+        # gamma: sing subset of v2fly -> attribute-subset tier; beta same-name likewise
+        self.assertEqual(report["partial_tier_counts"]["attribute-subset"], 2)
+        self.assertEqual(report["disjoint_count"], 1)
+        self.assertEqual(report["disjoint"][0]["sing_source_label"], "delta")
+        self.assertEqual(report["disjoint"][0]["decision"], "pending")
+
+    def test_merged_snapshot_build_and_schema(self):
+        from build_merged_geosite_snapshot import build as build_merged
+        from jsonschema import Draft202012Validator
+        ev = self.evidence()
+        sample = stratified_sample(eligible_exact(ev), 0.05, ev["evidence_sha256"], minimum=1)
+        records = fixture_records()
+        audit = audit_sample(ev, sample, [r for r in records if r["source_family"] == V2],
+                             [r for r in records if r["source_family"] == SING])
+        batch = build_batch(ev, sample, audit, "batch-1", "user", "2027-01-01")
+        registry = {"schema_version": "1.0.0", "policy_version": batch["policy_version"],
+                    "batches": [batch], "public_export_allowed": False}
+        with tempfile.TemporaryDirectory() as tmp:
+            canonical = Path(tmp) / "canonical.jsonl"
+            canonical.write_text("".join(json.dumps(r) + "\n" for r in records), encoding="utf-8")
+            out = Path(tmp) / "merged"
+            manifest = build_merged(canonical, ev, registry, out, "20270101-test")
+            # approved alpha + beta@ads drop 2 sing records from 13 total
+            self.assertEqual(manifest["approved_mapping_count"], 2)
+            self.assertEqual(manifest["dropped_sing_record_count"], 2)
+            self.assertEqual(manifest["merged_record_count"], len(records) - 2)
+            self.assertFalse(manifest["public_export"])
+            schema = json.loads((ROOT / "schemas/geosite-merged-internal-snapshot-manifest.schema.json").read_text())
+            self.assertEqual(list(Draft202012Validator(schema).iter_errors(manifest)), [])
+            self.assertTrue((out / "merged-canonical.jsonl").is_file())
+            self.assertTrue((out / "alias.json").is_file())
 
 if __name__ == "__main__":
     unittest.main()

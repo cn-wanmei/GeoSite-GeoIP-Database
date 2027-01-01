@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from build_internal_snapshot import BuildError, IPVERSE_PINS, V2FLY_PIN, build_snapshot
+from build_internal_snapshot import BuildError, IPVERSE_PINS, V2FLY_PIN, build_snapshot, prune
 from validate_internal_snapshot import validate_snapshot
 
 NOW = datetime(2027, 1, 1, tzinfo=timezone.utc)
@@ -196,6 +196,22 @@ class BuildInternalSnapshotTests(unittest.TestCase):
         with self.assertRaisesRegex(BuildError, "insufficient free space"):
             self.build(min_free_bytes=10**18)
 
+
+class PruneTests(unittest.TestCase):
+    def test_prune_keeps_three_and_never_current(self):
+        import os, time
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            names = [f"2027010{i}-{'a'*16}" for i in range(1, 6)]
+            for i, name in enumerate(names):
+                d = root / name; d.mkdir()
+                os.utime(d, (time.time() + i * 10, time.time() + i * 10))
+            prune(root, keep=3, current_build_id=names[0])
+            remaining = sorted(p.name for p in root.iterdir())
+            self.assertIn(names[0], remaining)  # current never pruned
+            self.assertIn(names[4], remaining)
+            self.assertIn(names[3], remaining)
+            self.assertNotIn(names[1], remaining)
 
 if __name__ == "__main__":
     unittest.main()

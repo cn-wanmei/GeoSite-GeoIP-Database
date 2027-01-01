@@ -36,7 +36,7 @@ jobs:
             "- 仅分类 matcher/value、rule_attributes、label_attribute、include chain；不批准、不 override、不开放公开导出。",
             "",
           ]
-          block = "\\n".join(lines)
+          block = "\n".join(lines)
           for name in ("DEVELOPMENT_LOG.md","DEVELOPMENT_PLAN.md"):
             p=Path(name)
             p.write_text(p.read_text(encoding="utf-8")+block,encoding="utf-8")

@@ -1378,3 +1378,13 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 重新校验 Source 原始文件：1568
 - 已逐条核对 include_record_id、原始行号、目标标签、属性筛选、链连续性、循环和 origin raw_line。
 - 本次只验证来源 lineage，不批准映射，不合并规则，不开放 public export。
+
+## 2027-01-01：include provenance 独立回查完整通过（Run 53113897847）
+
+- 最新 workflow Run `53113897847`（commit `a9993ad9ed2035b78bd7cb51d6ff3e3da6986354`）全部 job steps completed/success。
+- 成功回查 142,726 条 materialized record references、134,333 条 v2fly origin provenance、149,320 条 include edge references、1,834 条唯一 include edges。
+- 重新读取并计算 1,568 个固定 Source 文件的 hash；source_file_integrity、include_chain_continuity、include_directive_targets_and_attributes、origin_raw_lines_match_source、origin_matcher_and_attributes_match_canonical 均为 verified。
+- 审计报告与 summary 已由 workflow 自动提交到 main，提交 `14426b9`；文件位于 `reports/geosite-include-provenance-audit-001/`。
+- 前三轮失败根因分别为 artifact 目录层级、Python 计数器作用域、多来源 snapshot 误判；本轮修复后完整回查成功。此前 rebase 冲突通过 workflow 显式 checkout 当前 main 解决。
+- 本次只完成来源证据完整性核验，不授予任何 mapping 审批：approved=0，public_export_allowed=false。
+- 下一步并行处理 Source immutable manifest 的许可证政策版本化、sing-geosite review 状态证据重建、GeoIP importer 及 2,032 项 mapping 的许可复核。

@@ -38,3 +38,35 @@ jobs:
         run: python tools/validate_database_manifest.py tests/fixtures/database_manifest_dbip_public.json
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+      - name: Download current Source license-policy index and manifests
+        run: |
+          python - <<'PY'
+          import json, time, urllib.request
+          from pathlib import Path
+          base = "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Source/main/manifests/generated/geosite/"
+          index_url = base + "license-policy-index.json"
+          index = None
+          last_error = None
+          for attempt in range(20):
+              try:
+                  payload = urllib.request.urlopen(index_url, timeout=30).read()
+                  index = json.loads(payload)
+                  break
+              except Exception as exc:
+                  last_error = exc
+                  time.sleep(15)
+          if index is None:
+              raise SystemExit(f"Unable to retrieve valid Source policy index: {last_error}")
+          root = Path("/tmp/source-license-policy")
+          root.mkdir(parents=True, exist_ok=True)
+          (root / "license-policy-index.json").write_text(json.dumps(index), encoding="utf-8")
+          for entry in index["sources"]:
+              name = entry["manifest_path"]
+              if Path(name).name != name:
+                  raise SystemExit(f"Unsafe Source manifest path: {name}")
+              data = urllib.request.urlopen(base + name, timeout=60).read()
+              (root / name).write_bytes(data)
+          print(f"Downloaded current policy index and {len(index['sources'])} immutable manifests")
+          PY
+      - name: Validate current Source license-policy index
+        run: python tools/validate_source_policy_index.py /tmp/source-license-policy/license-policy-index.json --manifest-dir /tmp/source-license-policy

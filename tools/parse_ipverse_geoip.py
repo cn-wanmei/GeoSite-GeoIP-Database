@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import ipaddress
 import json
 import re
@@ -33,7 +34,26 @@ def verify_file(path: Path, item: dict[str, Any]) -> bytes:
         raise ValueError(f"{path}: Git blob SHA mismatch")
     return data
 
-def parse_prefix_document(product: str, source_path: str, data: bytes, commit: str, item: dict[str, Any]) -> list[dict[str, Any]]:
+def source_evidence(product: str, commit: str, source_path: str, summary: dict[str, Any] | None = None) -> dict[str, Any]:
+    source_id, repository, _ = PRODUCTS[product]
+    summary = summary or {}
+    return {
+        "source_id": source_id,
+        "product": product,
+        "repository": repository,
+        "commit_sha": commit,
+        "source_path": source_path,
+        "license": "CC0-1.0",
+        "license_scope": summary.get("license_scope", "dataset"),
+        "captured_at": summary.get("captured_at"),
+        "tree_sha": summary.get("tree_sha"),
+        "license_file_sha256": summary.get("license_file_sha256"),
+        "license_file_blob_sha": summary.get("license_file_blob_sha"),
+        "readme_sha256": summary.get("readme_sha256"),
+        "readme_blob_sha": summary.get("readme_blob_sha"),
+    }
+
+def parse_prefix_document(product: str, source_path: str, data: bytes, commit: str, item: dict[str, Any], summary: dict[str, Any] | None = None) -> list[dict[str, Any]]:
     if product not in {"as-ip-blocks", "country-ip-blocks", "geo-ip-blocks"}:
         raise ValueError(f"unsupported prefix product: {product}")
     doc = json.loads(data)
@@ -86,15 +106,15 @@ def parse_prefix_document(product: str, source_path: str, data: bytes, commit: s
                 "delegation_status": delegation_status,
                 "export_mode": export_mode,
                 "metadata": metadata,
-                "source": {"source_id": source_id, "product": product, "repository": repository, "commit_sha": commit, "source_path": source_path, "license": "CC0-1.0"},
+                "source": source_evidence(product, commit, source_path, summary),
                 "provenance": {"git_blob_sha": item["git_blob_sha"], "sha256": item["sha256"], "size_bytes": item["size_bytes"]},
             })
     return result
 
-def parse_as_metadata_csv(source_path: str, data: bytes, commit: str, item: dict[str, Any]) -> list[dict[str, Any]]:
+def parse_as_metadata_csv(source_path: str, data: bytes, commit: str, item: dict[str, Any], summary: dict[str, Any] | None = None) -> list[dict[str, Any]]:
     source_id, repository, _ = PRODUCTS["as-metadata"]
     text = data.decode("utf-8-sig")
-    reader = csv.DictReader(text.splitlines())
+    reader = csv.DictReader(io.StringIO(text, newline=""))
     required = {"asn", "handle", "description", "country-code"}
     if not reader.fieldnames or not required.issubset(set(reader.fieldnames)):
         raise ValueError("as.csv missing required columns")
@@ -118,7 +138,7 @@ def parse_as_metadata_csv(source_path: str, data: bytes, commit: str, item: dict
             "delegation_status": [],
             "export_mode": None,
             "metadata": {"handle": row.get("handle") or None, "description": row.get("description") or None},
-            "source": {"source_id": source_id, "product": "as-metadata", "repository": repository, "commit_sha": commit, "source_path": source_path, "license": "CC0-1.0"},
+            "source": source_evidence("as-metadata", commit, source_path, summary),
             "provenance": {"git_blob_sha": item["git_blob_sha"], "sha256": item["sha256"], "size_bytes": item["size_bytes"]},
         })
     return result
@@ -161,9 +181,9 @@ def main() -> int:
                 source_file = args.source_root / "sources" / "geoip" / "ipverse" / product / commit / item["path"]
                 data = verify_file(source_file, item)
                 if product in {"as-ip-blocks", "country-ip-blocks", "geo-ip-blocks"}:
-                    records = parse_prefix_document(product, item["path"], data, commit, item)
+                    records = parse_prefix_document(product, item["path"], data, commit, item, summary)
                 elif item["path"] == "as.csv":
-                    records = parse_as_metadata_csv(item["path"], data, commit, item)
+                    records = parse_as_metadata_csv(item["path"], data, commit, item, summary)
                 else:
                     # Preserve as.json as an independently hash-verified source artifact until its shape is separately modeled.
                     count += 0

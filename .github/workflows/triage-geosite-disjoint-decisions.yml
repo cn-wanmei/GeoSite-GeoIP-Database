@@ -59,7 +59,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/GEOSITE_DISJOINT_DECISION_TRIAGE_002.md reports/geosite-disjoint-decision-queue.json DEVELOPMENT_LOG.md DEVELOPMENT_PLAN.md
+          git add reports/GEOSITE_DISJOINT_DECISION_TRIAGE_002.md reports/GEOSITE_DISJOINT_DECISION_CLASSIFICATION_002.md reports/geosite-disjoint-decision-queue.json DEVELOPMENT_LOG.md DEVELOPMENT_PLAN.md
           git commit -m "audit(geosite): triage all disjoint mapping decisions in parallel"
           git pull --rebase origin main
           git push origin HEAD:main

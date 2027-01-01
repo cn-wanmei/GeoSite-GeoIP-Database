@@ -363,3 +363,12 @@
 - [ ] 继续完成剩余 104 项 disjoint 候选来源级审查。
 
 当前进度：110 项中 6 项完成来源级技术证据审查；最终批准 0；公开导出关闭。
+
+
+### 2027-01-01：逐项审查进度更新（amd@cn）
+- [x] 完成第七项 disjoint 候选 `amd@cn` 来源级技术证据审查；核对双方完整 canonical records、固定来源文件、blob SHA、SHA256、matcher、属性及许可证状态。
+- [x] 新增 `reports/geosite-mapping-review-evidence/amd-cn.json`，批次报告新增第 15 节，根目录开发日志已记录执行、阻断项和验证细节。
+- [ ] 继续完成剩余 103 项 disjoint 候选来源级审查；不得自动批准。
+- [ ] 许可证未解决及 matcher 语义差异消除前，mapping approval、override、正式 Database snapshot 与 Rules handoff 均保持关闭。
+
+当前进度：110 项中 7 项完成来源级技术证据审查，103 项待审；最终批准 0；公开导出关闭。GeoIP 全量采集独立未完成。

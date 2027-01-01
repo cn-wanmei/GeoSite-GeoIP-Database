@@ -88,3 +88,6 @@ GeoSite 标签元数据先独立建立 source label index，不与域名规则�
 GeoSite canonical matcher 必须按来源区分映射：v2fly 的 `full` -> `domain`、`domain` -> `domain_suffix`；sing-box 的 `domain` -> `domain`、`domain_suffix` -> `domain_suffix`。两来源字段名相同不意味着语义相同，sing-box `domain` 不得降格为 `domain_suffix`。
 
 `label_attribute`、`rule_attributes` 与 include 指令上的属性必须分层保存，不允许去重时静默折叠。详细规范与合并门禁见 `docs/GEOSITE_MATCHER_ATTRIBUTE_SEMANTICS.md`。
+
+
+属性来源分层规范见 `docs/GEOSITE_ATTRIBUTE_SEMANTICS.md`；label_attribute、rule_attributes 与 include_chain.attributes 不得折叠。

@@ -646,3 +646,13 @@
 - [x] Run 53118174545 的两个 manifest fixture 与 108 项单元测试已通过；等待 workflow 结束态确认。
 - [ ] 将 Source `license-policy-index.json` 下载/固定到 Database 构建输入，并在 importer 前强制运行校验器；尚未接入生产流水线。
 - [ ] Source publisher 生成的 current index 及新的 sing review manifest 尚待 CI 成功并回读。
+
+## 2027-01-01：ipverse GeoIP Database importer 第一版
+
+- [x] 新增 GeoIP source record schema 1.0.0，区分 ASN origin prefix、RIR delegated country、network registration country、ASN registration metadata。
+- [x] 新增流式 parser CLI，逐文件验证 size / SHA256 / Git blob SHA，并保留完整 source/license provenance。
+- [x] 新增 7 项 parser 测试；Run 53118954493 success，115/115 tests；同一 Run 的 Source current license-policy index 在线校验通过。
+- [ ] 在 CI 中 checkout Source 固定快照并对四个 ipverse 产品执行真实全量导入，生成 JSONL 记录及质量摘要。
+- [ ] 解析 as.json 并与 as.csv 做 ASN 一致性对账；当前 as.json 仅完成文件完整性验证，未纳入标准化记录。
+- [ ] 生成 prefix duplicates / overlap / invalid / empty files / metadata warning 报告；不跨产品语义合并。
+- [ ] 完成 GeoIP canonical model 与 Rules 客户端输出适配。

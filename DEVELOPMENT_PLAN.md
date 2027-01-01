@@ -672,3 +672,10 @@
 - [ ] Run 53119692827 正在 checkout Source 归档；等待全量 parser、summary、artifact upload 结果。
 - [ ] 只有完整 Source files、record counts、byte totals 和 warnings 全部核对通过，才可将四产品全量导入标记完成。
 - [ ] as.json 仍为 hash-verified inventory only，待与 as.csv parity review 后再决定标准化。
+
+## 2027-01-01：ipverse JSON / plaintext 双格式修复
+
+- [x] 发现并记录 Run 53119692827 失败根因：将 TXT 替代格式误按 JSON 解析。
+- [x] parser 改为只从三个 prefix 产品的结构化 JSON 生成记录，TXT 全部逐文件校验并保留 inventory，不重复计数。
+- [x] 新增双格式端到端 fixture；Run 53120095367 正在运行。
+- [ ] Run 53120070785 正在重跑四产品真实全量导入；等待全量 count/bytes/hash reconciliation。

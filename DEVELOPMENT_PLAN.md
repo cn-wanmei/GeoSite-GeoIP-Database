@@ -687,3 +687,10 @@
 - [x] 增加 current policy index 与 stable/unstable UPSTREAM_MANIFEST 的 review / commit 对齐检查。
 - [ ] Run 53120388894 queued；等待成功后重新审查候选 source snapshots 和 queue summary。
 - [ ] 不得将新的技术审计结果自动升级为 approved mapping；公开导出继续关闭。
+
+## 2027-01-01：补齐 GeoIP JSON 文件级 metadata records
+
+- [x] 分析 Run 53120070785 count mismatch：每个结构化 JSON 还有一条 per-file ASN/country metadata 记录。
+- [x] 为 as-ip-blocks、country-ip-blocks、geo-ip-blocks 各 JSON 新增一条 metadata record；TXT 仍仅 inventory。
+- [x] Schema 新增 country-metadata 与三类 metadata semantics；Egern renderer 忽略 metadata-only country records。
+- [ ] 重新运行真实全量导入，核验 625,935 / 250,989 / 698,008 的产品 validation_record_count，并完成 294,806 文件 hash/size reconciliation。

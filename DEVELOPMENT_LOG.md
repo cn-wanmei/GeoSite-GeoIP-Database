@@ -843,3 +843,10 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 1. 继续第二项及后续 disjoint 候选，沿用相同证据模板，逐项固定 raw source、canonical IDs、matcher、attributes、license 与 provenance。
 2. 遇到固定 commit 缺少许可证证据时继续保持 unresolved，不从当前分支反推历史许可。
 3. 完成 110 项后再进入 521 项 partial-overlap。
+
+
+### 2027-01-01 逐项审查续记：acfun@telemetry
+- 完成第二项候选 `acfun@telemetry` 来源级技术证据核验，机器可读证据位于 `reports/geosite-mapping-review-evidence/acfun-telemetry.json`，批次报告新增第 10 节。
+- v2fly 仍定位到 `data/acfun` 第 12 行，同一原始规则同时包含 ads / telemetry；sing 两个固定版本的 `geosite-acfun@telemetry.srs` 已分别下载并核验 content SHA256 与 canonical manifest 一致。
+- 新发现：acfun ads 与 telemetry 的 SRS 文件在 stable 快照内容哈希相同，在 unstable 快照内容哈希也相同。此事实只说明当前编译 payload 相同，不能推导标签语义、属性策略或许可等价。
+- matcher 与许可证阻断项仍存在；该项继续 pending。当前 110 项中已有 2 项完成来源级技术证据审查，批准仍为 0。

@@ -68,3 +68,14 @@ Ingestion 阶段必须同时读取 Source Catalog 与 file-level manifest；Pars
 - 未支持的 GeoSite source_id 会明确输出 SKIP；不将 review 来源或 generator-config 自动转成基础标签。
 - approved-with-obligations 缺少稳定 obligation IDs 时失败关闭；内容未采集时不填充内容 SHA256。
 - CI 已运行 CLI，导入 2 条支持记录并跳过 1 条 xishang review fixture；Source 已发布不可变 commit-scoped Raw JSONL；Database Run 52976238093 已实际导入 5,636 条标签元数据（v2fly 1,572、sing stable 2,032、sing unstable 2,032），并生成 artifact 18333947250。仍未解析域名规则内容，所有内容 SHA256 为空，公开导出关闭。
+
+## 内部生产 Snapshot 阶段（阶段 1 已落地）
+
+在 Validation & Reports 之后、Rules 之前，新增内部生产 snapshot 阶段（仅 v2fly MIT + ipverse 四产品 CC0；sing review 数据不进入）：
+
+- 构建器：`tools/build_internal_snapshot.py`，子进程依次调用 parse_v2fly → validate_geosite_rule_records → expand_v2fly → canonicalize（v2fly-only，不传 `--sing`）→ validate_geosite_canonical_candidates → parse_ipverse（四产品）；五来源 upstream pin 写死在构建器常量，漂移即拒绝，变更 pin 须走 PR。
+- 契约：`schemas/internal-snapshot-manifest.schema.json` + `tools/validate_internal_snapshot.py`。manifest 中 `publication_target` const `internal`、`public_export` const `false`；登记固定 Source/Database commit、五来源 license、每数据文件 record_count/size_bytes/sha256、counts、excluded_from_client 与生成命令。开启公开导出必须升 schema 版本并经用户单独决策，不能改 flag。
+- 发布语义：staging 目录构建、manifest 最后写、全量校验通过后原子 rename 发布、`current` 符号链接原子切换、保留最近 2 版；任一步失败保留上一版且 `current` 不动。构建目录不得放在 /tmp（tmpfs 容量不足），启动做空间预检。
+- 数据不进 Git：snapshot 约 1.35GB 未压缩，只提交 manifest 副本 `reports/internal-snapshot-manifest.json` 供审计。首个全量 snapshot build_id `20270101-4e4359531611fc91`，计数零偏差（v2fly canonical 122,085；ipverse 规范化 1,701,814；1,828,696 = 1,701,814 + 126,882 为 as.json 未规范化口径差）。
+- Rules handoff：Rules 适配层以 manifest 为门禁消费 snapshot，生成 internal Egern 产物（3,433 个 YAML（geosite base 1,858、attribute 变体 607、rir-country 470、network-registration-country 496、asn 2），YAML 值合计 1,306,659；excluded asn-origin-prefix 528,156、country-metadata 491；无 geoip_set 文件；两次生成 3,436 个文件（含 INTERNAL_ONLY 与两份 manifest）逐文件 sha256 一致；独立复算（不复用 renderer 分组代码）与产物逐文件值集合精确匹配）；产物不公开、未 App 真机实测。
+- 遗留：CI workflow 构建 snapshot 并上传 artifact（设计 PR-4）因 GitHub App 缺 workflows 写权限（403）未完成。

@@ -15,20 +15,29 @@ class IpverseGeoIPParserTests(unittest.TestCase):
  def test_as_ip_blocks_semantics_and_nullable_country(self):
   data=json.dumps({"asn":1234,"metadata":{"handle":"TEST","description":"Example","countryCode":None,"origin":"authoritative"},"prefixes":{"ipv4":["192.0.2.0/24"],"ipv6":["2001:db8::/32"]}}).encode()
   rows=parse_prefix_document("as-ip-blocks","as/1234/aggregated.json",data,"a"*40,item(data))
-  self.assertEqual([x["address_family"] for x in rows],[4,6])
-  self.assertEqual(rows[0]["semantics"],"asn-origin-prefix")
-  self.assertIsNone(rows[0]["country_code"])
+  prefixes=[x for x in rows if x["dataset_kind"]=="ip-prefix"]
+  metadata=next(x for x in rows if x["dataset_kind"]=="asn-metadata")
+  self.assertEqual([x["address_family"] for x in prefixes],[4,6])
+  self.assertEqual(prefixes[0]["semantics"],"asn-origin-prefix")
+  self.assertEqual(metadata["semantics"],"asn-origin-metadata")
+  self.assertIsNone(metadata["country_code"])
 
  def test_country_delegation_is_distinct_from_registration_country(self):
   data=json.dumps({"country":"Example","countryCode":"EX","delegationStatus":["allocated"],"prefixes":{"ipv4":["192.0.2.0/24"],"ipv6":[]}}).encode()
   rows=parse_prefix_document("country-ip-blocks","country/ex/aggregated.json",data,"b"*40,item(data))
-  self.assertEqual(rows[0]["semantics"],"rir-delegated-country")
-  self.assertEqual(rows[0]["delegation_status"],["allocated"])
+  prefix=next(x for x in rows if x["dataset_kind"]=="ip-prefix")
+  metadata=next(x for x in rows if x["dataset_kind"]=="country-metadata")
+  self.assertEqual(prefix["semantics"],"rir-delegated-country")
+  self.assertEqual(prefix["delegation_status"],["allocated"])
+  self.assertEqual(metadata["semantics"],"rir-delegated-country-metadata")
 
  def test_geo_registration_country_has_separate_semantics(self):
   data=json.dumps({"country":"Example","countryCode":"EX","exportMode":"aggregated","prefixes":{"ipv4":[],"ipv6":["2001:db8::/32"]}}).encode()
   rows=parse_prefix_document("geo-ip-blocks","country/ex/ex.json",data,"c"*40,item(data))
-  self.assertEqual(rows[0]["semantics"],"network-registration-country")
+  prefix=next(x for x in rows if x["dataset_kind"]=="ip-prefix")
+  metadata=next(x for x in rows if x["dataset_kind"]=="country-metadata")
+  self.assertEqual(prefix["semantics"],"network-registration-country")
+  self.assertEqual(metadata["semantics"],"network-registration-country-metadata")
 
  def test_rejects_asn_path_mismatch(self):
   data=json.dumps({"asn":1234,"metadata":{},"prefixes":{"ipv4":[],"ipv6":[]}}).encode()
@@ -67,7 +76,7 @@ class IpverseGeoIPParserTests(unittest.TestCase):
 
  def test_normalized_record_references_source_file_without_repeating_hashes(self):
   data=json.dumps({"country":"Example","countryCode":"EX","prefixes":{"ipv4":["192.0.2.0/24"],"ipv6":[]}}).encode()
-  row=parse_prefix_document("geo-ip-blocks","country/ex/ex.json",data,"c"*40,item(data))[0]
+  row=next(x for x in parse_prefix_document("geo-ip-blocks","country/ex/ex.json",data,"c"*40,item(data)) if x["dataset_kind"]=="ip-prefix")
   self.assertIn("source_file_id",row)
   self.assertNotIn("provenance",row)
   self.assertNotIn("source",row)
@@ -106,7 +115,7 @@ class IpverseGeoIPParserTests(unittest.TestCase):
     manifest_rel=f"manifests/generated/geoip/ipverse/{product}/{commit}.jsonl"
     (root/manifest_rel).parent.mkdir(parents=True,exist_ok=True)
     (root/manifest_rel).write_text("".join(json.dumps(x)+chr(10) for x in entries),encoding="utf-8")
-    summary={"source_id":source_ids[product],"product":product,"commit_sha":commit,"tree_sha":"e"*40,"captured_at":"2027-01-01T00:00:00Z","license":"CC0-1.0","license_scope":"repository" if product=="geo-ip-blocks" else "dataset","license_file_sha256":"f"*64,"license_file_blob_sha":"1"*40,"readme_sha256":"2"*64,"readme_blob_sha":"3"*40,"manifest_jsonl":manifest_rel,"data_file_count":len(entries),"manifest_record_count":len(entries),"data_total_bytes":sum(x["size_bytes"] for x in entries),"validation_record_count":2 if product=="as-metadata" else 1,"metadata_warning_count":0,"metadata_warning_file_count":0,"public_distribution_allowed":True}
+    summary={"source_id":source_ids[product],"product":product,"commit_sha":commit,"tree_sha":"e"*40,"captured_at":"2027-01-01T00:00:00Z","license":"CC0-1.0","license_scope":"repository" if product=="geo-ip-blocks" else "dataset","license_file_sha256":"f"*64,"license_file_blob_sha":"1"*40,"readme_sha256":"2"*64,"readme_blob_sha":"3"*40,"manifest_jsonl":manifest_rel,"data_file_count":len(entries),"manifest_record_count":len(entries),"data_total_bytes":sum(x["size_bytes"] for x in entries),"validation_record_count":2,"metadata_warning_count":0,"metadata_warning_file_count":0,"public_distribution_allowed":True}
     (product_dir/f"{commit}.json").write_text(json.dumps(summary),encoding="utf-8")
    out=root/"out"
    command=[sys.executable,str(ROOT/"tools/parse_ipverse_geoip.py"),"--source-root",str(root),"--summary-dir",str(summary_root),"--output-dir",str(out),"--schema",str(ROOT/"schemas/geoip-source-record.schema.json"),"--source-file-schema",str(ROOT/"schemas/geoip-source-file.schema.json")]
@@ -116,7 +125,7 @@ class IpverseGeoIPParserTests(unittest.TestCase):
    self.assertEqual(len(list(out.glob("*.records.jsonl"))),4)
    snapshots=json.loads((out/"source-snapshots.json").read_text())["sources"]
    self.assertEqual(len(snapshots),4)
-   self.assertEqual(sum(len((out/f"{p}.records.jsonl").read_text().splitlines()) for p in products),4)
+   self.assertEqual(sum(len((out/f"{p}.records.jsonl").read_text().splitlines()) for p in products),7)
    self.assertEqual(snapshots[0]["source_files_verified"],3)
 
 if __name__=="__main__": unittest.main()

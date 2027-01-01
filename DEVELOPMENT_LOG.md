@@ -1430,3 +1430,12 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 新增端到端四产品 fixture：模拟 as-ip-blocks、country-ip-blocks、geo-ip-blocks、as-metadata（含 as.csv + as.json），真实调用 CLI，验证 4 个产品均输出文件 inventory 与 records，并校验 Source 文件 Git blob SHA / SHA256 / size 和两个 Schema。
 - 本轮测试迭代中先后发现并修复测试 JSONL 换行转义错误，以及 as.csv record 中残留旧 provenance 字段；最终 Run 53119444470 completed/success，118/118 unit tests，Database fixture tests、在线 Source policy index 下载和校验全部通过。
 - 当前只完成 parser / schema / CLI 的端到端小型 fixture 验证；尚未 checkout Source 全量 294,806 个文件执行真实导入。
+
+## 2027-01-01：启动 ipverse GeoIP 四产品真实全量导入工作流
+
+- 新增 `.github/workflows/import-ipverse-geoip.yml`，通过 sparse checkout 固定 Source 仓库 commit `a2296df63c076bd406ef5a0d1442e60d25c00cec`，只检出 `sources/geoip/ipverse` 与 `manifests/generated/geoip/ipverse`。
+- 工作流实际运行 parser CLI，逐文件校验 SHA256、Git blob SHA、大小，核对文件总数/总字节数与产品 summary，检查 56 个 as-ip-blocks metadata warning，并核对 prefix record counts 与 summary validation counts。
+- 输出按文件分离的 source inventory JSONL、normalized records JSONL、source-snapshots.json，并上传 GitHub Actions artifact（30 天）。
+- Run `53119692827` 已启动；截至本日志提交时仍在 Checkout pinned Source archive (sparse)，尚未进入全量 parser。不能写成全量导入完成。
+- 当前预期输入规模：294,806 个数据文件、172,032,760 bytes；预期 prefix records 1,574,932（625,935 + 250,989 + 698,008），as.csv ASN metadata 126,882 条；as.json 暂时只进入 source file inventory。以上是 summary 预期值，必须以本轮成功输出为准。
+- 如果出现文件缺失、哈希不符、count mismatch、非规范 CIDR 或记录 Schema 错误，工作流 fail-closed，不会上传部分产物。

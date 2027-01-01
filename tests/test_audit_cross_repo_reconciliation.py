@@ -376,8 +376,8 @@ class ApprovalClassTests(unittest.TestCase):
         # v2fly carries a residual attribute sing lacks) +
         # matcher-subset-small (item class; sing leading-dot normalized
         # true subset, norm_v2fly_only=1 of 20 = 5%) + 1 pending.
-        subset_v2 = matcher_values("s", 20)
-        subset_sing = [(f".s{i}.example", {}) for i in range(19)]
+        subset_v2 = [("example", {})] + matcher_values("s", 39)
+        subset_sing = [(".example", {})] + matcher_values("s", 37)
         report = self.run_fixture([
             spec("alpha", [("a.example", {})], [("a.example", {})],
                  approved=True),
@@ -403,11 +403,11 @@ class ApprovalClassTests(unittest.TestCase):
             "attribute-subset": 1, "exact-set": 1,
             "matcher-equal-residual": 1, "matcher-subset-small": 1})
         rec = report["record_reconciliation"]
-        # canonical 2+3+4+39+1=49; dropped sing 1+1+2+19=23; merged 26.
+        # canonical 2+3+4+78+1=88; dropped sing 1+1+2+38=42; merged 46.
         self.assertEqual(
             (rec["canonical_total"], rec["dropped_approved_sing_records"],
              rec["merged_total"], rec["retained_pending_sing_labels"]),
-            (49, 23, 26, 1))
+            (88, 42, 46, 1))
         # Pending set for the reverse scan shrank dynamically to the one
         # unapproved label; approved labels are no longer pending.
         self.assertEqual(report["_pending_labels"], {"gamma-pending"})
@@ -473,15 +473,17 @@ class ApprovalClassTests(unittest.TestCase):
 
     def test_subset_small_absolute_bound(self):
         # norm_v2fly_only=21 exceeds the <=20 cap even at 4.2% of 500.
-        v2 = [record(f"v{i}", audit_mod.V2FLY_FAMILY, "small",
-                     f"s{i}.example") for i in range(500)]
-        sing = [record(f"s{i}", audit_mod.SING_FAMILY, "small",
-                       f"s{i}.example") for i in range(479)]
+        v2 = [record("vparent", audit_mod.V2FLY_FAMILY, "small", "example")]
+        v2 += [record(f"v{i}", audit_mod.V2FLY_FAMILY, "small",
+                      f"s{i}.example") for i in range(499)]
+        sing = [record("sparent", audit_mod.SING_FAMILY, "small", ".example")]
+        sing += [record(f"s{i}", audit_mod.SING_FAMILY, "small",
+                        f"s{i}.example") for i in range(478)]
         ev = {"mapping_type": "same-name-base-label", "attribute": None}
         self.assertFalse(audit_mod.approval_proof(
             "matcher-subset-small", ev, set(), set(), v2, sing))
-        sing.append(record("s479", audit_mod.SING_FAMILY, "small",
-                           "s479.example"))
+        sing.append(record("s478", audit_mod.SING_FAMILY, "small",
+                           "s478.example"))
         self.assertTrue(audit_mod.approval_proof(
             "matcher-subset-small", ev, set(), set(), v2, sing))
 

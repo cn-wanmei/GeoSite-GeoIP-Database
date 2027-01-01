@@ -5,10 +5,10 @@
   "policy_version": "stage2-mapping-approval/1",
   "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
   "canonical_input_sha256": "89defd3d9ab847f419b9519f3142fbd89b7866de0c847006510c484cc1967d48",
-  "alias_count": 1914,
+  "alias_count": 1987,
   "mapping_type_counts": {
-    "attribute-variant-to-base-label": 461,
-    "same-name-base-label": 1453
+    "attribute-variant-to-base-label": 462,
+    "same-name-base-label": 1525
   },
   "batches": [
     {
@@ -36,6 +36,17 @@
       "public_export_allowed": false
     },
     {
+      "batch_id": "stage2-leading-dot-single-label-v2-20270102",
+      "alias_count": 48,
+      "mapping_type_counts": {
+        "same-name-base-label": 48
+      },
+      "aliases_sha256": "650c2177147869dfb7dc10395f3bc5a4b2fcfb5c4eb3725d43119d5eaa2eed61",
+      "mapping_decision": "approved",
+      "license_status": "review",
+      "public_export_allowed": false
+    },
+    {
       "batch_id": "stage2-matcher-equal-residual-v2-20270101",
       "alias_count": 430,
       "mapping_type_counts": {
@@ -46,6 +57,18 @@
       "mapping_decision": "approved",
       "license_status": "review",
       "public_export_allowed": false
+    },
+    {
+      "batch_id": "stage2-matcher-subset-small-v2-20270102",
+      "alias_count": 25,
+      "mapping_type_counts": {
+        "attribute-variant-to-base-label": 1,
+        "same-name-base-label": 24
+      },
+      "aliases_sha256": "16b1af54d4c2942383536b2d7f69814e9bf0fb8821df1898f147b1c8bdcd0a9d",
+      "mapping_decision": "approved",
+      "license_status": "review",
+      "public_export_allowed": false
     }
   ],
   "conclusion": "approved mappings are an internal alias layer only; sing license_status stays review and public export stays closed",
@@ -53,8 +76,8 @@
   "public_export_allowed": false,
   "internal_detail_file": {
     "filename": "alias.json",
-    "sha256": "7cc0983f86622e75a246d87b507b3866054c9a5bda04300f7aea7ba837f51432",
-    "byte_size": 1317270,
+    "sha256": "b3300c49793cabf91a94fc62f5827b7f258e699035367fb3c3f073daa88e365b",
+    "byte_size": 1450204,
     "storage": "internal storage outside the public repository (identified by sha256 only; no detail in public tree)"
   }
 }

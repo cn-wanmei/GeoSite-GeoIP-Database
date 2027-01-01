@@ -18,15 +18,14 @@
     "small-diff": {
       "count": 4,
       "decision_counts": {
-        "approved": 3,
-        "pending": 1
+        "approved": 4
       }
     },
     "other": {
       "count": 420,
       "decision_counts": {
-        "approved": 310,
-        "pending": 110
+        "approved": 382,
+        "pending": 38
       }
     }
   },
@@ -40,8 +39,8 @@
   "public_export_allowed": false,
   "internal_detail_file": {
     "filename": "partial-disjoint-report.json",
-    "sha256": "589a4f1c946dbeff19f41d4a0fcf97575d2b60ca13e1a52ef8263782a41929cb",
-    "byte_size": 271192,
+    "sha256": "19d3e75692ea215db769ede318947978565d25371508195e4bf3af9818d470ce",
+    "byte_size": 276769,
     "storage": "internal storage outside the public repository (identified by sha256 only; no detail in public tree)"
   }
 }

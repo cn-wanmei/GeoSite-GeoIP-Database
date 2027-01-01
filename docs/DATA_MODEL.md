@@ -91,3 +91,18 @@ GeoSite canonical matcher 必须按来源区分映射：v2fly 的 `full` -> `dom
 
 
 属性来源分层规范见 `docs/GEOSITE_ATTRIBUTE_SEMANTICS.md`；label_attribute、rule_attributes 与 include_chain.attributes 不得折叠。
+
+## GeoIP Source Record Schema 1.0.0（2027-01-01）
+
+机器规范见 `schemas/geoip-source-record.schema.json`，解析器见 `tools/parse_ipverse_geoip.py`。
+
+| Source product | semantics | 主记录 | 语义边界 |
+|---|---|---|---|
+| ipverse/as-ip-blocks | `asn-origin-prefix` | ASN + IPv4/IPv6 prefix + ASN metadata | BGP/origin prefix，不等同于注册分配国家或实际用户位置 |
+| ipverse/country-ip-blocks | `rir-delegated-country` | countryCode + delegationStatus + prefix | RIR allocation/delegation country |
+| ipverse/geo-ip-blocks | `network-registration-country` | countryCode + prefix | network registration country，不是流量地理定位 |
+| ipverse/as-metadata/as.csv | `asn-registration-metadata` | ASN + handle + description + country-code | ASN 注册元数据；不直接生成 prefix |
+
+每条记录携带 source_id、product、repository、commit SHA、source_path、license 与 scope、captured_at、tree SHA、LICENSE/README SHA 证据、原始文件 Git blob SHA、SHA256 和 size。不同 product 即使 prefix 相同也保留独立 provenance 与 semantics，不在 ingestion 阶段跨产品合并。
+
+as.json 当前仅验证原始文件完整性并保留；待 schema 和 CSV 一致性检查完成后再纳入标准化 ASN metadata。

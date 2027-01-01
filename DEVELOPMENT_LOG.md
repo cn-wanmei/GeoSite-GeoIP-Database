@@ -1448,3 +1448,13 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 修复提交 `6231c841e0fe35ae8c51f010e68b17c00d466174`：三个 prefix 产品仅解析 `.json`，`.txt` 只校验并列入 raw alternative inventory；as-ip-blocks 的 56 个 metadata warnings 只在 JSON 记录上统计。
 - 新增端到端 fixture，覆盖三个 prefix 产品的 JSON + plaintext 双格式，验证 TXT 不重复产生 prefix records，文件 inventory 仍完整。
 - 新 Run `53120070785` 正在执行 Source sparse checkout；Validate Run `53120095367` 正在执行单元测试。尚未得到修复后全量导入结果。
+
+## 2027-01-01：GeoSite canonical build 改为消费最新 Source license policy revision
+
+- 审查 `.github/workflows/build-canonical-geosite.yml` 发现旧 Source pin `ca35792ad4b45f8bcbe15b93edb9354a353fa3b4` 早于 sing-geosite license_status 从 approved 更正为 review，旧工作流可能重新生成错误的 approved candidates。
+- 更新 Source pin 至 `a2296df63c076bd406ef5a0d1442e60d25c00cec`，该 commit 包含 current `license-policy-index.json`、sing stable/unstable review 状态的 UPSTREAM_MANIFEST 与 policy-versioned manifests。
+- 改用 actions/checkout sparse checkout，只取 GeoSite manifests、v2fly domain-list-community、sing-geosite stable/unstable，避免下载无关的 172MB GeoIP 归档。
+- 新增 preflight：current index 中两个 sing source 必须 review 且 public_distribution_allowed=false；UPSTREAM_MANIFEST license_status 必须与 index 的 current commit/status 对齐。
+- 首次 workflow 修改误假设 UPSTREAM_MANIFEST 存在 public_distribution_allowed 字段；实际 schema 没有该字段，已修正为只核对 manifest license_status，并以 index 检查 public_distribution_allowed。
+- 首个 Run 53120371987（旧断言）正在执行；修正后 Run 53120388894 已排队。只有修正后的 run 成功并检查候选记录 source_snapshots license_status 全部 review，才能确认 stale approved artifact 被消除。
+- 此次重建仍只生成 pending review candidates；approved=0，cross-source auto merge=false，public_export_allowed=false。

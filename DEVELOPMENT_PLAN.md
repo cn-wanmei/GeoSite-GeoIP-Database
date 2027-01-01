@@ -581,3 +581,15 @@
 - [x] 重复 Run 53111028935 因同一路径 add/add 冲突未推送；无 force push，最终 main 以 Run 53111008534 为准。
 - [ ] 将可复现的 proposal/residual artifact 纳入长期版本化存储策略；当前 Actions Artifact 保留 90 天。
 - [ ] 许可证/属性/维护责任审批完成前，不得将 proposals 变为 approved mapping。
+
+
+## sing-geosite license_status 修正与下游重建（2027-01-01）
+
+- [x] Source catalog 与 stable/unstable UPSTREAM_MANIFEST 的 GPL 状态改为 review。
+- [x] Database parser/schema/tests 支持并传播 license_status=review 和原因。
+- [x] 相关 workflow 的 Source ref 更新到 ca35792ad4b45f8bcbe15b93edb9354a353fa3b4。
+- [ ] parse-sing 独立 CI 验证 review 状态传播。
+- [ ] canonical rebuild 生成新的 review-status artifact。
+- [ ] 用新 artifact 刷新 2,032 项的 license evidence，并重新物化 exact/partial 输出。
+- [ ] sing GPL-3.0-or-later 的 branch snapshot 适用范围完成独立审查。
+- 所有旧 artifact 只作为历史记录；mapping approval=0，public export=false。

@@ -1142,3 +1142,12 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - Actions Run：53107841945
 - 自动分组报告：reports/GEOSITE_DISJOINT_DECISION_CLASSIFICATION_001.md
 - 仅分类 matcher/value、rule_attributes、label_attribute、include chain；不批准、不 override、不开放公开导出。
+
+
+## 2027-01-01：全部 110 项 disjoint 证据自动分类验收
+- GitHub Actions Run `53107841945` success；最终 main commit `028a28db529ea36fb71772cfa900170ac129194d`；报告 `reports/GEOSITE_DISJOINT_DECISION_CLASSIFICATION_001.md` 已回读。
+- 110 份证据分类：0 项 matcher/value 与属性集合全部一致；13 项 matcher/value 完全一致但属性集合不一致；4 项部分 typed matcher 重叠；78 项存在同值但无 typed matcher 重叠；15 项无 matcher_value 重叠。
+- 全部 110 项 typed matcher/value 重叠累计 570，同值重叠累计 1,190。matcher 组合：domain => domain_suffix 78 项；domain_suffix => domain_suffix 18 项；none => none 9 项；domain + domain_suffix => domain_suffix 4 项；domain_regex + domain_suffix => domain_regex + domain_suffix 1 项。
+- 证据中许可证声明计数 MIT 100、GPL-3.0-or-later 200（sing stable/unstable 两份 snapshot provenance）；这不是法律适用范围批准。
+- 首次 classifier Run `53107827913`：分类与文档生成成功，但提交时 main 已由 `3cc351d` 前进至 `5df792b`，push 被拒绝。修复方式：使用最新 workflow head 重新运行；Run `53107841945` 成功提交，未覆盖他人变更。
+- 结论：110 项没有一项同时通过 matcher/value 与属性集合门禁；全部继续 pending，批准 0，override 0，public export false。下一步需要先定义 matcher 转换与属性保留规则，再对可拆分候选作正式处置。

@@ -145,7 +145,10 @@ def main() -> int:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     total = 0
     for product, (source_id, repository, semantics) in PRODUCTS.items():
-        summary_path = args.summary_dir / product / "manifest.json"
+        summary_files = sorted((args.summary_dir / product).glob("*.json"))
+        if len(summary_files) != 1:
+            raise ValueError(f"{product}: expected exactly one pinned summary JSON, found {len(summary_files)}")
+        summary_path = summary_files[0]
         summary = json.loads(summary_path.read_text(encoding="utf-8"))
         if summary.get("license") != "CC0-1.0" or summary.get("public_distribution_allowed") is not True:
             raise ValueError(f"{product}: Source license/public policy is not approved")

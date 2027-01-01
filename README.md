@@ -16,29 +16,24 @@ Database 接收 Source 提供的固定版本输入，完成解析、规范化、
 
 ## 当前进度（2027-01-01）
 
-- [x] 来源快照 / provenance / obligation coverage Schema 1.0.0。
-- [x] Python manifest validator 与公开发布许可门禁。
-- [x] internal review、DB-IP attribution 合成 fixture。
-- [x] GeoSite label index Schema 1.0.0、validator、三类合成 fixture。
-- [x] Source 不可变 Raw JSONL 交接与 Database 全量 metadata-only 标签导入。
-- [x] GitHub Actions Run 52976238093：实际导入 5,636 条标签元数据，26/26 tests passed，artifact 18333947250。
-- [x] Source file-level manifest 全量 metadata-only 标签导入（5,636 条）；v2fly 与 sing-geosite 规则内容全量解析已完成。
-- [x] v2fly 固定版本全量规则解析：1,572 个文件通过 SHA256 / Git blob SHA 校验，解析 43,754 条规则记录；Run 52982610604 success，37/37 tests。
-- [x] sing-geosite stable/unstable 全量解码：4,064 个 SRS、258,044 条规则；Run 52983369772 success，47/47 tests。
-- [x] MetaCubeX 34 个配置键首轮人工依赖审计。
-- [x] MetaCubeX YAML 自动审计通过：2 配置文件、36 个定义、34 唯一键、4 include edges、0 unresolved；effective license status approved 29 / review 7。
-- [x] 36 条 generator-config-key 元数据已接入 GeoSite label index 生成流程；Run 52986406816 success，74/74 tests。
-- [x] v2fly include graph 全量审计：1,572 节点、1,836 边、0 missing、0 cycles。
-- [x] 按上游 selective inclusion 语义全量展开 v2fly include：125,286 contributions，0 missing / 0 cycles。
-- [x] sing stable/unstable 语义比较：各 129,022 条规则，129,022 条共同，0 新增 / 0 删除 / 0 变化标签。
-- [x] v2fly include graph 与选择性展开：1,836 引用展开为 125,286 contributions，0 missing / 0 cycles。
-- [x] sing stable/unstable 语义比较：两侧各 129,022 条规则，语义完全相同，0 新增 / 0 删除 / 0 变化标签。
-- [x] MetaCubeX 36 个 generator-config-key 元数据记录入库验证，34 个唯一键，effective license status approved 29 / review 7。
-- [x] GeoSite canonical candidate 全量构建通过：383,330 输入 -> 251,107 候选记录，合并 132,223 重复贡献，保留全部 provenance。
-- [x] 首轮跨来源精确候选重叠：102,193 组，涉及 1,536 个标签；domain_suffix 101,862、domain_regex 331；不自动合并。
-- [x] Run 53087818452 success：92/92 tests，重新全量构建 2,032 条 label mapping candidates；1,401 exact-set、521 partial-overlap、110 disjoint，全部 candidate-review，批准数 0；ResourceWarning 已修复。
-- [ ] 冲突队列、生产 Database snapshot 和 Rules handoff。
-- [ ] 生产级数据库快照、质量报告和 Rules 下游接口。
+- [x] 来源快照 / provenance / obligation coverage Schema 1.0.0、validator 与公开发布许可门禁。
+- [x] GeoSite 标签索引 Schema 1.0.0、validator、合成 fixture 与全量 metadata-only 导入。
+- [x] v2fly 固定版本全量规则解析：1,572 个文件、43,754 条原始规则记录；include graph 1,572 节点 / 1,836 边，0 missing / 0 cycles；选择性展开 125,286 contributions。
+- [x] sing-geosite stable/unstable 全量解码：4,064 个 SRS、258,044 条规则；两个快照语义相同，但许可证状态现为 review，必须隔离公开输出。
+- [x] MetaCubeX 配置依赖审计：36 个定义、34 个唯一键、4 include edges、0 unresolved；effective license approved 29 / review 7。
+- [x] canonical candidates：383,330 输入 -> 251,107 canonical records，保留全部 provenance。
+- [x] matcher 语义修复后重建 2,032 项队列：disjoint 24、exact-set 1,654、partial-overlap 354；旧 110 项 disjoint 队列作废。
+- [x] 2,032/2,032 项来源级技术审计已并行完成；exact-set 22,725 组语义完全相同；partial-overlap 共同子集 92,766 条、v2fly residual 15,247 条、sing residual 11,988 条。
+- [x] exact-set proposals 与 partial common/residual 已保真物化为可审查 artifact；所有 mapping 仍 pending，approved=0、override=0、production merge=0、public export=false。
+- [ ] sing-geosite GPL-3.0-or-later 对两个固定历史数据快照的适用范围仍待独立确认；Source 当前 license_status=review，旧 approved artifact 已作废，必须重建当前许可证证据。
+- [ ] include provenance 独立回查脚本正在修复；第一次因 artifact 子目录路径错误失败，第二次暴露 Python global/nonlocal 计数器作用域错误，已修复并等待最新 CI。
+- [ ] 生产 canonical database snapshot、GeoIP 专属导入/处理、质量报告和 Rules handoff 尚未完成。
+
+## GeoIP 输入状态
+
+Source 已归档 ipverse 四个 CC0 产品共 294,806 个数据文件、172,032,760 bytes；Database 尚未实现这些 GeoIP 产品的正式导入和标准化。DB-IP Country Lite 仍受 CC BY 4.0 署名义务约束，其他 review/restricted 来源继续隔离。
+
+当前没有正式生产数据库快照；所有公开导出保持关闭。
 
 ## GeoSite 处理报告
 

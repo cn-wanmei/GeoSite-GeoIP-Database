@@ -206,3 +206,7 @@ v2fly 的 `full:` 在 canonical model 中为 `domain`；sing 的 SRS domain matc
 - stable / unstable SRS 均为 51 bytes，格式版本分别为 v1 / v2，压缩载荷一致；该事实不消除 matcher 语义差异。
 - v2fly 固定 commit LICENSE 为 MIT，blob `1f086538ba3a1d26f46ec44cfda12c2a0c4753a6`；sing 两个固定 commit 的 LICENSE 路径均返回 404，许可证 unresolved。
 - 本项无 include 链。完整机器可读证据：`reports/geosite-mapping-review-evidence/amp-cn.json`。处置：pending，不批准、不 override、不合并、不公开导出。
+
+
+### CI 状态补充：amp@cn（最终核验）
+- 对本轮计划更新提交 `2882163f13e354787eaac138213166ad1b057712` 查询 Actions push event，API 返回空 `workflow_runs` 数组；未触发 push workflow，没有本轮 CI 通过或失败结果。相关文件已从 GitHub Contents API 回读。

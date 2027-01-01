@@ -1266,4 +1266,23 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - exact/partial 两个 matrix jobs 在 Run 53110765362 并行执行并成功；所有涉及的唯一 Source 文件均重新校验 SHA256、Git blob SHA、大小及固定 commit provenance。
 - 汇总报告：reports/GEOSITE_MAPPING_DECISION_MATRIX_003.md。
 - 2,032 项的来源级技术审计已全部完成，但所有 mapping 仍 pending；approved=0、override=0、production merge=0、public export=false。exact-set 仍需许可证/属性审批；partial-overlap 仍需物化共同子集和残差。
-\n## 2027-01-01：exact-set proposal 与 partial common/residual 保真物化\n\n- Actions Run：53111008534\n- Canonical Artifact：18389848552 / Run 53110042532\n- Exact-set：22725 source-paired proposals。\n- Partial：common 92766；v2fly residual 15247；sing residual 11988。\n- exact-set-proposals.jsonl.gz：4684455 bytes；SHA256 a7f0957fce2e0c0b68711492f6e767f6f75a91811942d1f76804bb94357d1a94。\n- partial-common-pairs.jsonl.gz：18159203 bytes；SHA256 2f3deb54eb54edc1ee02c4d9921d68a0e59d786c357f72cd8f2a63df5ecfe271。\n- partial-v2fly-residuals.jsonl.gz：2203015 bytes；SHA256 d3d0390df3de4405b6d8e60cd1e30ad8d89347d6439ebdc8c59a3af7db2be4d3。\n- partial-sing-residuals.jsonl.gz：1361844 bytes；SHA256 c61f2b65e926503293e1b62f98596a0859fe35bc5897b26eaa313815a81a50f6。\n- 全部记录保留 canonical IDs、matcher、属性、logical context、invert、source snapshots 与 provenance。\n- 物化内容仅作为 90 天 Actions Artifact；仓库只提交 manifest/summary，不把中间产物写入生产数据库。\n- approved=0；auto merge=false；production merge=0；public export=false。\n
+
+## 2027-01-01：exact-set proposal 与 partial common/residual 保真物化
+
+- Actions Run：53111008534
+- Canonical Artifact：18389848552 / Run 53110042532
+- Exact-set：22725 source-paired proposals。
+- Partial：common 92766；v2fly residual 15247；sing residual 11988。
+- exact-set-proposals.jsonl.gz：4684455 bytes；SHA256 a7f0957fce2e0c0b68711492f6e767f6f75a91811942d1f76804bb94357d1a94。
+- partial-common-pairs.jsonl.gz：18159203 bytes；SHA256 2f3deb54eb54edc1ee02c4d9921d68a0e59d786c357f72cd8f2a63df5ecfe271。
+- partial-v2fly-residuals.jsonl.gz：2203015 bytes；SHA256 d3d0390df3de4405b6d8e60cd1e30ad8d89347d6439ebdc8c59a3af7db2be4d3。
+- partial-sing-residuals.jsonl.gz：1361844 bytes；SHA256 c61f2b65e926503293e1b62f98596a0859fe35bc5897b26eaa313815a81a50f6。
+- 全部记录保留 canonical IDs、matcher、属性、logical context、invert、source snapshots 与 provenance。
+- 物化内容仅作为 90 天 Actions Artifact；仓库只提交 manifest/summary，不把中间产物写入生产数据库。
+- approved=0；auto merge=false；production merge=0；public export=false。
+
+
+### 物化重复 Run 的提交冲突补记
+- Run `53111028935` 在更新换行处理后重复执行；四个压缩物化文件重新生成并上传成功，但最后 rebase 时与先完成的 Run `53111008534` 已提交的 summary/开发文档发生 add/add 与 content 冲突。
+- 该冲突是重复 workflow 对同一输出路径并发/串行重复发布造成，不是 canonical 数据或物化数据错误；未执行 force push，未覆盖 main。
+- 最终有效提交仍为 Run `53111008534` 的 commit `c950f190ab47216578fff22f79a42dd6b8d26345`，Artifact `18390450599`。已下载 ZIP 并独立解压核对四个 gzip 文件的记录数、压缩 SHA256 和大小，与 summary 一致。

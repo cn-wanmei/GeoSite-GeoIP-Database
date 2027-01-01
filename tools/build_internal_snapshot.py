@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the stage-1 internal production snapshot (v2fly MIT + ipverse CC0).
+"""Build the internal production snapshot (v2fly MIT + china-list WTFPL + ipverse CC0).
 
 Orchestrates the existing parse/expand/canonicalize (v2fly-only) and
 parse_ipverse tools as subprocesses into a staging directory, writes
@@ -10,8 +10,11 @@ switches the `current` symlink (temporary symlink + os.replace, then
 parent-directory fsync; see tools/atomic_publish.py, R6). Any failure
 renames staging to `.failed-<build_id>-<timestamp>` for inspection and leaves
 the previous snapshot and `current` untouched. Public export stays disabled:
-the manifest schema pins public_export=false and only the five approved
-sources below may enter; sing/review data is never read.
+the manifest schema pins public_export=false and only the six approved
+sources below may enter; sing/review data is never read. WTFPL is
+approved for the felixonmars dnsmasq-china-list source only (user
+decision 2027-01-02) and its records form the separate china-list
+category (domain_suffix), never merged into cn/geolocation-cn.
 
 build_id is deterministic for a given UTC date: sha256 over the sorted
 upstream source pins plus the builder and manifest-schema file hashes.
@@ -44,6 +47,13 @@ V2FLY_PIN = {
     "upstream_repository": "v2fly/domain-list-community",
     "upstream_commit": "6b562c47662274fd1c274e0ff6add469d31e3d14",
     "license": "MIT",
+    "license_scope": "repository",
+}
+CHINA_SOURCE_ID = "geosite.felixonmars.dnsmasq-china-list"
+CHINA_PIN = {
+    "upstream_repository": "felixonmars/dnsmasq-china-list",
+    "upstream_commit": "1353593db277f38fc4fad54ead95b9671183c342",
+    "license": "WTFPL",
     "license_scope": "repository",
 }
 # product -> pinned upstream snapshot (changing a pin requires a reviewed PR)
@@ -91,6 +101,19 @@ PINNED_COUNTS = {
         "labels": 1572,
         "expanded_records_with_attributes": 11970,
     },
+    # felixonmars 1353593d (Source pin): 107,651 lines = 6 comments +
+    # 107,645 server=/domain/ entries, all unique, canonical 107,645.
+    "china_list": {
+        "source_files": 1,
+        "total_lines": 107651,
+        "blank_lines": 0,
+        "comment_lines": 6,
+        "parsed_records": 107645,
+        "unique_domains": 107645,
+        "duplicate_records": 0,
+        "canonical_records": 107645,
+        "single_label_domains": 6,
+    },
     "ipverse": {
         "source_files": 294767,
         "normalized_records": 1698102,
@@ -131,7 +154,8 @@ def git_head(path: Path) -> str | None:
 
 def compute_build_id(now: datetime) -> str:
     pins = sorted(
-        [f"{V2FLY_SOURCE_ID}@{V2FLY_PIN['upstream_commit']}"]
+        [f"{V2FLY_SOURCE_ID}@{V2FLY_PIN['upstream_commit']}",
+         f"{CHINA_SOURCE_ID}@{CHINA_PIN['upstream_commit']}"]
         + [f"{pin['source_id']}@{pin['upstream_commit']}" for pin in IPVERSE_PINS.values()]
     )
     material = {
@@ -162,6 +186,30 @@ def load_v2fly_manifest(source_root: Path) -> dict:
     for key, expected in checks.items():
         if manifest.get(key) != expected:
             raise BuildError(f"v2fly manifest {key}={manifest.get(key)!r}, expected {expected!r} (pin drift refused)")
+    return manifest
+
+
+def load_china_manifest(source_root: Path) -> dict:
+    path = (source_root
+            / "sources/geosite/felixonmars/dnsmasq-china-list/UPSTREAM_MANIFEST.json")
+    if not path.is_file():
+        raise BuildError(f"china-list UPSTREAM_MANIFEST.json missing: {path}")
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    checks = {
+        "source_id": CHINA_SOURCE_ID,
+        "upstream_repository": CHINA_PIN["upstream_repository"],
+        "commit_sha": CHINA_PIN["upstream_commit"],
+        "license": "WTFPL",
+        "license_scope": "repository",
+    }
+    for key, expected in checks.items():
+        if manifest.get(key) != expected:
+            raise BuildError(
+                f"china-list manifest {key}={manifest.get(key)!r}, expected {expected!r} "
+                "(pin drift refused; WTFPL approval covers this source only)")
+    status = manifest.get("license_status")
+    if status is not None and status != "approved":
+        raise BuildError(f"china-list license_status={status!r}, expected 'approved'")
     return manifest
 
 
@@ -254,6 +302,7 @@ def build_snapshot(
         )
 
     v2fly_manifest = load_v2fly_manifest(source_root)
+    china_manifest = load_china_manifest(source_root)
     ipverse_summaries = load_ipverse_summaries(source_root)
 
     source_commit = source_commit or git_head(source_root)
@@ -272,6 +321,7 @@ def build_snapshot(
         existing = json.loads((target / "manifest.json").read_text(encoding="utf-8"))
         pins_match = {s["source_id"]: s["upstream_commit"] for s in existing["sources"]} == {
             V2FLY_SOURCE_ID: V2FLY_PIN["upstream_commit"],
+            CHINA_SOURCE_ID: CHINA_PIN["upstream_commit"],
             **{pin["source_id"]: pin["upstream_commit"] for pin in IPVERSE_PINS.values()},
         }
         if not pins_match:
@@ -292,6 +342,7 @@ def build_snapshot(
     commands: list[str] = []
     python = sys.executable
     v2fly_root = source_root / "sources/geosite/v2fly/domain-list-community"
+    china_root = source_root / "sources/geosite/felixonmars/dnsmasq-china-list"
     try:
         steps = [
             ("parse-v2fly",
@@ -321,6 +372,28 @@ def build_snapshot(
              [python, str(ROOT / "tools/validate_geosite_canonical_candidates.py"),
               str(staging / "geosite/v2fly-canonical.jsonl")],
              "python tools/validate_geosite_canonical_candidates.py <staging>/geosite/v2fly-canonical.jsonl"),
+            ("parse-china-list",
+             [python, str(ROOT / "tools/parse_china_list.py"),
+              "--data-root", str(china_root),
+              "--manifest", str(china_root / "UPSTREAM_MANIFEST.json"),
+              "--output", str(work / "china-list-rules.jsonl"),
+              "--summary", str(work / "china-list-parse-summary.json")],
+             "python tools/parse_china_list.py --data-root <source-root>/sources/geosite/felixonmars/dnsmasq-china-list --manifest <source-root>/sources/geosite/felixonmars/dnsmasq-china-list/UPSTREAM_MANIFEST.json --output <staging>/work/china-list-rules.jsonl --summary <staging>/work/china-list-parse-summary.json"),
+            ("validate-china-list-records",
+             [python, str(ROOT / "tools/validate_geosite_rule_records.py"),
+              "--schema", str(ROOT / "schemas/china-list-rule-record.schema.json"),
+              str(work / "china-list-rules.jsonl")],
+             "python tools/validate_geosite_rule_records.py --schema schemas/china-list-rule-record.schema.json <staging>/work/china-list-rules.jsonl"),
+            ("canonicalize-china-list",
+             [python, str(ROOT / "tools/canonicalize_geosite_candidates.py"),
+              "--china-list", str(work / "china-list-rules.jsonl"),
+              "--output", str(staging / "geosite/china-list-canonical.jsonl"),
+              "--summary", str(work / "china-list-canonical-summary.json")],
+             "python tools/canonicalize_geosite_candidates.py --china-list <staging>/work/china-list-rules.jsonl --output <staging>/geosite/china-list-canonical.jsonl --summary <staging>/work/china-list-canonical-summary.json  # category china-list only; never cn/geolocation-cn"),
+            ("validate-china-list-canonical",
+             [python, str(ROOT / "tools/validate_geosite_canonical_candidates.py"),
+              str(staging / "geosite/china-list-canonical.jsonl")],
+             "python tools/validate_geosite_canonical_candidates.py <staging>/geosite/china-list-canonical.jsonl"),
             ("parse-ipverse",
              [python, str(ROOT / "tools/parse_ipverse_geoip.py"),
               "--source-root", str(source_root),
@@ -345,6 +418,25 @@ def build_snapshot(
         (staging / "geosite/v2fly-summary.json").write_text(
             json.dumps({"parse": parse_summary, "expand": expand_report["summary"],
                         "canonical": canonical_summary}, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+        china_parse_summary = json.loads(
+            (work / "china-list-parse-summary.json").read_text(encoding="utf-8"))
+        china_canonical_summary = json.loads(
+            (work / "china-list-canonical-summary.json").read_text(encoding="utf-8"))
+        if china_canonical_summary.get("input_families") != ["felixonmars/dnsmasq-china-list"]:
+            raise BuildError(
+                "china-list canonical input_families must be china-list-only, "
+                f"got {china_canonical_summary.get('input_families')}")
+        if china_canonical_summary.get("public_export_allowed") is not False:
+            raise BuildError("china-list canonical public_export_allowed must be false")
+        if china_parse_summary.get("category") != "china-list":
+            raise BuildError("china-list parse category must be china-list")
+        (staging / "geosite/china-list-summary.json").write_text(
+            json.dumps({"parse": china_parse_summary,
+                        "canonical": china_canonical_summary},
+                       ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
 
@@ -383,6 +475,17 @@ def build_snapshot(
                 "labels": len(labels),
                 "expanded_records_with_attributes": expanded_with_attributes,
             },
+            "china_list": {
+                "source_files": 1,
+                "total_lines": china_parse_summary["total_lines"],
+                "blank_lines": china_parse_summary["blank_lines"],
+                "comment_lines": china_parse_summary["comment_lines"],
+                "parsed_records": china_parse_summary["parsed_record_count"],
+                "unique_domains": china_parse_summary["unique_domain_count"],
+                "duplicate_records": china_parse_summary["duplicate_record_count"],
+                "canonical_records": china_canonical_summary["canonical_record_count"],
+                "single_label_domains": china_parse_summary["single_label_count"],
+            },
             "ipverse": {
                 "source_files": source_files_total,
                 "normalized_records": sum(by_product.values()),
@@ -399,6 +502,8 @@ def build_snapshot(
         # License text copies (MIT notice obligation; CC0 provenance evidence).
         license_sources = {
             V2FLY_SOURCE_ID: (v2fly_root / "LICENSE", "licenses/v2fly-LICENSE", None),
+            CHINA_SOURCE_ID: (china_root / "LICENSE", "licenses/china-list-LICENSE",
+                              china_manifest.get("license_sha256")),
         }
         for product, pin in IPVERSE_PINS.items():
             license_sources[pin["source_id"]] = (
@@ -434,6 +539,22 @@ def build_snapshot(
             "total_bytes": parse_summary["source_bytes"],
             "license_file_sha256": license_sha[V2FLY_SOURCE_ID],
         }]
+        sources.append({
+            "source_id": CHINA_SOURCE_ID,
+            "upstream_repository": CHINA_PIN["upstream_repository"],
+            "upstream_commit": CHINA_PIN["upstream_commit"],
+            "license": "WTFPL",
+            "license_scope": "repository",
+            "license_status": "approved",
+            "license_evidence_url": (
+                f"https://github.com/{CHINA_PIN['upstream_repository']}"
+                f"/blob/{CHINA_PIN['upstream_commit']}/LICENSE"),
+            "attribution_text": "dnsmasq-china-list by Felix Yan and contributors (WTFPL)",
+            "captured_at": china_manifest.get("captured_at", ""),
+            "file_count": 1,
+            "total_bytes": china_parse_summary["source_bytes"],
+            "license_file_sha256": license_sha[CHINA_SOURCE_ID],
+        })
         for product, pin in IPVERSE_PINS.items():
             summary = ipverse_summaries[product]
             sources.append({
@@ -478,7 +599,7 @@ def build_snapshot(
         except Exception:
             jsonschema_version = "unknown"
         manifest = {
-            "schema_version": "1.0.0",
+            "schema_version": "1.1.0",
             "snapshot_kind": "internal-production",
             "build_id": build_id,
             "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -546,7 +667,9 @@ def build_snapshot(
     total_bytes = sum(p.stat().st_size for p in target.rglob("*") if p.is_file())
     elapsed = round(time.monotonic() - started, 3)
     print(f"[build] published {build_id} at {target} ({total_bytes} bytes, {elapsed}s); "
-          f"canonical={counts['v2fly']['canonical_records']} ipverse={counts['ipverse']['normalized_records']}; "
+          f"canonical={counts['v2fly']['canonical_records']} "
+          f"china_list={counts['china_list']['canonical_records']} "
+          f"ipverse={counts['ipverse']['normalized_records']}; "
           "public_export=false", flush=True)
     return {"build_id": build_id, "path": str(target), "idempotent": False,
             "total_bytes": total_bytes, "elapsed_seconds": elapsed, "counts": counts}

@@ -553,4 +553,31 @@
 - [ ] include provenance 传递闭包、属性传播及循环检测。
 - [ ] sing GPL-3.0-or-later 对固定历史数据快照的法律适用范围确认。
 - **发布门禁保持关闭：** approved=0；override=0；production merge=0；public export=false。
-\n## 2027-01-01：exact-set proposal 与 partial common/residual 保真物化\n\n- Actions Run：53111008534\n- Canonical Artifact：18389848552 / Run 53110042532\n- Exact-set：22725 source-paired proposals。\n- Partial：common 92766；v2fly residual 15247；sing residual 11988。\n- exact-set-proposals.jsonl.gz：4684455 bytes；SHA256 a7f0957fce2e0c0b68711492f6e767f6f75a91811942d1f76804bb94357d1a94。\n- partial-common-pairs.jsonl.gz：18159203 bytes；SHA256 2f3deb54eb54edc1ee02c4d9921d68a0e59d786c357f72cd8f2a63df5ecfe271。\n- partial-v2fly-residuals.jsonl.gz：2203015 bytes；SHA256 d3d0390df3de4405b6d8e60cd1e30ad8d89347d6439ebdc8c59a3af7db2be4d3。\n- partial-sing-residuals.jsonl.gz：1361844 bytes；SHA256 c61f2b65e926503293e1b62f98596a0859fe35bc5897b26eaa313815a81a50f6。\n- 全部记录保留 canonical IDs、matcher、属性、logical context、invert、source snapshots 与 provenance。\n- 物化内容仅作为 90 天 Actions Artifact；仓库只提交 manifest/summary，不把中间产物写入生产数据库。\n- approved=0；auto merge=false；production merge=0；public export=false。\n
+
+## 2027-01-01：exact-set proposal 与 partial common/residual 保真物化
+
+- Actions Run：53111008534
+- Canonical Artifact：18389848552 / Run 53110042532
+- Exact-set：22725 source-paired proposals。
+- Partial：common 92766；v2fly residual 15247；sing residual 11988。
+- exact-set-proposals.jsonl.gz：4684455 bytes；SHA256 a7f0957fce2e0c0b68711492f6e767f6f75a91811942d1f76804bb94357d1a94。
+- partial-common-pairs.jsonl.gz：18159203 bytes；SHA256 2f3deb54eb54edc1ee02c4d9921d68a0e59d786c357f72cd8f2a63df5ecfe271。
+- partial-v2fly-residuals.jsonl.gz：2203015 bytes；SHA256 d3d0390df3de4405b6d8e60cd1e30ad8d89347d6439ebdc8c59a3af7db2be4d3。
+- partial-sing-residuals.jsonl.gz：1361844 bytes；SHA256 c61f2b65e926503293e1b62f98596a0859fe35bc5897b26eaa313815a81a50f6。
+- 全部记录保留 canonical IDs、matcher、属性、logical context、invert、source snapshots 与 provenance。
+- 物化内容仅作为 90 天 Actions Artifact；仓库只提交 manifest/summary，不把中间产物写入生产数据库。
+- approved=0；auto merge=false；production merge=0；public export=false。
+
+
+## 物化产物验收与重复 Run 冲突（2027-01-01）
+
+- [x] Run 53111008534 成功物化并提交 summary/README；Artifact 18390450599（90 天保留）。
+- [x] 下载 Artifact 独立核验 gzip 文件：
+  - exact-set proposals 22,725 条，4,684,455 bytes；
+  - partial common 92,766 条，18,159,203 bytes；
+  - v2fly residual 15,247 条，2,203,015 bytes；
+  - sing residual 11,988 条，1,361,844 bytes。
+- [x] 所有压缩 SHA256 与仓库 summary.json 一致；canonical IDs、matcher、属性、logical context、invert、source snapshots 和 provenance 保留。
+- [x] 重复 Run 53111028935 因同一路径 add/add 冲突未推送；无 force push，最终 main 以 Run 53111008534 为准。
+- [ ] 将可复现的 proposal/residual artifact 纳入长期版本化存储策略；当前 Actions Artifact 保留 90 天。
+- [ ] 许可证/属性/维护责任审批完成前，不得将 proposals 变为 approved mapping。

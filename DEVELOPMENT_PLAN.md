@@ -381,3 +381,12 @@
 - [ ] 许可证未解决及 matcher 语义差异消除前，mapping approval、override、正式 Database snapshot 与 Rules handoff 均保持关闭。
 
 当前进度：110 项中 8 项完成来源级技术证据审查，102 项待审；最终批准 0；公开导出关闭。GeoIP 全量采集独立未完成。
+
+
+### 2027-01-01：disjoint 第 9 项审查进度（anthropic@telemetry）
+- [x] 完成 `anthropic@telemetry` 来源级技术证据核验：双方各 2 条，完整核对 4 个 canonical IDs、固定快照、原始文件哈希、SRS v1/v2、matcher、属性和许可证状态。
+- [x] 新增 `reports/geosite-mapping-review-evidence/anthropic-telemetry.json`，批次报告新增第 17 节。
+- [ ] 继续审查剩余 101 项 disjoint 候选；不得自动批准。
+- [ ] sing 固定快照许可证仍 unresolved，且双方 matcher 为 domain 与 domain_suffix 的语义差异尚未获得经授权的映射决策；approval、override、正式 Database snapshot 与 Rules handoff 保持关闭。
+
+当前进度：110 项中 9 项完成来源级技术证据审查，101 项待审；最终批准 0；公开导出关闭。GeoIP 全量采集独立未完成。

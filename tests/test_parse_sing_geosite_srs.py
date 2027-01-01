@@ -8,6 +8,10 @@ class SingGeoSiteParserTests(unittest.TestCase):
  def test_stable_base_label_and_domain_suffix(self):
   rows,v=extract_domain_records({"version":2,"rules":[{"domain":["example.com"],"domain_suffix":["example.net"]}]},"geosite.sagernet.sing-geosite-stable",COMMIT,"example",BLOB,SHA,LIC)
   self.assertEqual(v,2);self.assertEqual([x["rule_type"] for x in rows],["domain","domain_suffix"]);self.assertEqual(rows[0]["source_snapshot"]["content_sha256"],SHA)
+ def test_license_review_status_and_reason_are_propagated(self):
+  rows,_=extract_domain_records({"version":2,"rules":[{"domain":["example.com"]}]},"geosite.sagernet.sing-geosite-stable",COMMIT,"example",BLOB,SHA,LIC,"review","snapshot license scope not confirmed")
+  self.assertEqual(rows[0]["source_snapshot"]["license_status"],"review")
+  self.assertEqual(rows[0]["source_snapshot"]["license_review_reason"],"snapshot license scope not confirmed")
  def test_attribute_variant_preserved(self):
   rows,_=extract_domain_records({"version":3,"rules":[{"domain_keyword":["track"]}]},"geosite.sagernet.sing-geosite-stable",COMMIT,"google@ads",BLOB,SHA,LIC)
   self.assertEqual(rows[0]["base_label"],"google");self.assertEqual(rows[0]["attribute"],"ads")

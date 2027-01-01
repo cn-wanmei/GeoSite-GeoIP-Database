@@ -679,3 +679,11 @@
 - [x] parser 改为只从三个 prefix 产品的结构化 JSON 生成记录，TXT 全部逐文件校验并保留 inventory，不重复计数。
 - [x] 新增双格式端到端 fixture；Run 53120095367 正在运行。
 - [ ] Run 53120070785 正在重跑四产品真实全量导入；等待全量 count/bytes/hash reconciliation。
+
+## 2027-01-01：canonical candidate 重建绑定 current license policy
+
+- [x] 发现旧 build workflow 使用早于 sing license review 更新的 Source commit，可能复活 stale approved snapshot。
+- [x] 更新 Source pin 到 a2296df63c076bd406ef5a0d1442e60d25c00cec，并改用 GeoSite sparse checkout。
+- [x] 增加 current policy index 与 stable/unstable UPSTREAM_MANIFEST 的 review / commit 对齐检查。
+- [ ] Run 53120388894 queued；等待成功后重新审查候选 source snapshots 和 queue summary。
+- [ ] 不得将新的技术审计结果自动升级为 approved mapping；公开导出继续关闭。

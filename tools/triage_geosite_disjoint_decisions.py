@@ -7,6 +7,7 @@ from pathlib import Path
 EVIDENCE=Path("reports/geosite-mapping-review-evidence")
 OUT_MD=Path("reports/GEOSITE_DISJOINT_DECISION_TRIAGE_002.md")
 OUT_JSON=Path("reports/geosite-disjoint-decision-queue.json")
+OUT_CLASS=Path("reports/GEOSITE_DISJOINT_DECISION_CLASSIFICATION_002.md")
 
 def side_rules(d, side):
     if d.get("rules") and isinstance(d["rules"].get(side), list):
@@ -116,7 +117,7 @@ def main():
             "license_evidence":d.get("source_license_evidence",d.get("license_evidence",{})),
             "recommended_action":action,"approval_status":"pending","public_export_allowed":False
         })
-    expected={"A_full_typed_matcher":13,"B_partial_typed_overlap":4,"C_same_value_different_matcher":78,"D_no_value_overlap":15}
+    expected={"A_full_typed_matcher":13,"B_partial_typed_overlap":4,"C_same_value_different_matcher":86,"D_no_value_overlap":7}
     if dict(groups)!=expected: raise SystemExit(f"unexpected group distribution: {dict(groups)}")
     payload={"schema_version":"1.0.0","review_date":"2027-01-01","evidence_count":110,
       "group_counts":dict(groups),"attribute_set_comparison":dict(attr_pairs),
@@ -133,9 +134,9 @@ def main():
       "| 组 | 数量 | 统一处置建议 |","|---|---:|---|",
       "| A 完整 typed matcher/value 集合一致 | 13 | 拒绝直接 alias，先制定属性显式映射/保留策略 |",
       "| B 部分 typed matcher 重叠 | 4 | 拆共同子集与残差；保留 matcher、属性和 include provenance |",
-      "| C 同值但 matcher 类型不同 | 78 | 保留原 matcher 类型；拒绝按值直接 alias |",
-      "| D 无 matcher_value 重叠 | 15 | 拒绝直接 alias，保留独立标签/规则集合 |","",
-      "## 统一门禁结果","",
+      "| C 同值但 matcher 类型不同 | 86 | 保留原 matcher 类型；拒绝按值直接 alias |",
+      "| D 无 matcher_value 重叠 | 7 | 拒绝直接 alias，保留独立标签/规则集合 |","",
+      "## 统计口径纠错","","- 旧版 classify_geosite_disjoint_evidence.py 只读取顶层 rules 数组；早期 10 份证据使用 v2fly/sing_geosite、canonical_records 等旧结构，导致 9 项同值候选被误计为无重叠。本版统一解析新旧证据结构后，正确分组为 13/4/86/7。","","## 统一门禁结果","",
       f"- 属性集合比较：{attr_pairs['equal']} 项相等，{attr_pairs['different']} 项不相等（该比较是保守筛查，不把两种属性字段预设为同一语义层）。",
       "- sing-geosite 两个固定数据 commit 的 LICENSE 路径均未包含许可证文件；Source Catalog 当前将独立 commit dd64ae0ebf2ee69166c0510042b3e96c085f27df 的 GPL-3.0-or-later LICENSE 应用于两个 branch snapshot。该适用政策已有仓库记录，但数据 commit 与 LICENSE commit 不同，后续需保留两者 provenance，不能把后者伪装成数据 commit 内的 LICENSE。",
       "- 所有候选维持 pending；approved=0；override=0；production merge=0；public_export_allowed=false。","",
@@ -158,5 +159,9 @@ def main():
       "机器明细：reports/geosite-disjoint-decision-queue.json。",""
     ]
     OUT_MD.write_text("\n".join(lines),encoding="utf-8")
+    class_lines=["# GeoSite disjoint 110 项 matcher 证据分类纠正版 002","","- 证据总数：110；新旧结构均已归一化提取 matcher_type 与 matcher_value。",f"- 分组：A={groups['A_full_typed_matcher']}；B={groups['B_partial_typed_overlap']}；C={groups['C_same_value_different_matcher']}；D={groups['D_no_value_overlap']}。","- 更正：旧版分类脚本未读取早期 10 份证据的旧 schema，误将其中 9 项同值候选计为无值重叠；本次完成兼容解析。","- 所有候选仍 pending；approved=0；override=0；public export=false。",""]
+    for key,title in [("A_full_typed_matcher","A 完整 typed matcher"),("B_partial_typed_overlap","B 部分 typed 重叠"),("C_same_value_different_matcher","C 同值但 matcher 不同"),("D_no_value_overlap","D 无值重叠")]:
+        class_lines += [f"## {title}（{groups[key]}）","",", ".join(names[key]),""]
+    OUT_CLASS.write_text("\\n".join(class_lines),encoding="utf-8")
     print(json.dumps({"evidence":110,"groups":dict(groups),"attrs":dict(attr_pairs),"include_chains":include_total,"approval_count":0},ensure_ascii=False))
 if __name__=="__main__": main()

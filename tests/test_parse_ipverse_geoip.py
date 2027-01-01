@@ -86,14 +86,23 @@ class IpverseGeoIPParserTests(unittest.TestCase):
    root=Path(tmp); summary_root=root/"manifests/generated/geoip/ipverse"
    for product,(commit,source_path,data) in products.items():
     product_dir=summary_root/product; product_dir.mkdir(parents=True)
-    source_dir=root/"sources/geoip/ipverse"/product/commit/Path(source_path).parent
-    source_dir.mkdir(parents=True,exist_ok=True)
-    (source_dir/Path(source_path).name).write_bytes(data)
-    entries=[{"path":source_path,"git_blob_sha":hashlib.sha1(b"blob "+str(len(data)).encode()+bytes([0])+data).hexdigest(),"sha256":hashlib.sha256(data).hexdigest(),"size_bytes":len(data)}]
+    entries=[]
+    def add_file(path,content):
+     source_dir=root/"sources/geoip/ipverse"/product/commit/Path(path).parent
+     source_dir.mkdir(parents=True,exist_ok=True)
+     (source_dir/Path(path).name).write_bytes(content)
+     entries.append({"path":path,"git_blob_sha":hashlib.sha1(b"blob "+str(len(content)).encode()+bytes([0])+content).hexdigest(),"sha256":hashlib.sha256(content).hexdigest(),"size_bytes":len(content)})
+    add_file(source_path,data)
     if product=="as-metadata":
-     extra=b'{"records":[]}'
-     extra_path=source_dir/"as.json";extra_path.write_bytes(extra)
-     entries.append({"path":"as.json","git_blob_sha":hashlib.sha1(b"blob "+str(len(extra)).encode()+bytes([0])+extra).hexdigest(),"sha256":hashlib.sha256(extra).hexdigest(),"size_bytes":len(extra)})
+     add_file("as.json",b'{"records":[]}')
+    else:
+     if product=="as-ip-blocks":
+      alternatives=[("as/1234/ipv4-aggregated.txt",b"# AS1234\\n192.0.2.0/24\\n"),("as/1234/ipv6-aggregated.txt",b"# AS1234\\n")]
+     elif product=="country-ip-blocks":
+      alternatives=[("country/us/ipv4-aggregated.txt",b"# Country: United States (US)\\n198.51.100.0/24\\n"),("country/us/ipv6-aggregated.txt",b"# Country: United States (US)\\n")]
+     else:
+      alternatives=[("country/us/us-ipv4.txt",b"# Country: United States (US)\\n"),("country/us/us-ipv6.txt",b"# Country: United States (US)\\n2001:db8::/32\\n")]
+     for path,content in alternatives: add_file(path,content)
     manifest_rel=f"manifests/generated/geoip/ipverse/{product}/{commit}.jsonl"
     (root/manifest_rel).parent.mkdir(parents=True,exist_ok=True)
     (root/manifest_rel).write_text("".join(json.dumps(x)+chr(10) for x in entries),encoding="utf-8")
@@ -105,7 +114,9 @@ class IpverseGeoIPParserTests(unittest.TestCase):
    self.assertEqual(result.returncode,0,result.stdout+chr(10)+result.stderr)
    self.assertEqual(len(list(out.glob("*.source-files.jsonl"))),4)
    self.assertEqual(len(list(out.glob("*.records.jsonl"))),4)
-   self.assertEqual(len(json.loads((out/"source-snapshots.json").read_text())["sources"]),4)
+   snapshots=json.loads((out/"source-snapshots.json").read_text())["sources"]
+   self.assertEqual(len(snapshots),4)
    self.assertEqual(sum(len((out/f"{p}.records.jsonl").read_text().splitlines()) for p in products),4)
+   self.assertEqual(snapshots[0]["source_files_verified"],3)
 
 if __name__=="__main__": unittest.main()

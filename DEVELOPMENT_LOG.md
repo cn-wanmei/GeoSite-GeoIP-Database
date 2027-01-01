@@ -1195,3 +1195,24 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 许可阻断：sing-geosite 固定数据 commit 与独立 GPL-3.0-or-later LICENSE commit 的适用范围仍待确认。
 - 不批准映射、不创建 override、不修改生产 canonical database 或 Rules 输出；approved=0，public export=false。
 - Actions Run：53109727002；详细结果见决策矩阵与 JSON 队列。
+
+
+## 2027-01-01：修复跨来源 matcher 语义映射错误，旧 110 项决策矩阵暂停使用
+
+### 问题发现
+- 复核 sing-box 官方规则文档后确认：sing-box 的 `domain` 是完整域名匹配，`domain_suffix` 是域名后缀匹配。
+- 旧版 `tools/canonicalize_geosite_candidates.py` 使用同一 TYPE_MAP 处理 v2fly 与 sing-box，把 sing-box `domain` 错误映射为 `domain_suffix`。这会改变规则匹配集合，属于规范化语义错误。
+- 因此，之前基于旧 canonical artifact 的 110 项 matcher 统计和 decision triage 只能保留为历史审计记录，不能作为当前映射批准依据；所有映射批准、override、production merge 和 public export 继续关闭。
+
+### 修复
+- 拆分来源专属映射表：V2FLY_TYPE_MAP（domain -> domain_suffix；full -> domain）和 SING_TYPE_MAP（domain -> domain；domain_suffix -> domain_suffix）。
+- 新增测试：sing domain exact、sing domain_suffix、v2fly domain 与 sing domain 不构成 typed matcher overlap。
+- 修正原有 leading-dot suffix 测试夹具，显式使用 sing `domain_suffix` 字段；第一次 CI 测试失败正是该旧夹具默认 rule_type=domain 的预期行为变化，不是实现回归。修正后重新运行全套测试。
+- 新增 `docs/GEOSITE_MATCHER_ATTRIBUTE_SEMANTICS.md`，并更新 `docs/DATA_MODEL.md`，明确 matcher 与属性字段的来源语义、保真规则及跨来源合并门禁。
+- 更新 canonical build workflow，移除依赖旧 matcher 语义的固定重叠数断言，改为结构总数、来源覆盖和 pending/export gate 校验。
+
+### CI 与当前状态
+- 首轮 build Run `53109950249`：单元测试 1 项失败，原因是旧 leading-dot fixture 未显式声明 domain_suffix；已修复。
+- 修复后完整 canonical rebuild Run 以 GitHub Actions 最新记录为准；本日志提交时仍需等待新 build 成功与新 artifact。
+- Source 级原始文件 manifest 和 canonical evidence 仍保持不可变；但旧 Artifact 18380389283 的 matcher 语义来自旧转换逻辑，必须重新生成 canonical JSONL、label mapping queue 和 disjoint review queue。
+- 旧的 110 项决策报告标记为历史结果，不据此批准任何候选。下一步：等待 canonical rebuild 成功，读取新 artifact/queue，再对新 disjoint 候选并行重审。

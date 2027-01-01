@@ -1,6 +1,6 @@
 # GeoSite canonical candidate snapshot 报告
 
-- 最新 CI：Run 52990324520 / Job 164070984277，completed / success；92/92 tests。
+- 最新 CI：Run 53087818452 / Job 164392193272，completed / success；92/92 tests。
 - 固定输入：Source commit \`01ee1ce13b483a5b9c0458e11b367379bab6fc39\`；v2fly commit \`a54b319844636541ebe75d7b0d35cf390cd631a6\`；sing stable \`5bc9041258ec02e28d4a92d26524bdb3cbb3097f\`；sing unstable \`8faf00604aab4e74f42767c5d8a221d75e1c47c6\`。
 
 | 指标 | 数值 |

@@ -703,3 +703,16 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 仍未完成：逐项人工批准 label mappings、source-family conflict queue、override registry、质量分级、正式可复现 Database snapshot。
 - Rules 仍只有 attribution sidecar 合成验证；真实 Database ingestion、Egern 与其他客户端适配器、格式测试、Raw 分发均未完成。
 - 公开导出继续关闭；mapping approved 数量仍为 0。
+
+
+### 修复后全量 CI 复验（2027-01-01）
+- Run 53087818452 / Job 164392193272：completed / success；head SHA \`913831d2e71fb3186e991338fd9f7b6b3fbab0cc\)。
+- Run 53087818447（Validate Database manifest）：completed / success。
+- 92/92 tests passed；v2fly 1,572 文件解析 43,754 条；include 1,836 refs 展开为 125,286 contributions；sing stable/unstable 4,064 SRS 解码 258,044 条。
+- canonical candidates：383,330 inputs -> 251,107 records；132,223 duplicate contributions merged；380,255 snapshot references；383,330 provenance references。
+- Cross-source exact candidates：102,193 groups / 1,536 labels；自动跨源合并关闭。
+- Mapping registry：2,032 candidates（1,569 same-name base + 463 attribute variants）；approved=0。
+- 新增 JSONL 文件句柄上下文管理后，完整 job logs 中 ResourceWarning / unclosed file 数量为 0。
+- Artifact 18380612957，22,369,179 bytes，SHA256 \`f543acf29cb24c217906132d82a311fc285a3eaed723c35b551d392db0a01a98\`，expires 2027-04-01。
+- 从该 artifact 的实际 JSON mapping registry 进一步统计候选差异类别：同名基础标签 1,569 项中 exact-set 1,097、partial-overlap 439、disjoint 33；属性变体 463 项中 exact-set 304、partial-overlap 82、disjoint 77。合计 exact-set 1,401、partial-overlap 521、disjoint 110。这里的 exact-set 仅表示当前候选比较器所定义的规则签名集合相同，不代表许可证或语义审批。
+- 所有 2,032 项仍为 candidate-review，public_export_allowed=false；不得把 exact-set 候选自动批准。

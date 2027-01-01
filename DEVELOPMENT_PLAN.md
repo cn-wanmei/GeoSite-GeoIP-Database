@@ -255,3 +255,13 @@
 
 ### 安全门禁
 所有候选与解析记录仍 public_export_allowed=false；跨源自动合并关闭；没有任何 mapping 被自动批准。早期阶段中的“待 CI”项目如与本节冲突，以本节的最新真实 Actions 证据为准；历史日志只追加，不删除原始失败和当时状态。
+
+
+## 2027-01-01：mapping candidate 全量构建复验
+- [x] 修复 mapping candidate JSONL 输入文件句柄未显式关闭的 ResourceWarning。
+- [x] Run 53087818452 success；92/92 tests；完整 383,330 输入 pipeline 重建通过。
+- [x] 复验无 ResourceWarning / unclosed file。
+- [x] 产出 Artifact 18380612957（22,369,179 bytes，SHA256 \`f543acf29cb24c217906132d82a311fc285a3eaed723c35b551d392db0a01a98\`）。
+- [x] 从真实 artifact 统计 2,032 候选：1,401 exact-set、521 partial-overlap、110 disjoint；所有 mapping 仍未批准。
+- [ ] 下一步建立可追溯的 mapping review queue / conflict queue，并按差异级别分层，不自动批准。
+- [ ] 之后才进入人工 mapping approval、冲突 override、质量门禁和生产 snapshot。

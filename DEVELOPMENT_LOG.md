@@ -1388,3 +1388,13 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 前三轮失败根因分别为 artifact 目录层级、Python 计数器作用域、多来源 snapshot 误判；本轮修复后完整回查成功。此前 rebase 冲突通过 workflow 显式 checkout 当前 main 解决。
 - 本次只完成来源证据完整性核验，不授予任何 mapping 审批：approved=0，public_export_allowed=false。
 - 下一步并行处理 Source immutable manifest 的许可证政策版本化、sing-geosite review 状态证据重建、GeoIP importer 及 2,032 项 mapping 的许可复核。
+
+## 2027-01-01：Database 实装 Source 当前许可证政策指针校验器
+
+- 新增 `tools/validate_source_policy_index.py`：验证 index schema/type、source 唯一性、commit SHA、policy revision 格式、manifest path 安全性、目标文件存在性、逐行 JSONL 合法性、source_id/commit 一致性、policy revision 重算、license_status 和 public_distribution_allowed 一致性。
+- 校验器按 Source publisher 完全相同的规范化 JSON 规则重算 SHA256 前16位，防止 index 指针与 manifest 内容脱节。
+- 新增 `tests/test_source_policy_index.py`：覆盖当前 review 指针、历史 approved manifest 与 current review index 不一致、manifest 缺失、路径穿越四种情形。
+- Run 53118068126（工具提交 2fdeb44）成功，证明新增校验器可编译并触发 CI；随后 Run 53118073346 的单元测试发现测试夹具错误：测试把 index 顶层当作 source entry 修改，未真正改变 `sources[0]`，因此预期错误没有产生。
+- 修复提交 0dd0750639d508bcbdef2a147692f3956ba6273e：改为修改嵌套 source entry 的 license_status 与 public_distribution_allowed。Run 53118174545 的 Validate internal fixture、Validate public DB-IP fixture、Run unit tests 均已通过；当前仅剩 post-checkout 清理步骤，待 workflow 最终 completed。
+- 该工具尚未连接生产 Source index 下载/Database importer；当前是可执行验证组件和回归测试，不代表 Database 已导入全部 Source manifests。
+- Source current policy index 尚待 Source publisher CI 成功生成并提交；在此之前所有 sing-geosite 历史 approved artifact 仍按 review 隔离。

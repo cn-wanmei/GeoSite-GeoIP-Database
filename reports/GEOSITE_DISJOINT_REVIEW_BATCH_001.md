@@ -210,3 +210,18 @@ v2fly 的 `full:` 在 canonical model 中为 `domain`；sing 的 SRS domain matc
 
 ### CI 状态补充：amp@cn（最终核验）
 - 对本轮计划更新提交 `2882163f13e354787eaac138213166ad1b057712` 查询 Actions push event，API 返回空 `workflow_runs` 数组；未触发 push workflow，没有本轮 CI 通过或失败结果。相关文件已从 GitHub Contents API 回读。
+
+
+## 17. 单项来源级审查：anthropic@telemetry（2027-01-01）
+
+- Mapping ID：`label-map-candidate:725733d8ce3ca575231dba7b8ba51711d7f88343eb310b035969bcb6d28a60e7`；队列第 9 项，双方各 2 条，exact overlap=0。
+- 从固定 Artifact 18380389283 的完整 review queue 与 canonical JSONL 重新定位本项；JSONL SHA256 为 `bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6`。核对全部 4 个 canonical IDs、source_record_ids、固定 commits、源路径、blob SHA、content SHA256、matcher、属性和 include_chain。
+- v2fly 固定来源 `data/anthropic`，commit `a54b319844636541ebe75d7b0d35cf390cd631a6`，blob `a22014bbce13aa97e8b628ca9147f3fc37711449`，SHA256 `59ad6a25a6d9759995777fe98f2cf30675199fad00546a0ffe027b95ec0776f0`；第 24、25 行分别为 `full:http-intake.logs.us5.datadoghq.com @telemetry` 和 `full:o1158394.ingest.us.sentry.io @telemetry`。固定 commit LICENSE 可读，声明 MIT。
+- sing stable：`geosite-anthropic@telemetry.srs`，commit `5bc9041258ec02e28d4a92d26524bdb3cbb3097f`，blob `c52fa3dd870d673a2981b80ce11264c30d5dc3f0`，SHA256 `b1efc0f23f0a42ac43c096c3a4a548f3dd667d27340f6525110b8d1d11552987`，95 bytes，SRS v1。
+- sing unstable：同路径，commit `8faf00604aab4e74f42767c5d8a221d75e1c47c6`，blob `b08a694f0a62523f65ede30baca482a82cc1b420`，SHA256 `f2d5bdd6802cea638d3521a1108b695b895f0eca5d04753fbabfea8c496d2eae`，95 bytes，SRS v2。两份 SRS 均读取 GitHub base64 原始字节、独立解码并计算 SHA256，与 canonical manifest 一致。
+- 两个 matcher value 虽相同，但 v2fly 为 `domain` 精确匹配，sing 为 `domain_suffix` 后缀匹配，语义不等价。v2fly 以规则属性 `@telemetry` 表达，sing 以标签 `anthropic@telemetry` 表达，需保留来源属性表示。
+- v2fly 固定 commit LICENSE 为 MIT；sing stable / unstable 两个固定 commit 的 LICENSE 路径均返回 404，许可证 unresolved。无 include 链。
+- 单项机器可读证据：`reports/geosite-mapping-review-evidence/anthropic-telemetry.json`。处置：pending，不批准、不 override、不合并、不公开导出。
+
+### CI 状态补充：anthropic@telemetry
+- 本轮证据与文档提交后按最终 commit 查询 Actions push event；是否触发以 API 返回为准。未触发 workflow 不得描述为 CI 通过。

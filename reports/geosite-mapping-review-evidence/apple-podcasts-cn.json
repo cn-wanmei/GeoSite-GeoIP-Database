@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0.0",
+  "review_type": "geosite-disjoint-parallel-source-review",
+  "review_date": "2027-01-01",
+  "artifact": {
+    "artifact_id": "18380389283",
+    "workflow_run_id": "53088664433"
+  },
+  "canonical_jsonl": {
+    "sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
+    "record_count": 251107
+  },
+  "mapping_id": "label-map-candidate:ee3c92e56ef576dea2dd30e26f7eef4ee914dc23115f2c8b3796fd359d71f733",
+  "queue_position": 12,
+  "candidate": {
+    "sing_source_label": "apple-podcasts@cn",
+    "v2fly_base_label": "apple-podcasts",
+    "attribute": "cn",
+    "mapping_type": "attribute-variant-to-base-label",
+    "review_class": "disjoint",
+    "priority": "high"
+  },
+  "candidate_counts": {
+    "v2fly": 2,
+    "sing": 2,
+    "exact_overlap": 0,
+    "v2fly_only": 2,
+    "sing_only": 2
+  },
+  "matcher_comparison": {
+    "v2fly_matcher_counts": {
+      "domain": 2
+    },
+    "sing_matcher_counts": {
+      "domain_suffix": 2
+    },
+    "typed_matcher_overlap": 0,
+    "same_value_overlap_ignoring_matcher_type": 2,
+    "v2fly_rule_attributes": [
+      "cn"
+    ],
+    "sing_label_attributes": [
+      "cn"
+    ]
+  },
+  "provenance": {
+    "include_chain_count": 0,
+    "include_chains": [],
+    "unique_source_file_count": 3
+  },
+  "source_license_evidence": {
+    "geosite.v2fly.domain-list-community": {
+      "declared_license": "MIT",
+      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "license_file_present": true,
+      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-stable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-unstable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    }
+  },
+  "source_file_integrity": "verified_against_pinned_Source_manifests",
+  "source_file_refs": [
+    {
+      "source_id": "geosite.sagernet.sing-geosite-stable",
+      "source_path": "geosite-apple-podcasts@cn.srs"
+    },
+    {
+      "source_id": "geosite.sagernet.sing-geosite-unstable",
+      "source_path": "geosite-apple-podcasts@cn.srs"
+    },
+    {
+      "source_id": "geosite.v2fly.domain-list-community",
+      "source_path": "data/apple-podcasts"
+    }
+  ],
+  "rules": {
+    "v2fly": [
+      {
+        "canonical_id": "geosite-canonical:cac1ccc0bd0bbab9453012c6b422574676c81c478b8d3f087679357e25fd25c0",
+        "target_label": "apple-podcasts",
+        "matcher_type": "domain",
+        "matcher_value": "amp-api.podcasts.apple.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "apple-podcasts",
+            "raw_line": "full:amp-api.podcasts.apple.com @cn",
+            "source_line": 6,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:apple-podcasts:6"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "6e9590a7734b136019646a8513dd053da5d9c891cf0900906832191f36196af2",
+            "git_blob_sha": "a943b7fda174371e5aa46cf717e004ddf9cebc50",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/apple-podcasts",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:2bf0cff9b3f26110f910384ab7672b2f28f0211af4ebeb25594042f89d3654e9",
+        "target_label": "apple-podcasts",
+        "matcher_type": "domain",
+        "matcher_value": "podcasts.apple.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "apple-podcasts",
+            "raw_line": "full:podcasts.apple.com @cn",
+            "source_line": 7,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:apple-podcasts:7"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "6e9590a7734b136019646a8513dd053da5d9c891cf0900906832191f36196af2",
+            "git_blob_sha": "a943b7fda174371e5aa46cf717e004ddf9cebc50",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/apple-podcasts",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      }
+    ],
+    "sing": [
+      {
+        "canonical_id": "geosite-canonical:edbb5cbabcf5534fa8db229c9ba271d2a2aa4ca78b4113f67d127f165274fd63",
+        "target_label": "apple-podcasts@cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "amp-api.podcasts.apple.com",
+        "label_attribute": "cn",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "apple-podcasts@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:apple-podcasts@cn:0:domain:0"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "apple-podcasts@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:apple-podcasts@cn:0:domain:0"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "1ccd792c2466a4ce612997d011b9f3652217ed58558e712ea6a1ebde198cf96b",
+            "git_blob_sha": "0908ead60d084e27f1e8e126b3d18e31e11edfdf",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-apple-podcasts@cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "92ee52811b6f375703f2d2e036e8bd35313ca39f4945f96201ddc5ccaeed499e",
+            "git_blob_sha": "8b10ce194fcf636b5fddfd9c38c029e047828972",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-apple-podcasts@cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:dd89a7f42a99d9b15af8063def97fdfc98b98d33b52d37d98844608e6cd24fe5",
+        "target_label": "apple-podcasts@cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "podcasts.apple.com",
+        "label_attribute": "cn",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "apple-podcasts@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:apple-podcasts@cn:0:domain:1"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "apple-podcasts@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:apple-podcasts@cn:0:domain:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "1ccd792c2466a4ce612997d011b9f3652217ed58558e712ea6a1ebde198cf96b",
+            "git_blob_sha": "0908ead60d084e27f1e8e126b3d18e31e11edfdf",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-apple-podcasts@cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "92ee52811b6f375703f2d2e036e8bd35313ca39f4945f96201ddc5ccaeed499e",
+            "git_blob_sha": "8b10ce194fcf636b5fddfd9c38c029e047828972",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-apple-podcasts@cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      }
+    ]
+  },
+  "review_status": "pending",
+  "approved": false,
+  "review_decision": null,
+  "public_export_allowed": false,
+  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+}

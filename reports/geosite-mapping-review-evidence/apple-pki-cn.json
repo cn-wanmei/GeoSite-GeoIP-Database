@@ -1,0 +1,700 @@
+{
+  "schema_version": "1.0.0",
+  "review_type": "geosite-disjoint-parallel-source-review",
+  "review_date": "2027-01-01",
+  "artifact": {
+    "artifact_id": "18380389283",
+    "workflow_run_id": "53088664433"
+  },
+  "canonical_jsonl": {
+    "sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
+    "record_count": 251107
+  },
+  "mapping_id": "label-map-candidate:2ee44ebb50eefcc5e438e60a3c8a0cae49ade67551634a8456d19b9b98b5ec4e",
+  "queue_position": 11,
+  "candidate": {
+    "sing_source_label": "apple-pki@cn",
+    "v2fly_base_label": "apple-pki",
+    "attribute": "cn",
+    "mapping_type": "attribute-variant-to-base-label",
+    "review_class": "disjoint",
+    "priority": "high"
+  },
+  "candidate_counts": {
+    "v2fly": 8,
+    "sing": 8,
+    "exact_overlap": 0,
+    "v2fly_only": 8,
+    "sing_only": 8
+  },
+  "matcher_comparison": {
+    "v2fly_matcher_counts": {
+      "domain": 8
+    },
+    "sing_matcher_counts": {
+      "domain_suffix": 8
+    },
+    "typed_matcher_overlap": 0,
+    "same_value_overlap_ignoring_matcher_type": 8,
+    "v2fly_rule_attributes": [
+      "cn"
+    ],
+    "sing_label_attributes": [
+      "cn"
+    ]
+  },
+  "provenance": {
+    "include_chain_count": 0,
+    "include_chains": [],
+    "unique_source_file_count": 3
+  },
+  "source_license_evidence": {
+    "geosite.v2fly.domain-list-community": {
+      "declared_license": "MIT",
+      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "license_file_present": true,
+      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-stable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-unstable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    }
+  },
+  "source_file_integrity": "verified_against_pinned_Source_manifests",
+  "source_file_refs": [
+    {
+      "source_id": "geosite.sagernet.sing-geosite-stable",
+      "source_path": "geosite-apple-pki@cn.srs"
+    },
+    {
+      "source_id": "geosite.sagernet.sing-geosite-unstable",
+      "source_path": "geosite-apple-pki@cn.srs"
+    },
+    {
+      "source_id": "geosite.v2fly.domain-list-community",
+      "source_path": "data/apple-pki"
+    }
+  ],
+  "rules": {
+    "v2fly": [
+      {
+        "canonical_id": "geosite-canonical:8e52687c326e7f62cfbef49e521598db4e8ebcb500a5d137d6b58116d69fd098",
+        "target_label": "apple-pki",
+        "matcher_type": "domain",
+        "matcher_value": "certs-lb.apple.com.akadns.net",
+        "label_attribute": null,
+        "rule_attributes": [
+          "cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki",
+            "raw_line": "full:certs-lb.apple.com.akadns.net @cn",
+            "source_line": 1,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:apple-pki:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c8633f69cd132440c8ef1fee2dc5e186e01354ea6a2f2a4a664edead33fdd87c",
+            "git_blob_sha": "7e41c1c133b170276a91ff3cc85f219545305a4f",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/apple-pki",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:6d0c412c6885a40b9b4c6cf81a0d4c516131769b37582f88e7ff104821e74cd3",
+        "target_label": "apple-pki",
+        "matcher_type": "domain",
+        "matcher_value": "certs.apple.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki",
+            "raw_line": "full:certs.apple.com @cn",
+            "source_line": 2,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:apple-pki:2"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c8633f69cd132440c8ef1fee2dc5e186e01354ea6a2f2a4a664edead33fdd87c",
+            "git_blob_sha": "7e41c1c133b170276a91ff3cc85f219545305a4f",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/apple-pki",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:6da10eb01aec1dfb8733e3689dd485c12c6d4fb2e637b1d5ea73e3031fa11e5a",
+        "target_label": "apple-pki",
+        "matcher_type": "domain",
+        "matcher_value": "crl-lb.apple.com.akadns.net",
+        "label_attribute": null,
+        "rule_attributes": [
+          "cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki",
+            "raw_line": "full:crl-lb.apple.com.akadns.net @cn",
+            "source_line": 3,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:apple-pki:3"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c8633f69cd132440c8ef1fee2dc5e186e01354ea6a2f2a4a664edead33fdd87c",
+            "git_blob_sha": "7e41c1c133b170276a91ff3cc85f219545305a4f",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/apple-pki",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:5f27c0bdc64daeaa56558236b9c631a608168b7e959c06fca22fa597ab24c698",
+        "target_label": "apple-pki",
+        "matcher_type": "domain",
+        "matcher_value": "crl.apple.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki",
+            "raw_line": "full:crl.apple.com @cn",
+            "source_line": 4,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:apple-pki:4"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c8633f69cd132440c8ef1fee2dc5e186e01354ea6a2f2a4a664edead33fdd87c",
+            "git_blob_sha": "7e41c1c133b170276a91ff3cc85f219545305a4f",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/apple-pki",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:46cc0cae843c0be98e432ee9d078a18ad8ccf96c62ae41b7774745ea8c63f952",
+        "target_label": "apple-pki",
+        "matcher_type": "domain",
+        "matcher_value": "ocsp.apple.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki",
+            "raw_line": "full:ocsp.apple.com @cn",
+            "source_line": 5,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:apple-pki:5"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c8633f69cd132440c8ef1fee2dc5e186e01354ea6a2f2a4a664edead33fdd87c",
+            "git_blob_sha": "7e41c1c133b170276a91ff3cc85f219545305a4f",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/apple-pki",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:bc986699e4bb750851a1ad235cd53bd0129dfc1f201334498d5e2393dc66ef24",
+        "target_label": "apple-pki",
+        "matcher_type": "domain",
+        "matcher_value": "ocsp2.apple.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki",
+            "raw_line": "full:ocsp2.apple.com @cn",
+            "source_line": 6,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:apple-pki:6"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c8633f69cd132440c8ef1fee2dc5e186e01354ea6a2f2a4a664edead33fdd87c",
+            "git_blob_sha": "7e41c1c133b170276a91ff3cc85f219545305a4f",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/apple-pki",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:d45235b13280cc28bc49b232f141614a04a74ab985a8e54a648a3f1de27634ba",
+        "target_label": "apple-pki",
+        "matcher_type": "domain",
+        "matcher_value": "valid.apple.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki",
+            "raw_line": "full:valid.apple.com @cn",
+            "source_line": 7,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:apple-pki:7"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c8633f69cd132440c8ef1fee2dc5e186e01354ea6a2f2a4a664edead33fdd87c",
+            "git_blob_sha": "7e41c1c133b170276a91ff3cc85f219545305a4f",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/apple-pki",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:5abec2dce85c1213ccd126bb227e6e95c5117c97d52928d929b837744e01ada4",
+        "target_label": "apple-pki",
+        "matcher_type": "domain",
+        "matcher_value": "valid.origin-apple.com.akadns.net",
+        "label_attribute": null,
+        "rule_attributes": [
+          "cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki",
+            "raw_line": "full:valid.origin-apple.com.akadns.net @cn",
+            "source_line": 8,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:apple-pki:8"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c8633f69cd132440c8ef1fee2dc5e186e01354ea6a2f2a4a664edead33fdd87c",
+            "git_blob_sha": "7e41c1c133b170276a91ff3cc85f219545305a4f",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/apple-pki",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      }
+    ],
+    "sing": [
+      {
+        "canonical_id": "geosite-canonical:d180c197fa7b5a3a485cb4c5cac57c34587675e8886ffd38f58555d0438c9bf3",
+        "target_label": "apple-pki@cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "certs-lb.apple.com.akadns.net",
+        "label_attribute": "cn",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:apple-pki@cn:0:domain:0"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:apple-pki@cn:0:domain:0"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3934f90e99a1c5ba46f3ffca7d539e1df4c90ed87fb9ccf367c6c1f3aa34201a",
+            "git_blob_sha": "bc1e24249aad456e807aa76e8b7238246d1bcc59",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-apple-pki@cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "de9419d4145fb207b49e2dc51e3d7c820ca9c27156bc14d2327befff8182647d",
+            "git_blob_sha": "76eac59c70bb0b469083f41d4b08cabd37e9e073",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-apple-pki@cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:fff464f276d85f27b32b9052f2ede92666c134889255e5834568040e0a715d18",
+        "target_label": "apple-pki@cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "certs.apple.com",
+        "label_attribute": "cn",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:apple-pki@cn:0:domain:1"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:apple-pki@cn:0:domain:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3934f90e99a1c5ba46f3ffca7d539e1df4c90ed87fb9ccf367c6c1f3aa34201a",
+            "git_blob_sha": "bc1e24249aad456e807aa76e8b7238246d1bcc59",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-apple-pki@cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "de9419d4145fb207b49e2dc51e3d7c820ca9c27156bc14d2327befff8182647d",
+            "git_blob_sha": "76eac59c70bb0b469083f41d4b08cabd37e9e073",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-apple-pki@cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:be57fda4471382f64b6a5842dd0820260e9c539de9b4ebfd8bbc599ccc984740",
+        "target_label": "apple-pki@cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "crl-lb.apple.com.akadns.net",
+        "label_attribute": "cn",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:apple-pki@cn:0:domain:2"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:apple-pki@cn:0:domain:2"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3934f90e99a1c5ba46f3ffca7d539e1df4c90ed87fb9ccf367c6c1f3aa34201a",
+            "git_blob_sha": "bc1e24249aad456e807aa76e8b7238246d1bcc59",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-apple-pki@cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "de9419d4145fb207b49e2dc51e3d7c820ca9c27156bc14d2327befff8182647d",
+            "git_blob_sha": "76eac59c70bb0b469083f41d4b08cabd37e9e073",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-apple-pki@cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:74c77b8e355530f02ad261a3e6b6cd9bf93ee39541e2b91fecc16f84369ab729",
+        "target_label": "apple-pki@cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "crl.apple.com",
+        "label_attribute": "cn",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:apple-pki@cn:0:domain:3"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:apple-pki@cn:0:domain:3"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3934f90e99a1c5ba46f3ffca7d539e1df4c90ed87fb9ccf367c6c1f3aa34201a",
+            "git_blob_sha": "bc1e24249aad456e807aa76e8b7238246d1bcc59",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-apple-pki@cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "de9419d4145fb207b49e2dc51e3d7c820ca9c27156bc14d2327befff8182647d",
+            "git_blob_sha": "76eac59c70bb0b469083f41d4b08cabd37e9e073",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-apple-pki@cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:64b4822070efc3f74ee0f90d7e27da69e08391f600d4f9b424d350df894ca77e",
+        "target_label": "apple-pki@cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "ocsp.apple.com",
+        "label_attribute": "cn",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:apple-pki@cn:0:domain:4"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:apple-pki@cn:0:domain:4"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3934f90e99a1c5ba46f3ffca7d539e1df4c90ed87fb9ccf367c6c1f3aa34201a",
+            "git_blob_sha": "bc1e24249aad456e807aa76e8b7238246d1bcc59",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-apple-pki@cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "de9419d4145fb207b49e2dc51e3d7c820ca9c27156bc14d2327befff8182647d",
+            "git_blob_sha": "76eac59c70bb0b469083f41d4b08cabd37e9e073",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-apple-pki@cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:3201466607ffafec08110680aa5a731d80113fa504edb9737de6f64cec9f892b",
+        "target_label": "apple-pki@cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "ocsp2.apple.com",
+        "label_attribute": "cn",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:apple-pki@cn:0:domain:5"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:apple-pki@cn:0:domain:5"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3934f90e99a1c5ba46f3ffca7d539e1df4c90ed87fb9ccf367c6c1f3aa34201a",
+            "git_blob_sha": "bc1e24249aad456e807aa76e8b7238246d1bcc59",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-apple-pki@cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "de9419d4145fb207b49e2dc51e3d7c820ca9c27156bc14d2327befff8182647d",
+            "git_blob_sha": "76eac59c70bb0b469083f41d4b08cabd37e9e073",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-apple-pki@cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:fdaaf4fe12e89c84c0d151291198c092c7d7e8617f9c103b8352ba09e12785a3",
+        "target_label": "apple-pki@cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "valid.apple.com",
+        "label_attribute": "cn",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:apple-pki@cn:0:domain:6"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:apple-pki@cn:0:domain:6"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3934f90e99a1c5ba46f3ffca7d539e1df4c90ed87fb9ccf367c6c1f3aa34201a",
+            "git_blob_sha": "bc1e24249aad456e807aa76e8b7238246d1bcc59",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-apple-pki@cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "de9419d4145fb207b49e2dc51e3d7c820ca9c27156bc14d2327befff8182647d",
+            "git_blob_sha": "76eac59c70bb0b469083f41d4b08cabd37e9e073",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-apple-pki@cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:ff8b6b4661f900e862a24b6368e699260562e02fc71f0a8c96057202395ddb27",
+        "target_label": "apple-pki@cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "valid.origin-apple.com.akadns.net",
+        "label_attribute": "cn",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:apple-pki@cn:0:domain:7"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "apple-pki@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:apple-pki@cn:0:domain:7"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3934f90e99a1c5ba46f3ffca7d539e1df4c90ed87fb9ccf367c6c1f3aa34201a",
+            "git_blob_sha": "bc1e24249aad456e807aa76e8b7238246d1bcc59",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-apple-pki@cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "de9419d4145fb207b49e2dc51e3d7c820ca9c27156bc14d2327befff8182647d",
+            "git_blob_sha": "76eac59c70bb0b469083f41d4b08cabd37e9e073",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-apple-pki@cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      }
+    ]
+  },
+  "review_status": "pending",
+  "approved": false,
+  "review_decision": null,
+  "public_export_allowed": false,
+  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+}

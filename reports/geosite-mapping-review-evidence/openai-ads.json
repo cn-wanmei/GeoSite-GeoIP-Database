@@ -1,0 +1,556 @@
+{
+  "schema_version": "1.0.0",
+  "review_type": "geosite-disjoint-parallel-source-review",
+  "review_date": "2027-01-01",
+  "artifact": {
+    "artifact_id": "18380389283",
+    "workflow_run_id": "53088664433"
+  },
+  "canonical_jsonl": {
+    "sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
+    "record_count": 251107
+  },
+  "mapping_id": "label-map-candidate:0521654b304597e3996819e0f98fd9272225d21ac288521d65a62504e7d31e97",
+  "queue_position": 55,
+  "candidate": {
+    "sing_source_label": "openai@ads",
+    "v2fly_base_label": "openai",
+    "attribute": "ads",
+    "mapping_type": "attribute-variant-to-base-label",
+    "review_class": "disjoint",
+    "priority": "high"
+  },
+  "candidate_counts": {
+    "v2fly": 6,
+    "sing": 6,
+    "exact_overlap": 0,
+    "v2fly_only": 6,
+    "sing_only": 6
+  },
+  "matcher_comparison": {
+    "v2fly_matcher_counts": {
+      "domain": 6
+    },
+    "sing_matcher_counts": {
+      "domain_suffix": 6
+    },
+    "typed_matcher_overlap": 0,
+    "same_value_overlap_ignoring_matcher_type": 6,
+    "v2fly_rule_attributes": [
+      "ads",
+      "telemetry"
+    ],
+    "sing_label_attributes": [
+      "ads"
+    ]
+  },
+  "provenance": {
+    "include_chain_count": 0,
+    "include_chains": [],
+    "unique_source_file_count": 3
+  },
+  "source_license_evidence": {
+    "geosite.v2fly.domain-list-community": {
+      "declared_license": "MIT",
+      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "license_file_present": true,
+      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-stable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-unstable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    }
+  },
+  "source_file_integrity": "verified_against_pinned_Source_manifests",
+  "source_file_refs": [
+    {
+      "source_id": "geosite.sagernet.sing-geosite-stable",
+      "source_path": "geosite-openai@ads.srs"
+    },
+    {
+      "source_id": "geosite.sagernet.sing-geosite-unstable",
+      "source_path": "geosite-openai@ads.srs"
+    },
+    {
+      "source_id": "geosite.v2fly.domain-list-community",
+      "source_path": "data/openai"
+    }
+  ],
+  "rules": {
+    "v2fly": [
+      {
+        "canonical_id": "geosite-canonical:c9c1f76ab1a58f4119a8a20a849e0d86dd68fff26dacea6c23ef643d7e56e0c5",
+        "target_label": "openai",
+        "matcher_type": "domain",
+        "matcher_value": "browser-intake-datadoghq.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openai",
+            "raw_line": "full:browser-intake-datadoghq.com @ads @telemetry",
+            "source_line": 27,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openai:27"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "9854a28b246aa62bf7afe361c17da1e35cea832728920090551edf3a132791b0",
+            "git_blob_sha": "dc1f1baa9a58dbfcbc4d4cb192f7e136e818c064",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/openai",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:97749a912fcac585bc6d50bea1a8d0fec3b5839f2b7ccdcf9d85b47aab9cf831",
+        "target_label": "openai",
+        "matcher_type": "domain",
+        "matcher_value": "o207216.ingest.sentry.io",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openai",
+            "raw_line": "full:o207216.ingest.sentry.io @ads @telemetry",
+            "source_line": 28,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openai:28"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "9854a28b246aa62bf7afe361c17da1e35cea832728920090551edf3a132791b0",
+            "git_blob_sha": "dc1f1baa9a58dbfcbc4d4cb192f7e136e818c064",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/openai",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:daa6c4a65152c9b738302c2c52c50219c216230cfff58de251a9ef40be1a5254",
+        "target_label": "openai",
+        "matcher_type": "domain",
+        "matcher_value": "o207216.ingest.us.sentry.io",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openai",
+            "raw_line": "full:o207216.ingest.us.sentry.io @ads @telemetry",
+            "source_line": 29,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openai:29"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "9854a28b246aa62bf7afe361c17da1e35cea832728920090551edf3a132791b0",
+            "git_blob_sha": "dc1f1baa9a58dbfcbc4d4cb192f7e136e818c064",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/openai",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:2af1c3a74d2b4384f8161605a8835072102e39a298aff9a3b3da9f6d28ef798e",
+        "target_label": "openai",
+        "matcher_type": "domain",
+        "matcher_value": "o33249.ingest.sentry.io",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openai",
+            "raw_line": "full:o33249.ingest.sentry.io @ads @telemetry",
+            "source_line": 30,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openai:30"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "9854a28b246aa62bf7afe361c17da1e35cea832728920090551edf3a132791b0",
+            "git_blob_sha": "dc1f1baa9a58dbfcbc4d4cb192f7e136e818c064",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/openai",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:fad56482a66339ac27544b158bc5888e2a6b02a0ec72818f791747dca4ad6775",
+        "target_label": "openai",
+        "matcher_type": "domain",
+        "matcher_value": "o33249.ingest.us.sentry.io",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openai",
+            "raw_line": "full:o33249.ingest.us.sentry.io @ads @telemetry",
+            "source_line": 31,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openai:31"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "9854a28b246aa62bf7afe361c17da1e35cea832728920090551edf3a132791b0",
+            "git_blob_sha": "dc1f1baa9a58dbfcbc4d4cb192f7e136e818c064",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/openai",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:bcca64293579d9154e92050ab8079eec005eca2542f3678ab27cf11955bed29b",
+        "target_label": "openai",
+        "matcher_type": "domain",
+        "matcher_value": "openai.qualtrics.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openai",
+            "raw_line": "full:openai.qualtrics.com @ads",
+            "source_line": 32,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openai:32"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "9854a28b246aa62bf7afe361c17da1e35cea832728920090551edf3a132791b0",
+            "git_blob_sha": "dc1f1baa9a58dbfcbc4d4cb192f7e136e818c064",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/openai",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      }
+    ],
+    "sing": [
+      {
+        "canonical_id": "geosite-canonical:800fffb15efba70a95269ee8e3d215cd23427aaf04a43d31c5745d19e950cf66",
+        "target_label": "openai@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "browser-intake-datadoghq.com",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openai@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:openai@ads:0:domain:0"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "openai@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:openai@ads:0:domain:0"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "ecdc1680449839a314591a6e5918fc6c0cd9d7fbe103e9318d8698e57d47be30",
+            "git_blob_sha": "5458d6e50d594f9c0375cf86fde0dd2a9d50a466",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-openai@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "ee54703f94b747d966cb158c986e6660ae1bd72a12b6a33803fcd027904de420",
+            "git_blob_sha": "08bc09709003f1be7505aa960549af8676a2331b",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-openai@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:88e28ba550510de26dc3c800f45e81746644a0a49a0d0288a6ed9c67e347aa85",
+        "target_label": "openai@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "o207216.ingest.sentry.io",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openai@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:openai@ads:0:domain:1"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "openai@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:openai@ads:0:domain:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "ecdc1680449839a314591a6e5918fc6c0cd9d7fbe103e9318d8698e57d47be30",
+            "git_blob_sha": "5458d6e50d594f9c0375cf86fde0dd2a9d50a466",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-openai@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "ee54703f94b747d966cb158c986e6660ae1bd72a12b6a33803fcd027904de420",
+            "git_blob_sha": "08bc09709003f1be7505aa960549af8676a2331b",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-openai@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:32831aaa1c9be6806cf7b2e3464938b2a16b7fc8e764c60e597d27c982a3bc60",
+        "target_label": "openai@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "o207216.ingest.us.sentry.io",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openai@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:openai@ads:0:domain:2"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "openai@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:openai@ads:0:domain:2"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "ecdc1680449839a314591a6e5918fc6c0cd9d7fbe103e9318d8698e57d47be30",
+            "git_blob_sha": "5458d6e50d594f9c0375cf86fde0dd2a9d50a466",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-openai@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "ee54703f94b747d966cb158c986e6660ae1bd72a12b6a33803fcd027904de420",
+            "git_blob_sha": "08bc09709003f1be7505aa960549af8676a2331b",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-openai@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:7b54489c0293ca9a6a45593725411d9a61865070742089364bc790a2bfb93bc5",
+        "target_label": "openai@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "o33249.ingest.sentry.io",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openai@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:openai@ads:0:domain:3"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "openai@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:openai@ads:0:domain:3"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "ecdc1680449839a314591a6e5918fc6c0cd9d7fbe103e9318d8698e57d47be30",
+            "git_blob_sha": "5458d6e50d594f9c0375cf86fde0dd2a9d50a466",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-openai@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "ee54703f94b747d966cb158c986e6660ae1bd72a12b6a33803fcd027904de420",
+            "git_blob_sha": "08bc09709003f1be7505aa960549af8676a2331b",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-openai@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:a84d639761a5483c4fde804997ee0bd779c3a1835e13cbdc5da8644aa3deaf51",
+        "target_label": "openai@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "o33249.ingest.us.sentry.io",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openai@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:openai@ads:0:domain:4"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "openai@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:openai@ads:0:domain:4"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "ecdc1680449839a314591a6e5918fc6c0cd9d7fbe103e9318d8698e57d47be30",
+            "git_blob_sha": "5458d6e50d594f9c0375cf86fde0dd2a9d50a466",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-openai@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "ee54703f94b747d966cb158c986e6660ae1bd72a12b6a33803fcd027904de420",
+            "git_blob_sha": "08bc09709003f1be7505aa960549af8676a2331b",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-openai@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:24a275f7ce27484416bacf02c45644f5c18f10336ec35e11c70ec430cca6e962",
+        "target_label": "openai@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "openai.qualtrics.com",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openai@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:openai@ads:0:domain:5"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "openai@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:openai@ads:0:domain:5"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "ecdc1680449839a314591a6e5918fc6c0cd9d7fbe103e9318d8698e57d47be30",
+            "git_blob_sha": "5458d6e50d594f9c0375cf86fde0dd2a9d50a466",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-openai@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "ee54703f94b747d966cb158c986e6660ae1bd72a12b6a33803fcd027904de420",
+            "git_blob_sha": "08bc09709003f1be7505aa960549af8676a2331b",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-openai@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      }
+    ]
+  },
+  "review_status": "pending",
+  "approved": false,
+  "review_decision": null,
+  "public_export_allowed": false,
+  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+}

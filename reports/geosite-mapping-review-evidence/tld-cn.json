@@ -1,0 +1,3600 @@
+{
+  "schema_version": "1.0.0",
+  "review_type": "geosite-disjoint-parallel-source-review",
+  "review_date": "2027-01-01",
+  "artifact": {
+    "artifact_id": "18380389283",
+    "workflow_run_id": "53088664433"
+  },
+  "canonical_jsonl": {
+    "sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
+    "record_count": 251107
+  },
+  "mapping_id": "label-map-candidate:b00730ae58e3f0d73f10923cb43963f968fa25f828175baab5fa84d1271b3efb",
+  "queue_position": 106,
+  "candidate": {
+    "sing_source_label": "tld-cn",
+    "v2fly_base_label": "tld-cn",
+    "attribute": null,
+    "mapping_type": "same-name-base-label",
+    "review_class": "disjoint",
+    "priority": "high"
+  },
+  "candidate_counts": {
+    "v2fly": 48,
+    "sing": 48,
+    "exact_overlap": 0,
+    "v2fly_only": 48,
+    "sing_only": 48
+  },
+  "matcher_comparison": {
+    "v2fly_matcher_counts": {
+      "domain_suffix": 48
+    },
+    "sing_matcher_counts": {
+      "domain_suffix": 48
+    },
+    "typed_matcher_overlap": 0,
+    "same_value_overlap_ignoring_matcher_type": 0,
+    "v2fly_rule_attributes": [],
+    "sing_label_attributes": []
+  },
+  "provenance": {
+    "include_chain_count": 0,
+    "include_chains": [],
+    "unique_source_file_count": 3
+  },
+  "source_license_evidence": {
+    "geosite.v2fly.domain-list-community": {
+      "declared_license": "MIT",
+      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "license_file_present": true,
+      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-stable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-unstable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    }
+  },
+  "source_file_integrity": "verified_against_pinned_Source_manifests",
+  "source_file_refs": [
+    {
+      "source_id": "geosite.sagernet.sing-geosite-stable",
+      "source_path": "geosite-tld-cn.srs"
+    },
+    {
+      "source_id": "geosite.sagernet.sing-geosite-unstable",
+      "source_path": "geosite-tld-cn.srs"
+    },
+    {
+      "source_id": "geosite.v2fly.domain-list-community",
+      "source_path": "data/tld-cn"
+    }
+  ],
+  "rules": {
+    "v2fly": [
+      {
+        "canonical_id": "geosite-canonical:d39777845a3e3ecfe5a20fa2238e2ece9097646e8a658d2a69b89afb2836379f",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "alibaba",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "alibaba",
+            "source_line": 5,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:5"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:4a189d8f4edc4a89f48657763b86e18db01ee693df7b60e0fc2c0329919a62a7",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "alipay",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "alipay",
+            "source_line": 6,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:6"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:c398d4f045edf475fe7dc50fa8f52f5358417db21f323bf24ceb9396d52e18b7",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "anquan",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "anquan",
+            "source_line": 7,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:7"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:cb570f5de93c454ccaa04e2460279c3bc65031043a20b745ddc6fb9bfb74d3ea",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "baidu",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "baidu",
+            "source_line": 8,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:8"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:5051a17f6efe2b68ad916fcea11607c112e0f60601ebb20d13943699c9bd285a",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "citic",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "citic",
+            "source_line": 9,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:9"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:8f818727af089a1b2292a0690d27f247e02d673c7689ebe7f55138f9a13a0421",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "cn",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "cn",
+            "source_line": 10,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:10"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:7e05121a1059814e8680026e873a8ee8513414d72e96afb37c5a1e10d5150fc6",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "icbc",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "icbc",
+            "source_line": 11,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:11"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:8bd3c2ce15360fefd5384de2f22f29f5e88c43b638a1296f4c1f2f07b9d21295",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "shouji",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "shouji",
+            "source_line": 12,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:12"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:7285df8214800d3a9471c060322737903760f3ae6af4fecf66ebe573791b6260",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "sina",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "sina",
+            "source_line": 13,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:13"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:ada4c5ca751892cf284dfd0ade1ba9223da43e76e8e95812be0cd64eafc6168b",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "sohu",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "sohu",
+            "source_line": 14,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:14"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:c8edff332a756de09d22538e85d20fb0185b9dbe236a12dedf1b2774df6045b9",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "taobao",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "taobao",
+            "source_line": 15,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:15"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:98f39b483a6011175ff8ca6c3d822d422dd0295bb26846b3f46c0794c20bcf45",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tmall",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "tmall",
+            "source_line": 16,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:16"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:0c83a0eabd2cd58b27702f90fbc9c76849d4b3a05dc6633accfc71e5305657a6",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "unicom",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "unicom",
+            "source_line": 17,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:17"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:bc2fcc17361daa7564e2aaf20bdc526c5238baf9161393989ade687337c12c0b",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "weibo",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "weibo",
+            "source_line": 18,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:18"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:555b94d564820bf95dcb830541719e50a29e7e7a507fc6b87be11957fac218bf",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--1qqw23a",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--1qqw23a # .佛山",
+            "source_line": 37,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:37"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:afa100138e6bc55585e9eb1210a13a7fade68c2d082889fb9abc944ba14c3deb",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--3bst00m",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--3bst00m # .集团",
+            "source_line": 42,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:42"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:089881def3e1c0419ff45d8a6d2ee67c9865a64ce671886af98e14ff96d46a49",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--3ds443g",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--3ds443g # .在线",
+            "source_line": 40,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:40"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:b7d357003917fdb36437f4a1ece4f80765afa90d7db8a2fc7a5c214a89e32ac6",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--55qw42g",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--55qw42g # .公益",
+            "source_line": 28,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:28"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:b4a6d44aadaa5ff720bbea3a6b485f76fe16b7a3e9f40f0ab1cbc0c11cbe8d4f",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--55qx5d",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--55qx5d # .公司",
+            "source_line": 29,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:29"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:f41fbdbfb149a363d998f26d67fecf2e36e06e6773d3175a5b178305d52fa19a",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--5tzm5g",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--5tzm5g # .网站",
+            "source_line": 53,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:53"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:97fefa910c4961bdd16b6385cbd54bb0c1b38c23b13957a384a3cf676ed4bc7d",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--6frz82g",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--6frz82g # .移动",
+            "source_line": 52,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:52"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:c76bb64234526e7cd88a9f1649e32678c1e765b694ea6f6dee67766a8646bf9d",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--6qq986b3xl",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--6qq986b3xl # .我爱你",
+            "source_line": 43,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:43"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:5665af4f10bf0f70b75c25bf4499b84d6a666b68c15f6ac544661bcd0feb0a54",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--8y0a063a",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--8y0a063a # .联通",
+            "source_line": 54,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:54"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:423014e7de5cd9447ef8441f55ffc84ee2eb44adbeb6abf3b48c6b1e24ad24d2",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--9et52u",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--9et52u # .时尚",
+            "source_line": 51,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:51"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:67be6ba0780b844cd8aa4e38ab1f5c563a86138278e1422d849c3cf229d373d4",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--9krt00a",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--9krt00a # 微博",
+            "source_line": 21,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:21"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:34ca920f2231c9d11102ac302d34f34a95989595a3882ed6e0f7f2989707570e",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--czr694b",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--czr694b # .商标",
+            "source_line": 35,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:35"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:f61b5869fe6f4a4d0a102a799715015723ef668c8bc13a31dd6b1117e76730ba",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--czrs0t",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--czrs0t # .商店",
+            "source_line": 44,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:44"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:c697305b3903ec897b4b76ea7987941cdbe6ef11ace47fdf8556e7f3d69701b2",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--czru2d",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--czru2d # .商城",
+            "source_line": 32,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:32"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:f38412269ef223913b76ebc4544505be60d029a8a6e8edca33824b67a6988834",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--fiq228c5hs",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--fiq228c5hs # .中文网",
+            "source_line": 41,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:41"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:aee33ee6e82dc19e318060ffd3507c9846db99e5e452a359337aa74e23b409d4",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--fiq64b",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--fiq64b # .中信",
+            "source_line": 34,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:34"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:ac1304797f4a1a7c8e75ba21b76e3707f9a81d1cd4b3e2228459f0ebf5d1f7d1",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--fiqs8s",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--fiqs8s # .中国",
+            "source_line": 25,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:25"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:a5698985a0b435a9256ba9e28cc28cd3cdf94da9b6922a01ac9e3fb24e0ea4a5",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--fiqz9s",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--fiqz9s # .中國",
+            "source_line": 26,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:26"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:26873ec165c455582b283f0f9ae29b147ff42b5bf3d802ef497909ff1b363f2e",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--fjq720a",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--fjq720a # .娱乐",
+            "source_line": 46,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:46"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:28efaad5d531e90a8a43255a60df82e52830055d5f5e47cce16ad92d6dfae7d6",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--g2xx48c",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--g2xx48c # .购物",
+            "source_line": 48,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:48"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:fa86a58ca018105838931c984f9d0bcc2ccc9a49f07b0c9003d91188e2306ac7",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--hxt814e",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--hxt814e # .网店",
+            "source_line": 33,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:33"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:da92ee2a428deac6ee4764b644a64be1ea181b41801a8d9e812336f1d45c2ab2",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--imr513n",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--imr513n # .餐厅",
+            "source_line": 49,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:49"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:868a47685ee15484e07165b6bdecd05971234b11fd1f5e67b1a803ddc5dc3fd1",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--io0a7i",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--io0a7i # .网络",
+            "source_line": 30,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:30"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:868684411f2e141c5f7cc6283a3b2b1ac249fa1e461e3dcd0dd6ef342c952a85",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--kput3i",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--kput3i # .手机",
+            "source_line": 39,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:39"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:894079a8125a4c7cf60de84ef2ae431d079b86ab6fa3258598633824dc2476b7",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--nyqy26a",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--nyqy26a # .健康",
+            "source_line": 56,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:56"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:38a5ffc2128e1bf3728bd66f6a55abd8725fb3a8bc85b2fe84f61b5ed6cd8a3d",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--otu796d",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--otu796d # .招聘",
+            "source_line": 50,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:50"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:503327ae1745d3052e6ed7bce025c1432648e569ca180dbc66c23aa4e6f0ad9a",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--rhqv96g",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--rhqv96g # .世界",
+            "source_line": 55,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:55"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:68b0d5fe2157458ada3550cfa2f8d574beb51241a65ccc85c6c76cdb71750666",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--ses554g",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--ses554g # .网址",
+            "source_line": 31,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:31"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:cbf04f39c0c819a1f7b5559789d5e4c860b0ec6782ce7863f7b93c3d23e92a06",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--unup4y",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--unup4y # .游戏",
+            "source_line": 47,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:47"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:ea31d7451fc4222e23f93de80f3e5bf365e06ea81786c563a9d4039ec1aee9f3",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--vhquv",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--vhquv # .企业",
+            "source_line": 45,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:45"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:5f00c1f5abf287ba3e4a5dd440b95b931326b474d88fd94bda1e4618655db9a5",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--vuq861b",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--vuq861b # .信息",
+            "source_line": 38,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:38"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:b2fca47321aaed0ae5b158de8f62e6bd69666c745027588ea683c20d2a109b7d",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--xhq521b",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--xhq521b # .广东",
+            "source_line": 36,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:36"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:452daa01b438850a10d517e6243d6f0a9967269387700c738b9ed48e15f4938d",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "xn--zfr164b",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "xn--zfr164b # .政务",
+            "source_line": 27,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:27"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:51d3f0e610202ad2ae3b0d5effe26bacd2bce8230c444f06941657e70b20eadc",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "yun",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": "yun",
+            "source_line": 19,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tld-cn:19"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "a30f11313092fccc307c216c470400ea6b9cbe7b64a2441bd2d95c6a327e8c7e",
+            "git_blob_sha": "c6ff907b31ce5dd8eefe6d9fb8197f4804c83f18",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tld-cn",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      }
+    ],
+    "sing": [
+      {
+        "canonical_id": "geosite-canonical:a37ce3de341deb178047e492d07f2e5e4d0c49be1bb3c13793e69e018bb79584",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".alibaba",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:0"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:0"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:b6796dacdcc072e142222605206c838ba5fcbb415d68c35f25d8799b7538e3d6",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".alipay",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:1"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:27b0598b309809894486504158430e53a6755d0e2b66ba532a09316c19893394",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".anquan",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:2"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:2"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:85ea7081f0659fb65efb5fc098ed8183f67d1263035e5ee3ec9676620b3020a9",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".baidu",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:3"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:3"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:0c54227979f700553b0a0aee276fe3980b0ea1bc480a1c49dfe7bcdf45325363",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".citic",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:4"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:4"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:a811edfffec6053187ccc65eeb8908cb8d320bf682c22739fc12d5fa5a820fb8",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".cn",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:5"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:5"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:8958688dbbdc3e29af075d5ee090efe29176254b9824a10312a492518bf01f6b",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".icbc",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:6"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:6"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:8f1e8538c4b3cf7bd86534543cb4f58dfaece53f81c8c3393e2acb581c9b2098",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".shouji",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:7"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:7"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:b9ed47874c3c4392c67953409102adcde1f410dd84e5539dffa3a3415f4018bc",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".sina",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:8"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:8"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:c94b6347fbd25d7c7b44374af6bb40ddb31ce4457b3ed9bdddb415deb10ff04a",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".sohu",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:9"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:9"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:ff3af2b44b14d4dda63f3c51151581a88a3bc2bf734a5df217e1c35ee714573d",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".taobao",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:10"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:10"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:83fdf38f46a59bf72c18096ce38dbc6a294c32a59ceaa1f8b0ed3b9cf9016dce",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".tmall",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:11"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:11"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:a620720693190132c3e15fd31637c795c5afeed22e81575fd780edb370c80c62",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".unicom",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:12"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:12"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:4b8b586e004dbc7986296915ce901f671e42205d9963d0c0333add166d2cb051",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".weibo",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:13"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:13"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:98df992045878b5f446cb901643b99b401e752d6de8993102d8251a2cee5446a",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--1qqw23a",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:14"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:14"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:704522870ce028fe9637f05aac39b5d6e97d9cca5919cd717aa59c8b49fd8696",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--3bst00m",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:15"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:15"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:9926b466dfecd64d6ee66a5c22dc46db6b36195e8542e63000db1478818ea361",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--3ds443g",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:16"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:16"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:0f4715702a73c235cd386b8ee7c3329a774fa81955f3e1bc24bf5927b96d0338",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--55qw42g",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:17"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:17"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:079fab495d4e779c6b1f3edd882ca83d66efe432c39c88aaaccd45f5942e3706",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--55qx5d",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:18"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:18"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:dfecad8d9f5afb7b39269447222f6e0b0486162f9bcf3b78cb557f1741fffd77",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--5tzm5g",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:19"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:19"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:d8d2118b9449884de4b8648855afc38fed1a62cf104bb8662d8890b4144ff5ff",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--6frz82g",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:20"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:20"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:20f700bde04494a6870d280845e62b90a1e9ac4e5daf1d4446fdecc8c984af09",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--6qq986b3xl",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:21"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:21"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:afbd8a93237d8a53e528a1a7eb2a2d32ab21105b0769c89c96d9f5c145fbc982",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--8y0a063a",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:22"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:22"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:c9df47751556a80c7fae1c31f4c414c662a12e80908543c44cc2ecc31e97aa35",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--9et52u",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:23"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:23"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:0a5bfed7f6276b4a863cc305ce055418d6216a8d9be812a3488f95596d3e5484",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--9krt00a",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:24"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:24"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:e7972759cec64732cdeef6deea49805f13ff4b6f3912959b1aadd68fcd8b3403",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--czr694b",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:25"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:25"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:7846efa45b4f567df422a3902277f4d5848bd689ede95078b40596227f92c2ec",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--czrs0t",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:26"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:26"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:7c3d6c65afde736e5214f8c75112e6f56a53136a788a04cf202730b77b50d9c5",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--czru2d",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:27"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:27"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:e44e4df19b7ddce960d96b4adfc5fdbd4ccae22b42457cc1b0c67a498c652fe0",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--fiq228c5hs",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:28"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:28"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:7fbaea7674938d0633019e0b4fb9c6eb179bad1574a9b6920f02b54418aa0b97",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--fiq64b",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:29"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:29"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:dce2ee21d69a0ddee0d62e729ed403ed83c931350ac2c37c0d1083b6f1307651",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--fiqs8s",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:30"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:30"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:243d767e83eca017f29b90db313dcf3803e4f5850b89d47c212f3f6c4b14c58b",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--fiqz9s",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:31"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:31"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:1fc4b9e53e6c7d08d2510522c6046008bc16b05a1b6bcd0cfed23ffa2147c496",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--fjq720a",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:32"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:32"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:f9a3b4625a88ee3b3c55e03904b9b00fadd913a507e5654cde8791a96be26da1",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--g2xx48c",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:33"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:33"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:f92a6bf3f085e1f065ea597169d452bf60e7d809dcae8026f81d6be353b65422",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--hxt814e",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:34"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:34"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:85f4f68cab48dbe8623759363700e68e69d6be20f50884adffe8b3c784308e9b",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--imr513n",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:35"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:35"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:874b16e3b5eb68188eecff36627d373a70e5b5ebe5944537768648c92c0c8e54",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--io0a7i",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:36"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:36"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:ae0476d45cfd3bd7cbbd8e44747da10c80fb77c487af7a28fe51ea1aea8d3773",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--kput3i",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:37"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:37"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:5e99e68e68f720072d66dffbfcd50bda696a04b468ddfc8d24fbf21711defb95",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--nyqy26a",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:38"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:38"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:8efc0afb128061acc9732179cd164fcef6e6030ab9df00a2417dcf3a52cb96f7",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--otu796d",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:39"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:39"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:7db42bea67f81233a01738cd97dc77816333b00d7f7d1f006019654ba2d92db7",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--rhqv96g",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:40"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:40"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:253e66cb980bd1292504156d23571921e9d5541d632f11f84e6c2ca7794e585a",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--ses554g",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:41"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:41"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:591a3308259f3afd75a6834e55ce506149b1b01f5b84069677a5361b33f54390",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--unup4y",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:42"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:42"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:035bb5f53580223ea417d536ba9948bae4d78d974366a2ebb871bab7238f4236",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--vhquv",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:43"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:43"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:e0eb423363671054c3acb60e53fb3a556b179ffbc4edc4b537803534d4116640",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--vuq861b",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:44"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:44"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:5628c71eaa91eb33aa70d1bd10151b8b5e2ed559a7145fc57af7f81a71b438f9",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--xhq521b",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:45"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:45"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:79ed87eb85956cfbad19f3a2e069a1594a7f3e7a2883cce7dd910f24ff9d1408",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".xn--zfr164b",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:46"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:46"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:44d53ad0a2a2857d73d5a97f4d6e5955c8eaaae570e10c43b4159e5780fedcca",
+        "target_label": "tld-cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".yun",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tld-cn:0:domain_suffix:47"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tld-cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tld-cn:0:domain_suffix:47"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "3ed3e0924add67a4c25774d3ab3d5bb552b8a8ce7d48eeaf4e0200993d0cc3c0",
+            "git_blob_sha": "2ed133341d3690282428b8f88f880ed67ceba5fd",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f40bf75f582746e4b2245e644254f7714e4de044b9354267dc79e9a80463ef65",
+            "git_blob_sha": "cdedb9911f0ff14992e12d3fe52a5a628125b324",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tld-cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      }
+    ]
+  },
+  "review_status": "pending",
+  "approved": false,
+  "review_decision": null,
+  "public_export_allowed": false,
+  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+}

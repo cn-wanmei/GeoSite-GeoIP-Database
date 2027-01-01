@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.0.0",
+  "review_type": "geosite-disjoint-parallel-source-review",
+  "review_date": "2027-01-01",
+  "artifact": {
+    "artifact_id": "18380389283",
+    "workflow_run_id": "53088664433"
+  },
+  "canonical_jsonl": {
+    "sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
+    "record_count": 251107
+  },
+  "mapping_id": "label-map-candidate:b7cb51143efa5a8c0f64cf1a7ce29aebcf1ff46427f912a52c50184284e7056a",
+  "queue_position": 109,
+  "candidate": {
+    "sing_source_label": "tor",
+    "v2fly_base_label": "tor",
+    "attribute": null,
+    "mapping_type": "same-name-base-label",
+    "review_class": "disjoint",
+    "priority": "high"
+  },
+  "candidate_counts": {
+    "v2fly": 3,
+    "sing": 3,
+    "exact_overlap": 0,
+    "v2fly_only": 3,
+    "sing_only": 3
+  },
+  "matcher_comparison": {
+    "v2fly_matcher_counts": {
+      "domain_suffix": 3
+    },
+    "sing_matcher_counts": {
+      "domain_suffix": 3
+    },
+    "typed_matcher_overlap": 0,
+    "same_value_overlap_ignoring_matcher_type": 0,
+    "v2fly_rule_attributes": [],
+    "sing_label_attributes": []
+  },
+  "provenance": {
+    "include_chain_count": 0,
+    "include_chains": [],
+    "unique_source_file_count": 3
+  },
+  "source_license_evidence": {
+    "geosite.v2fly.domain-list-community": {
+      "declared_license": "MIT",
+      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "license_file_present": true,
+      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-stable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-unstable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    }
+  },
+  "source_file_integrity": "verified_against_pinned_Source_manifests",
+  "source_file_refs": [
+    {
+      "source_id": "geosite.sagernet.sing-geosite-stable",
+      "source_path": "geosite-tor.srs"
+    },
+    {
+      "source_id": "geosite.sagernet.sing-geosite-unstable",
+      "source_path": "geosite-tor.srs"
+    },
+    {
+      "source_id": "geosite.v2fly.domain-list-community",
+      "source_path": "data/tor"
+    }
+  ],
+  "rules": {
+    "v2fly": [
+      {
+        "canonical_id": "geosite-canonical:7da69bf8ed455c3b0e1ad5853e3917756bf4c45861840ff3f1be9aa66867d5f2",
+        "target_label": "tor",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "exit",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tor",
+            "raw_line": "exit",
+            "source_line": 3,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tor:3"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bbc3a4f56f48921b3972def0ecedc8198d9b19a48b09cd1caea62fd440998d9b",
+            "git_blob_sha": "14307816094d7270e6ceb4c26086be4008fadcdc",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tor",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:d14aa6702f302810cd423661128d408a90e62d5dbfd118681e99311fb15f704c",
+        "target_label": "tor",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "onion",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tor",
+            "raw_line": "onion",
+            "source_line": 4,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tor:4"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bbc3a4f56f48921b3972def0ecedc8198d9b19a48b09cd1caea62fd440998d9b",
+            "git_blob_sha": "14307816094d7270e6ceb4c26086be4008fadcdc",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tor",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:abfb1d5bcee0794ad8db2af957a72d6529827180bfb4592094e1a7aa59d73111",
+        "target_label": "tor",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tor",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tor",
+            "raw_line": "tor",
+            "source_line": 5,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tor:5"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bbc3a4f56f48921b3972def0ecedc8198d9b19a48b09cd1caea62fd440998d9b",
+            "git_blob_sha": "14307816094d7270e6ceb4c26086be4008fadcdc",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tor",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      }
+    ],
+    "sing": [
+      {
+        "canonical_id": "geosite-canonical:9d951ffc9bd467a06ee18d89e4e7154e7dde82629f2d00cc489f7ac6015a5cc2",
+        "target_label": "tor",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".exit",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tor",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tor:0:domain_suffix:0"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tor",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tor:0:domain_suffix:0"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "352e3b64b4bc86dc4b29c8cd7b5152c598a91ad5a3ed2c6ff7d13b92a1a7eab5",
+            "git_blob_sha": "f06b032c9680ff0219c848b42638eb1bd02b176b",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tor.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c0ac80eb2c3881a0b5882b3903f7b1e1e093afb81eefcfb3f66a94acabfe491d",
+            "git_blob_sha": "d5a653aa8a81a9bfc49c959ca3542b73ba00463a",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tor.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:bc821660a3a081740bcf583324e8827dc18ea0a78c9ba38687befdf5ec1e08b2",
+        "target_label": "tor",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".onion",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tor",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tor:0:domain_suffix:1"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tor",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tor:0:domain_suffix:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "352e3b64b4bc86dc4b29c8cd7b5152c598a91ad5a3ed2c6ff7d13b92a1a7eab5",
+            "git_blob_sha": "f06b032c9680ff0219c848b42638eb1bd02b176b",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tor.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c0ac80eb2c3881a0b5882b3903f7b1e1e093afb81eefcfb3f66a94acabfe491d",
+            "git_blob_sha": "d5a653aa8a81a9bfc49c959ca3542b73ba00463a",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tor.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:06ddf647dda58a1145875f0568ab00daa807ba82cf2ad25c1e11da9de0c8fe5b",
+        "target_label": "tor",
+        "matcher_type": "domain_suffix",
+        "matcher_value": ".tor",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tor",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tor:0:domain_suffix:2"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tor",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tor:0:domain_suffix:2"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "352e3b64b4bc86dc4b29c8cd7b5152c598a91ad5a3ed2c6ff7d13b92a1a7eab5",
+            "git_blob_sha": "f06b032c9680ff0219c848b42638eb1bd02b176b",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tor.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c0ac80eb2c3881a0b5882b3903f7b1e1e093afb81eefcfb3f66a94acabfe491d",
+            "git_blob_sha": "d5a653aa8a81a9bfc49c959ca3542b73ba00463a",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tor.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      }
+    ]
+  },
+  "review_status": "pending",
+  "approved": false,
+  "review_decision": null,
+  "public_export_allowed": false,
+  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+}

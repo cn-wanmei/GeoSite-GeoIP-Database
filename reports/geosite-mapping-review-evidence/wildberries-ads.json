@@ -1,0 +1,1231 @@
+{
+  "schema_version": "1.0.0",
+  "review_type": "geosite-disjoint-parallel-source-review",
+  "review_date": "2027-01-01",
+  "artifact": {
+    "artifact_id": "18380389283",
+    "workflow_run_id": "53088664433"
+  },
+  "canonical_jsonl": {
+    "sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
+    "record_count": 251107
+  },
+  "mapping_id": "label-map-candidate:f77f0119a1c4ce6f833d40d4ffac37a399cd478a731acb1f84bf6e9d47bded90",
+  "queue_position": 72,
+  "candidate": {
+    "sing_source_label": "wildberries@ads",
+    "v2fly_base_label": "wildberries",
+    "attribute": "ads",
+    "mapping_type": "attribute-variant-to-base-label",
+    "review_class": "disjoint",
+    "priority": "high"
+  },
+  "candidate_counts": {
+    "v2fly": 15,
+    "sing": 15,
+    "exact_overlap": 0,
+    "v2fly_only": 15,
+    "sing_only": 15
+  },
+  "matcher_comparison": {
+    "v2fly_matcher_counts": {
+      "domain": 15
+    },
+    "sing_matcher_counts": {
+      "domain_suffix": 15
+    },
+    "typed_matcher_overlap": 0,
+    "same_value_overlap_ignoring_matcher_type": 15,
+    "v2fly_rule_attributes": [
+      "ads",
+      "telemetry"
+    ],
+    "sing_label_attributes": [
+      "ads"
+    ]
+  },
+  "provenance": {
+    "include_chain_count": 0,
+    "include_chains": [],
+    "unique_source_file_count": 3
+  },
+  "source_license_evidence": {
+    "geosite.v2fly.domain-list-community": {
+      "declared_license": "MIT",
+      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "license_file_present": true,
+      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-stable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-unstable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    }
+  },
+  "source_file_integrity": "verified_against_pinned_Source_manifests",
+  "source_file_refs": [
+    {
+      "source_id": "geosite.sagernet.sing-geosite-stable",
+      "source_path": "geosite-wildberries@ads.srs"
+    },
+    {
+      "source_id": "geosite.sagernet.sing-geosite-unstable",
+      "source_path": "geosite-wildberries@ads.srs"
+    },
+    {
+      "source_id": "geosite.v2fly.domain-list-community",
+      "source_path": "data/wildberries"
+    }
+  ],
+  "rules": {
+    "v2fly": [
+      {
+        "canonical_id": "geosite-canonical:d62438267ef64b4ba7335d3f382ff1551a96a0f747de66ced6dd5d36fb0d4f42",
+        "target_label": "wildberries",
+        "matcher_type": "domain",
+        "matcher_value": "ads-gate.wildberries.ru",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries",
+            "raw_line": "full:ads-gate.wildberries.ru @ads",
+            "source_line": 106,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:wildberries:106"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bee5a63ac92928a4bdff3c6496c755ca80f3f4fa75ae4b43716473e7304b8663",
+            "git_blob_sha": "f1199b704b00a5ccc3917dc1a47870249fafd335",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/wildberries",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:e5757ff1ecd58cca84f1ce5fc4b725a771ebc7156c732a70d775f6890b93a80b",
+        "target_label": "wildberries",
+        "matcher_type": "domain",
+        "matcher_value": "ads-media.wildberries.ru",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries",
+            "raw_line": "full:ads-media.wildberries.ru @ads",
+            "source_line": 107,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:wildberries:107"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bee5a63ac92928a4bdff3c6496c755ca80f3f4fa75ae4b43716473e7304b8663",
+            "git_blob_sha": "f1199b704b00a5ccc3917dc1a47870249fafd335",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/wildberries",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:49bc2997a84b654f3a4a931b2f63b5a34418f36add7bb84c787fe12aebab2236",
+        "target_label": "wildberries",
+        "matcher_type": "domain",
+        "matcher_value": "ads.wildberries.ru",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries",
+            "raw_line": "full:ads.wildberries.ru @ads",
+            "source_line": 108,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:wildberries:108"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bee5a63ac92928a4bdff3c6496c755ca80f3f4fa75ae4b43716473e7304b8663",
+            "git_blob_sha": "f1199b704b00a5ccc3917dc1a47870249fafd335",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/wildberries",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:336f286929ca683e9fe286dd6e06e71faa1c64e1d7ddc6e909b57462c994563f",
+        "target_label": "wildberries",
+        "matcher_type": "domain",
+        "matcher_value": "advert-api-sandbox.wb.ru",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries",
+            "raw_line": "full:advert-api-sandbox.wb.ru @ads",
+            "source_line": 110,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:wildberries:110"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bee5a63ac92928a4bdff3c6496c755ca80f3f4fa75ae4b43716473e7304b8663",
+            "git_blob_sha": "f1199b704b00a5ccc3917dc1a47870249fafd335",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/wildberries",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:0bf6be703d878fee40bcb2ad2d4194cc98f1bdcb079936408d81f9013e043644",
+        "target_label": "wildberries",
+        "matcher_type": "domain",
+        "matcher_value": "advert-api-sandbox.wildberries.ru",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries",
+            "raw_line": "full:advert-api-sandbox.wildberries.ru @ads",
+            "source_line": 113,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:wildberries:113"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bee5a63ac92928a4bdff3c6496c755ca80f3f4fa75ae4b43716473e7304b8663",
+            "git_blob_sha": "f1199b704b00a5ccc3917dc1a47870249fafd335",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/wildberries",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:5e980db2a24b4a5d05da447645fad31f42bb1e9d1d0f0260ffd3f10262d28ad7",
+        "target_label": "wildberries",
+        "matcher_type": "domain",
+        "matcher_value": "advert-api.wb.ru",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries",
+            "raw_line": "full:advert-api.wb.ru @ads",
+            "source_line": 109,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:wildberries:109"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bee5a63ac92928a4bdff3c6496c755ca80f3f4fa75ae4b43716473e7304b8663",
+            "git_blob_sha": "f1199b704b00a5ccc3917dc1a47870249fafd335",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/wildberries",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:1f87260538b67e0fb5d89919abfec9a7219e25689169ea3d2498d48b2cdcc68c",
+        "target_label": "wildberries",
+        "matcher_type": "domain",
+        "matcher_value": "advert-api.wildberries.ru",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries",
+            "raw_line": "full:advert-api.wildberries.ru @ads",
+            "source_line": 112,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:wildberries:112"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bee5a63ac92928a4bdff3c6496c755ca80f3f4fa75ae4b43716473e7304b8663",
+            "git_blob_sha": "f1199b704b00a5ccc3917dc1a47870249fafd335",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/wildberries",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:c772c9f8c60d2a29aab90ed98392313ce52ae109db6295c5528112b4cf74c9b3",
+        "target_label": "wildberries",
+        "matcher_type": "domain",
+        "matcher_value": "advert-media-api.wb.ru",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries",
+            "raw_line": "full:advert-media-api.wb.ru @ads",
+            "source_line": 111,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:wildberries:111"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bee5a63ac92928a4bdff3c6496c755ca80f3f4fa75ae4b43716473e7304b8663",
+            "git_blob_sha": "f1199b704b00a5ccc3917dc1a47870249fafd335",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/wildberries",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:c336264eb05ba4a51d34502bd9c22a3ba497c6c376bb46eb6031f13eeb6bcbac",
+        "target_label": "wildberries",
+        "matcher_type": "domain",
+        "matcher_value": "advert-media-api.wildberries.ru",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries",
+            "raw_line": "full:advert-media-api.wildberries.ru @ads",
+            "source_line": 114,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:wildberries:114"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bee5a63ac92928a4bdff3c6496c755ca80f3f4fa75ae4b43716473e7304b8663",
+            "git_blob_sha": "f1199b704b00a5ccc3917dc1a47870249fafd335",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/wildberries",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:704c5cd49fbf25067292160090e1a3b6f9680d8d82dcba4d9b3bb0c5574c4d32",
+        "target_label": "wildberries",
+        "matcher_type": "domain",
+        "matcher_value": "analytics-stage.wildberries.ru",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries",
+            "raw_line": "full:analytics-stage.wildberries.ru @ads @telemetry",
+            "source_line": 115,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:wildberries:115"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bee5a63ac92928a4bdff3c6496c755ca80f3f4fa75ae4b43716473e7304b8663",
+            "git_blob_sha": "f1199b704b00a5ccc3917dc1a47870249fafd335",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/wildberries",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:bc6488b442cbc603fc85b6e12e3357e3abcaaa8c0fc44b642bc5d1bf848f517c",
+        "target_label": "wildberries",
+        "matcher_type": "domain",
+        "matcher_value": "analytics.wildberries.ru",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries",
+            "raw_line": "full:analytics.wildberries.ru @ads @telemetry",
+            "source_line": 116,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:wildberries:116"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bee5a63ac92928a4bdff3c6496c755ca80f3f4fa75ae4b43716473e7304b8663",
+            "git_blob_sha": "f1199b704b00a5ccc3917dc1a47870249fafd335",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/wildberries",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:4905caa4388f1720737c0ebe4debf9a8115e380ffdbacf80d0681dd44642d26f",
+        "target_label": "wildberries",
+        "matcher_type": "domain",
+        "matcher_value": "marketing-info.wildberries.ru",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries",
+            "raw_line": "full:marketing-info.wildberries.ru @ads",
+            "source_line": 117,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:wildberries:117"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bee5a63ac92928a4bdff3c6496c755ca80f3f4fa75ae4b43716473e7304b8663",
+            "git_blob_sha": "f1199b704b00a5ccc3917dc1a47870249fafd335",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/wildberries",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:e29cb7e4ca36e985db33278f56e919e376d8a09b7a53efca6e3b46e56ba28cdb",
+        "target_label": "wildberries",
+        "matcher_type": "domain",
+        "matcher_value": "marketplace-sentry.wb.ru",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries",
+            "raw_line": "full:marketplace-sentry.wb.ru @ads @telemetry",
+            "source_line": 118,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:wildberries:118"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bee5a63ac92928a4bdff3c6496c755ca80f3f4fa75ae4b43716473e7304b8663",
+            "git_blob_sha": "f1199b704b00a5ccc3917dc1a47870249fafd335",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/wildberries",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:b4167233d371047bb37c330208c895a566df2f4ef126e23d7e892f168410e5bc",
+        "target_label": "wildberries",
+        "matcher_type": "domain",
+        "matcher_value": "sentry.wb.ru",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries",
+            "raw_line": "full:sentry.wb.ru @ads @telemetry",
+            "source_line": 119,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:wildberries:119"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bee5a63ac92928a4bdff3c6496c755ca80f3f4fa75ae4b43716473e7304b8663",
+            "git_blob_sha": "f1199b704b00a5ccc3917dc1a47870249fafd335",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/wildberries",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:9d791e46240ef6caeff4bc82c16acfa5ad40c78f04993e7db96306b2169c4860",
+        "target_label": "wildberries",
+        "matcher_type": "domain",
+        "matcher_value": "web-analytics.wildberries.ru",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries",
+            "raw_line": "full:web-analytics.wildberries.ru @ads @telemetry",
+            "source_line": 120,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:wildberries:120"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bee5a63ac92928a4bdff3c6496c755ca80f3f4fa75ae4b43716473e7304b8663",
+            "git_blob_sha": "f1199b704b00a5ccc3917dc1a47870249fafd335",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/wildberries",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      }
+    ],
+    "sing": [
+      {
+        "canonical_id": "geosite-canonical:b1f941f2822c6077feee2bc6be1d935ef8e9db2b09e2b271d4ba3cfe488cdb64",
+        "target_label": "wildberries@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "ads-gate.wildberries.ru",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:wildberries@ads:0:domain:0"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:wildberries@ads:0:domain:0"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "23df1a6b35dccba3f3b42edf95b39b6638cf58501d9cc1766d09c14da8db8d85",
+            "git_blob_sha": "b9774a079211b971cb43c102ae7dcce8deb946d6",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f9c4ca91d7e1ed38679b2348aae3e77bce55ed45b1a73dbe7d3dc243d109ce4d",
+            "git_blob_sha": "07885bc5a47f1d678c173f890a5e2c63f86a483a",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:ea31a56b6737706f734ecab28c184c1d9d9106e45c4afd6bf2b0b4708aacd8eb",
+        "target_label": "wildberries@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "ads-media.wildberries.ru",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:wildberries@ads:0:domain:1"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:wildberries@ads:0:domain:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "23df1a6b35dccba3f3b42edf95b39b6638cf58501d9cc1766d09c14da8db8d85",
+            "git_blob_sha": "b9774a079211b971cb43c102ae7dcce8deb946d6",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f9c4ca91d7e1ed38679b2348aae3e77bce55ed45b1a73dbe7d3dc243d109ce4d",
+            "git_blob_sha": "07885bc5a47f1d678c173f890a5e2c63f86a483a",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:e64b72709ca1e1d5fb112330fe510dda5ae969cd23b2200c8a3227795eab5f10",
+        "target_label": "wildberries@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "ads.wildberries.ru",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:wildberries@ads:0:domain:2"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:wildberries@ads:0:domain:2"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "23df1a6b35dccba3f3b42edf95b39b6638cf58501d9cc1766d09c14da8db8d85",
+            "git_blob_sha": "b9774a079211b971cb43c102ae7dcce8deb946d6",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f9c4ca91d7e1ed38679b2348aae3e77bce55ed45b1a73dbe7d3dc243d109ce4d",
+            "git_blob_sha": "07885bc5a47f1d678c173f890a5e2c63f86a483a",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:7d07dc160d3e66442489bc5b76faae599532104bbfb9d4fc25779effb0d811c0",
+        "target_label": "wildberries@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "advert-api-sandbox.wb.ru",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:wildberries@ads:0:domain:3"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:wildberries@ads:0:domain:3"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "23df1a6b35dccba3f3b42edf95b39b6638cf58501d9cc1766d09c14da8db8d85",
+            "git_blob_sha": "b9774a079211b971cb43c102ae7dcce8deb946d6",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f9c4ca91d7e1ed38679b2348aae3e77bce55ed45b1a73dbe7d3dc243d109ce4d",
+            "git_blob_sha": "07885bc5a47f1d678c173f890a5e2c63f86a483a",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:df6e58ef7c318d1a795cc1da09c3ab7fb17f4dea6fc5bc95e4299b6ba72baabd",
+        "target_label": "wildberries@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "advert-api-sandbox.wildberries.ru",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:wildberries@ads:0:domain:4"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:wildberries@ads:0:domain:4"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "23df1a6b35dccba3f3b42edf95b39b6638cf58501d9cc1766d09c14da8db8d85",
+            "git_blob_sha": "b9774a079211b971cb43c102ae7dcce8deb946d6",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f9c4ca91d7e1ed38679b2348aae3e77bce55ed45b1a73dbe7d3dc243d109ce4d",
+            "git_blob_sha": "07885bc5a47f1d678c173f890a5e2c63f86a483a",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:ee4bc9f87ffe124f4c64e394afaacf113f0da824e2e59c4ef65a0d9bf422d645",
+        "target_label": "wildberries@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "advert-api.wb.ru",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:wildberries@ads:0:domain:5"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:wildberries@ads:0:domain:5"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "23df1a6b35dccba3f3b42edf95b39b6638cf58501d9cc1766d09c14da8db8d85",
+            "git_blob_sha": "b9774a079211b971cb43c102ae7dcce8deb946d6",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f9c4ca91d7e1ed38679b2348aae3e77bce55ed45b1a73dbe7d3dc243d109ce4d",
+            "git_blob_sha": "07885bc5a47f1d678c173f890a5e2c63f86a483a",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:d9dcf753b519a0fc996a299fd9f5c2494c8296445df6f7c3ce1056e6c3a965eb",
+        "target_label": "wildberries@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "advert-api.wildberries.ru",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:wildberries@ads:0:domain:6"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:wildberries@ads:0:domain:6"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "23df1a6b35dccba3f3b42edf95b39b6638cf58501d9cc1766d09c14da8db8d85",
+            "git_blob_sha": "b9774a079211b971cb43c102ae7dcce8deb946d6",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f9c4ca91d7e1ed38679b2348aae3e77bce55ed45b1a73dbe7d3dc243d109ce4d",
+            "git_blob_sha": "07885bc5a47f1d678c173f890a5e2c63f86a483a",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:d47b88279552be4e24a89b5735517011b442d1a3127728cef1eb342d35dc3ab9",
+        "target_label": "wildberries@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "advert-media-api.wb.ru",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:wildberries@ads:0:domain:7"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:wildberries@ads:0:domain:7"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "23df1a6b35dccba3f3b42edf95b39b6638cf58501d9cc1766d09c14da8db8d85",
+            "git_blob_sha": "b9774a079211b971cb43c102ae7dcce8deb946d6",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f9c4ca91d7e1ed38679b2348aae3e77bce55ed45b1a73dbe7d3dc243d109ce4d",
+            "git_blob_sha": "07885bc5a47f1d678c173f890a5e2c63f86a483a",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:9d16c6aad0f1e605d24b913ed81d225034d202562a2655b3f7b6cd4b216448fb",
+        "target_label": "wildberries@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "advert-media-api.wildberries.ru",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:wildberries@ads:0:domain:8"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:wildberries@ads:0:domain:8"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "23df1a6b35dccba3f3b42edf95b39b6638cf58501d9cc1766d09c14da8db8d85",
+            "git_blob_sha": "b9774a079211b971cb43c102ae7dcce8deb946d6",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f9c4ca91d7e1ed38679b2348aae3e77bce55ed45b1a73dbe7d3dc243d109ce4d",
+            "git_blob_sha": "07885bc5a47f1d678c173f890a5e2c63f86a483a",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:ea740d5d51b5366bd79f4ee2afe1d9878ee02d521c37634dd16801a13168bd5e",
+        "target_label": "wildberries@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "analytics-stage.wildberries.ru",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:wildberries@ads:0:domain:9"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:wildberries@ads:0:domain:9"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "23df1a6b35dccba3f3b42edf95b39b6638cf58501d9cc1766d09c14da8db8d85",
+            "git_blob_sha": "b9774a079211b971cb43c102ae7dcce8deb946d6",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f9c4ca91d7e1ed38679b2348aae3e77bce55ed45b1a73dbe7d3dc243d109ce4d",
+            "git_blob_sha": "07885bc5a47f1d678c173f890a5e2c63f86a483a",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:571ce1840d3fe24e579b01367581266d980a13a34e4df1c981e78dc11e06eb22",
+        "target_label": "wildberries@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "analytics.wildberries.ru",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:wildberries@ads:0:domain:10"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:wildberries@ads:0:domain:10"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "23df1a6b35dccba3f3b42edf95b39b6638cf58501d9cc1766d09c14da8db8d85",
+            "git_blob_sha": "b9774a079211b971cb43c102ae7dcce8deb946d6",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f9c4ca91d7e1ed38679b2348aae3e77bce55ed45b1a73dbe7d3dc243d109ce4d",
+            "git_blob_sha": "07885bc5a47f1d678c173f890a5e2c63f86a483a",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:8a59ad4e1ad27394501b51b82dcab8e72d4f9c16178c2343f3fcb50c39ad2d64",
+        "target_label": "wildberries@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "marketing-info.wildberries.ru",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:wildberries@ads:0:domain:11"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:wildberries@ads:0:domain:11"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "23df1a6b35dccba3f3b42edf95b39b6638cf58501d9cc1766d09c14da8db8d85",
+            "git_blob_sha": "b9774a079211b971cb43c102ae7dcce8deb946d6",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f9c4ca91d7e1ed38679b2348aae3e77bce55ed45b1a73dbe7d3dc243d109ce4d",
+            "git_blob_sha": "07885bc5a47f1d678c173f890a5e2c63f86a483a",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:6edcbdeddc9cc08b545819564b185e8a8f556027345da2729f6858a53e1bdfd8",
+        "target_label": "wildberries@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "marketplace-sentry.wb.ru",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:wildberries@ads:0:domain:12"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:wildberries@ads:0:domain:12"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "23df1a6b35dccba3f3b42edf95b39b6638cf58501d9cc1766d09c14da8db8d85",
+            "git_blob_sha": "b9774a079211b971cb43c102ae7dcce8deb946d6",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f9c4ca91d7e1ed38679b2348aae3e77bce55ed45b1a73dbe7d3dc243d109ce4d",
+            "git_blob_sha": "07885bc5a47f1d678c173f890a5e2c63f86a483a",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:01b40aa0f6767f869f9eef7242104d21facdd4dc10b5f562cd02092717a8edda",
+        "target_label": "wildberries@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "sentry.wb.ru",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:wildberries@ads:0:domain:13"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:wildberries@ads:0:domain:13"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "23df1a6b35dccba3f3b42edf95b39b6638cf58501d9cc1766d09c14da8db8d85",
+            "git_blob_sha": "b9774a079211b971cb43c102ae7dcce8deb946d6",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f9c4ca91d7e1ed38679b2348aae3e77bce55ed45b1a73dbe7d3dc243d109ce4d",
+            "git_blob_sha": "07885bc5a47f1d678c173f890a5e2c63f86a483a",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:97f329ad5188a37ddd6ec666e19acb46287f12f903e69d16346edf332764a585",
+        "target_label": "wildberries@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "web-analytics.wildberries.ru",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:wildberries@ads:0:domain:14"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "wildberries@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:wildberries@ads:0:domain:14"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "23df1a6b35dccba3f3b42edf95b39b6638cf58501d9cc1766d09c14da8db8d85",
+            "git_blob_sha": "b9774a079211b971cb43c102ae7dcce8deb946d6",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f9c4ca91d7e1ed38679b2348aae3e77bce55ed45b1a73dbe7d3dc243d109ce4d",
+            "git_blob_sha": "07885bc5a47f1d678c173f890a5e2c63f86a483a",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-wildberries@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      }
+    ]
+  },
+  "review_status": "pending",
+  "approved": false,
+  "review_decision": null,
+  "public_export_allowed": false,
+  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+}

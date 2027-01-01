@@ -1081,3 +1081,16 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 当前可确认进度仍为来源级技术证据 10/110，剩余 100；映射批准 0；公开导出关闭。
 - 下一步需通过 GitHub Actions 的 Run workflow（workflow_dispatch）启动该工作流，随后按真实 run、生成的 100 份证据、批次报告和回读结果更新进度。若运行失败，按 job log 修复后复跑。
 - GeoIP 独立审计发现 Source 当前已有 IPverse 校验器和三个样本文件，但没有 IPverse 全量采集器或对应采集 workflow；不能把样本或校验器视为全量采集。后续并行评估并实现四个 IPverse 产品的固定版本采集与文件级 manifest。
+
+## 2027-01-01：GeoSite disjoint 剩余 100 项并行来源审查
+
+- 使用 Artifact 18380389283 / Run 53088664433 的完整 canonical JSONL。
+- 按候选过滤完整 canonical records，并按来源文件去重；逐个文件重新计算 SHA256、Git blob SHA、大小，与 Source 固定 commit manifest 及 canonical snapshot 三方校验。
+- 生成 100 份独立机器证据与批次汇总报告；任一文件、计数、commit、blob SHA、SHA256 或公开导出门禁不符均使工作流失败。
+- 不批准映射、不创建 override、不修改生产数据库或 Rules 输出；所有候选维持 pending，公开导出关闭。
+- 完整统计见 reports/GEOSITE_DISJOINT_REVIEW_BATCH_002.md；逐项证据见 reports/geosite-mapping-review-evidence/。
+
+### 并行审查工作流执行结果
+- GitHub Actions Run：53106822971
+- Workflow：Parallel audit of remaining GeoSite disjoint mappings
+- Head commit：071af9b564ad5e14bcf24bca859a4aabc6638178

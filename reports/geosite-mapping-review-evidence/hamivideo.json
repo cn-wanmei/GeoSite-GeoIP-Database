@@ -1,0 +1,1483 @@
+{
+  "schema_version": "1.0.0",
+  "review_type": "geosite-disjoint-parallel-source-review",
+  "review_date": "2027-01-01",
+  "artifact": {
+    "artifact_id": "18380389283",
+    "workflow_run_id": "53088664433"
+  },
+  "canonical_jsonl": {
+    "sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
+    "record_count": 251107
+  },
+  "mapping_id": "label-map-candidate:c68b19f0ebfcdbd791845a2fcd0f8b200e27bfd2ffd6b36ed38a497053b12941",
+  "queue_position": 96,
+  "candidate": {
+    "sing_source_label": "hamivideo",
+    "v2fly_base_label": "hamivideo",
+    "attribute": null,
+    "mapping_type": "same-name-base-label",
+    "review_class": "disjoint",
+    "priority": "high"
+  },
+  "candidate_counts": {
+    "v2fly": 19,
+    "sing": 19,
+    "exact_overlap": 0,
+    "v2fly_only": 19,
+    "sing_only": 19
+  },
+  "matcher_comparison": {
+    "v2fly_matcher_counts": {
+      "domain": 19
+    },
+    "sing_matcher_counts": {
+      "domain_suffix": 19
+    },
+    "typed_matcher_overlap": 0,
+    "same_value_overlap_ignoring_matcher_type": 19,
+    "v2fly_rule_attributes": [],
+    "sing_label_attributes": []
+  },
+  "provenance": {
+    "include_chain_count": 0,
+    "include_chains": [],
+    "unique_source_file_count": 3
+  },
+  "source_license_evidence": {
+    "geosite.v2fly.domain-list-community": {
+      "declared_license": "MIT",
+      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "license_file_present": true,
+      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-stable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-unstable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    }
+  },
+  "source_file_integrity": "verified_against_pinned_Source_manifests",
+  "source_file_refs": [
+    {
+      "source_id": "geosite.sagernet.sing-geosite-stable",
+      "source_path": "geosite-hamivideo.srs"
+    },
+    {
+      "source_id": "geosite.sagernet.sing-geosite-unstable",
+      "source_path": "geosite-hamivideo.srs"
+    },
+    {
+      "source_id": "geosite.v2fly.domain-list-community",
+      "source_path": "data/hamivideo"
+    }
+  ],
+  "rules": {
+    "v2fly": [
+      {
+        "canonical_id": "geosite-canonical:5b43cc6dd0160d778b3b479c0933cef1ad6970023f1ea5b5cd5e8aded17425ab",
+        "target_label": "hamivideo",
+        "matcher_type": "domain",
+        "matcher_value": "apl-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": "full:apl-hamivideo.cdn.hinet.net",
+            "source_line": 1,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:hamivideo:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "431615dee3f71af28bbb32efbfe9e1075cadda7eef4fe63355ff7b4d6da06c27",
+            "git_blob_sha": "79872d995d156550325f2e02f062043f5af6269b",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/hamivideo",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:40e5809306317ba6bd596bfda0c8ce4fbfa08104f87618012bfcf79c9a1e4857",
+        "target_label": "hamivideo",
+        "matcher_type": "domain",
+        "matcher_value": "chatscc-hamivideo2.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": "full:chatscc-hamivideo2.cdn.hinet.net",
+            "source_line": 2,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:hamivideo:2"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "431615dee3f71af28bbb32efbfe9e1075cadda7eef4fe63355ff7b4d6da06c27",
+            "git_blob_sha": "79872d995d156550325f2e02f062043f5af6269b",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/hamivideo",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:0f85938fe3166beafb608751a613196f4f0426b74e34b437bed9e131c70b1e23",
+        "target_label": "hamivideo",
+        "matcher_type": "domain",
+        "matcher_value": "efe8f8a4-abd5-44c9-bf5c-cd217442c52f.t.ssp.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": "full:efe8f8a4-abd5-44c9-bf5c-cd217442c52f.t.ssp.hinet.net",
+            "source_line": 3,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:hamivideo:3"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "431615dee3f71af28bbb32efbfe9e1075cadda7eef4fe63355ff7b4d6da06c27",
+            "git_blob_sha": "79872d995d156550325f2e02f062043f5af6269b",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/hamivideo",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:3fe74081b430f29c3012fbcfaee7127d8a71c9c9487adf90f7390dbbc353a136",
+        "target_label": "hamivideo",
+        "matcher_type": "domain",
+        "matcher_value": "favoritescc-hamivideo2.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": "full:favoritescc-hamivideo2.cdn.hinet.net",
+            "source_line": 4,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:hamivideo:4"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "431615dee3f71af28bbb32efbfe9e1075cadda7eef4fe63355ff7b4d6da06c27",
+            "git_blob_sha": "79872d995d156550325f2e02f062043f5af6269b",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/hamivideo",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:2ed4c6dcce99e49ee2ead7b7a0f3d29da54cf609542718a6f378c3613d1df4aa",
+        "target_label": "hamivideo",
+        "matcher_type": "domain",
+        "matcher_value": "hamivideo.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": "full:hamivideo.hinet.net",
+            "source_line": 5,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:hamivideo:5"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "431615dee3f71af28bbb32efbfe9e1075cadda7eef4fe63355ff7b4d6da06c27",
+            "git_blob_sha": "79872d995d156550325f2e02f062043f5af6269b",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/hamivideo",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:4e87026ffc7225748ec33dba57c6f9f9f57c22cb5db0b4ff8cf93934b53d46d0",
+        "target_label": "hamivideo",
+        "matcher_type": "domain",
+        "matcher_value": "hls-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": "full:hls-hamivideo.cdn.hinet.net",
+            "source_line": 6,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:hamivideo:6"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "431615dee3f71af28bbb32efbfe9e1075cadda7eef4fe63355ff7b4d6da06c27",
+            "git_blob_sha": "79872d995d156550325f2e02f062043f5af6269b",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/hamivideo",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:4bc83f5a4cd8e96e6fc9d2421db21801609eb6ea646a2fb8ea0f2a9f1b388217",
+        "target_label": "hamivideo",
+        "matcher_type": "domain",
+        "matcher_value": "lgcscc-hamivideo2.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": "full:lgcscc-hamivideo2.cdn.hinet.net",
+            "source_line": 7,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:hamivideo:7"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "431615dee3f71af28bbb32efbfe9e1075cadda7eef4fe63355ff7b4d6da06c27",
+            "git_blob_sha": "79872d995d156550325f2e02f062043f5af6269b",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/hamivideo",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:473fee180f61d1a078796af6cb798d8856f08a0c88e40bea312e1c34580d668f",
+        "target_label": "hamivideo",
+        "matcher_type": "domain",
+        "matcher_value": "mobilelive-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": "full:mobilelive-hamivideo.cdn.hinet.net",
+            "source_line": 8,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:hamivideo:8"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "431615dee3f71af28bbb32efbfe9e1075cadda7eef4fe63355ff7b4d6da06c27",
+            "git_blob_sha": "79872d995d156550325f2e02f062043f5af6269b",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/hamivideo",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:0718973db50624fc18e8b4ba8ba45501e8e4be0f3b6bb9589c61e22e691f5c61",
+        "target_label": "hamivideo",
+        "matcher_type": "domain",
+        "matcher_value": "pvr-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": "full:pvr-hamivideo.cdn.hinet.net",
+            "source_line": 9,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:hamivideo:9"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "431615dee3f71af28bbb32efbfe9e1075cadda7eef4fe63355ff7b4d6da06c27",
+            "git_blob_sha": "79872d995d156550325f2e02f062043f5af6269b",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/hamivideo",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:7edbb19a4835898570d56f3a1a7f4e4edc818d9cec6a0a704617159e12a1e248",
+        "target_label": "hamivideo",
+        "matcher_type": "domain",
+        "matcher_value": "scc-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": "full:scc-hamivideo.cdn.hinet.net",
+            "source_line": 10,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:hamivideo:10"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "431615dee3f71af28bbb32efbfe9e1075cadda7eef4fe63355ff7b4d6da06c27",
+            "git_blob_sha": "79872d995d156550325f2e02f062043f5af6269b",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/hamivideo",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:013e5afdf60c80857ee56bae71f0be1eb7d8fd6b4c98310e46c53326a3f14029",
+        "target_label": "hamivideo",
+        "matcher_type": "domain",
+        "matcher_value": "scc.ott.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": "full:scc.ott.hinet.net",
+            "source_line": 11,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:hamivideo:11"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "431615dee3f71af28bbb32efbfe9e1075cadda7eef4fe63355ff7b4d6da06c27",
+            "git_blob_sha": "79872d995d156550325f2e02f062043f5af6269b",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/hamivideo",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:8dd875eed27a4b576ad591ff4a6327bafa853a77db942e389de777d8faa05d89",
+        "target_label": "hamivideo",
+        "matcher_type": "domain",
+        "matcher_value": "static-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": "full:static-hamivideo.cdn.hinet.net",
+            "source_line": 12,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:hamivideo:12"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "431615dee3f71af28bbb32efbfe9e1075cadda7eef4fe63355ff7b4d6da06c27",
+            "git_blob_sha": "79872d995d156550325f2e02f062043f5af6269b",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/hamivideo",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:8a0afa8757a989be7c9eaf8a1ee127f0b541b113d4e9c544bf7b96d1cca1b833",
+        "target_label": "hamivideo",
+        "matcher_type": "domain",
+        "matcher_value": "t.ssp.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": "full:t.ssp.hinet.net",
+            "source_line": 13,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:hamivideo:13"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "431615dee3f71af28bbb32efbfe9e1075cadda7eef4fe63355ff7b4d6da06c27",
+            "git_blob_sha": "79872d995d156550325f2e02f062043f5af6269b",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/hamivideo",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:111f5c053143b111db2c58679acdf05bac0214065f1b90521b28727920f2fcf4",
+        "target_label": "hamivideo",
+        "matcher_type": "domain",
+        "matcher_value": "thumbnail-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": "full:thumbnail-hamivideo.cdn.hinet.net",
+            "source_line": 14,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:hamivideo:14"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "431615dee3f71af28bbb32efbfe9e1075cadda7eef4fe63355ff7b4d6da06c27",
+            "git_blob_sha": "79872d995d156550325f2e02f062043f5af6269b",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/hamivideo",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:2f9da36eb69af1b2023c59b4b043f9959f532ba8eb3d01fe8b45ff5ec7acc1e7",
+        "target_label": "hamivideo",
+        "matcher_type": "domain",
+        "matcher_value": "tlmr-hamivideo2.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": "full:tlmr-hamivideo2.cdn.hinet.net",
+            "source_line": 15,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:hamivideo:15"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "431615dee3f71af28bbb32efbfe9e1075cadda7eef4fe63355ff7b4d6da06c27",
+            "git_blob_sha": "79872d995d156550325f2e02f062043f5af6269b",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/hamivideo",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:23e59f795c12c028e308b7d3cbf74cdfc804ccbb2fdc495a2a2d739cc973af46",
+        "target_label": "hamivideo",
+        "matcher_type": "domain",
+        "matcher_value": "tvcastlive-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": "full:tvcastlive-hamivideo.cdn.hinet.net",
+            "source_line": 16,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:hamivideo:16"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "431615dee3f71af28bbb32efbfe9e1075cadda7eef4fe63355ff7b4d6da06c27",
+            "git_blob_sha": "79872d995d156550325f2e02f062043f5af6269b",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/hamivideo",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:df231ef6f380afed6954fffe1d592bfd6054d13cb3cb396329fbdd2ced36477d",
+        "target_label": "hamivideo",
+        "matcher_type": "domain",
+        "matcher_value": "weblive-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": "full:weblive-hamivideo.cdn.hinet.net",
+            "source_line": 17,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:hamivideo:17"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "431615dee3f71af28bbb32efbfe9e1075cadda7eef4fe63355ff7b4d6da06c27",
+            "git_blob_sha": "79872d995d156550325f2e02f062043f5af6269b",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/hamivideo",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:9f2f531b61d60b02b8b1e29fcc3dec79a8225d805b2c77d63f3d08ae4fb9e77d",
+        "target_label": "hamivideo",
+        "matcher_type": "domain",
+        "matcher_value": "weblivea-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": "full:weblivea-hamivideo.cdn.hinet.net",
+            "source_line": 18,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:hamivideo:18"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "431615dee3f71af28bbb32efbfe9e1075cadda7eef4fe63355ff7b4d6da06c27",
+            "git_blob_sha": "79872d995d156550325f2e02f062043f5af6269b",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/hamivideo",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:60306aea4f4d367e2687892c0032591e8fe04caf865bdac9755da373d17d8909",
+        "target_label": "hamivideo",
+        "matcher_type": "domain",
+        "matcher_value": "webvodad-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": "full:webvodad-hamivideo.cdn.hinet.net",
+            "source_line": 19,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:hamivideo:19"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "431615dee3f71af28bbb32efbfe9e1075cadda7eef4fe63355ff7b4d6da06c27",
+            "git_blob_sha": "79872d995d156550325f2e02f062043f5af6269b",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/hamivideo",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      }
+    ],
+    "sing": [
+      {
+        "canonical_id": "geosite-canonical:6ab993b3d6d9a3f19ed2bceaf6bfd4f57b911a91d75bd95732950ec6cc27379e",
+        "target_label": "hamivideo",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "apl-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:hamivideo:0:domain:0"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:hamivideo:0:domain:0"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "b80ddfc61420e438b6fa27bdc910630482a261f9410b1c3d0a2c3a1555b86360",
+            "git_blob_sha": "8f654b2f3352597611d34b233aae445cdec7c872",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c516a3f96575dec56127dbfb2521d397b66f989ad80fadf70fa7f97fadb886d3",
+            "git_blob_sha": "3481bdca94e0a076b445a8186bace617181f0b45",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:f49c9cfe317c4bbdd088d689dbb3010b34d29045d8f306dabfe3a0b21382d818",
+        "target_label": "hamivideo",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "chatscc-hamivideo2.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:hamivideo:0:domain:1"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:hamivideo:0:domain:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "b80ddfc61420e438b6fa27bdc910630482a261f9410b1c3d0a2c3a1555b86360",
+            "git_blob_sha": "8f654b2f3352597611d34b233aae445cdec7c872",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c516a3f96575dec56127dbfb2521d397b66f989ad80fadf70fa7f97fadb886d3",
+            "git_blob_sha": "3481bdca94e0a076b445a8186bace617181f0b45",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:f14cd7f7a8184c9e3a2996c553175c59433590612b789390eaeaadd0496896e2",
+        "target_label": "hamivideo",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "efe8f8a4-abd5-44c9-bf5c-cd217442c52f.t.ssp.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:hamivideo:0:domain:2"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:hamivideo:0:domain:2"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "b80ddfc61420e438b6fa27bdc910630482a261f9410b1c3d0a2c3a1555b86360",
+            "git_blob_sha": "8f654b2f3352597611d34b233aae445cdec7c872",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c516a3f96575dec56127dbfb2521d397b66f989ad80fadf70fa7f97fadb886d3",
+            "git_blob_sha": "3481bdca94e0a076b445a8186bace617181f0b45",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:d3fb0bb16a9bdcdf7e19266618932bd78b4c652adf192a7794874685eeab57cf",
+        "target_label": "hamivideo",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "favoritescc-hamivideo2.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:hamivideo:0:domain:3"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:hamivideo:0:domain:3"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "b80ddfc61420e438b6fa27bdc910630482a261f9410b1c3d0a2c3a1555b86360",
+            "git_blob_sha": "8f654b2f3352597611d34b233aae445cdec7c872",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c516a3f96575dec56127dbfb2521d397b66f989ad80fadf70fa7f97fadb886d3",
+            "git_blob_sha": "3481bdca94e0a076b445a8186bace617181f0b45",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:016ed5c31c20920d317d537786518d8fd3f208f26f327fcca21c267ad068eddc",
+        "target_label": "hamivideo",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "hamivideo.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:hamivideo:0:domain:4"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:hamivideo:0:domain:4"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "b80ddfc61420e438b6fa27bdc910630482a261f9410b1c3d0a2c3a1555b86360",
+            "git_blob_sha": "8f654b2f3352597611d34b233aae445cdec7c872",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c516a3f96575dec56127dbfb2521d397b66f989ad80fadf70fa7f97fadb886d3",
+            "git_blob_sha": "3481bdca94e0a076b445a8186bace617181f0b45",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:ec8544441a0c598a4561bcae43e63e1212a453da9837824bffad84d8a0eea1a1",
+        "target_label": "hamivideo",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "hls-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:hamivideo:0:domain:5"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:hamivideo:0:domain:5"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "b80ddfc61420e438b6fa27bdc910630482a261f9410b1c3d0a2c3a1555b86360",
+            "git_blob_sha": "8f654b2f3352597611d34b233aae445cdec7c872",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c516a3f96575dec56127dbfb2521d397b66f989ad80fadf70fa7f97fadb886d3",
+            "git_blob_sha": "3481bdca94e0a076b445a8186bace617181f0b45",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:1a25d1e97c70169f128bcc413ef6ee3fc1bc65647a44185fbc3a506ac7e20989",
+        "target_label": "hamivideo",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "lgcscc-hamivideo2.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:hamivideo:0:domain:6"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:hamivideo:0:domain:6"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "b80ddfc61420e438b6fa27bdc910630482a261f9410b1c3d0a2c3a1555b86360",
+            "git_blob_sha": "8f654b2f3352597611d34b233aae445cdec7c872",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c516a3f96575dec56127dbfb2521d397b66f989ad80fadf70fa7f97fadb886d3",
+            "git_blob_sha": "3481bdca94e0a076b445a8186bace617181f0b45",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:b36ac724b6bba90f988122a2d4864350c234f29fa5551d759fa97abbdafd21e0",
+        "target_label": "hamivideo",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "mobilelive-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:hamivideo:0:domain:7"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:hamivideo:0:domain:7"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "b80ddfc61420e438b6fa27bdc910630482a261f9410b1c3d0a2c3a1555b86360",
+            "git_blob_sha": "8f654b2f3352597611d34b233aae445cdec7c872",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c516a3f96575dec56127dbfb2521d397b66f989ad80fadf70fa7f97fadb886d3",
+            "git_blob_sha": "3481bdca94e0a076b445a8186bace617181f0b45",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:6960803c7d2605dedc59a62440489e122ef1c60cf3f7c88f4da83e7aecf2949c",
+        "target_label": "hamivideo",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "pvr-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:hamivideo:0:domain:8"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:hamivideo:0:domain:8"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "b80ddfc61420e438b6fa27bdc910630482a261f9410b1c3d0a2c3a1555b86360",
+            "git_blob_sha": "8f654b2f3352597611d34b233aae445cdec7c872",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c516a3f96575dec56127dbfb2521d397b66f989ad80fadf70fa7f97fadb886d3",
+            "git_blob_sha": "3481bdca94e0a076b445a8186bace617181f0b45",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:a50dffba0f8d3acf4abbf45351212ff7765dfdd2bb47ac19d572d2b72e31c60b",
+        "target_label": "hamivideo",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "scc-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:hamivideo:0:domain:9"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:hamivideo:0:domain:9"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "b80ddfc61420e438b6fa27bdc910630482a261f9410b1c3d0a2c3a1555b86360",
+            "git_blob_sha": "8f654b2f3352597611d34b233aae445cdec7c872",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c516a3f96575dec56127dbfb2521d397b66f989ad80fadf70fa7f97fadb886d3",
+            "git_blob_sha": "3481bdca94e0a076b445a8186bace617181f0b45",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:665f241f9bbe13cf7b5baf6b8fe396360a0e5696b6cdd26c9176ecd56fb9ef4b",
+        "target_label": "hamivideo",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "scc.ott.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:hamivideo:0:domain:10"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:hamivideo:0:domain:10"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "b80ddfc61420e438b6fa27bdc910630482a261f9410b1c3d0a2c3a1555b86360",
+            "git_blob_sha": "8f654b2f3352597611d34b233aae445cdec7c872",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c516a3f96575dec56127dbfb2521d397b66f989ad80fadf70fa7f97fadb886d3",
+            "git_blob_sha": "3481bdca94e0a076b445a8186bace617181f0b45",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:7a3b1180881bbdd3e708458d5e75978bbd9612dbf28f653ece022493f3066afe",
+        "target_label": "hamivideo",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "static-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:hamivideo:0:domain:11"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:hamivideo:0:domain:11"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "b80ddfc61420e438b6fa27bdc910630482a261f9410b1c3d0a2c3a1555b86360",
+            "git_blob_sha": "8f654b2f3352597611d34b233aae445cdec7c872",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c516a3f96575dec56127dbfb2521d397b66f989ad80fadf70fa7f97fadb886d3",
+            "git_blob_sha": "3481bdca94e0a076b445a8186bace617181f0b45",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:1bc42021a8549da4855d6133c00137853ea82719743e002496e844eec7954ed8",
+        "target_label": "hamivideo",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "t.ssp.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:hamivideo:0:domain:12"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:hamivideo:0:domain:12"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "b80ddfc61420e438b6fa27bdc910630482a261f9410b1c3d0a2c3a1555b86360",
+            "git_blob_sha": "8f654b2f3352597611d34b233aae445cdec7c872",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c516a3f96575dec56127dbfb2521d397b66f989ad80fadf70fa7f97fadb886d3",
+            "git_blob_sha": "3481bdca94e0a076b445a8186bace617181f0b45",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:acec840d61418a66ffd2963abfb6e1e07cbbd156a1b97cb209244947329a9c68",
+        "target_label": "hamivideo",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "thumbnail-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:hamivideo:0:domain:13"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:hamivideo:0:domain:13"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "b80ddfc61420e438b6fa27bdc910630482a261f9410b1c3d0a2c3a1555b86360",
+            "git_blob_sha": "8f654b2f3352597611d34b233aae445cdec7c872",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c516a3f96575dec56127dbfb2521d397b66f989ad80fadf70fa7f97fadb886d3",
+            "git_blob_sha": "3481bdca94e0a076b445a8186bace617181f0b45",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:e88fcccc2391e07dbf77dfe7eba68e89f057bf4833e22d0e3803640a5056999a",
+        "target_label": "hamivideo",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tlmr-hamivideo2.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:hamivideo:0:domain:14"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:hamivideo:0:domain:14"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "b80ddfc61420e438b6fa27bdc910630482a261f9410b1c3d0a2c3a1555b86360",
+            "git_blob_sha": "8f654b2f3352597611d34b233aae445cdec7c872",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c516a3f96575dec56127dbfb2521d397b66f989ad80fadf70fa7f97fadb886d3",
+            "git_blob_sha": "3481bdca94e0a076b445a8186bace617181f0b45",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:fb9e789c6135e3cb4d5a5435dc25fabd661ba64317161769fc90c40ec2574933",
+        "target_label": "hamivideo",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tvcastlive-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:hamivideo:0:domain:15"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:hamivideo:0:domain:15"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "b80ddfc61420e438b6fa27bdc910630482a261f9410b1c3d0a2c3a1555b86360",
+            "git_blob_sha": "8f654b2f3352597611d34b233aae445cdec7c872",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c516a3f96575dec56127dbfb2521d397b66f989ad80fadf70fa7f97fadb886d3",
+            "git_blob_sha": "3481bdca94e0a076b445a8186bace617181f0b45",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:b143e309e26faaf47d37cbbeae391896f52cbb9005cab46d53431e5f1dc5ef6a",
+        "target_label": "hamivideo",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "weblive-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:hamivideo:0:domain:16"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:hamivideo:0:domain:16"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "b80ddfc61420e438b6fa27bdc910630482a261f9410b1c3d0a2c3a1555b86360",
+            "git_blob_sha": "8f654b2f3352597611d34b233aae445cdec7c872",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c516a3f96575dec56127dbfb2521d397b66f989ad80fadf70fa7f97fadb886d3",
+            "git_blob_sha": "3481bdca94e0a076b445a8186bace617181f0b45",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:be117265a701fa52de7f2b1eb2ee4f887c16e75cece5053032edca7d6e6e86dc",
+        "target_label": "hamivideo",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "weblivea-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:hamivideo:0:domain:17"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:hamivideo:0:domain:17"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "b80ddfc61420e438b6fa27bdc910630482a261f9410b1c3d0a2c3a1555b86360",
+            "git_blob_sha": "8f654b2f3352597611d34b233aae445cdec7c872",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c516a3f96575dec56127dbfb2521d397b66f989ad80fadf70fa7f97fadb886d3",
+            "git_blob_sha": "3481bdca94e0a076b445a8186bace617181f0b45",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:883e1964ce290221e667732202ed3f0f8f58cb5c6db51aec5533835acc35b618",
+        "target_label": "hamivideo",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "webvodad-hamivideo.cdn.hinet.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:hamivideo:0:domain:18"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "hamivideo",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:hamivideo:0:domain:18"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "b80ddfc61420e438b6fa27bdc910630482a261f9410b1c3d0a2c3a1555b86360",
+            "git_blob_sha": "8f654b2f3352597611d34b233aae445cdec7c872",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "c516a3f96575dec56127dbfb2521d397b66f989ad80fadf70fa7f97fadb886d3",
+            "git_blob_sha": "3481bdca94e0a076b445a8186bace617181f0b45",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-hamivideo.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      }
+    ]
+  },
+  "review_status": "pending",
+  "approved": false,
+  "review_decision": null,
+  "public_export_allowed": false,
+  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+}

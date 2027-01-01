@@ -407,3 +407,11 @@
 - [ ] 尚未触发实际 Actions run；初始 push commit 查询未返回 workflow run，需通过 workflow_dispatch 启动并以真实日志、证据文件和回读验收。
 - [ ] 批量执行成功前，进度仍为来源级技术证据 10/110，剩余 100；批准 0；公开导出关闭。
 - [ ] 完成 100 项来源证据后，再分组处理 matcher 语义、许可证适用范围和正式 mapping decision；不得自动批准。
+
+## GeoSite disjoint 候选并行来源审查（2027-01-01）
+- [x] 建立批量审查工具，读取固定 artifact 的完整 queue 与 canonical JSONL。
+- [x] 对剩余 100 项并行生成独立证据，不再按候选逐个串行等待。
+- [x] 对候选涉及的唯一 Source 原始文件重新校验大小、SHA256、Git blob SHA 和固定 commit manifest。
+- [x] 保留 matcher 类型差异、规则属性、逻辑上下文和 include provenance。
+- [ ] 映射批准与公开导出仍需独立语义/许可证审查；本批不自动批准。
+- 本轮 Actions Run：53106822971；结果见 reports/GEOSITE_DISJOINT_REVIEW_BATCH_002.md。

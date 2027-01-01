@@ -1,0 +1,3406 @@
+{
+  "schema_version": "1.0.0",
+  "review_type": "geosite-disjoint-parallel-source-review",
+  "review_date": "2027-01-01",
+  "artifact": {
+    "artifact_id": "18380389283",
+    "workflow_run_id": "53088664433"
+  },
+  "canonical_jsonl": {
+    "sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
+    "record_count": 251107
+  },
+  "mapping_id": "label-map-candidate:fa5cafcd296441d88a89f8cbcb6d437cf700e02d4b6e8aca44d6a2be855f70dd",
+  "queue_position": 104,
+  "candidate": {
+    "sing_source_label": "tiktok",
+    "v2fly_base_label": "tiktok",
+    "attribute": null,
+    "mapping_type": "same-name-base-label",
+    "review_class": "disjoint",
+    "priority": "high"
+  },
+  "candidate_counts": {
+    "v2fly": 44,
+    "sing": 44,
+    "exact_overlap": 0,
+    "v2fly_only": 44,
+    "sing_only": 44
+  },
+  "matcher_comparison": {
+    "v2fly_matcher_counts": {
+      "domain": 6,
+      "domain_suffix": 38
+    },
+    "sing_matcher_counts": {
+      "domain_suffix": 44
+    },
+    "typed_matcher_overlap": 38,
+    "same_value_overlap_ignoring_matcher_type": 44,
+    "v2fly_rule_attributes": [
+      "!cn",
+      "ads",
+      "telemetry"
+    ],
+    "sing_label_attributes": []
+  },
+  "provenance": {
+    "include_chain_count": 0,
+    "include_chains": [],
+    "unique_source_file_count": 3
+  },
+  "source_license_evidence": {
+    "geosite.v2fly.domain-list-community": {
+      "declared_license": "MIT",
+      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "license_file_present": true,
+      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-stable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-unstable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    }
+  },
+  "source_file_integrity": "verified_against_pinned_Source_manifests",
+  "source_file_refs": [
+    {
+      "source_id": "geosite.sagernet.sing-geosite-stable",
+      "source_path": "geosite-tiktok.srs"
+    },
+    {
+      "source_id": "geosite.sagernet.sing-geosite-unstable",
+      "source_path": "geosite-tiktok.srs"
+    },
+    {
+      "source_id": "geosite.v2fly.domain-list-community",
+      "source_path": "data/tiktok"
+    }
+  ],
+  "rules": {
+    "v2fly": [
+      {
+        "canonical_id": "geosite-canonical:8b103bae409e2a20181502b492d1add21234106d5047bd29d1cf53a651d486e8",
+        "target_label": "tiktok",
+        "matcher_type": "domain",
+        "matcher_value": "p16-tiktok-dm-sticker-sign-sg.ibyteimg.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "full:p16-tiktok-dm-sticker-sign-sg.ibyteimg.com @!cn",
+            "source_line": 36,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:36"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:28e5309e4bb41f3b4f03be18c7b17835e15c3e74c33fa3c60f87bd39a43ff260",
+        "target_label": "tiktok",
+        "matcher_type": "domain",
+        "matcher_value": "p16-tiktokcdn-com.akamaized.net",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "full:p16-tiktokcdn-com.akamaized.net @!cn",
+            "source_line": 35,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:35"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:6d58bbc0338087a5e17aa007a28e609fab56a15ffd7b739932d4298129857140",
+        "target_label": "tiktok",
+        "matcher_type": "domain",
+        "matcher_value": "roovza-launches.appsflyersdk.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "full:roovza-launches.appsflyersdk.com @!cn",
+            "source_line": 37,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:37"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:37010223c4e044fa46ae77ca4d739aef67747bb3c6741399328b9bcd3fa14ed9",
+        "target_label": "tiktok",
+        "matcher_type": "domain",
+        "matcher_value": "roovza.inapps.appsflyersdk.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "full:roovza.inapps.appsflyersdk.com @!cn",
+            "source_line": 38,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:38"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:8e188594978857090d213e017e6d8b087db2060455358296d6131f0696a4b490",
+        "target_label": "tiktok",
+        "matcher_type": "domain",
+        "matcher_value": "roovza.launches.appsflyersdk.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "full:roovza.launches.appsflyersdk.com @!cn",
+            "source_line": 39,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:39"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:e3d22bef3f94002696c281ec7515530841857b4565352d404dec3ffa5fcab3fa",
+        "target_label": "tiktok",
+        "matcher_type": "domain",
+        "matcher_value": "roovza.skadsdk.appsflyersdk.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "full:roovza.skadsdk.appsflyersdk.com @!cn",
+            "source_line": 40,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:40"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:bf22e38d7bf6cce2a744c965acb74a86c1c018778e1f818ad0f14a7ffaa1e2a6",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "ads-api.tiktok.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn",
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "ads-api.tiktok.com @!cn @ads",
+            "source_line": 43,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:43"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:acb2f656de1dc21f559feb8521106e2a7efdecf76e8197e574029b7e75770115",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "ads-sg.tiktok.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn",
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "ads-sg.tiktok.com @!cn @ads",
+            "source_line": 44,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:44"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:1787436320ec11147dd14e757d7204a10b4e9f11d26243a980a5c77014f860a2",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "ads.tiktok.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn",
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "ads.tiktok.com @!cn @ads",
+            "source_line": 45,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:45"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:602dc64a2e22303760b33362313c8743db0665ac7ccfd9f9b292dd3a09e8f524",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "analytics-sg.tiktok.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "analytics-sg.tiktok.com @!cn @telemetry",
+            "source_line": 46,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:46"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:50b8806427ed94eece832aef588b8219e6ab0eab5be337c946713c71a041a7b4",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "analytics.tiktok.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "analytics.tiktok.com @!cn @telemetry",
+            "source_line": 47,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:47"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:386492cd4ebfe37bbc0fbb0b27297dcae2dbe1cf17ca209a024741575a7e3189",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "bytedapm.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "bytedapm.com @!cn",
+            "source_line": 1,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:44b440efa2e4d843d37470f9866653ee5a5894da7ce3a46c6221e22e8c20a12a",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "muscdn.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "muscdn.com @!cn",
+            "source_line": 2,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:2"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:14fa171c9f30d9abcf411f57d2f786aa5d01b6449f75612c669b905708fde6b0",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "musical.ly",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "musical.ly @!cn",
+            "source_line": 3,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:3"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:33c97eaa6f7c40cb8062502f3b4aea168e39ebc0a28b3a9151e5077068a326a8",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tik-tokapi.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tik-tokapi.com @!cn",
+            "source_line": 4,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:4"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:c08f13e78554e1f0a9c6ec4cb0e0d158317ec0b5119c0f0c90c851ef1acfbdf6",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktok-minis.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktok-minis.com @!cn",
+            "source_line": 5,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:5"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:003b58f48eb3839f0fc11f0b81112dae8bf496dca55b7966a9c4d7457d8229b2",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktok-row.net",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktok-row.net @!cn",
+            "source_line": 6,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:6"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:6f2783a529d0ff107f447299f60fe99ff7176530d2dd98d589afaf80109cec6c",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktok.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktok.com @!cn",
+            "source_line": 7,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:7"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:629875988c265f346afbab021862ea8dc99c173009dab7c366d52315392d3ed2",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokcdn-eu.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokcdn-eu.com @!cn",
+            "source_line": 8,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:8"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:c339a5394ec3da08d212751a556c199902395d4cd2cdf466d8439cb04cdaf7a2",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokcdn-us.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokcdn-us.com @!cn",
+            "source_line": 9,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:9"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:7ae4263b4599f378d5c6bbe164ab4fc31eecbd078260c2e45ca94f61740b7e6e",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokcdn-us.com.edgesuite.net",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokcdn-us.com.edgesuite.net @!cn",
+            "source_line": 30,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:30"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:80970ac0a5a0b692c5f7841b82582e60429ad0ff9a9bf51eecb9f9d5c89f1652",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokcdn.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokcdn.com @!cn",
+            "source_line": 10,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:10"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:858776bce2a3db420aa79139584324ab123590970874ab6517d56e91a0e003b4",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokcdn.com.akamaized.net",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokcdn.com.akamaized.net @!cn",
+            "source_line": 31,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:31"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:08ccfc2048c0127003de05f93155edb87302f967def0791892f2aca84d1c5836",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokcdn.com.edgesuite.net",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokcdn.com.edgesuite.net @!cn",
+            "source_line": 32,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:32"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:45724f7420bbbfd0c1c383b3acef21c5a399e61c8a14c29ada0cfed660507a50",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokd.net",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokd.net @!cn",
+            "source_line": 11,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:11"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:7a8db97de38972724a1b01ec2a047dffef58519ca00abfd863c47679eafb47d3",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokd.org",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokd.org @!cn",
+            "source_line": 12,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:12"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:8c053fa65a111af8e37f6e03fa8dec006360f4b78bf820db361885b780292782",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokeu-cdn.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokeu-cdn.com @!cn",
+            "source_line": 13,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:13"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:290bbedd405adb24c85f04098d7a273b3c6240be871636bdba5230f84e264269",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokglobalshopv.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokglobalshopv.com @!cn",
+            "source_line": 14,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:14"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:66ccdc98b66f6b0af6f39ce2f99f31134d58fbbfaa02dc9c8497aff73943a3cc",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokminis.us",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokminis.us @!cn",
+            "source_line": 15,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:15"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:1ee9fe67d75e6214034188f7fe151dccc3bf2e8b88847276ad07df7cb4ca0ff8",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokrow-cdn.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokrow-cdn.com @!cn",
+            "source_line": 16,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:16"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:69a3406a7848fd8f387071f98ed6d2983166b47dcc7134f0dc39476bb4114382",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokshop.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokshop.com @!cn",
+            "source_line": 17,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:17"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:754793fb9b222d6e4b5fd596722f0d488750382d3bf5e9ec36dc41d9c6e51256",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokstaticb.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokstaticb.com @!cn",
+            "source_line": 18,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:18"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:c124a014d0aa09f9561b6ccf635f99af4f85bf71510a97c86f06474c316e8864",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokv.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokv.com @!cn",
+            "source_line": 19,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:19"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:7af866f24ec917613efec1150760970e4f0259d49557963ad6226cad319c9c43",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokv.com.edgekey.net",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokv.com.edgekey.net @!cn",
+            "source_line": 33,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:33"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:ca5a868486fb120cb1dfb7c3dbe07b6db372547372a17f28f875418e6085bc69",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokv.com.edgesuite.net",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokv.com.edgesuite.net @!cn",
+            "source_line": 34,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:34"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:5055a314974ceda4628f6addfe26a7163e0497b8184be89cfef09a1b446fc768",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokv.eu",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokv.eu @!cn",
+            "source_line": 20,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:20"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:55cd8191c474d314f91bd3b1c1d828e68bccc93211c65a80a3019d80938bb0d2",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokv.us",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokv.us @!cn",
+            "source_line": 21,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:21"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:96bc480f403e3e46b9f9062483eec667ae063cf560656c08765a546f1c45e0c1",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokvapp.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokvapp.com @!cn",
+            "source_line": 22,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:22"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:5fcfcaaa8390d62a30ccc1049642d1ae18a2e9af6d4fdfdba0f6784e0c76df46",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokw.eu",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokw.eu @!cn",
+            "source_line": 23,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:23"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:c2394e1a2ea580454ec3afa99ab07476359177d644743971eba1bf7ffc637205",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokw.us",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "tiktokw.us @!cn",
+            "source_line": 24,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:24"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:019d7e11368c211aaf43e7f62f9a9e071a7f47d4f1f0304375538c523dfee4bf",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "ttcdn-us.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "ttcdn-us.com @!cn",
+            "source_line": 25,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:25"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:dfce3a87cc282ed5db3837fe8b57b49c6b902a2fac866fe8e8a8988810a1a9a7",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "ttlivecdn.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "ttlivecdn.com @!cn",
+            "source_line": 26,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:26"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:18f822a151ca1877ec224a044879c317cf42e80f96dbc2c8768bb2c6d43910ff",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "ttoverseaus.net",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "ttoverseaus.net @!cn",
+            "source_line": 27,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:27"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:220d156b38f4d8ca2dc2516fe04d929d774768793c853ce370b910cd5341b338",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "ttwstatic.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": "ttwstatic.com @!cn",
+            "source_line": 28,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:tiktok:28"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "cc5c4ec6ffaf3baa45bcecce83762e51f5666946f34b2414c17ef35c317f3abd",
+            "git_blob_sha": "7f456e3397b28fd7de3d7c472090fa26aaef51d6",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/tiktok",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      }
+    ],
+    "sing": [
+      {
+        "canonical_id": "geosite-canonical:e4a206d949f84a6dc44e7bb73818154a14e77d8dff46a460ef6f086f3aab0307",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "ads-api.tiktok.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:0"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:0"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:4c46f18f140291237a459925bb2b757ee89bd1a29efeba810c7df251f630263e",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "ads-sg.tiktok.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:1"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:ac159037f98b06acba35d2da5150ed984138725850be8318a98c64b74d26cd70",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "ads.tiktok.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:2"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:2"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:ff2303585d65989303b34ad6bf4438092518a4679ad3113f4c5ee13db9ef4fdd",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "analytics-sg.tiktok.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:3"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:3"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:b5108e0c4dbcbdbde096986351a5b3b6d1e60a94b96e2cb0fdacdad3bca82025",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "analytics.tiktok.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:4"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:4"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:ca91479b00c7729822548bae4a6f9665581f67cfb0ce678835592f3151b48cbe",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "bytedapm.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:5"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:5"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:e97f00d8723dc12040a2b5b930cbb20c9aea79c2600a959f403c2ad53d039b65",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "muscdn.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:6"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:6"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:62d15bd19525115bc62b2141d9fec9c8e7ff05de2023a72765ad00800a6deb49",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "musical.ly",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:7"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:7"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:f8558e05b91881944ed67c10971b22108d05a44fe6109a46019936b08d891b08",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "p16-tiktok-dm-sticker-sign-sg.ibyteimg.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain:0"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain:0"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:831cb0b31a0a11e7162cca3488d49d0eeb2ea79bad56cb1f10f00a3df9fc657d",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "p16-tiktokcdn-com.akamaized.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain:1"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:58dc7e3eaedb3692ed1d54ca3026ef52d22db140751d6c253a94b9d0d3abcb25",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "roovza-launches.appsflyersdk.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain:2"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain:2"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:68eca0edfbd19e64a48c2cbd32a10437f34b92e5ea5f74b7e178aa5c3a2a4a2f",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "roovza.inapps.appsflyersdk.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain:3"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain:3"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:614faa3804b217ba8e518faae5a6b3e9f5d174654fa94eac1ec71fac888f29cd",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "roovza.launches.appsflyersdk.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain:4"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain:4"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:1bdbc7331f8d77d12f99b602a0d4e16ca688c8e85ba2203027fca8a2fe780ee9",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "roovza.skadsdk.appsflyersdk.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain:5"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain:5"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:b0139e3adc5a44afe6e5905b547ad31758747f00f462cb0c0ffa49e48ee125ea",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tik-tokapi.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:8"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:8"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:0c45beb858e9d3579c5d5a175f751b00cf36dce4c62f80a817bbb87902ef4af4",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktok-minis.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:9"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:9"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:5d68577b1017c1a61522b9105e8a42520ec16075561e34f9eddeda4bd302bd8e",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktok-row.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:10"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:10"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:8e174397f62947b0f93dd40b5a3c5f713dd753052fc83a90df15d3fa45f862e0",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktok.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:11"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:11"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:79e71bc4ad58ce2af6c861d5a971f34adfd607a6e7d54829f99ec0bd65ba45df",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokcdn-eu.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:12"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:12"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:9ad1af61b264d6322637fd8a8f8354b87d29a50803d17b7c9f7cdf81d4844e52",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokcdn-us.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:13"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:13"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:6518ecda78a3eae5d82e6b3251c016aa1e8c437102b7be6661202535e5a12cae",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokcdn-us.com.edgesuite.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:14"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:14"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:3f8eaf1d32d910e32546dc069e85cb2c40166042ff446434a721203da70fb3d3",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokcdn.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:15"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:15"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:47a0f3d088c959b7759f62ee460777adac6ed7c571c4349eb2e6876f0261542f",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokcdn.com.akamaized.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:16"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:16"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:5ddeca734b492af701f3c35ccf127f8b8c0892f0b2962110fde74159de444591",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokcdn.com.edgesuite.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:17"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:17"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:286261ecd62895327db9443f06af38882826f94358d9cfda92937ab2b171d1fb",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokd.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:18"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:18"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:fdc8eefc6d24ef8dfad5114bda190a1fb62c40fd26d3b0e48bdfe9e6fcbdf91e",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokd.org",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:19"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:19"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:934df67400a64f6c5b3e1234d53d60a44fed9b8d0e0713f8f873b18733b9ddcc",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokeu-cdn.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:20"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:20"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:3d99c644eb74542d26780c89199df2c04f1e431635525711f95d842b57f5045c",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokglobalshopv.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:21"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:21"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:48f86e232b621e84ccd2877bd79e3cc753fc85524532b60831a09e727cec42f6",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokminis.us",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:22"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:22"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:0e933fa328f8dcbf04943b46a67ac16096c46ec8ecce38f7e5c8ddfae205ae6f",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokrow-cdn.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:23"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:23"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:6a4d2084139fa1883d6dc151cf613f2349193599c285518af3c7def197c8b53b",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokshop.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:24"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:24"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:baf38017a08e2320cc4f1c9bf4e1130ac90cd82b3855bcc0531e5ce94c7e0979",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokstaticb.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:25"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:25"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:91d0a96d6177b8b3fc3544b6c34fb5174a2a8ce3e3c21f214f06de4b0ddb34ff",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokv.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:26"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:26"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:0cbb6f65512081d392835a01ddef7ff4dafc70348628ea686046ba14402a9fed",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokv.com.edgekey.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:27"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:27"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:795c8a715b901590b482a643c92a59414305f746faa579aa4679c22bfd9d5dff",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokv.com.edgesuite.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:28"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:28"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:b1f49a4ac96aeaec94f606b2edcc5b9c689c301645896f34ae10f749ec45a63e",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokv.eu",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:29"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:29"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:c8443e29390d5acfb74e513025f95e25512fb6d9daafcf86e2bc0ce85c4fc475",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokv.us",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:30"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:30"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:f4aa50b209096e01438da9f1df24362ec287b8b6679d5eb8e0d2f4dff90e5d15",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokvapp.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:31"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:31"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:3e71d9da5a26122caf4c7bce75c53516812bd2d3f53109c2b780f3154e197d62",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokw.eu",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:32"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:32"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:1dc23d3256469438ad0b278b955a826805cf719e461082feb88c06d702ff5038",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "tiktokw.us",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:33"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:33"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:8a94c5caf4fee5ffddd817a79b33c3f068418bea93a5b0531c59e82d18d1f594",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "ttcdn-us.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:34"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:34"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:2d49fea4447550772c3a69770cfb91cad95312f9b6788565cb3a3af3aa05a853",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "ttlivecdn.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:35"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:35"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:89692b1e5926b7af839e6670ea1fe94a4481541553477e957f70d347a6aa95ef",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "ttoverseaus.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:36"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:36"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:fa0d3681b2335a2d30160f48ce7503d66fb556c0f08cf596e84e513f01d98bc6",
+        "target_label": "tiktok",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "ttwstatic.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:tiktok:0:domain_suffix:37"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "tiktok",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:tiktok:0:domain_suffix:37"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c9e8343f2f1e1b8510ef54750f171f6a5a03847d48c7b90698e197c5a7637dbf",
+            "git_blob_sha": "ccb997e49527e5a94f17c2be4984f244556a4d42",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e53746215d53ad49d937b669eec57c189ec0ef94a4621ff00993a765b62ecf7c",
+            "git_blob_sha": "e3f6a8f1228daba235d52674dc0d8faadfa5b962",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-tiktok.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      }
+    ]
+  },
+  "review_status": "pending",
+  "approved": false,
+  "review_decision": null,
+  "public_export_allowed": false,
+  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+}

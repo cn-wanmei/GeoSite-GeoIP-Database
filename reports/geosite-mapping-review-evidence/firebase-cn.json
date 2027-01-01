@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0.0",
+  "review_type": "geosite-disjoint-parallel-source-review",
+  "review_date": "2027-01-01",
+  "artifact": {
+    "artifact_id": "18380389283",
+    "workflow_run_id": "53088664433"
+  },
+  "canonical_jsonl": {
+    "sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
+    "record_count": 251107
+  },
+  "mapping_id": "label-map-candidate:d1583d5ba90b9bb0728367ddbfdbecc60d158673e57a5508430408f827496717",
+  "queue_position": 35,
+  "candidate": {
+    "sing_source_label": "firebase@cn",
+    "v2fly_base_label": "firebase",
+    "attribute": "cn",
+    "mapping_type": "attribute-variant-to-base-label",
+    "review_class": "disjoint",
+    "priority": "high"
+  },
+  "candidate_counts": {
+    "v2fly": 3,
+    "sing": 3,
+    "exact_overlap": 0,
+    "v2fly_only": 3,
+    "sing_only": 3
+  },
+  "matcher_comparison": {
+    "v2fly_matcher_counts": {
+      "domain": 3
+    },
+    "sing_matcher_counts": {
+      "domain_suffix": 3
+    },
+    "typed_matcher_overlap": 0,
+    "same_value_overlap_ignoring_matcher_type": 3,
+    "v2fly_rule_attributes": [
+      "cn",
+      "telemetry"
+    ],
+    "sing_label_attributes": [
+      "cn"
+    ]
+  },
+  "provenance": {
+    "include_chain_count": 0,
+    "include_chains": [],
+    "unique_source_file_count": 3
+  },
+  "source_license_evidence": {
+    "geosite.v2fly.domain-list-community": {
+      "declared_license": "MIT",
+      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "license_file_present": true,
+      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-stable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-unstable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    }
+  },
+  "source_file_integrity": "verified_against_pinned_Source_manifests",
+  "source_file_refs": [
+    {
+      "source_id": "geosite.sagernet.sing-geosite-stable",
+      "source_path": "geosite-firebase@cn.srs"
+    },
+    {
+      "source_id": "geosite.sagernet.sing-geosite-unstable",
+      "source_path": "geosite-firebase@cn.srs"
+    },
+    {
+      "source_id": "geosite.v2fly.domain-list-community",
+      "source_path": "data/firebase"
+    }
+  ],
+  "rules": {
+    "v2fly": [
+      {
+        "canonical_id": "geosite-canonical:9b0a96cb680d9ff5367217f6e4c48f2efcaa4d977acfa3f65a2b0b4faf86904f",
+        "target_label": "firebase",
+        "matcher_type": "domain",
+        "matcher_value": "crashlyticsreports-pa.googleapis.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "cn",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "firebase",
+            "raw_line": "full:crashlyticsreports-pa.googleapis.com @cn @telemetry",
+            "source_line": 10,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:firebase:10"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "816b85c8cf0e9f686ab3ba332029b3f3ab8f602b01b930a42e4c4bdfee4b07fa",
+            "git_blob_sha": "2f5fabdcb9a80298a606ef92f00480b5ed00d0d5",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/firebase",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:f9c845aa3ed14fd443fd6455baf2aea0f0ca09a3d204ad759259b6e837c3ea50",
+        "target_label": "firebase",
+        "matcher_type": "domain",
+        "matcher_value": "firebase-settings.crashlytics.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "cn",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "firebase",
+            "raw_line": "full:firebase-settings.crashlytics.com @cn @telemetry",
+            "source_line": 11,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:firebase:11"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "816b85c8cf0e9f686ab3ba332029b3f3ab8f602b01b930a42e4c4bdfee4b07fa",
+            "git_blob_sha": "2f5fabdcb9a80298a606ef92f00480b5ed00d0d5",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/firebase",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:0a86c64dafc37ab9483b205df2a17c21614dc3c710c2ec4a304db58b68c9a08c",
+        "target_label": "firebase",
+        "matcher_type": "domain",
+        "matcher_value": "update.crashlytics.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "cn",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "firebase",
+            "raw_line": "full:update.crashlytics.com @cn @telemetry",
+            "source_line": 25,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:firebase:25"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "816b85c8cf0e9f686ab3ba332029b3f3ab8f602b01b930a42e4c4bdfee4b07fa",
+            "git_blob_sha": "2f5fabdcb9a80298a606ef92f00480b5ed00d0d5",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/firebase",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      }
+    ],
+    "sing": [
+      {
+        "canonical_id": "geosite-canonical:b9aeca8cbb0756b1923410ac78815662648153950831e7286028e91a64fe3c63",
+        "target_label": "firebase@cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "crashlyticsreports-pa.googleapis.com",
+        "label_attribute": "cn",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "firebase@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:firebase@cn:0:domain:0"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "firebase@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:firebase@cn:0:domain:0"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bd2b9d7c8ed90db649189d3cb6698f303bbffecf2f9269511dbd0d861c0da678",
+            "git_blob_sha": "e9c40650e8901eacd82578a1b865fdeef6c28eae",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-firebase@cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e461835672c8e280b02409106cf11f53a8d2f059569a8aa0d194669a985201a3",
+            "git_blob_sha": "83f7b8d508fa39d767b8e9187650bcb9302e2c56",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-firebase@cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:d6bf82adbbe1cf7583735ff462ce7914a74cb6b2ddfcbe810624fd24052d2bad",
+        "target_label": "firebase@cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "firebase-settings.crashlytics.com",
+        "label_attribute": "cn",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "firebase@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:firebase@cn:0:domain:1"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "firebase@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:firebase@cn:0:domain:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bd2b9d7c8ed90db649189d3cb6698f303bbffecf2f9269511dbd0d861c0da678",
+            "git_blob_sha": "e9c40650e8901eacd82578a1b865fdeef6c28eae",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-firebase@cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e461835672c8e280b02409106cf11f53a8d2f059569a8aa0d194669a985201a3",
+            "git_blob_sha": "83f7b8d508fa39d767b8e9187650bcb9302e2c56",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-firebase@cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:b788825f224db6e37066ead0b9d9dea6b415dc5528c26bb0e4021ba5ff99e89f",
+        "target_label": "firebase@cn",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "update.crashlytics.com",
+        "label_attribute": "cn",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "firebase@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:firebase@cn:0:domain:2"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "firebase@cn",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:firebase@cn:0:domain:2"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "bd2b9d7c8ed90db649189d3cb6698f303bbffecf2f9269511dbd0d861c0da678",
+            "git_blob_sha": "e9c40650e8901eacd82578a1b865fdeef6c28eae",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-firebase@cn.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e461835672c8e280b02409106cf11f53a8d2f059569a8aa0d194669a985201a3",
+            "git_blob_sha": "83f7b8d508fa39d767b8e9187650bcb9302e2c56",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-firebase@cn.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      }
+    ]
+  },
+  "review_status": "pending",
+  "approved": false,
+  "review_decision": null,
+  "public_export_allowed": false,
+  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+}

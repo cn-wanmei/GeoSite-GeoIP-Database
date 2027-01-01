@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0.0",
+  "review_type": "geosite-disjoint-parallel-source-review",
+  "review_date": "2027-01-01",
+  "artifact": {
+    "artifact_id": "18380389283",
+    "workflow_run_id": "53088664433"
+  },
+  "canonical_jsonl": {
+    "sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
+    "record_count": 251107
+  },
+  "mapping_id": "label-map-candidate:8cdba83d087d86bdbd89144c408823a988623cfa98048ae26fddc3889ba65ea3",
+  "queue_position": 66,
+  "candidate": {
+    "sing_source_label": "rostelecom@ads",
+    "v2fly_base_label": "rostelecom",
+    "attribute": "ads",
+    "mapping_type": "attribute-variant-to-base-label",
+    "review_class": "disjoint",
+    "priority": "high"
+  },
+  "candidate_counts": {
+    "v2fly": 1,
+    "sing": 1,
+    "exact_overlap": 0,
+    "v2fly_only": 1,
+    "sing_only": 1
+  },
+  "matcher_comparison": {
+    "v2fly_matcher_counts": {
+      "domain": 1
+    },
+    "sing_matcher_counts": {
+      "domain_suffix": 1
+    },
+    "typed_matcher_overlap": 0,
+    "same_value_overlap_ignoring_matcher_type": 1,
+    "v2fly_rule_attributes": [
+      "ads",
+      "telemetry"
+    ],
+    "sing_label_attributes": [
+      "ads"
+    ]
+  },
+  "provenance": {
+    "include_chain_count": 0,
+    "include_chains": [],
+    "unique_source_file_count": 3
+  },
+  "source_license_evidence": {
+    "geosite.v2fly.domain-list-community": {
+      "declared_license": "MIT",
+      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "license_file_present": true,
+      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-stable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-unstable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    }
+  },
+  "source_file_integrity": "verified_against_pinned_Source_manifests",
+  "source_file_refs": [
+    {
+      "source_id": "geosite.sagernet.sing-geosite-stable",
+      "source_path": "geosite-rostelecom@ads.srs"
+    },
+    {
+      "source_id": "geosite.sagernet.sing-geosite-unstable",
+      "source_path": "geosite-rostelecom@ads.srs"
+    },
+    {
+      "source_id": "geosite.v2fly.domain-list-community",
+      "source_path": "data/rostelecom"
+    }
+  ],
+  "rules": {
+    "v2fly": [
+      {
+        "canonical_id": "geosite-canonical:a5523f33d6ea6e923c18181bc8ee2e17d2dfb5c3a57f3d52b28f4fd7ac6c3155",
+        "target_label": "rostelecom",
+        "matcher_type": "domain",
+        "matcher_value": "sentry.iptv.rt.ru",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "rostelecom",
+            "raw_line": "full:sentry.iptv.rt.ru @ads @telemetry",
+            "source_line": 12,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:rostelecom:12"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "474c3c447a6ece0a6ccd4c34e45b75e99d885bf127d149f44d9d6068927d1e8d",
+            "git_blob_sha": "a4aa4276db6da286346c508f0883ec31c569454a",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/rostelecom",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      }
+    ],
+    "sing": [
+      {
+        "canonical_id": "geosite-canonical:6f94559761b444af8c8e4db97b8a899c4da8046bea17753d99224535f8f945d5",
+        "target_label": "rostelecom@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "sentry.iptv.rt.ru",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "rostelecom@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:rostelecom@ads:0:domain:0"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "rostelecom@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:rostelecom@ads:0:domain:0"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "6e3dce7f436bd20deb06b87053e4c158cb1d3436f72da3f9a500370bde614ad7",
+            "git_blob_sha": "5832d2e3af3d2db7938bf64290e0f57ba19cb59b",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-rostelecom@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "7f81a56196380a2641d512b61460762fdc4f9860788e9dcacd9f4dc8a3ee5ab9",
+            "git_blob_sha": "1623fd2ce8353fa055da33a71d62d95662f96fad",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-rostelecom@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      }
+    ]
+  },
+  "review_status": "pending",
+  "approved": false,
+  "review_decision": null,
+  "public_export_allowed": false,
+  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+}

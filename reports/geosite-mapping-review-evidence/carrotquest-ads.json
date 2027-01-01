@@ -1,0 +1,925 @@
+{
+  "schema_version": "1.0.0",
+  "review_type": "geosite-disjoint-parallel-source-review",
+  "review_date": "2027-01-01",
+  "artifact": {
+    "artifact_id": "18380389283",
+    "workflow_run_id": "53088664433"
+  },
+  "canonical_jsonl": {
+    "sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
+    "record_count": 251107
+  },
+  "mapping_id": "label-map-candidate:6c6652bc1891ead618d9fc7361c8bc31b926adb885af2db7e794e3f7a38bf1d5",
+  "queue_position": 16,
+  "candidate": {
+    "sing_source_label": "carrotquest@ads",
+    "v2fly_base_label": "carrotquest",
+    "attribute": "ads",
+    "mapping_type": "attribute-variant-to-base-label",
+    "review_class": "disjoint",
+    "priority": "high"
+  },
+  "candidate_counts": {
+    "v2fly": 11,
+    "sing": 11,
+    "exact_overlap": 0,
+    "v2fly_only": 11,
+    "sing_only": 11
+  },
+  "matcher_comparison": {
+    "v2fly_matcher_counts": {
+      "domain": 11
+    },
+    "sing_matcher_counts": {
+      "domain_suffix": 11
+    },
+    "typed_matcher_overlap": 0,
+    "same_value_overlap_ignoring_matcher_type": 11,
+    "v2fly_rule_attributes": [
+      "ads"
+    ],
+    "sing_label_attributes": [
+      "ads"
+    ]
+  },
+  "provenance": {
+    "include_chain_count": 0,
+    "include_chains": [],
+    "unique_source_file_count": 3
+  },
+  "source_license_evidence": {
+    "geosite.v2fly.domain-list-community": {
+      "declared_license": "MIT",
+      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "license_file_present": true,
+      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-stable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-unstable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    }
+  },
+  "source_file_integrity": "verified_against_pinned_Source_manifests",
+  "source_file_refs": [
+    {
+      "source_id": "geosite.sagernet.sing-geosite-stable",
+      "source_path": "geosite-carrotquest@ads.srs"
+    },
+    {
+      "source_id": "geosite.sagernet.sing-geosite-unstable",
+      "source_path": "geosite-carrotquest@ads.srs"
+    },
+    {
+      "source_id": "geosite.v2fly.domain-list-community",
+      "source_path": "data/carrotquest"
+    }
+  ],
+  "rules": {
+    "v2fly": [
+      {
+        "canonical_id": "geosite-canonical:8a653910c3179750062f41243c85e26d8ac0790cef302ec2fa9ac11fdd33575f",
+        "target_label": "carrotquest",
+        "matcher_type": "domain",
+        "matcher_value": "api-eu.carrotquest.app",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest",
+            "raw_line": "full:api-eu.carrotquest.app @ads",
+            "source_line": 15,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:carrotquest:15"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "33f6f304ac588693ed0d8b6567d51faf771b569553748ee78e6dd831a9bb6a98",
+            "git_blob_sha": "76029b615a8e57d79440fbfa9496f1a3aea030bc",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/carrotquest",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:b03b6c5ff193a0eed49943074b160e1efc3b25ca6b9e992200698387f9094091",
+        "target_label": "carrotquest",
+        "matcher_type": "domain",
+        "matcher_value": "api-eu.carrotquest.io",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest",
+            "raw_line": "full:api-eu.carrotquest.io @ads",
+            "source_line": 16,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:carrotquest:16"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "33f6f304ac588693ed0d8b6567d51faf771b569553748ee78e6dd831a9bb6a98",
+            "git_blob_sha": "76029b615a8e57d79440fbfa9496f1a3aea030bc",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/carrotquest",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:6724b6192fb8e357ac348b8d8159049ba44def311811191cadde72e8291f2851",
+        "target_label": "carrotquest",
+        "matcher_type": "domain",
+        "matcher_value": "api-ru.carrotquest.app",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest",
+            "raw_line": "full:api-ru.carrotquest.app @ads",
+            "source_line": 17,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:carrotquest:17"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "33f6f304ac588693ed0d8b6567d51faf771b569553748ee78e6dd831a9bb6a98",
+            "git_blob_sha": "76029b615a8e57d79440fbfa9496f1a3aea030bc",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/carrotquest",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:b95099188707e7683b24989d2c823c90403f93a76edcea641fe140ee887b4c85",
+        "target_label": "carrotquest",
+        "matcher_type": "domain",
+        "matcher_value": "api-ru.carrotquest.io",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest",
+            "raw_line": "full:api-ru.carrotquest.io @ads",
+            "source_line": 18,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:carrotquest:18"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "33f6f304ac588693ed0d8b6567d51faf771b569553748ee78e6dd831a9bb6a98",
+            "git_blob_sha": "76029b615a8e57d79440fbfa9496f1a3aea030bc",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/carrotquest",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:64c41d41e13e006bc061cacb4533e825ef71a6db15b0416802cd9f9c04408245",
+        "target_label": "carrotquest",
+        "matcher_type": "domain",
+        "matcher_value": "api-secure.carrotquest.app",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest",
+            "raw_line": "full:api-secure.carrotquest.app @ads",
+            "source_line": 19,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:carrotquest:19"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "33f6f304ac588693ed0d8b6567d51faf771b569553748ee78e6dd831a9bb6a98",
+            "git_blob_sha": "76029b615a8e57d79440fbfa9496f1a3aea030bc",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/carrotquest",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:e4edaa4de13f04f9d5d861161239946fe2d3237b1080dfcd8c293b3fe305269a",
+        "target_label": "carrotquest",
+        "matcher_type": "domain",
+        "matcher_value": "api-secure.carrottrack.app",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest",
+            "raw_line": "full:api-secure.carrottrack.app @ads",
+            "source_line": 20,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:carrotquest:20"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "33f6f304ac588693ed0d8b6567d51faf771b569553748ee78e6dd831a9bb6a98",
+            "git_blob_sha": "76029b615a8e57d79440fbfa9496f1a3aea030bc",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/carrotquest",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:e317d08f9903980d51e72659f7009a47e72a3474aca779040ba292ed70821718",
+        "target_label": "carrotquest",
+        "matcher_type": "domain",
+        "matcher_value": "api.carrotquest.app",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest",
+            "raw_line": "full:api.carrotquest.app @ads",
+            "source_line": 21,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:carrotquest:21"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "33f6f304ac588693ed0d8b6567d51faf771b569553748ee78e6dd831a9bb6a98",
+            "git_blob_sha": "76029b615a8e57d79440fbfa9496f1a3aea030bc",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/carrotquest",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:0fcda4c7de623ef023abe020b64dd50afd8358a885f23a769110374bc73a6bed",
+        "target_label": "carrotquest",
+        "matcher_type": "domain",
+        "matcher_value": "api.carrotquest.io",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest",
+            "raw_line": "full:api.carrotquest.io @ads",
+            "source_line": 22,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:carrotquest:22"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "33f6f304ac588693ed0d8b6567d51faf771b569553748ee78e6dd831a9bb6a98",
+            "git_blob_sha": "76029b615a8e57d79440fbfa9496f1a3aea030bc",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/carrotquest",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:cd1adae5e13dd4c18ac4102e72fe8c67a923bd2ae439f8f2e61840a1cb21c613",
+        "target_label": "carrotquest",
+        "matcher_type": "domain",
+        "matcher_value": "api.carrottrack.app",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest",
+            "raw_line": "full:api.carrottrack.app @ads",
+            "source_line": 23,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:carrotquest:23"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "33f6f304ac588693ed0d8b6567d51faf771b569553748ee78e6dd831a9bb6a98",
+            "git_blob_sha": "76029b615a8e57d79440fbfa9496f1a3aea030bc",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/carrotquest",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:cfb4f17751d74ed9f4b588a6ef99c6c081bafd413b826ae7a56306d22b55358f",
+        "target_label": "carrotquest",
+        "matcher_type": "domain",
+        "matcher_value": "api.dashly.app",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest",
+            "raw_line": "full:api.dashly.app @ads",
+            "source_line": 24,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:carrotquest:24"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "33f6f304ac588693ed0d8b6567d51faf771b569553748ee78e6dd831a9bb6a98",
+            "git_blob_sha": "76029b615a8e57d79440fbfa9496f1a3aea030bc",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/carrotquest",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:53ea68e29edd02dac695d428478c0a3757d5c1042441eb4a8ac8a7c2a1aa8a34",
+        "target_label": "carrotquest",
+        "matcher_type": "domain",
+        "matcher_value": "api.dashlytrack.app",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest",
+            "raw_line": "full:api.dashlytrack.app @ads",
+            "source_line": 25,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:carrotquest:25"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "33f6f304ac588693ed0d8b6567d51faf771b569553748ee78e6dd831a9bb6a98",
+            "git_blob_sha": "76029b615a8e57d79440fbfa9496f1a3aea030bc",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/carrotquest",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      }
+    ],
+    "sing": [
+      {
+        "canonical_id": "geosite-canonical:e8bb7f54bac753d00ab0b8a1c642d8f1ef714f8113b2d5ae26a542a5d56fab66",
+        "target_label": "carrotquest@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "api-eu.carrotquest.app",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:carrotquest@ads:0:domain:0"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:carrotquest@ads:0:domain:0"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "d19b67e5b6a1daffffab618b6b1c5c0bce894678f2bdca2746ae7fb760eb7b7f",
+            "git_blob_sha": "326ac8a8b8113f19ac3dc52a1104181e75a09c54",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f61dee82b71817ab3148a2d82662421e34c6f3cfe0c5d3298d05d4dd70256d8a",
+            "git_blob_sha": "db9c0be071e700ffc4ef075b52e4d56ef877c83e",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:069c40b45a57e714b088bbaf8e465b6920cb589ca725f5f912dea68dfed8cb76",
+        "target_label": "carrotquest@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "api-eu.carrotquest.io",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:carrotquest@ads:0:domain:1"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:carrotquest@ads:0:domain:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "d19b67e5b6a1daffffab618b6b1c5c0bce894678f2bdca2746ae7fb760eb7b7f",
+            "git_blob_sha": "326ac8a8b8113f19ac3dc52a1104181e75a09c54",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f61dee82b71817ab3148a2d82662421e34c6f3cfe0c5d3298d05d4dd70256d8a",
+            "git_blob_sha": "db9c0be071e700ffc4ef075b52e4d56ef877c83e",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:8cf9590ac7e5457eb6aaefcac6471cece21a9a5c8dec1c9d65e97f7efef344de",
+        "target_label": "carrotquest@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "api-ru.carrotquest.app",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:carrotquest@ads:0:domain:2"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:carrotquest@ads:0:domain:2"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "d19b67e5b6a1daffffab618b6b1c5c0bce894678f2bdca2746ae7fb760eb7b7f",
+            "git_blob_sha": "326ac8a8b8113f19ac3dc52a1104181e75a09c54",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f61dee82b71817ab3148a2d82662421e34c6f3cfe0c5d3298d05d4dd70256d8a",
+            "git_blob_sha": "db9c0be071e700ffc4ef075b52e4d56ef877c83e",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:2c8b892c94b00d1cd558c6a9e2efd02ff46f9e64fea1b8cf29cef3849384683d",
+        "target_label": "carrotquest@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "api-ru.carrotquest.io",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:carrotquest@ads:0:domain:3"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:carrotquest@ads:0:domain:3"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "d19b67e5b6a1daffffab618b6b1c5c0bce894678f2bdca2746ae7fb760eb7b7f",
+            "git_blob_sha": "326ac8a8b8113f19ac3dc52a1104181e75a09c54",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f61dee82b71817ab3148a2d82662421e34c6f3cfe0c5d3298d05d4dd70256d8a",
+            "git_blob_sha": "db9c0be071e700ffc4ef075b52e4d56ef877c83e",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:48a6d5586328eb620258d7659536e5eb7431bca77fa75f62eb78eb8498db589f",
+        "target_label": "carrotquest@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "api-secure.carrotquest.app",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:carrotquest@ads:0:domain:4"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:carrotquest@ads:0:domain:4"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "d19b67e5b6a1daffffab618b6b1c5c0bce894678f2bdca2746ae7fb760eb7b7f",
+            "git_blob_sha": "326ac8a8b8113f19ac3dc52a1104181e75a09c54",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f61dee82b71817ab3148a2d82662421e34c6f3cfe0c5d3298d05d4dd70256d8a",
+            "git_blob_sha": "db9c0be071e700ffc4ef075b52e4d56ef877c83e",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:3933ef97c4977d67c5686ac53206b1a0e8fa5ef2b2a35ecd8951e45b7e8c7ff7",
+        "target_label": "carrotquest@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "api-secure.carrottrack.app",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:carrotquest@ads:0:domain:5"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:carrotquest@ads:0:domain:5"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "d19b67e5b6a1daffffab618b6b1c5c0bce894678f2bdca2746ae7fb760eb7b7f",
+            "git_blob_sha": "326ac8a8b8113f19ac3dc52a1104181e75a09c54",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f61dee82b71817ab3148a2d82662421e34c6f3cfe0c5d3298d05d4dd70256d8a",
+            "git_blob_sha": "db9c0be071e700ffc4ef075b52e4d56ef877c83e",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:292c4c681dfc947adb88f9d75421ca3649da333088f85a7c2ebd775853eddec6",
+        "target_label": "carrotquest@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "api.carrotquest.app",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:carrotquest@ads:0:domain:6"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:carrotquest@ads:0:domain:6"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "d19b67e5b6a1daffffab618b6b1c5c0bce894678f2bdca2746ae7fb760eb7b7f",
+            "git_blob_sha": "326ac8a8b8113f19ac3dc52a1104181e75a09c54",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f61dee82b71817ab3148a2d82662421e34c6f3cfe0c5d3298d05d4dd70256d8a",
+            "git_blob_sha": "db9c0be071e700ffc4ef075b52e4d56ef877c83e",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:c79639412d89442d9fa2ff75a308572353a6db0348ebc964fc26e9ae152be857",
+        "target_label": "carrotquest@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "api.carrotquest.io",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:carrotquest@ads:0:domain:7"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:carrotquest@ads:0:domain:7"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "d19b67e5b6a1daffffab618b6b1c5c0bce894678f2bdca2746ae7fb760eb7b7f",
+            "git_blob_sha": "326ac8a8b8113f19ac3dc52a1104181e75a09c54",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f61dee82b71817ab3148a2d82662421e34c6f3cfe0c5d3298d05d4dd70256d8a",
+            "git_blob_sha": "db9c0be071e700ffc4ef075b52e4d56ef877c83e",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:fc4fa9ac579a562b37b8518ab5da5b5e4e0e7c2c18ac96dee5c947f2d4e6d6ac",
+        "target_label": "carrotquest@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "api.carrottrack.app",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:carrotquest@ads:0:domain:8"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:carrotquest@ads:0:domain:8"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "d19b67e5b6a1daffffab618b6b1c5c0bce894678f2bdca2746ae7fb760eb7b7f",
+            "git_blob_sha": "326ac8a8b8113f19ac3dc52a1104181e75a09c54",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f61dee82b71817ab3148a2d82662421e34c6f3cfe0c5d3298d05d4dd70256d8a",
+            "git_blob_sha": "db9c0be071e700ffc4ef075b52e4d56ef877c83e",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:54ffc54275b7b7c3b84b8f2c8dcef3c79a23d2fad6babef42b6c4dfa55093abb",
+        "target_label": "carrotquest@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "api.dashly.app",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:carrotquest@ads:0:domain:9"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:carrotquest@ads:0:domain:9"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "d19b67e5b6a1daffffab618b6b1c5c0bce894678f2bdca2746ae7fb760eb7b7f",
+            "git_blob_sha": "326ac8a8b8113f19ac3dc52a1104181e75a09c54",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f61dee82b71817ab3148a2d82662421e34c6f3cfe0c5d3298d05d4dd70256d8a",
+            "git_blob_sha": "db9c0be071e700ffc4ef075b52e4d56ef877c83e",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:d8bddf0a6def267a3f79fc5c892a8db38ab040f832291ea8521c48d51238f510",
+        "target_label": "carrotquest@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "api.dashlytrack.app",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:carrotquest@ads:0:domain:10"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "carrotquest@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:carrotquest@ads:0:domain:10"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "d19b67e5b6a1daffffab618b6b1c5c0bce894678f2bdca2746ae7fb760eb7b7f",
+            "git_blob_sha": "326ac8a8b8113f19ac3dc52a1104181e75a09c54",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "f61dee82b71817ab3148a2d82662421e34c6f3cfe0c5d3298d05d4dd70256d8a",
+            "git_blob_sha": "db9c0be071e700ffc4ef075b52e4d56ef877c83e",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-carrotquest@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      }
+    ]
+  },
+  "review_status": "pending",
+  "approved": false,
+  "review_decision": null,
+  "public_export_allowed": false,
+  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+}

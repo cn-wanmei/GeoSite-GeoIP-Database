@@ -1,0 +1,767 @@
+{
+  "schema_version": "1.0.0",
+  "review_type": "geosite-disjoint-parallel-source-review",
+  "review_date": "2027-01-01",
+  "artifact": {
+    "artifact_id": "18380389283",
+    "workflow_run_id": "53088664433"
+  },
+  "canonical_jsonl": {
+    "sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
+    "record_count": 251107
+  },
+  "mapping_id": "label-map-candidate:ef3e64f6d8f892dcbab96be91c28d5e97be87fe5105a3ff5d642d86479273af2",
+  "queue_position": 19,
+  "candidate": {
+    "sing_source_label": "category-ai-chat-!cn@ads",
+    "v2fly_base_label": "category-ai-chat-!cn",
+    "attribute": "ads",
+    "mapping_type": "attribute-variant-to-base-label",
+    "review_class": "disjoint",
+    "priority": "high"
+  },
+  "candidate_counts": {
+    "v2fly": 6,
+    "sing": 6,
+    "exact_overlap": 0,
+    "v2fly_only": 6,
+    "sing_only": 6
+  },
+  "matcher_comparison": {
+    "v2fly_matcher_counts": {
+      "domain": 6
+    },
+    "sing_matcher_counts": {
+      "domain_suffix": 6
+    },
+    "typed_matcher_overlap": 0,
+    "same_value_overlap_ignoring_matcher_type": 6,
+    "v2fly_rule_attributes": [
+      "ads",
+      "telemetry"
+    ],
+    "sing_label_attributes": [
+      "ads"
+    ]
+  },
+  "provenance": {
+    "include_chain_count": 6,
+    "include_chains": [
+      {
+        "canonical_id": "geosite-canonical:e61da5dc7e9486596a749d8c38b7e53f118c9519944bf8918163211f85d78d9e",
+        "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openai:27",
+        "include_chain": [
+          {
+            "attributes": [],
+            "from_label": "category-ai-chat-!cn",
+            "include_line": 3,
+            "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-chat-!cn:3",
+            "to_label": "category-ai-!cn"
+          },
+          {
+            "attributes": [],
+            "from_label": "category-ai-!cn",
+            "include_line": 16,
+            "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-!cn:16",
+            "to_label": "openai"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:d35f3dc23716c82a42d39c831abbacc4dcb3ec8d4eaebe2f174101f77d43d807",
+        "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openai:28",
+        "include_chain": [
+          {
+            "attributes": [],
+            "from_label": "category-ai-chat-!cn",
+            "include_line": 3,
+            "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-chat-!cn:3",
+            "to_label": "category-ai-!cn"
+          },
+          {
+            "attributes": [],
+            "from_label": "category-ai-!cn",
+            "include_line": 16,
+            "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-!cn:16",
+            "to_label": "openai"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:3ab85ae5afd3aa6e250e3c7422c460063f8edad7f688a438d208ff5dba97a628",
+        "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openai:29",
+        "include_chain": [
+          {
+            "attributes": [],
+            "from_label": "category-ai-chat-!cn",
+            "include_line": 3,
+            "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-chat-!cn:3",
+            "to_label": "category-ai-!cn"
+          },
+          {
+            "attributes": [],
+            "from_label": "category-ai-!cn",
+            "include_line": 16,
+            "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-!cn:16",
+            "to_label": "openai"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:8d1f92f67ac0f9607f9019d44ae4e314a19e5b32e5455cebb5d5d3f5698dcd3c",
+        "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openai:30",
+        "include_chain": [
+          {
+            "attributes": [],
+            "from_label": "category-ai-chat-!cn",
+            "include_line": 3,
+            "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-chat-!cn:3",
+            "to_label": "category-ai-!cn"
+          },
+          {
+            "attributes": [],
+            "from_label": "category-ai-!cn",
+            "include_line": 16,
+            "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-!cn:16",
+            "to_label": "openai"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:06e60ccd316d68699ce389ffb9d3da13e6dfba5378e80e68d01b89f1c1f0b9e1",
+        "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openai:31",
+        "include_chain": [
+          {
+            "attributes": [],
+            "from_label": "category-ai-chat-!cn",
+            "include_line": 3,
+            "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-chat-!cn:3",
+            "to_label": "category-ai-!cn"
+          },
+          {
+            "attributes": [],
+            "from_label": "category-ai-!cn",
+            "include_line": 16,
+            "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-!cn:16",
+            "to_label": "openai"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:f2b248898dcf955be542ae4e0e2493ff8c0235a8b1ea251e43d96bff3da1c3c3",
+        "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openai:32",
+        "include_chain": [
+          {
+            "attributes": [],
+            "from_label": "category-ai-chat-!cn",
+            "include_line": 3,
+            "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-chat-!cn:3",
+            "to_label": "category-ai-!cn"
+          },
+          {
+            "attributes": [],
+            "from_label": "category-ai-!cn",
+            "include_line": 16,
+            "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-!cn:16",
+            "to_label": "openai"
+          }
+        ]
+      }
+    ],
+    "unique_source_file_count": 3
+  },
+  "source_license_evidence": {
+    "geosite.v2fly.domain-list-community": {
+      "declared_license": "MIT",
+      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "license_file_present": true,
+      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-stable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-unstable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    }
+  },
+  "source_file_integrity": "verified_against_pinned_Source_manifests",
+  "source_file_refs": [
+    {
+      "source_id": "geosite.sagernet.sing-geosite-stable",
+      "source_path": "geosite-category-ai-chat-!cn@ads.srs"
+    },
+    {
+      "source_id": "geosite.sagernet.sing-geosite-unstable",
+      "source_path": "geosite-category-ai-chat-!cn@ads.srs"
+    },
+    {
+      "source_id": "geosite.v2fly.domain-list-community",
+      "source_path": "data/openai"
+    }
+  ],
+  "rules": {
+    "v2fly": [
+      {
+        "canonical_id": "geosite-canonical:e61da5dc7e9486596a749d8c38b7e53f118c9519944bf8918163211f85d78d9e",
+        "target_label": "category-ai-chat-!cn",
+        "matcher_type": "domain",
+        "matcher_value": "browser-intake-datadoghq.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [
+              {
+                "attributes": [],
+                "from_label": "category-ai-chat-!cn",
+                "include_line": 3,
+                "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-chat-!cn:3",
+                "to_label": "category-ai-!cn"
+              },
+              {
+                "attributes": [],
+                "from_label": "category-ai-!cn",
+                "include_line": 16,
+                "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-!cn:16",
+                "to_label": "openai"
+              }
+            ],
+            "origin_label": "openai",
+            "raw_line": "full:browser-intake-datadoghq.com @ads @telemetry",
+            "source_line": 27,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openai:27"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "9854a28b246aa62bf7afe361c17da1e35cea832728920090551edf3a132791b0",
+            "git_blob_sha": "dc1f1baa9a58dbfcbc4d4cb192f7e136e818c064",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/openai",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:d35f3dc23716c82a42d39c831abbacc4dcb3ec8d4eaebe2f174101f77d43d807",
+        "target_label": "category-ai-chat-!cn",
+        "matcher_type": "domain",
+        "matcher_value": "o207216.ingest.sentry.io",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [
+              {
+                "attributes": [],
+                "from_label": "category-ai-chat-!cn",
+                "include_line": 3,
+                "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-chat-!cn:3",
+                "to_label": "category-ai-!cn"
+              },
+              {
+                "attributes": [],
+                "from_label": "category-ai-!cn",
+                "include_line": 16,
+                "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-!cn:16",
+                "to_label": "openai"
+              }
+            ],
+            "origin_label": "openai",
+            "raw_line": "full:o207216.ingest.sentry.io @ads @telemetry",
+            "source_line": 28,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openai:28"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "9854a28b246aa62bf7afe361c17da1e35cea832728920090551edf3a132791b0",
+            "git_blob_sha": "dc1f1baa9a58dbfcbc4d4cb192f7e136e818c064",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/openai",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:3ab85ae5afd3aa6e250e3c7422c460063f8edad7f688a438d208ff5dba97a628",
+        "target_label": "category-ai-chat-!cn",
+        "matcher_type": "domain",
+        "matcher_value": "o207216.ingest.us.sentry.io",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [
+              {
+                "attributes": [],
+                "from_label": "category-ai-chat-!cn",
+                "include_line": 3,
+                "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-chat-!cn:3",
+                "to_label": "category-ai-!cn"
+              },
+              {
+                "attributes": [],
+                "from_label": "category-ai-!cn",
+                "include_line": 16,
+                "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-!cn:16",
+                "to_label": "openai"
+              }
+            ],
+            "origin_label": "openai",
+            "raw_line": "full:o207216.ingest.us.sentry.io @ads @telemetry",
+            "source_line": 29,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openai:29"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "9854a28b246aa62bf7afe361c17da1e35cea832728920090551edf3a132791b0",
+            "git_blob_sha": "dc1f1baa9a58dbfcbc4d4cb192f7e136e818c064",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/openai",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:8d1f92f67ac0f9607f9019d44ae4e314a19e5b32e5455cebb5d5d3f5698dcd3c",
+        "target_label": "category-ai-chat-!cn",
+        "matcher_type": "domain",
+        "matcher_value": "o33249.ingest.sentry.io",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [
+              {
+                "attributes": [],
+                "from_label": "category-ai-chat-!cn",
+                "include_line": 3,
+                "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-chat-!cn:3",
+                "to_label": "category-ai-!cn"
+              },
+              {
+                "attributes": [],
+                "from_label": "category-ai-!cn",
+                "include_line": 16,
+                "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-!cn:16",
+                "to_label": "openai"
+              }
+            ],
+            "origin_label": "openai",
+            "raw_line": "full:o33249.ingest.sentry.io @ads @telemetry",
+            "source_line": 30,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openai:30"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "9854a28b246aa62bf7afe361c17da1e35cea832728920090551edf3a132791b0",
+            "git_blob_sha": "dc1f1baa9a58dbfcbc4d4cb192f7e136e818c064",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/openai",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:06e60ccd316d68699ce389ffb9d3da13e6dfba5378e80e68d01b89f1c1f0b9e1",
+        "target_label": "category-ai-chat-!cn",
+        "matcher_type": "domain",
+        "matcher_value": "o33249.ingest.us.sentry.io",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads",
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [
+              {
+                "attributes": [],
+                "from_label": "category-ai-chat-!cn",
+                "include_line": 3,
+                "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-chat-!cn:3",
+                "to_label": "category-ai-!cn"
+              },
+              {
+                "attributes": [],
+                "from_label": "category-ai-!cn",
+                "include_line": 16,
+                "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-!cn:16",
+                "to_label": "openai"
+              }
+            ],
+            "origin_label": "openai",
+            "raw_line": "full:o33249.ingest.us.sentry.io @ads @telemetry",
+            "source_line": 31,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openai:31"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "9854a28b246aa62bf7afe361c17da1e35cea832728920090551edf3a132791b0",
+            "git_blob_sha": "dc1f1baa9a58dbfcbc4d4cb192f7e136e818c064",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/openai",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:f2b248898dcf955be542ae4e0e2493ff8c0235a8b1ea251e43d96bff3da1c3c3",
+        "target_label": "category-ai-chat-!cn",
+        "matcher_type": "domain",
+        "matcher_value": "openai.qualtrics.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [
+              {
+                "attributes": [],
+                "from_label": "category-ai-chat-!cn",
+                "include_line": 3,
+                "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-chat-!cn:3",
+                "to_label": "category-ai-!cn"
+              },
+              {
+                "attributes": [],
+                "from_label": "category-ai-!cn",
+                "include_line": 16,
+                "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-ai-!cn:16",
+                "to_label": "openai"
+              }
+            ],
+            "origin_label": "openai",
+            "raw_line": "full:openai.qualtrics.com @ads",
+            "source_line": 32,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openai:32"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "9854a28b246aa62bf7afe361c17da1e35cea832728920090551edf3a132791b0",
+            "git_blob_sha": "dc1f1baa9a58dbfcbc4d4cb192f7e136e818c064",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/openai",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      }
+    ],
+    "sing": [
+      {
+        "canonical_id": "geosite-canonical:cd4f18ab3001cb60460cffc99994a521a609f1007e20011dbd49b535df55eb6f",
+        "target_label": "category-ai-chat-!cn@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "browser-intake-datadoghq.com",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "category-ai-chat-!cn@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:category-ai-chat-!cn@ads:0:domain:0"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "category-ai-chat-!cn@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:category-ai-chat-!cn@ads:0:domain:0"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "ecdc1680449839a314591a6e5918fc6c0cd9d7fbe103e9318d8698e57d47be30",
+            "git_blob_sha": "5458d6e50d594f9c0375cf86fde0dd2a9d50a466",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-category-ai-chat-!cn@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "ee54703f94b747d966cb158c986e6660ae1bd72a12b6a33803fcd027904de420",
+            "git_blob_sha": "08bc09709003f1be7505aa960549af8676a2331b",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-category-ai-chat-!cn@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:c45c3f5169639150349dd7ad0918131291ca31ee8ddde7c6fbea93606acfc0df",
+        "target_label": "category-ai-chat-!cn@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "o207216.ingest.sentry.io",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "category-ai-chat-!cn@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:category-ai-chat-!cn@ads:0:domain:1"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "category-ai-chat-!cn@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:category-ai-chat-!cn@ads:0:domain:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "ecdc1680449839a314591a6e5918fc6c0cd9d7fbe103e9318d8698e57d47be30",
+            "git_blob_sha": "5458d6e50d594f9c0375cf86fde0dd2a9d50a466",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-category-ai-chat-!cn@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "ee54703f94b747d966cb158c986e6660ae1bd72a12b6a33803fcd027904de420",
+            "git_blob_sha": "08bc09709003f1be7505aa960549af8676a2331b",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-category-ai-chat-!cn@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:94d98d6fb9bef6fb1ceb8ba4ea22dd39eb9cdce6593d83332bbaf3f203c2f1c4",
+        "target_label": "category-ai-chat-!cn@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "o207216.ingest.us.sentry.io",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "category-ai-chat-!cn@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:category-ai-chat-!cn@ads:0:domain:2"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "category-ai-chat-!cn@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:category-ai-chat-!cn@ads:0:domain:2"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "ecdc1680449839a314591a6e5918fc6c0cd9d7fbe103e9318d8698e57d47be30",
+            "git_blob_sha": "5458d6e50d594f9c0375cf86fde0dd2a9d50a466",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-category-ai-chat-!cn@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "ee54703f94b747d966cb158c986e6660ae1bd72a12b6a33803fcd027904de420",
+            "git_blob_sha": "08bc09709003f1be7505aa960549af8676a2331b",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-category-ai-chat-!cn@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:685820c6ebe93ef5468610608aabc04b115793a94a2cf46084add0eb2dced5de",
+        "target_label": "category-ai-chat-!cn@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "o33249.ingest.sentry.io",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "category-ai-chat-!cn@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:category-ai-chat-!cn@ads:0:domain:3"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "category-ai-chat-!cn@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:category-ai-chat-!cn@ads:0:domain:3"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "ecdc1680449839a314591a6e5918fc6c0cd9d7fbe103e9318d8698e57d47be30",
+            "git_blob_sha": "5458d6e50d594f9c0375cf86fde0dd2a9d50a466",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-category-ai-chat-!cn@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "ee54703f94b747d966cb158c986e6660ae1bd72a12b6a33803fcd027904de420",
+            "git_blob_sha": "08bc09709003f1be7505aa960549af8676a2331b",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-category-ai-chat-!cn@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:d62354e14ba049d7b2bcdb897d9b154326398574dcca5a19e9050d7e9c0b4d3e",
+        "target_label": "category-ai-chat-!cn@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "o33249.ingest.us.sentry.io",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "category-ai-chat-!cn@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:category-ai-chat-!cn@ads:0:domain:4"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "category-ai-chat-!cn@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:category-ai-chat-!cn@ads:0:domain:4"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "ecdc1680449839a314591a6e5918fc6c0cd9d7fbe103e9318d8698e57d47be30",
+            "git_blob_sha": "5458d6e50d594f9c0375cf86fde0dd2a9d50a466",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-category-ai-chat-!cn@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "ee54703f94b747d966cb158c986e6660ae1bd72a12b6a33803fcd027904de420",
+            "git_blob_sha": "08bc09709003f1be7505aa960549af8676a2331b",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-category-ai-chat-!cn@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:fe35390a3eb89c8225b77706e64d0acd58a96ee76638375347f16a6fea828894",
+        "target_label": "category-ai-chat-!cn@ads",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "openai.qualtrics.com",
+        "label_attribute": "ads",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "category-ai-chat-!cn@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:category-ai-chat-!cn@ads:0:domain:5"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "category-ai-chat-!cn@ads",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:category-ai-chat-!cn@ads:0:domain:5"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "ecdc1680449839a314591a6e5918fc6c0cd9d7fbe103e9318d8698e57d47be30",
+            "git_blob_sha": "5458d6e50d594f9c0375cf86fde0dd2a9d50a466",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-category-ai-chat-!cn@ads.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "ee54703f94b747d966cb158c986e6660ae1bd72a12b6a33803fcd027904de420",
+            "git_blob_sha": "08bc09709003f1be7505aa960549af8676a2331b",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-category-ai-chat-!cn@ads.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      }
+    ]
+  },
+  "review_status": "pending",
+  "approved": false,
+  "review_decision": null,
+  "public_export_allowed": false,
+  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+}

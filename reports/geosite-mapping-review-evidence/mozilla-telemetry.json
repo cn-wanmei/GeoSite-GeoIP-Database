@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0.0",
+  "review_type": "geosite-disjoint-parallel-source-review",
+  "review_date": "2027-01-01",
+  "artifact": {
+    "artifact_id": "18380389283",
+    "workflow_run_id": "53088664433"
+  },
+  "canonical_jsonl": {
+    "sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
+    "record_count": 251107
+  },
+  "mapping_id": "label-map-candidate:fa520d46672649d07123b1a0744cdb5b44e0cbf25fb3498ae3fbca02c8d9588b",
+  "queue_position": 53,
+  "candidate": {
+    "sing_source_label": "mozilla@telemetry",
+    "v2fly_base_label": "mozilla",
+    "attribute": "telemetry",
+    "mapping_type": "attribute-variant-to-base-label",
+    "review_class": "disjoint",
+    "priority": "high"
+  },
+  "candidate_counts": {
+    "v2fly": 2,
+    "sing": 2,
+    "exact_overlap": 0,
+    "v2fly_only": 2,
+    "sing_only": 2
+  },
+  "matcher_comparison": {
+    "v2fly_matcher_counts": {
+      "domain": 2
+    },
+    "sing_matcher_counts": {
+      "domain_suffix": 2
+    },
+    "typed_matcher_overlap": 0,
+    "same_value_overlap_ignoring_matcher_type": 2,
+    "v2fly_rule_attributes": [
+      "telemetry"
+    ],
+    "sing_label_attributes": [
+      "telemetry"
+    ]
+  },
+  "provenance": {
+    "include_chain_count": 0,
+    "include_chains": [],
+    "unique_source_file_count": 3
+  },
+  "source_license_evidence": {
+    "geosite.v2fly.domain-list-community": {
+      "declared_license": "MIT",
+      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "license_file_present": true,
+      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-stable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    },
+    "geosite.sagernet.sing-geosite-unstable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository"
+    }
+  },
+  "source_file_integrity": "verified_against_pinned_Source_manifests",
+  "source_file_refs": [
+    {
+      "source_id": "geosite.sagernet.sing-geosite-stable",
+      "source_path": "geosite-mozilla@telemetry.srs"
+    },
+    {
+      "source_id": "geosite.sagernet.sing-geosite-unstable",
+      "source_path": "geosite-mozilla@telemetry.srs"
+    },
+    {
+      "source_id": "geosite.v2fly.domain-list-community",
+      "source_path": "data/mozilla"
+    }
+  ],
+  "rules": {
+    "v2fly": [
+      {
+        "canonical_id": "geosite-canonical:daee5bde8b926f8a2814b624041a04acb872ee0cc26bd476b9f7f1436f794142",
+        "target_label": "mozilla",
+        "matcher_type": "domain",
+        "matcher_value": "incoming-telemetry.thunderbird.net",
+        "label_attribute": null,
+        "rule_attributes": [
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "mozilla",
+            "raw_line": "full:incoming-telemetry.thunderbird.net @telemetry",
+            "source_line": 70,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:mozilla:70"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "86e339025eb4423845d86419a64608f47967d5363b9a0ccfdbf5e998d1de7f9f",
+            "git_blob_sha": "79b9edac8ab5bdbcc64214901d010ca67aac5880",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/mozilla",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:6f7a82edb25dabd5c1289da8bdbb9271587cc950d12fedcef5c86bc61030209f",
+        "target_label": "mozilla",
+        "matcher_type": "domain",
+        "matcher_value": "incoming.telemetry.mozilla.org",
+        "label_attribute": null,
+        "rule_attributes": [
+          "telemetry"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "mozilla",
+            "raw_line": "full:incoming.telemetry.mozilla.org @telemetry",
+            "source_line": 69,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:mozilla:69"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "86e339025eb4423845d86419a64608f47967d5363b9a0ccfdbf5e998d1de7f9f",
+            "git_blob_sha": "79b9edac8ab5bdbcc64214901d010ca67aac5880",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/mozilla",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      }
+    ],
+    "sing": [
+      {
+        "canonical_id": "geosite-canonical:bbc9d58c9074c9dc15e1c22a98223423100fedfff5d668cce47c8c415bcfb1f2",
+        "target_label": "mozilla@telemetry",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "incoming-telemetry.thunderbird.net",
+        "label_attribute": "telemetry",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "mozilla@telemetry",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:mozilla@telemetry:0:domain:0"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "mozilla@telemetry",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:mozilla@telemetry:0:domain:0"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "01625c7e5053d168a1ee125f0729c849f1239e1ae2eec9b1147e8250ceafe38b",
+            "git_blob_sha": "ebf06d4f06a3163f7dad60319d5005c244292fff",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-mozilla@telemetry.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "41d8e6e75a2f74257d2691447188b04b40e4f80aed746d10af095ccc93eae8d7",
+            "git_blob_sha": "59c4eee5ad279059283a6ed57a7b99f0031bba4d",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-mozilla@telemetry.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:e2059b444631136e554200a3298483ca0233b969131b017843e3fda7b43becf9",
+        "target_label": "mozilla@telemetry",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "incoming.telemetry.mozilla.org",
+        "label_attribute": "telemetry",
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "mozilla@telemetry",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:mozilla@telemetry:0:domain:1"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "mozilla@telemetry",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:mozilla@telemetry:0:domain:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "01625c7e5053d168a1ee125f0729c849f1239e1ae2eec9b1147e8250ceafe38b",
+            "git_blob_sha": "ebf06d4f06a3163f7dad60319d5005c244292fff",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-mozilla@telemetry.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "41d8e6e75a2f74257d2691447188b04b40e4f80aed746d10af095ccc93eae8d7",
+            "git_blob_sha": "59c4eee5ad279059283a6ed57a7b99f0031bba4d",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-mozilla@telemetry.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      }
+    ]
+  },
+  "review_status": "pending",
+  "approved": false,
+  "review_decision": null,
+  "public_export_allowed": false,
+  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+}

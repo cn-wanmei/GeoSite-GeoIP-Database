@@ -656,3 +656,12 @@
 - [ ] 解析 as.json 并与 as.csv 做 ASN 一致性对账；当前 as.json 仅完成文件完整性验证，未纳入标准化记录。
 - [ ] 生成 prefix duplicates / overlap / invalid / empty files / metadata warning 报告；不跨产品语义合并。
 - [ ] 完成 GeoIP canonical model 与 Rules 客户端输出适配。
+
+## 2027-01-01：GeoIP 文件级 provenance 与规范化记录分层
+
+- [x] 新增 `geoip-source-file.schema.json`，一文件一条 source inventory，保留文件 hash、commit、license、README/LICENSE 证据。
+- [x] 调整 `geoip-source-record.schema.json`，记录通过 source_file_id 引用文件级 provenance，避免重复存储。
+- [x] CLI 分别生成每个产品的 source-files JSONL、records JSONL 和 source-snapshots JSON。
+- [x] 四产品端到端小型 fixture 通过；Run 53119444470 success，118/118 tests；同一 CI 在线校验 Source current policy index 成功。
+- [ ] 尚未运行真实全量导入；需要在 CI checkout Source 固定版本目录并对 294,806 个文件执行完整 hash verification / parse。
+- [ ] as.json 仍只做原始文件 inventory，不进入规范化 ASN metadata；需与 as.csv 做一致性校验后再决定导入。

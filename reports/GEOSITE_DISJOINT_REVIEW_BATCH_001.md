@@ -117,3 +117,7 @@ v2fly 的 `full:` 在 canonical model 中为 `domain`；sing 的 SRS domain matc
 - 许可证：v2fly 固定 commit 的 LICENSE 为 MIT；sing stable / unstable 固定 commit 的 LICENSE 路径均返回 404。sing 文件级许可证证据 unresolved，不能以较新版本 LICENSE 反推历史快照。
 - 单项机器可读证据：`reports/geosite-mapping-review-evidence/alibaba-cn.json`。
 - 处置：保持 pending；不批准、不 override、不合并、不公开导出。
+
+
+### CI 补充说明（alibaba@cn）
+- 文档更新提交 `18d2111c65a7e5abcb1b555412f38e33d04c10f0` 的 Actions push event 查询返回空数组；本次提交没有触发 workflow，不存在可宣称通过的本轮 CI 结果。

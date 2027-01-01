@@ -1591,3 +1591,29 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 1. PR-4：CI workflow 固定 Source commit `be285244dd2e0f2c11e313818887d075cd610da1`（显式变更并记录理由）构建 snapshot 并上传 artifact（名含 build_id），验证 workflow 成功与 artifact manifest 校验。
 2. Rules 侧消费 snapshot 生成 internal Egern 产物（后续 PR）。
 3. 全程不开启公开导出、不批量批准 pending mapping、sing 数据保持 review 隔离。
+
+## 2027-01-01：阶段 1 PR-7 文档收口与真值对齐（Database）
+
+### 推进详情
+- 回填 PR-3 记录：Database PR #4（内部 snapshot 构建编排器，head a0e696c）CI Run 53129568289 success，已合并，合并提交 7307886（本地 134 tests）。此前 PR #3（manifest schema+validator）合并 4d4da8b，CI Run 53127516970 success，129 tests。
+- 本 PR 为设计 PR-7 的 Database 部分（文档收口）：README 状态段与真值对齐并设「阶段 1 收口状态（单一事实源）」——mapping 队列真值 exact-set 1,654 / partial-overlap 354 / disjoint 24 全部 pending，旧 1,401/521/110 明确标注作废（matcher 语义错误时期产物）；GeoIP 全量导入已本地跑通 1,701,814 条，写明口径差等式 1,828,696 = 1,701,814 + 126,882（as.json 未规范化，设计如此，待 CSV parity review）；内部 snapshot build_id `20270101-4e4359531611fc91` 与计数（v2fly canonical 122,085、ipverse 1,701,814、public_export=false、数据不进 Git）；测试数 134。删除/改写 README 尾部多段过时状态（「尚未全量导入」「等待新一轮验证」「尚无生产 snapshot」等），冲突旧结论以收口段为准。
+- `docs/PIPELINE.md` 补内部生产 snapshot 阶段：构建器命令链、manifest 契约与 const 门禁、staging/原子发布/current 切换/失败保留上一版、数据不进 Git、Rules handoff 与全量 Egern 对账结果、PR-4 遗留。
+- Rules 全量消费对账（跨仓记录）：适配层对 snapshot 全量生成 internal Egern 产物（本地工作区磁盘、不进 Git、不公开），输入 1,823,899 条，3,433 个 YAML（geosite base 1,858、attribute 变体 607、rir-country 470、network-registration-country 496、asn 2），值合计 1,306,659，excluded asn-origin-prefix 528,156 / country-metadata 491，无 geoip_set，两次生成 3,436 文件逐文件 sha256 一致，独立复算精确匹配。生成首跑曾因 Rules 校验拒绝 manifest 中 `geoip/source-snapshots.json` 的 source_id=null 而失败，Rules 侧已最小修复（仅 auxiliary 允许 null，记录类仍失败关闭）并补回归测试，详见 Rules DEVELOPMENT_LOG。
+- GEBSITE 拼写：`docs/V2FLY_GEBSITE_PARSER.md`、`docs/SING_GEBSITE_SRS_PARSER.md`、`reports/SING_GEBSITE_STABLE_UNSTABLE_DIFF.md` 改名需删除旧文件并同步 workflow（parse-sing-geosite-srs.yml）与 README 引用；当前 push 方式不支持删除文件，强行改名会留下双份文件，故本 PR 只记录待办、未改名，待可用删除手段时一并修正引用。
+
+### 当前进度
+- 阶段 1 Database 侧完成：PR-1 canonicalize v2fly-only（9aebc07）、PR-2 manifest 契约（4d4da8b）、PR-3 编排器+本地全量首跑（7307886）、PR-7 文档收口（本 PR）。内部 snapshot 已生成并被 Rules 全量消费对账。
+- 底线保持：public_export=false，未开启公开导出，未批量批准 pending mapping（全部 pending），sing 保持 review 隔离未进 snapshot，产物未公开，失败保留上一版。
+
+### 是否成功、失败与修复
+- 本次推进成功：文档与实测真值对齐（见测试结果）。
+- 失败记录：设计 PR-4（CI workflow 构建 snapshot 并上传 artifact）被 GitHub App 缺 workflows 写权限阻塞（403），未完成且本任务未重试写 workflow 文件，列为阶段 1 遗留；后续需用户为 GitHub App 补 workflows 权限或改用其他合规路径后再做。Egern 全量生成首跑的跨仓契约失败与修复见上（Rules 侧）。
+
+### 测试结果
+- 本地：`python -m unittest discover -s tests`，134 tests OK，Python 3.12.3（文档变更不影响代码，仍全量复跑）。
+- CI：本 PR 仅改 README/docs/DEVELOPMENT_LOG，不在 validate workflow 的 paths（schemas/tools/tests）内，预计无 CI check runs；不得宣称 CI 通过，以 PR 页面实际 checks 为准。提交 SHA 以 PR head 为准，合并后下一次记录回填。
+
+### 后续安排
+1. PR-4 遗留：GitHub App workflows 权限解决后，CI 固定 Source commit 构建 snapshot 并上传 artifact（名含 build_id），与本地真值断言对账。
+2. 阶段 2：mapping 治理（批量批准策略须用户先批准）、as.json/as.csv parity review、GEBSITE 改名（含删旧文件与引用同步）、workflow Source pin 统一、snapshot 存储/保留策略。
+3. 全程不开启公开导出、不批量批准 pending mapping、sing 数据保持 review 隔离。

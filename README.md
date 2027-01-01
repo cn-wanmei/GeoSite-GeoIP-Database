@@ -27,13 +27,15 @@ Database 接收 Source 提供的固定版本输入，完成解析、规范化、
 - [x] exact-set proposals 与 partial common/residual 已保真物化为可审查 artifact；所有 mapping 仍 pending，approved=0、override=0、production merge=0、public export=false。
 - [ ] sing-geosite GPL-3.0-or-later 对两个固定历史数据快照的适用范围仍待独立确认；Source 当前 license_status=review，旧 approved artifact 已作废，必须重建当前许可证证据。
 - [ ] include provenance 独立回查脚本正在修复；第一次因 artifact 子目录路径错误失败，第二次暴露 Python global/nonlocal 计数器作用域错误，已修复并等待最新 CI。
-- [ ] 生产 canonical database snapshot、GeoIP 专属导入/处理、质量报告和 Rules handoff 尚未完成。
+- [x] 阶段 1 内部生产 snapshot 已本地全量生成（build_id `20270101-4e4359531611fc91`，`public_export=false`，数据不进 Git）；GeoIP 全量导入已跑通；Rules 已消费该 snapshot 生成 internal Egern 产物（未公开、未 App 真机实测）。CI snapshot artifact（设计 PR-4）因 GitHub App 缺 workflows 写权限（403）未完成，属阶段 1 遗留。
 
 ## GeoIP 输入状态
 
-Source 已归档 ipverse 四个 CC0 产品共 294,806 个数据文件、172,032,760 bytes；Database 尚未实现这些 GeoIP 产品的正式导入和标准化。DB-IP Country Lite 仍受 CC BY 4.0 署名义务约束，其他 review/restricted 来源继续隔离。
+Source 已归档 ipverse 四个 CC0 产品共 294,806 个数据文件、172,032,760 bytes；Database 已完成正式导入与标准化并本地全量跑通：规范化记录 **1,701,814** 条（as-ip-blocks 625,935、as-metadata 126,882、country-ip-blocks 250,989、geo-ip-blocks 698,008），294,806 个文件逐文件 size/SHA256/Git blob SHA 校验通过。Source 校验记录数 1,828,696 与规范化数之差恰为 as.json 未规范化口径差：**1,828,696 = 1,701,814 + 126,882**（as.csv 与 as.json 为等价导出，parser 按设计只规范化 as.csv，as.json 仅 hash 校验并保留在 inventory，待 CSV parity review）。这不是数据缺失。
 
-当前没有正式生产数据库快照；所有公开导出保持关闭。
+语义隔离保持：country-ip-blocks = RIR 注册国家、geo-ip-blocks = 网络注册国家、as-ip-blocks = ASN 起源前缀，均不冒充真实 IP 地理位置。DB-IP Country Lite 仍受 CC BY 4.0 署名义务约束，其他 review/restricted 来源继续隔离。
+
+内部生产 snapshot 已生成（见下「阶段 1 收口状态」）；公开导出保持关闭，尚无公开正式数据库产物。
 
 ## GeoSite 处理报告
 
@@ -51,7 +53,7 @@ Source 已归档 ipverse 四个 CC0 产品共 294,806 个数据文件、172,032,
 - GeoSite 标签索引：docs/GEOSITE_LABEL_INDEX.md
 - 数据处理流水线：docs/PIPELINE.md
 
-当前尚无正式数据库产物。测试中的 DB-IP 公开样例是合成数据，不代表真实数据分发已经获准；所有来源仍受 Source 许可状态约束。
+当前尚无公开正式数据库产物；内部 snapshot 仅供内部验证、不公开分发。测试中的 DB-IP 公开样例是合成数据，不代表真实数据分发已经获准；所有来源仍受 Source 许可状态约束。
 
 
 ## GeoSite 全量标签元数据导入报告
@@ -62,53 +64,18 @@ Source 已归档 ipverse 四个 CC0 产品共 294,806 个数据文件、172,032,
 - Artifact ID：18333947250（287,645 bytes，90 天保留）。
 
 
-- [x] mapping review queue 全量 CI 验收：Run 53088664433 success，99/99 tests；2,032 条候选分为 exact-set 1,401、partial-overlap 521、disjoint 110；全部待人工审查，批准数 0。
+- [历史记录，已作废] mapping review queue 旧分层 exact-set 1,401、partial-overlap 521、disjoint 110（Run 53088664433）为 canonicalizer 把 sing `domain` 误映射为 `domain_suffix` 时期的产物，**已作废**；真值见下「阶段 1 收口状态」：exact-set 1,654、partial-overlap 354、disjoint 24，全部 pending。
 
 
-## 最新审计与 CI 状态（2027-01-01）
+## 阶段 1 收口状态（2027-01-01，单一事实源）
 
-- Matcher 修复后的 2,032 项候选技术审计：24 disjoint + 1,654 exact-set + 354 partial-overlap，均已完成并行审计。
-- exact-set：22,725 组语义签名完全对应；partial-overlap：共同 92,766，v2fly residual 15,247，sing residual 11,988。
-- 所有 mapping 仍 pending：approved=0、override=0、production merge=0、public_export_allowed=false。
-- Source sing-geosite stable/unstable 的 license_status 已降为 review；旧 license_status=approved 的 canonical artifact 已作废，需重新构建并刷新所有审计证据。
-- 最新 Validate Database manifest：Run 53113727229，completed/success。
-- include provenance 独立回查：Run 53113727274 正在运行；前三次失败的根因和修复均记录于 DEVELOPMENT_LOG.md，尚未报告通过。
-- Source 已完成 ipverse 四产品全量归档；Database GeoIP importer、生产 snapshot 和 Rules handoff 尚未完成。
+以下为当前真值；此前各段中与此冲突的旧结论（GeoIP「尚未全量导入」、旧 mapping 分层 1,401/521/110、「尚无生产 snapshot」等）均已作废，以本段为准。
 
-公开导出门禁保持关闭；本仓库尚无正式生产数据库快照。
-
-## GeoIP Database 实施状态（2027-01-01）
-
-- [x] Source current license-policy index 已在 Database CI 在线下载并验证（Run 53118615942、53118954493 success）。
-- [x] ipverse GeoIP source record schema 与 parser 第一版已提交；Run 53118954493：115/115 tests。
-- [ ] 尚未执行四个产品的真实全量导入；尚无 production GeoIP snapshot。
-- [ ] as.json 标准化、全量前缀质量审计、跨产品语义隔离报告和 Rules 输出待推进。
-- 公开导出仍关闭。
-
-## GeoIP importer 最新状态（2027-01-01）
-
-- [x] GeoIP Source file inventory 与 normalized records 分层 Schema 1.0.0。
-- [x] 四个 ipverse 产品 parser CLI 和 source-file hash 校验。
-- [x] 四产品端到端 fixture 验证通过；Run 53119444470 success，118/118 tests；Source policy index 在线校验通过。
-- [ ] 全量导入 294,806 个 Source 文件及 170 万级规范化记录尚未运行。
-- [ ] as.json 一致性复核、prefix 冲突/重复审计、正式 GeoIP snapshot 和 Rules 输出尚未完成。
-
-## GeoIP 全量导入运行状态（2027-01-01）
-
-- [x] 固定 Source commit 的 sparse-checkout 导入工作流已提交。
-- [ ] Run 53119692827 正在运行；当前仍在 Source checkout 阶段，尚未确认全量解析成功。
-- [ ] 预期导入 294,806 个文件，完整性与 prefix count reconciliation 成功后才会上传 artifact。
-- as.json 暂不标准化，仅验证 hash 并保留在 source file inventory。
-
-## GeoSite canonical build 最新状态（2027-01-01）
-
-- [x] canonical build 已改为固定读取最新 Source policy revision commit，并增加 sing review preflight。
-- [ ] Run 53120388894 已排队，等待重新生成候选与 2,032 项 review queue。
-- 公开审批仍为 0，自动跨源合并关闭。
-
-## GeoIP 导入计数模型更新（2027-01-01）
-
-- 每个结构化 JSON 产生一条 ASN / country metadata record，加上其 IPv4/IPv6 prefix records。
-- TXT 是同产品的替代导出，只做 file inventory 与 hash verification。
-- 当前 parser 已补齐 per-file metadata records；等待新一轮 294,806 文件全量验证。
-- as.json 仍只做原始文件完整性验证，不进入规范化记录。
+- **mapping 队列真值**：exact-set **1,654**、partial-overlap **354**、disjoint **24**，合计 2,032，**全部 pending**（approved=0、override=0、production merge=0、public_export_allowed=false）。旧 1,401/521/110 为 matcher 语义错误时期产物，已作废。未批量批准任何 mapping；批量批准策略仍待用户决策。
+- **sing 隔离**：sing-geosite license_status=review，stable/unstable 保持隔离，未进入阶段 1 snapshot 与任何客户端产物；旧 approved artifact 已作废。
+- **GeoIP 全量导入**：本地全量跑通，规范化 1,701,814 条；1,828,696 = 1,701,814 + 126,882（as.json 未规范化口径差，见上）。
+- **内部生产 snapshot**：build_id `20270101-4e4359531611fc91`，`public_export=false`、`publication_target=internal`，来源仅 v2fly（MIT）+ ipverse 四产品（CC0-1.0），固定 Source 数据 commit `750735a81f13f42cc97d17de410604e6f332dc0e`（远端 Source main `be28524` 仅多接管日志提交，数据不变）。计数零偏差：v2fly canonical 122,085（1,572 文件 / 43,754 原始 / 1,836 include / 125,286 contributions / 1,572 labels）；ipverse 1,701,814。snapshot 数据不进 Git（约 1.35GB 未压缩），manifest 副本见 `reports/internal-snapshot-manifest.json`；构建走 staging + 原子发布 + `current` 切换，失败保留上一版。excluded_from_client 登记 asn-origin-prefix 528,156 与 country-metadata 491。
+- **Rules 消费对账**：Rules 适配层已对该 snapshot 全量生成 internal Egern 产物（本地、不进 Git、不公开）：3,433 个 YAML（geosite base 1,858、attribute 变体 607、rir-country 470、network-registration-country 496、asn 2），YAML 值合计 1,306,659；excluded asn-origin-prefix 528,156、country-metadata 491；无 geoip_set 文件；两次生成 3,436 个文件（含 INTERNAL_ONLY 与两份 manifest）逐文件 sha256 一致；独立复算（不复用 renderer 分组代码）与产物逐文件值集合精确匹配。
+- **测试与 CI**：本地 134 tests OK。阶段 1 Database PR #3（manifest schema+validator）合并 `4d4da8b`，CI Run 53127516970 success；PR #4（snapshot 构建编排器）合并 `7307886`，CI Run 53129568289 success。
+- **遗留**：设计 PR-4（CI workflow 构建 snapshot 并上传 artifact）因 GitHub App 缺 workflows 写权限被 403 阻塞，未完成、未重试写 workflow 文件；Egern App 真机抽查未做（Rules 仍 research）；as.json/as.csv parity review 未做；`docs/` 与 `reports/` 中 GEBSITE 拼写（`docs/V2FLY_GEBSITE_PARSER.md`、`docs/SING_GEBSITE_SRS_PARSER.md`、`reports/SING_GEBSITE_STABLE_UNSTABLE_DIFF.md`）改名需删除旧文件并同步 workflow/README 引用，超出文档 PR 的安全范围，记录为待办、未改名。
+- 公开导出门禁保持关闭；开启公开导出须用户单独批准。

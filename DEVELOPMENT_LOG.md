@@ -810,3 +810,10 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 3. 对 33 项同名标签继续检查 24 个无放宽签名匹配项及大规模差异项。
 4. 110 项闭环后再审 521 项 partial-overlap，最后审 1,401 项 exact-set；之后才建立正式 approval / override registry 和质量门禁。
 5. GeoIP 全量采集仍是独立未完成工作，不计入本轮 GeoSite 审查进度。
+
+
+### 2027-01-01 补充：审查 Artifact 保留期限风险
+- 复核 GitHub Actions Artifact 18380389283 元数据：当前 expires_at 为 2027-04-01；它是阶段性证据，不是永久审计存储。
+- 风险：如果 mapping 审查延续至到期后，单独引用该 Artifact 将无法保证审查样本及其完整 canonical JSONL 可取回。
+- 处理要求：正式 approval / override registry 不得只存 Artifact URL；必须保存 canonical IDs、file-level manifest refs、SHA256、source record IDs 和 builder commit。到期前完成所需证据持久化，或使用固定 builder commit `49f3f17f462483793ebfa51f5c8e6069ee46c920` 和固定 Source commits 重新构建并复核输入哈希。
+- 本次未将 8.4 MB 本地提取 JSON 声称已提交至 GitHub；仓库持久化的是批次 Markdown 报告，完整规则仍可由当前 Artifact 重建/提取。

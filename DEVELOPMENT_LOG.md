@@ -1420,3 +1420,13 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - CLI 需以 Source 仓库 checkout 为 `--source-root`，`--summary-dir` 指向 `manifests/generated/geoip/ipverse`，`--output-dir` 指向临时构建目录，schema 使用 `schemas/geoip-source-record.schema.json`。
 - 需要进一步处理 as.json 与 as.csv 一致性、统计 56 个 warning、前缀去重/冲突报告、country semantics、输出记录数和完整 provenance coverage。
 - Rules 仍未接入 GeoIP 标准化结果；公开导出继续关闭。
+
+## 2027-01-01：GeoIP importer 改为文件清单与规范化记录分离；端到端 fixture CI 通过
+
+- 规模评估发现：若把 Git blob SHA、SHA256、LICENSE/README 证据重复写入每条 prefix 记录，约 170 万条输出会产生大量冗余。因此在真实全量导入前调整为规范化两层结构。
+- 新增 `schemas/geoip-source-file.schema.json`：一条输入文件一条 inventory record，包含 source_file_id、source_id/product、commit/path、Git blob SHA、SHA256、size、CC0 license scope、captured_at、tree SHA、LICENSE/README hashes。
+- 调整 `schemas/geoip-source-record.schema.json`：每条标准化 prefix / ASN metadata 记录只引用确定性 `source_file_id`，不再重复嵌入文件级哈希和许可证据。
+- 调整 `tools/parse_ipverse_geoip.py`：逐文件流式校验 Source manifest 和原始文件，分别输出 `*.source-files.jsonl`、`*.records.jsonl` 与 `source-snapshots.json`；as.json 文件级完整性已校验并列入 inventory，但语义归一化仍等待 CSV parity review。
+- 新增端到端四产品 fixture：模拟 as-ip-blocks、country-ip-blocks、geo-ip-blocks、as-metadata（含 as.csv + as.json），真实调用 CLI，验证 4 个产品均输出文件 inventory 与 records，并校验 Source 文件 Git blob SHA / SHA256 / size 和两个 Schema。
+- 本轮测试迭代中先后发现并修复测试 JSONL 换行转义错误，以及 as.csv record 中残留旧 provenance 字段；最终 Run 53119444470 completed/success，118/118 unit tests，Database fixture tests、在线 Source policy index 下载和校验全部通过。
+- 当前只完成 parser / schema / CLI 的端到端小型 fixture 验证；尚未 checkout Source 全量 294,806 个文件执行真实导入。

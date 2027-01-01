@@ -14,8 +14,8 @@ def side_rules(d, side):
     if isinstance(d.get("canonical_records"), list):
         rows=d["canonical_records"]
         if side=="v2fly":
-            return [r for r in rows if "v2fly" in str(r.get("source_family","")).lower() or "domain-list-community" in str(r.get("source_family","")).lower()]
-        return [r for r in rows if "sing" in str(r.get("source_family","")).lower()]
+            return [r for r in rows if "v2fly" in str(r.get("source_family",r.get("source_snapshot_id",""))).lower() or "domain-list-community" in str(r.get("source_family",r.get("source_snapshot_id",""))).lower()]
+        return [r for r in rows if "sing" in str(r.get("source_family",r.get("source_snapshot_id",""))).lower()]
     obj=d.get("v2fly" if side=="v2fly" else "sing_geosite",{})
     matcher=obj.get("matcher",{})
     typ=matcher.get("type")
@@ -69,7 +69,7 @@ def main():
         sp={norm_rule(r) for r in sr if norm_rule(r)[0] and norm_rule(r)[1] is not None}
         vv={v for _,v in vp}; sv={v for _,v in sp}
         typed=len(vp&sp); values=len(vv&sv)
-        if len(vp)==len(sp)==len(vp&sp):
+        if len(vp)>0 and len(sp)>0 and len(vp)==len(sp)==len(vp&sp):
             group="A_full_typed_matcher"; action="reject_direct_alias_until_attribute_policy"
         elif typed>0:
             group="B_partial_typed_overlap"; action="split_common_subset_and_residuals"

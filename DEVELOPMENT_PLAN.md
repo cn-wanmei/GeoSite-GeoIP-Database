@@ -478,3 +478,13 @@
 - [ ] include provenance 传递闭包/属性传播验证。
 - [ ] sing GPL-3.0-or-later 对固定历史快照的许可适用范围审查。
 - 所有候选 pending；approved=0；override=0；public export=false。Actions Run：53109642391。
+
+## 110 项 disjoint 决策矩阵（2027-01-01）
+- [x] 110 项来源级证据并行归集并校验唯一 mapping_id。
+- [x] 13/4/78/15 四组决策风险分类及统一建议生成。
+- [x] 为每项保留 matcher 类型、属性、include provenance、license evidence 与 source integrity 引用。
+- [ ] 属性标准化模型与可逆转换规则。
+- [ ] matcher 形式语义与安全转换测试。
+- [ ] include provenance 传递闭包/属性传播验证。
+- [ ] sing GPL-3.0-or-later 对固定历史快照的许可适用范围审查。
+- 所有候选 pending；approved=0；override=0；public export=false。Actions Run：53109653135。

@@ -1303,8 +1303,8 @@
       "typed_matcher_overlap": 383,
       "same_value_overlap": 392,
       "v2fly_matcher_types": {
-        "domain_suffix": 384,
-        "domain": 10
+        "domain": 10,
+        "domain_suffix": 384
       },
       "sing_matcher_types": {
         "domain_suffix": 392
@@ -5027,8 +5027,8 @@
       "typed_matcher_overlap": 38,
       "same_value_overlap": 44,
       "v2fly_matcher_types": {
-        "domain_suffix": 38,
-        "domain": 6
+        "domain": 6,
+        "domain_suffix": 38
       },
       "sing_matcher_types": {
         "domain_suffix": 44

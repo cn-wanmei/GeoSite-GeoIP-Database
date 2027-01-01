@@ -35,7 +35,7 @@ alibabacloud, category-cn-expat, category-ntp-cn, tiktok
 
 共同子集与残差必须分别保存，不得以整体重叠率批准整个标签。
 
-## C 组：同值但 matcher 类型不同（78）
+## C 组：同值但 matcher 类型不同（86）
 
 acfun@ads, acfun@telemetry, adobe-activation, alibaba@cn, alibabacloud@cn, alphabet@!cn, alphabet@telemetry, amp@cn, anthropic@telemetry, apple-intelligence, apple-music@cn, apple-pki@cn, apple-pki, apple-podcasts@cn, avito@ads, avito@telemetry, bilibili-cdn@!cn, carrotquest@ads, category-ai-chat-!cn@ads, category-ai-chat-!cn@telemetry, category-ai-!cn@ads, category-ai-!cn@telemetry, category-ecommerce-ru@ads, category-ecommerce-ru@telemetry, category-ecommerce@telemetry, category-game-platforms-download@cn, category-netdisk-!cn@ads, category-netdisk-!cn@telemetry, category-orgs@telemetry, category-retail-ru@ads, category-retail-ru@telemetry, category-social-media-!cn@telemetry, category-speedtest@!cn, chinapower, disney@ads, disney@telemetry, entrust@cn, firebase@cn, firebase@telemetry, fqnovel@ads, fqnovel@telemetry, github-copilot@telemetry, gog@cn, google@!cn, google-scholar, google@telemetry, google-trust-services@cn, googlefcm@!cn, googlefcm, hamivideo, hetzner@ads, hetzner@telemetry, kontur@ads, kontur@telemetry, kuaishou@telemetry, microsoft-dev@telemetry, mindbox@telemetry, mozilla@ads, mozilla@telemetry, oneplus@!cn, openai@ads, openai@telemetry, openjsfoundation@cn, oppo@!cn, osu@telemetry, osu, ozon@ads, ozon@telemetry, peppy@telemetry, picacg@ads, pikpak@ads, pikpak@telemetry, rostelecom@ads, rostelecom@telemetry, rsshub-3rd, spotify@ads, test, thelinuxfoundation@cn, twitter@telemetry, vk@telemetry, wildberries@ads, wildberries@telemetry, wordpress@telemetry, x@telemetry, x5@ads, x5@telemetry
 

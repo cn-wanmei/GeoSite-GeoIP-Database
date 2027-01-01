@@ -92,3 +92,10 @@ Source 已归档 ipverse 四个 CC0 产品共 294,806 个数据文件、172,032,
 - [x] 四产品端到端 fixture 验证通过；Run 53119444470 success，118/118 tests；Source policy index 在线校验通过。
 - [ ] 全量导入 294,806 个 Source 文件及 170 万级规范化记录尚未运行。
 - [ ] as.json 一致性复核、prefix 冲突/重复审计、正式 GeoIP snapshot 和 Rules 输出尚未完成。
+
+## GeoIP 全量导入运行状态（2027-01-01）
+
+- [x] 固定 Source commit 的 sparse-checkout 导入工作流已提交。
+- [ ] Run 53119692827 正在运行；当前仍在 Source checkout 阶段，尚未确认全量解析成功。
+- [ ] 预期导入 294,806 个文件，完整性与 prefix count reconciliation 成功后才会上传 artifact。
+- as.json 暂不标准化，仅验证 hash 并保留在 source file inventory。

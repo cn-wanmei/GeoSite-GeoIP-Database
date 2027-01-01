@@ -1247,3 +1247,12 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - exact-set 仍需许可证、属性来源、provenance 和维护策略审核，不因规则集合相等而自动批准。
 - partial-overlap 必须拆分共同子集与残差，禁止整体 alias。
 - sing 固定数据 commit 不含 LICENSE 文件；独立 GPL-3.0-or-later LICENSE commit 的适用范围仍需作为单独授权政策记录，不能把后续 LICENSE 文件伪装成历史快照文件。
+
+## 2027-01-01：exact-set 与 partial-overlap 两个审查工作包并行完成
+
+- exact-set：1654 candidates；v2fly 22725 rules；sing 22725 rules；semantic overlap 22725；v2fly residual 0；sing residual 0；unique Source files 4761；include provenance 8727。
+- partial-overlap：354 candidates；v2fly 108013 rules；sing 104754 rules；semantic overlap 92766；v2fly residual 15247；sing residual 11988；unique Source files 2228；include provenance 82154。
+- 两个 matrix job 均对完整 canonical records 计算语义集合，并对唯一 Source 文件重新计算 SHA256、Git blob SHA、大小。
+- exact-set 仅表示当前语义签名集合相等，不代表许可证或跨来源 alias 已获批准。
+- partial-overlap 保留共同子集和两侧 residual，不批准整体 alias。
+- 两组均 pending；approved=0；override=0；production merge=0；public export=false。

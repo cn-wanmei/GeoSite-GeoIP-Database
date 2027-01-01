@@ -531,3 +531,12 @@
 - [ ] 属性标准化、include 传递闭包和跨来源可逆映射规范。
 - [ ] sing GPL-3.0-or-later 对固定历史快照的适用范围最终确认。
 - **统一门禁：** 2,032 项均未批准；override 0；production merge 0；public export false。旧 110 项队列已被 matcher 修复后的新队列取代。
+
+## 2027-01-01：exact-set 与 partial-overlap 两个审查工作包并行完成
+
+- exact-set：1654 candidates；v2fly 22725 rules；sing 22725 rules；semantic overlap 22725；v2fly residual 0；sing residual 0；unique Source files 4761；include provenance 8727。
+- partial-overlap：354 candidates；v2fly 108013 rules；sing 104754 rules；semantic overlap 92766；v2fly residual 15247；sing residual 11988；unique Source files 2228；include provenance 82154。
+- 两个 matrix job 均对完整 canonical records 计算语义集合，并对唯一 Source 文件重新计算 SHA256、Git blob SHA、大小。
+- exact-set 仅表示当前语义签名集合相等，不代表许可证或跨来源 alias 已获批准。
+- partial-overlap 保留共同子集和两侧 residual，不批准整体 alias。
+- 两组均 pending；approved=0；override=0；production merge=0；public export=false。

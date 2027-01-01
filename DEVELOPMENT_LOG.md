@@ -1532,3 +1532,29 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 1. PR-2：内部 snapshot manifest schema + validator（public_export 恒 false、来源白名单）。
 2. PR-3：snapshot 构建编排器（staging、原子发布、失败保留上一版）并本地全量首跑对账。
 3. 全程不开启公开导出、不批量批准 pending mapping、sing 数据保持 review 隔离。
+
+## 2027-01-01：阶段 1 PR-2 内部 snapshot manifest schema 与 validator
+
+### 推进详情
+- 回填 PR-1 记录：Database PR #2（canonicalize v2fly-only）CI validate Run 53126265275 与 build Run 53126265355 均 success，已合并，合并提交 9aebc07。
+- 新增 `schemas/internal-snapshot-manifest.schema.json`：`publication_target` const `internal`、`public_export` const `false`——开启公开导出必须升 schema 版本并经用户单独决策，不能改 flag。`sources` 恰 5 项且 `license_status` 只能为 `approved`；`data_files` 登记 path/role/source_id/record_count/size_bytes/sha256/schema；另登记 `license_files`、`counts`（v2fly 与 ipverse 分产品/分 semantics）、`excluded_from_client`、`generation`、`validation`、`build_id` 与 Source/Database 固定 commit。不复用 database-input-manifest 的逐条 records（对 180 万条记录不可行），字段风格与其对齐。
+- 新增 `tools/validate_internal_snapshot.py`：校验 manifest schema 与 const、五来源白名单精确映射（v2fly MIT/repository；ipverse 四产品 CC0-1.0，geo 为 repository scope、余为 dataset scope；review/restricted/未知来源一律拒绝）、data_files 恰为预期布局且逐个存在并 size/sha256/record_count 一致、counts 汇总一致（by_product/by_semantics 求和、与数据文件实数对账）、canonical 记录全量流式校验 `public_export_allowed=false` 且 source_snapshots 全 MIT/approved 且来源族仅 v2fly、geoip 每条 record 的 `source_file_id` 引用完整且 semantics 与产品对应、source-files 计数与 commit 与 manifest 一致、`licenses/` 五份许可文本存在且 sha256 与登记一致。校验失败退出码 2 并逐项报错。
+- 新增 `.gitignore`：`build/`（snapshot 数据不进 Git）、`__pycache__/`。
+- 新增 9 项测试（`tests/test_validate_internal_snapshot.py`）：正例 fixture 通过；负例逐一拒绝——`public_export=true`、review 来源、未知（sing）来源、data_file sha 篡改、计数篡改、悬空 `source_file_id` 引用、缺 LICENSE、canonical 记录 `public_export_allowed=true`。
+
+### 当前进度
+- 阶段 1 Database PR-1 已合并（9aebc07）；本 PR 为 PR-2（manifest 契约层）。全量对账真值已定：v2fly 1,572 文件/43,754 原始/1,836 include/125,286 contributions/canonical 122,085；ipverse 294,806 文件/1,701,814 记录。
+- 产物先不公开：snapshot 数据不进 Git，只提交 manifest 副本（PR-3）；sing 保持 review 隔离，未进入白名单。
+
+### 是否成功、失败与修复
+- 本次推进成功：本地全套测试通过（见下）。
+- 失败记录：无。本机新克隆触发执行风险检查，未使用该克隆；以连接器取远端 main（9aebc07）文件为基线同步本地工作副本，避免旧基线整份覆盖。
+
+### 测试结果
+- 本地：`python -m unittest discover -s tests`，129 tests OK（原 120 + 新增 9），Python 3.12.3。
+- CI：以本 PR checks 为准（validate workflow 覆盖 schemas/tools/tests 路径）；合并后在下一次记录回填核对。提交 SHA 以 PR head 为准。
+
+### 后续安排
+1. PR-3：`tools/build_internal_snapshot.py` 编排器（staging、manifest 最后写、原子发布、current 符号链接切换、保留最近 2 版、失败保留上一版、空间预检、build_id 确定性、幂等）+ fixture 端到端/失败保留/幂等测试；合并前本地全量首跑对账真值，manifest 副本提交 `reports/internal-snapshot-manifest.json`。
+2. PR-4：CI workflow 固定 Source commit 构建 snapshot 并上传 artifact（名含 build_id）。
+3. 全程不开启公开导出、不批量批准 pending mapping、sing 数据保持 review 隔离。

@@ -242,7 +242,7 @@ def prune(output_root: Path, keep: int, current_build_id: str) -> None:
 def build_snapshot(
     source_root: Path,
     output_root: Path,
-    keep: int = 2,
+    keep: int = 3,
     source_commit: str | None = None,
     database_commit: str | None = None,
     assert_stage1_counts: bool = False,
@@ -555,7 +555,7 @@ def main() -> int:
     parser.add_argument("--source-root", type=Path, required=True, help="Checked-out GeoSite-GeoIP-Source root")
     parser.add_argument("--output-root", type=Path, default=ROOT / "build" / "snapshots",
                         help="Snapshot root on workspace disk (never /tmp tmpfs)")
-    parser.add_argument("--keep", type=int, default=2, help="Successful snapshots to retain")
+    parser.add_argument("--keep", type=int, default=3, help="Successful snapshots to retain")
     parser.add_argument("--source-commit", help="Source commit SHA (default: git HEAD of --source-root)")
     parser.add_argument("--database-commit", help="Database commit SHA (default: GITHUB_SHA or git HEAD)")
     parser.add_argument("--assert-stage1-counts", action="store_true",

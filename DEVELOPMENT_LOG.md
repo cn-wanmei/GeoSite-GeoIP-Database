@@ -1717,3 +1717,26 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 2. 5% 分层抽样审计（独立复算）；发现实质错误按策略暂停整批并上报。
 3. 审计通过后首批批准 + alias 层 + 内部合并 snapshot 重建对账。
 4. 全程不开启公开导出、sing 保持 review 隔离。
+
+## 2027-01-01：阶段 2 内部合并 snapshot 构建器、partial/disjoint 报告与保留策略
+
+### 推进详情
+- 回填：批准机制 PR #8 已合并（合并提交 33e78f8），CI validate Run 53137685326 success，本地 141 tests。
+- 新增 `tools/build_merged_geosite_snapshot.py` 与 `schemas/geosite-merged-internal-snapshot-manifest.schema.json`：消费全量 canonical + 证据清单 + 批准注册表，sing 记录中被已批准 exact-set alias 覆盖者去重（v2fly 记录 + alias 层代表），其余原样保留；manifest 记录 canonical/evidence/registry hash、批准数、去重数、合并计数与分 family 计数、base snapshot build_id；public_export 恒 false、license_status 恒 review 写进 schema const。证据漂移、计数不符、注册表无效一律 fail-closed，staging+原子 rename，失败不触碰旧输出。不修改阶段 1 snapshot schema 与其五来源白名单门禁。
+- `tools/mapping_approval.py` 新增 report-partial-disjoint：partial-overlap 分三档（attribute 子集可机器证明 / 少量差异 / 其余 pending），disjoint 逐项报告（含双方 matcher 计数，结论保持 pending，待逐项审查；attribute 子集档另行成批须用户另行批准，本工具不批准）。
+- snapshot 保留策略：build_internal_snapshot 默认保留版数 2→3（决策包 §3.1 推荐本地 3 版），prune 永不删除 current，新增 prune 测试。
+
+### 当前进度
+- 阶段 2 工具链齐备；下一步全量证据生成、5% 抽样审计、首批批准与合并 snapshot 全量对账（依赖 sing-box 反编译器本地构建）。
+
+### 是否成功、失败与修复
+- 本次推进成功，无新增失败。
+
+### 测试结果
+- 本地：全套 144 tests OK（原 141 + 合并构建/schema、partial 分档、prune 各 1），Python 3.12.3。
+- CI：以本 PR checks 为准，合并后下一次记录回填。提交 SHA 以 PR head 为准。
+
+### 后续安排
+1. 全量 canonical 生成证据并核对 1,654/354/24 与批量批准资格数。
+2. 抽样审计通过后执行首批批准，生成注册表与合并 snapshot 并对账，partial/disjoint 报告入库。
+3. 全程不开启公开导出、sing 保持 review 隔离。

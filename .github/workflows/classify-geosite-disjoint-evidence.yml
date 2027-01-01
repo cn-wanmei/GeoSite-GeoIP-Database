@@ -1,0 +1,51 @@
+name: Classify GeoSite disjoint evidence in parallel groups
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/classify_geosite_disjoint_evidence.py"
+      - ".github/workflows/classify-geosite-disjoint-evidence.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: geosite-disjoint-classification-main
+  cancel-in-progress: false
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Sync latest main
+        run: git pull --rebase origin main
+      - name: Classify all persisted evidence
+        run: python tools/classify_geosite_disjoint_evidence.py
+      - name: Record classifier result
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          lines = [
+            "",
+            "## 2027-01-01：110 项 disjoint 证据自动分组",
+            "",
+            f"- Actions Run：{os.environ.get('GITHUB_RUN_ID','unknown')}",
+            "- 自动分组报告：reports/GEOSITE_DISJOINT_DECISION_CLASSIFICATION_001.md",
+            "- 仅分类 matcher/value、rule_attributes、label_attribute、include chain；不批准、不 override、不开放公开导出。",
+            "",
+          ]
+          block = "\\n".join(lines)
+          for name in ("DEVELOPMENT_LOG.md","DEVELOPMENT_PLAN.md"):
+            p=Path(name)
+            p.write_text(p.read_text(encoding="utf-8")+block,encoding="utf-8")
+          PY
+      - name: Commit classification report and development records
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/GEOSITE_DISJOINT_DECISION_CLASSIFICATION_001.md DEVELOPMENT_LOG.md DEVELOPMENT_PLAN.md
+          git commit -m "audit(geosite): classify disjoint evidence by matcher and attributes"
+          git push origin HEAD:main

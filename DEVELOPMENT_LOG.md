@@ -1296,3 +1296,6 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - parse-sing、canonical build、disjoint audit、class audit 和 include audit workflows 的 Source ref 更新为上述新 commit；audit 脚本同步记录 license_status/reason。
 - 之前 Artifact 18389848552 / 18390450599 的 canonical source_snapshot 曾带有旧的 license_status=approved，因此必须标记为历史版本并重新生成；其规则内容/文件 hash 不代表当前许可证审批状态。
 - 重新生成 canonical artifact 后，需要刷新 24 disjoint、1,654 exact-set、354 partial 的 license evidence，再重新物化 proposals/residuals。所有公开导出继续关闭。
+
+
+- 新增 `docs/GEOSITE_ATTRIBUTE_SEMANTICS.md`，明确 source_label/base_label、label_attribute、rule_attributes 与 include_chain.attributes 的分层语义、属性筛选规则和可逆映射门禁。

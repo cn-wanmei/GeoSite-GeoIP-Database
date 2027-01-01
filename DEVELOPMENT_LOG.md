@@ -1059,3 +1059,10 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - disjoint 来源级技术证据审查：10/110 完成，100/110 待审；批准 0；公开导出关闭。
 - 下一候选按固定队列为 `apple-pki@cn`。
 - GeoIP 全量采集仍独立未完成；本轮没有下载或归档 GeoIP 数据。
+
+
+### apple-music@cn 提交、回读与 CI 核验补充
+- 单项证据文件提交：`70df52b32041f6455853b6f6a1c918940ad8a05f`；批次报告提交：`c6318220d2bb787f27a32abdbb7367cd395ce153`；计划文档提交：`0584bb6f07a8887be1af9facb8bfd18467dec10d`；本日志首次更新提交：`6221e5e89681918ecce2ec6f118130604c7525df`。
+- GitHub Contents API 回读：单项证据 blob `b5430d0b58875b35aaf9f6fd50f2e293a91e379d`、批次报告 blob `2695a60462ede1977b9d444a776770d198cc9a1f`、计划 blob `349f4ca5d7c51f03740a25a7652313ce47f31eed`、日志 blob `8b051a7f328fa9ffe3399246f3e062f940d3cab2`；四个文件均已成功回读，确认含本项审查记录和 10/110 进度。
+- 对本轮最终文档提交 `6221e5e89681918ecce2ec6f118130604c7525df` 查询 Actions push event，API 返回空 `workflow_runs`。本轮未触发 push workflow，没有 CI 通过或失败结论。
+- 本轮变更仅为审查证据、批次报告、计划和日志；未更改正式映射批准状态、生产数据库或 Rules 分发文件。

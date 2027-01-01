@@ -1617,3 +1617,53 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 1. PR-4 遗留：GitHub App workflows 权限解决后，CI 固定 Source commit 构建 snapshot 并上传 artifact（名含 build_id），与本地真值断言对账。
 2. 阶段 2：mapping 治理（批量批准策略须用户先批准）、as.json/as.csv parity review、GEBSITE 改名（含删旧文件与引用同步）、workflow Source pin 统一、snapshot 存储/保留策略。
 3. 全程不开启公开导出、不批量批准 pending mapping、sing 数据保持 review 隔离。
+
+## 2027-01-01：阶段 2 决策包准备（提案，未执行需批准事项）
+
+### 推进详情
+- 新增 `docs/STAGE2_DECISION_PACK.md`：阶段 2 决策包，只准备决策、不执行需用户批准的事项。
+- mapping 批量批准策略提案：基于阶段 1 全量对账真值 exact-set 1,654 / partial-overlap 354 / disjoint 24，提出分层策略——exact-set 批量批准须满足机器可验证证据标准（签名严格相等、输入快照固定、stable/unstable 结论一致、provenance 完整、批准随输入变化自动失效），首批 5% 分层抽样审计（约 83 项，发现 1 项实质错误整批暂停并扩至 15% 重抽）；partial 分三档（attribute 子集可机器证明者另行成批、少量差异逐项审查、其余保持 pending）；disjoint 24 项逐项审查。批准记录 append-only、撤销以新记录+重建 snapshot 回滚。
+- 明确解耦：批准 mapping（技术等价）≠ 许可证放行（sing 仍 review）≠ 公开导出（仍关闭），三者独立字段、独立门禁、分别批准；许可证未决期间合并产物只停留在内部 snapshot。
+- as.json/as.csv parity review 实测完成：两边各 126,882 行，ASN 集合完全相等、无重复、顺序一致；handle/description 逐项零差异；唯一差异 305 项未知国家表达（CSV `XX` ↔ JSON null）。结论双格式等价，建议阶段 2 把 parity 校验做成导入门禁，JSON 独有字段（category/origin/geofeeds/stats 等）是否规范化留待决策。
+- 待决策项分析（选项+推荐+代价）：snapshot 存储/保留期（推荐本地 3 版+CI artifact 30 天）、asn-origin-prefix 呈现（推荐阶段 3 按需生成）、根目录 LICENSE（推荐 MIT）、Source 存储策略（推荐阶段 4 转 manifest+外部存储、阶段 2 先停止新增全量快照进 Git）、公开导出时机（推荐阶段 3 适配+真机抽查后先公开 MIT/CC0 范围）、GEBSITE 改名（推荐删除手段确认后一次完成；连接器工具清单含 delete_file，可实测）、workflow Source pin 统一（多 pin 并存实测记录；workflows 写权限 403 为 GitHub 平台规则，推荐用户补 App 权限后一次 PR 统一）。
+- 阶段 2 实施计划：8 个 PR 拆分、顺序、验收标准与工期（约 1–2 周）写入决策包 §4。
+
+### 当前进度
+- 阶段 1 已收口（内部 snapshot + Egern 内部产物闭环）；本 PR 为阶段 2 准备，等待用户对决策包拍板后启动实施。
+- 底线保持：2,032 项 mapping 全部 pending、approved=0，未批量批准；public_export=false，未开启公开导出；sing 保持 review 隔离。
+
+### 是否成功、失败与修复
+- 本次推进成功：决策包与 parity 实测完成（见测试结果）。
+- 失败记录：无新增失败。遗留阻塞不变：GitHub App 缺 workflows 写权限（403），build-internal-snapshot workflow 与 pin 统一待权限解决；GEBSITE 改名待删除手段实测。
+
+### 测试结果
+- parity 实测脚本逐行比对 126,882 项（结果见上与决策包 §2）；文档变更不影响代码。
+- CI：本 PR 仅改 docs/DEVELOPMENT_LOG，预计无 CI check runs；不得宣称 CI 通过，以 PR 页面实际 checks 为准。提交 SHA 以 PR head 为准，合并后下一次记录回填。
+
+### 后续安排
+1. 用户拍板：exact-set 批量批准策略与抽样比例、LICENSE、公开导出时机等决策包 §1/§3 事项。
+2. 批准后按决策包 §4 顺序实施阶段 2 PR 1–8；未批准项不阻塞无依赖 PR（如 parity 门禁）。
+3. 全程不开启公开导出、不批量批准 pending mapping（策略批准前）、sing 数据保持 review 隔离。
+
+## 2027-01-01：阶段 2 决策包获批，开始执行
+
+### 推进详情
+- 用户于 2027-01-01 批准决策包 §1 mapping 批量批准策略：exact-set 1,654 项按机器证据标准批量批准，首批 5% 分层抽样审计（约 83 项，发现 1 项实质错误整批暂停并扩至 15%）；partial-overlap 354 项分三档处理；disjoint 24 项逐项审查。
+- 未批准事项保持不变：不开启公开导出、sing 许可证不放行（保持 review 隔离，合并产物只进内部 snapshot，public_export_allowed=false）、§3 其余待决策项（LICENSE、存储、公开时机）仍为提案。
+- 本 PR 补开决策包 PR（此前建分支因批准卡超时未执行）：新增 docs/STAGE2_DECISION_PACK.md 并更新其状态为策略已获批；本日志追加决策包准备与获批记录。
+
+### 当前进度
+- 阶段 2 执行顺序：决策包 PR → parity 门禁 → 批准记录机制 → 证据清单与抽样审计 → 首批 exact-set 批准与内部合并 snapshot 重建 → partial/disjoint 处理 → 保留策略等。
+- mapping 当前仍全部 pending、approved=0；批准将在证据清单与抽样审计通过后执行。
+
+### 是否成功、失败与修复
+- 决策包准备成功；此前 PR 因批准卡超时未开出，属流程失败而非内容失败，本次补开。
+- 遗留阻塞不变：GitHub App 缺 workflows 写权限（403），workflow pin 统一与 snapshot CI workflow 待权限解决。
+
+### 测试结果
+- 本 PR 仅改 docs/DEVELOPMENT_LOG，文档变更不影响代码；预计无 CI check runs，不宣称 CI 通过，以 PR 页面 checks 为准。提交 SHA 以 PR head 为准。
+
+### 后续安排
+1. parity 门禁 PR（as.json/as.csv，XX↔null 映射）。
+2. 批准记录机制与证据清单、抽样审计；抽样发现实质错误按策略暂停整批并上报。
+3. 全程不开启公开导出、sing 保持 review 隔离、合并产物只进内部 snapshot。

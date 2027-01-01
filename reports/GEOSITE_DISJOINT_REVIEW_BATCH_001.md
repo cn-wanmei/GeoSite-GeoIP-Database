@@ -169,3 +169,7 @@ v2fly 的 `full:` 在 canonical model 中为 `domain`；sing 的 SRS domain matc
 - 五个域名值完全相同，但 v2fly matcher 为 `domain`，sing matcher 为 `domain_suffix`，不能视为等价。
 - v2fly 固定 commit LICENSE 为 MIT；sing 两个固定 commit 的 LICENSE 路径均返回 404，许可证 unresolved。
 - 单项机器可读证据：`reports/geosite-mapping-review-evidence/alphabet-telemetry.json`。处置：pending，不批准、不 override、不合并、不公开导出。
+
+
+### CI 状态补充：alphabet@telemetry
+- 对计划更新提交 `8d7b9a10f6c6f9a799aecbe1b586df341c4e217c` 查询 GitHub Actions push event，API 返回空 workflow_runs 数组；该提交未触发 push workflow，本轮没有新的 CI 通过或失败结果。

@@ -2247,3 +2247,32 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - Rules 九客户端按新 base 重生成：独立对账全过、双跑确定性 diff 为空、merged 负例拒绝通过。
 - 跨仓勾稽审计 43/43 pass（reports/cross-repo-reconciliation/，含 version-correspondence expect）；公开候选反向扫描 merged/mihomo/sing-box 均 reject。首跑因 base 目录传 current symlink 出现 symlink_entries FAIL，改传真实目录后全过，如实记录。
 - 本回填含 reports 与 README/日志，预计触发 Validate manifest 等只读 CI，以实际结果为准。public_export=false、sing review 隔离不变。
+
+## 2027-01-02：china-list 类别接入（Database 阶段 B）
+
+### 背景与授权
+- 用户批准新增 `china-list` 类别、WTFPL 放行。底线不变：`public_export=false`、sing review 隔离、review/restricted 不进公开分发；WTFPL 放行只解决该来源许可证门禁，不等于公开导出批准。
+- 接口约定：source_id `geosite.felixonmars.dnsmasq-china-list`（含 china-list）、类别名 `china-list`、matcher `domain_suffix`。与 Source/Rules 并行阶段按此对接，详见 `docs/CHINA_LIST.md`。
+
+### 语义设计（不冒充、不合并）
+- `accelerated-domains.china.conf` 的 `server=/<domain>/<resolver>` 解析为 domain_suffix（本身+子域，与 dnsmasq 语义一致）；resolver 只留 provenance。
+- `china-list` 不是 `cn`、不是 `geolocation-cn`（v2fly 策展 include 树，8,887/8,856 条量级；china-list 107,645 条解析加速表），重叠但互不包含，永不合并/改名/冒充。validator 对 china canonical 逐条断言 label 必须为 china-list、matcher 必须为 domain_suffix。
+- 单标签 TLD 条目 6 条（cn/top/wang/xn--55qx5d/xn--fiqs8s/xn--io0a7i）原样保留；apple/google 厂商表与 bogus-nxdomain 不在范围内，另行决策。
+
+### 实现
+- 新增 `tools/parse_china_list.py` + `schemas/china-list-rule-record.schema.json`：manifest 身份/许可证/commit 门禁、文件 size/SHA256/Git blob 校验、非法行 fail-closed、对账 summary。Source manifest 未带 `license_status` 时由构建器 pin（source_id+commit+WTFPL 绑定）承载批准；带该字段且非 approved 即拒绝。
+- `canonicalize_geosite_candidates.py` 新增 `--china-list` 输入族（独立 family 去重、provenance 合并）；`--v2fly` 改可选（至少一输入，旧调用兼容）。canonical-full（mapping evidence）不含 china-list，避免污染批准批次。
+- snapshot 接入：manifest schema 1.0.0 → **1.1.0**（六来源 allowlist、WTFPL 仅 china-list 来源、其他来源标 WTFPL 拒绝）、`geosite/china-list-canonical.jsonl` + summary、`counts.china_list` 勾稽、`licenses/china-list-LICENSE`；builder/validator/workflow 同步（稀疏 checkout 增加 felixonmars 树，Source pin 同步至 `80d10147…`，v2fly/ipverse pin 不变）。
+
+### 逐条对账（pin 1353593d）
+- Source 并行阶段已把 felixonmars pin 更新为 `1353593db277f38fc4fad54ead95b9671183c342`（初版实测 pin cec9ce1e 为 107,611 条，已随 Source 新 pin 取代并重跑对账）。
+- 107,651 总行 = 6 注释 + 0 空行 + 107,645 解析；唯一域名 107,645、重复 0、canonical 107,645、单标签 6、resolver 全部 114.114.114.114。文件 SHA256 `9b6fd0a0…` 与 Source manifest 一致；grep/sed/sort 第二实现独立复算一致。`PINNED_COUNTS.china_list` 已设真值，`--assert-pinned-counts` fail-closed。
+
+### 测试
+- 本地全量 242 tests OK（新增 13：parse 7、canonical 3、build 1、validate 2）。PR/CI 结果见本节回填。
+
+### 失败与修复
+- 无功能失败。执行环境 /tmp 一度被 Source 全量克隆占满（94%），清理后改浅 fetch 指定 commit 取 pin 文件；上游数据文件只以沙箱解析、未运行上游代码。
+
+### 后续
+- Rules 阶段按 `geosite/china-list-canonical.jsonl` + `counts.china_list` 消费渲染；下轮 snapshot 重建后刷新跨仓勾稽与 manifest 副本；公开导出仍须单独批准。

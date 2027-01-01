@@ -138,3 +138,17 @@ v2fly 的 `full:` 在 canonical model 中为 `domain`；sing 的 SRS domain matc
 
 ### CI 状态补充：alibabacloud@cn
 - 对本轮计划更新提交 `c689920ac4f4bbdac1c787d699d311754ee7dd1b` 查询 Actions push event，API 返回空 workflow_runs 数组；该提交未触发 push workflow，因此本轮没有新的 CI 通过或失败结果。
+
+
+## 13. 单项来源级审查：alphabet@!cn（2027-01-01）
+
+- Mapping ID：`label-map-candidate:92b98543c61e184da3065fe1636e1110cb15f8e3aa476d1a6ba89d78b9048d79`；队列第 5 项，双方各 7 条，exact overlap=0。
+- v2fly 固定来源：`data/googlefcm`，commit `a54b319844636541ebe75d7b0d35cf390cd631a6`，blob `85b35de8a7f1a490cc8ecd9cf77832718683a93c`，SHA256 `6611d2b58eda9737b00e14cebdebb52918709df1fc8b39b95a2966b55a1cfc7b`。七条带 `@!cn` 的原始规则位于第 1–6、11 行，域名为 `alt1` 至 `alt6-mtalk.google.com` 和 `mtalk.google.com`。
+- include provenance：`data/alphabet` 第 4 行 include `google`（blob `e05894e78543a8c5c481d73786fe216934582fbc`）；`data/google` 第 14 行 include `googlefcm`（blob `414ceafe639961932fe4d4024c83bc6b37c9a7ba`）。七条候选实际源于叶子文件 `data/googlefcm`，完整 include edge 与 canonical IDs 见 JSON。
+- sing stable：`geosite-alphabet@!cn.srs`，commit `5bc9041258ec02e28d4a92d26524bdb3cbb3097f`，blob `8192e8272db8d515b1df7e989e449671939ac12d`，SHA256 `bcf22e0c0fca3cac6aba25e672808005e064ee853ce43b0afe29c36a57ec6dfd`，72 bytes，SRS v1。
+- sing unstable：同路径，commit `8faf00604aab4e74f42767c5d8a221d75e1c47c6`，blob `607b85d648e067bb7426f45e5ea62c7ca9f900a3`，SHA256 `e4aa25a26e59058630fd9bf9e4c3f846ebc118de9fd4ab233dc05ed87b678ff0`，72 bytes，SRS v2。两份文件已独立下载并按 canonical manifest SHA256 核验。
+- 七个域名字符串完全一致，但 v2fly matcher 为 `domain`，sing matcher 为 `domain_suffix`，匹配范围不同，不能等价映射。
+- 属性必须保留为字面值 `!cn`：v2fly 将其存于每条规则属性，sing 将其写入标签名 `alphabet@!cn`。不能丢失感叹号，也不能当成正向 `cn`。
+- v2fly 固定 commit LICENSE 为 MIT；sing 两个固定 commit 的 LICENSE 路径均返回 404，许可证 unresolved。
+- `data/googlefcm` 还含有不带 `!cn` 的其他记录；本候选只包含上述七条，不得把叶文件全部记录误纳入此属性变体。
+- 单项机器可读证据：`reports/geosite-mapping-review-evidence/alphabet-not-cn.json`。处置：pending，不批准、不 override、不合并、不公开导出。

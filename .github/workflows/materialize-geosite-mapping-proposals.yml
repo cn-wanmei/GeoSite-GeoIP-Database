@@ -23,9 +23,9 @@ jobs:
       - name: Download immutable corrected canonical artifact
         uses: actions/download-artifact@v4
         with:
-          artifact-ids: 18389848552
+          artifact-ids: 18390642608
           repository: cn-wanmei/GeoSite-GeoIP-Database
-          run-id: 53110042532
+          run-id: 53112571019
           github-token: ${{ github.token }}
           path: /tmp/canonical-artifact
       - name: Compile materializer
@@ -35,8 +35,8 @@ jobs:
           python tools/materialize_geosite_mapping_proposals.py \
             --artifact-dir /tmp/canonical-artifact \
             --audit-dir reports/geosite-mapping-review-batch-004 \
-            --artifact-id 18389848552 \
-            --workflow-run-id 53110042532 \
+            --artifact-id 18390642608 \
+            --workflow-run-id 53112571019 \
             --output-dir reports/geosite-mapping-materialization-005
       - name: Upload complete compressed materialization
         id: upload

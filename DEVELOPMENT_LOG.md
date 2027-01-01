@@ -725,3 +725,37 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 保留三份固定 Source snapshots 摘要、canonical input SHA256、mapping registry SHA256；public_export_allowed=false。
 - 新增严格 JSON Schema、7 项单元测试和说明文档；本地真实 Artifact 构建输出 2,032 条，exact 1,401 / partial 521 / disjoint 110；7/7 fixture tests passed。
 - 完整 canonical workflow 已接入队列构建、分类数量门禁和 artifact 上传；GitHub CI 待验收，未将本地检查冒充 CI。
+
+
+## 2027-01-01：GeoSite mapping review queue 全量 CI 验收
+
+### CI 结果
+- Run 53088664433 / Job 164394881169：completed / success；head SHA \`49f3f17f462483793ebfa51f5c8e6069ee46c920\`。
+- Run 53088664322（Validate Database manifest）：completed / success。
+- 单元测试：99/99 passed。
+- v2fly：1,572 文件、43,754 原始规则；1,836 include refs 展开为 125,286 contributions。
+- sing-geosite stable/unstable：4,064 SRS 文件、258,044 规则记录。
+- canonicalization：383,330 输入 -> 251,107 canonical candidates；合并 132,223 duplicate contributions，保留 380,255 snapshot references 和 383,330 provenance references。
+- 跨来源精确候选：102,193 groups / 1,536 labels；不自动合并。
+- mapping registry：2,032 candidates。
+- mapping review queue：2,032 / 2,032 条入队；exact-set 1,401、partial-overlap 521、disjoint 110；优先级 low 1,401 / normal 521 / high 110。
+- 每项含 mapping_id、两侧规则计数、精确重叠/独有数量、最多 5 条双方定位样本、六个审查维度和三份 source snapshot 摘要。
+- Queue 记录保存 canonical input SHA256 \`bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6\` 与 mapping registry SHA256 \`e21248bb62529ce388b8e469fff3d963d11ff9362f69fc7288c25fdec02ef714\`。
+- 所有 2,032 条仍 review_status=pending；approved_mapping_count=0；cross-source auto merge=false；public_export_allowed=false。
+
+### Artifact
+- Artifact 18380389283，名称 \`geosite-canonical-candidate-snapshot\`，22,730,087 bytes。
+- Artifact SHA256 digest：\`e56de6e26540abff2ea341cc3e73c84e0d89744d28e49760f4d650eb6b029aa5\`。
+- expires 2027-04-01。
+- [GitHub Actions Run 53088664433](https://github.com/cn-wanmei/GeoSite-GeoIP-Database/actions/runs/53088664433)
+
+### 实际样本审查提示
+- \`acfun@ads\` / \`acfun@telemetry\`：v2fly matcher 为 \`domain\`，sing matcher 为 \`domain_suffix\`；即使 matcher value 相同，也不能因文本相同而视为同一语义。
+- \`alibaba@cn\` 也显示出 matcher 类型差异；队列保留两侧样本和 canonical_id 以供人工复核。
+- \`tld-!cn\` 两侧各 817 条规则但 exact overlap 为 0，是高优先级审查项；\`category-cn-expat\` 为 394 / 392、exact overlap 0。
+- disjoint 仅表示当前精确签名没有重叠，不等于经过人工确认的语义冲突；不得自动覆盖或合并。
+
+### CI 与代码质量
+- 新增 review queue builder、严格 Schema、7 项单元测试、workflow 全量接入和说明文档。
+- 之前 mapping registry builder 的 ResourceWarning 已由显式文件上下文管理修复；Run 53087818452 已复验无 ResourceWarning。
+- 本次完整 job 的所有步骤成功；日志未见 ResourceWarning、unclosed file、Traceback 或测试失败。

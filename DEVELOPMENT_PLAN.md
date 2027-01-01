@@ -274,3 +274,15 @@
 - [x] 新增 Schema、7 项测试和说明文档；本地真实 Artifact 检查 2,032 候选与 1,401 / 521 / 110 分类吻合。
 - [ ] GitHub Actions 完整重建与队列生成待验收。
 - [ ] 人工审核映射、冲突决策和证据登记；当前批准数保持 0。
+
+
+## 2027-01-01：GeoSite mapping review queue 验收完成
+- [x] Run 53088664433 success；99/99 tests。
+- [x] 从 383,330 输入重建 251,107 canonical candidates，保留 383,330 provenance references。
+- [x] 生成 2,032 条 mapping review queue：exact-set 1,401、partial-overlap 521、disjoint 110。
+- [x] 高优先级 disjoint 110 项、normal partial 521 项、low exact-set 1,401 项；每项包含最多 5 条双方差异样本。
+- [x] 所有 queue items 保持 pending，approved=0，public export=false。
+- [x] Artifact 18380389283 上传成功；digest SHA256 \`e56de6e26540abff2ea341cc3e73c84e0d89744d28e49760f4d650eb6b029aa5\`。
+- [ ] 逐项人工审查映射语义、属性、规则差异和许可证；不自动批准 exact-set。
+- [ ] 建立带审查人、时间、证据引用和理由的 mapping approval / override registry。
+- [ ] 基于已审核的映射和来源许可状态构建正式 Database snapshot；Rules handoff 继续关闭。

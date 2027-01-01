@@ -67,4 +67,4 @@ Database 接收 Source 提供的固定版本输入，完成解析、规范化、
 - Artifact ID：18333947250（287,645 bytes，90 天保留）。
 
 
-- [x] mapping review queue 首版已实现：2,032 条候选按 exact-set / partial-overlap / disjoint 分层；本地真实 Artifact 验证 1,401 / 521 / 110，GitHub CI 待验收。
+- [x] mapping review queue 全量 CI 验收：Run 53088664433 success，99/99 tests；2,032 条候选分为 exact-set 1,401、partial-overlap 521、disjoint 110；全部待人工审查，批准数 0。

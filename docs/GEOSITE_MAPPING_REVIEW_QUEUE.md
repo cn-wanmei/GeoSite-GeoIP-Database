@@ -21,3 +21,9 @@
 
 ## 审批边界
 每项包含 label-definition、attribute-semantics、rule-content-differences、source-license、upstream-maintenance、provenance-completeness 审查维度。初始 review_status=pending、review_decision=null、decision_evidence=[]、public_export_allowed=false。只有人工审核记录、证据引用、许可批准和测试齐备后才可更新映射状态。
+
+
+## 最新全量 CI 证据
+- Run 53088664433 success，99/99 tests。
+- Artifact 18380389283，SHA256 \`e56de6e26540abff2ea341cc3e73c84e0d89744d28e49760f4d650eb6b029aa5\`。
+- 2,032 条 queue：exact-set 1,401 / partial-overlap 521 / disjoint 110；approved=0，public export=false。

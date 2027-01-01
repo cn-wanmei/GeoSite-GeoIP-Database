@@ -1458,3 +1458,13 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 首次 workflow 修改误假设 UPSTREAM_MANIFEST 存在 public_distribution_allowed 字段；实际 schema 没有该字段，已修正为只核对 manifest license_status，并以 index 检查 public_distribution_allowed。
 - 首个 Run 53120371987（旧断言）正在执行；修正后 Run 53120388894 已排队。只有修正后的 run 成功并检查候选记录 source_snapshots license_status 全部 review，才能确认 stale approved artifact 被消除。
 - 此次重建仍只生成 pending review candidates；approved=0，cross-source auto merge=false，public_export_allowed=false。
+
+## 2027-01-01：第二轮全量导入暴露 per-file metadata 计数差异
+
+- Run 53120070785 在双格式解析修复后已成功处理 Source files 并完成 hash/size 检查，但在 as-ip-blocks prefix count reconciliation 失败：expected 625,935，实际 prefix records 528,156。
+- 差值 97,779 与 as-ip-blocks 结构化 JSON 文件数完全一致，说明 Source summary validation_record_count 不仅统计 prefix records，还包含每个 JSON 文件的一条 ASN metadata record。
+- 同一模型适用于 country-ip-blocks 与 geo-ip-blocks：每个结构化 country JSON 除 prefix records 外，还应输出一条 country metadata record；否则会分别少 238 和 253 条记录。
+- 修复提交 `88ff099ecd0157a8d0cda51565901e3414cd3d76`：为每个 as-ip-blocks JSON 输出 `asn-origin-metadata`，为 country / geo JSON 分别输出 `rir-delegated-country-metadata` / `network-registration-country-metadata`；所有记录仍通过 source_file_id 引用同一文件 inventory。
+- 更新 record schema，新增 country-metadata dataset_kind 与三类 metadata semantics；ASN metadata 仍区分 as-ip 来源和 as.csv 注册来源。
+- 更新 Egern renderer：country metadata 本身没有匹配值，不输出空规则；继续从 prefix records 生成语义隔离的 CIDR set。
+- 新增测试覆盖 metadata + prefix 两层记录。新全量导入 Run 等待 parser/schema/test commits 完成后触发；本轮尚无全量导入成功结果。

@@ -77,3 +77,16 @@ v2fly 的 `full:` 在 canonical model 中为 `domain`；sing 的 SRS domain matc
 - Artifact 18380389283 当前 expires：2027-04-01（GitHub Actions artifact 默认保留期，不是永久证据仓库）。
 - 在到期前，必须完成需要引用的批次证据持久化，或基于固定 Database builder commit `49f3f17f462483793ebfa51f5c8e6069ee46c920` 与上述 Source commits 重新构建并校验输入 SHA256。
 - 不得将临时 Artifact 链接作为永久 approval evidence。正式 registry 应保存必要的 canonical IDs、file-level manifest refs、SHA256、source record IDs 和构建版本；Artifact 仅作为阶段性构建证据。
+
+
+## 9. 单项来源级审查：acfun@ads（2027-01-01）
+
+- Mapping ID：`label-map-candidate:6ec2a8567a34ab16f18367a0b50b0a96a6d07ced78d91d20622bdda7ff0def6e`。
+- v2fly 固定来源：`data/acfun`，commit `a54b319844636541ebe75d7b0d35cf390cd631a6`，Git blob `e1425a1ab5906c43c8c197e95c4b0aa3d3225311`，SHA256 `8830180640b2d91017d76651bd8f95adcbbbe36acfe87b0ca621290cb47405b5`，第 12 行 `full:apilog-web.acfun.cn @ads @telemetry`。该固定 commit 的 LICENSE 已核验为 MIT。
+- sing stable：`geosite-acfun@ads.srs`，commit `5bc9041258ec02e28d4a92d26524bdb3cbb3097f`，Git blob `c14afa57c77f4a86280bae18fbde8c4894ed4721`，SHA256 `f8cbe5674d4b41dae8c392b7ff4ba2b1c4a920148fbe8c4351b1bec31338f24b`。
+- sing unstable：同路径，commit `8faf00604aab4e74f42767c5d8a221d75e1c47c6`，Git blob `ef491bf2c3433536b306d5788ea68140ed5b43d3`，SHA256 `43e9c25bcf64905bc15dfae9356376abba18c0f83439e7f51f68aa8798e64626`。两份 SRS 文件均独立下载并核验 SHA256 与 canonical manifest 一致。
+- matcher：v2fly `domain`，sing `domain_suffix`，同一域名值不构成相同匹配范围；必须阻止自动等价合并。
+- 属性：v2fly 原始规则同时标记 `ads` 和 `telemetry`；sing 标签仅为 `ads`。必须保留原始多属性语义。
+- 许可证：sing 两个固定快照的 `LICENSE` 路径均返回 404；在较新的仓库 commit `dd64ae0ebf2ee69166c0510042b3e96c085f27df` 找到 GPL-3.0 LICENSE（blob `3e3e29e359d205307555aa41f19fb2a8415de885`），但这不能单独证明历史固定快照文件的适用许可证。该项许可证证据仍 unresolved。
+- 单项机器可读证据：`reports/geosite-mapping-review-evidence/acfun-ads.json`。
+- 处置：保持 pending；没有批准、override、合并或公开导出。此为自动化来源级技术审查，不代表人工批准。

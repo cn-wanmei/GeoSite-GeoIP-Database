@@ -106,3 +106,13 @@ GeoSite canonical matcher 必须按来源区分映射：v2fly 的 `full` -> `dom
 每条记录携带 source_id、product、repository、commit SHA、source_path、license 与 scope、captured_at、tree SHA、LICENSE/README SHA 证据、原始文件 Git blob SHA、SHA256 和 size。不同 product 即使 prefix 相同也保留独立 provenance 与 semantics，不在 ingestion 阶段跨产品合并。
 
 as.json 当前仅验证原始文件完整性并保留；待 schema 和 CSV 一致性检查完成后再纳入标准化 ASN metadata。
+
+## GeoIP 规范化存储布局（2027-01-01 更新）
+
+为避免 170 万条 prefix / ASN metadata 记录重复存储相同的文件哈希与许可证证据，Database 将输入文件和标准化记录拆为两层：
+
+- `*.source-files.jsonl`：一条 Source 原始文件一条记录，保留 source_file_id、source_id、product、repository、commit、source_path、Git blob SHA、SHA256、size、license/scope、captured_at、tree SHA、LICENSE/README hash。
+- `*.records.jsonl`：每条规范化 prefix 或 ASN metadata 只保留确定性 `source_file_id`，并保留 product-specific semantics；不复制文件级 hash。
+- `source-snapshots.json`：记录每个产品固定 commit/tree、许可证、数据文件数量、总字节、warning count、inventory 与 normalized records 文件名及实际处理数量。
+
+Schema：`schemas/geoip-source-file.schema.json`、`schemas/geoip-source-record.schema.json`。Parser：`tools/parse_ipverse_geoip.py`。四产品小型端到端 fixture 已在 Run 53119444470 验证通过；尚未执行全量 Source 数据导入。

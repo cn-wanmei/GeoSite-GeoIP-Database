@@ -27,14 +27,16 @@ correspondence 摘要，数字随之更新。
 | evidence（semantic-signature/2） | 候选 2,032（exact-set 1,465 / partial-overlap 443 / disjoint 124），evidence_sha256 `e67c2628…3603c`，文件 SHA256 `f81ce4f3…cd64b`；sing 上游 stable `5bc90412…` / unstable `8faf0060…`（GPL-3.0-or-later/review） |
 | 批准 registry | 文件 SHA256 `297167b7…b775`，canonical-JSON SHA256 `4c1fde29…51df`（merged manifest 绑定后者） |
 | alias 层 | 1,484 项，文件 SHA256 `a2620e3f…e135` |
-| merged snapshot | `geosite-merged-internal`，manifest SHA256 `b76e3b11…93458`，绑定 base build_id 与 canonical/evidence/registry 哈希，`license_status=review`、`public_export=false` |
+| merged snapshot | `geosite-merged-internal`（manifest schema 1.1.0），自身 build_id `20270101-4f7d51d50c0cf45b`（2027-01-02 起，内容派生），manifest SHA256 `d146ce11…cd36`，version-correspondence/1 块绑定 base manifest 哈希与双仓 provenance 提交，另绑定 canonical/evidence/registry 哈希，`license_status=review`、`public_export=false` |
 | Rules 内部产物 | Mihomo 7,684 文件 / sing-box 5,130 / Egern 3,433；三者 product-manifest 的 build_id 与 snapshot_manifest_sha256 均与基础 snapshot 一致，attribution 只含 approved 白名单源，逐文件 SHA256/size 全量复验通过 |
 | 审计时三仓 main | Source `c58065a1…`、Database `fc020dcf…`、Rules `47db3419…`（Rules 产物构建提交 `68d071ed…`） |
 
-已知对应缺口（如实记录，后续修复）：Rules product-manifest 未内嵌 Rules
-仓库提交；merged manifest 无自身 build_id 与仓库提交。当前靠
-correspondence JSON + build_id/哈希链建立对应，建议后续在产物 manifest
-中内嵌构建提交。
+对应缺口处置（2027-01-02，version-correspondence/1，见
+docs/VERSION_CORRESPONDENCE.md）：merged manifest 已有自身派生 build_id
+与契约块，审计复算校验、旧版 fail-closed；Rules product-manifest 契约
+已定版并由本审计严格校验（内嵌块时），存量产物无块如实记为
+`legacy-gap` 并以 correspondence JSON 的 product_build_commit +
+build_id/哈希链对应，Rules 渲染侧下次改动内嵌块后转 `bound`。
 
 ## 批准范围（按 approval_class 独立复算证明）与 merged 含义
 
@@ -135,16 +137,20 @@ canonical 全集减去已批准 sing 记录集。历史实测（P1 前）：251,
 以下为已列明的后续补强，不在本批范围；本批只完成 approval_class
 证明适配与动态计数：
 
-1. 分类独立审计：P1–P4 分类结论由独立于分类脚本的第二实现复算，
-   而非只复算已批准项的类别证明。
+1. ~~分类独立审计~~ 已完成（2027-01-02）：第二实现
+   `tools/audit_mapping_classification.py` 全量复算 2,032 候选分类与
+   批准状态，0 误批/0 漏批，见 docs/CLASSIFICATION_INDEPENDENT_AUDIT.md
+   与 `reports/classification-audit/summary.json`。
 2. 反向扫描二进制盲区：当前反向扫描对非 UTF-8 文件跳过内容检查
    （靠 manifest 哈希覆盖身份），二进制产物（如 .srs/.dat）内的
    pending label / sing 来源标记尚无内容级扫描。
 3. manifest 全集校验：校验产物树文件全集与 manifest 清单全集一致
    （当前只校验清单内文件存在且哈希相符，未校验清单外多余文件）。
-4. build_id 统一：merged manifest 增加自身 build_id 与构建提交、
-   Rules product-manifest 内嵌渲染器仓库提交，与基础 snapshot 的
-   build_id 口径统一（见上「已知对应缺口」）。
+4. ~~build_id 统一~~ 已完成（2027-01-02）：version-correspondence/1
+   统一字段（source/database/rules commit、snapshot_manifest_sha256、
+   renderer_version、build_id），merged 已落地并重建，Rules 契约 +
+   审计校验落地（存量产物 legacy-gap 如实记录），见
+   docs/VERSION_CORRESPONDENCE.md。
 
 ## 运行方式
 

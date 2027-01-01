@@ -2039,3 +2039,26 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 ### 后续安排
 1. pending 45 项逐项/分档决策（全前导点 TLD 集是否永久分开、P3 扩大档是否接受语义增量）。
 2. Rules 侧按 canonical-leading-dot/1 适配前导点保留与能力矩阵标注；公开导出仍须真机抽查后单独批准。
+
+## 2027-01-02：分类独立审计 + build_id/版本对应统一（version-correspondence/1）
+
+### 推进详情
+- 回填：P2/P3 批准 PR #16 已合并（合并提交 e73be32，CI validate Run 53165211179 success）；active 1,987、pending 45（P2 6/P3 37/P4 2），merged 190,553。公开导出仍关闭，sing review 隔离，本批不改变任何批准状态。
+- 分类独立审计（PR #14 补强项 1）：新增第二实现 `tools/audit_mapping_classification.py`，不 import 批准/分类实现，从 canonical-full 251,107 条按冻结定义复算全部 2,032 候选（semantic-signature/2 语义集、matcher 恒等、残差方向、P2/P3 可批档收紧门禁与 overlap 覆盖证明）。分类划分 exact-set 1,465 / attribute-subset 19 / P1 430 / P2 54（可批 48 + 全前导点 TLD 集 6）/ P3 62（可批 25 + 小规模扩大 11 + 大规模 26）/ P4 2，与内部 classification 文件逐项一致（548/548，0 不一致）；active 五批构成（1,465/19/430/48/25）无误批、无漏批（可批全集恰等于 active）；pending 45 = P2 6/P3 37/P4 2（partial-overlap 38 + disjoint 7）；alias 1,987 与 active 一致、三字段解耦保持。13 项检查全过。公开摘要 `reports/classification-audit/summary.json`（只计数/批次/哈希，写入前 pending label 扫描门禁），逐项明细只存内部并以 SHA256 `81d220c5…` 引用，工具拒绝明细写入 `reports/` 树。文档 `docs/CLASSIFICATION_INDEPENDENT_AUDIT.md`。
+- build_id/版本对应统一（PR #14 补强项 4）：新增 `tools/version_correspondence.py` 与 `schemas/version-correspondence.schema.json`，统一字段 contract_version/artifact_kind/build_id/snapshot_manifest_sha256/source_repository/database_repository/rules_repository/renderer_version；build_id 统一 `YYYYMMDD-<16 hex>` 内容派生（日期继承基础 snapshot、后缀为输入绑定哈希）。merged manifest 升 schema 1.1.0 并重建：自身 build_id `20270101-4f7d51d50c0cf45b`，契约块绑定 base manifest 哈希 `e30ed882…` 与双仓 provenance 提交（Source `750735a8…`、Database `4d4da8bb…`，rules/renderer 为 null），数据文件逐字节不变（merged-canonical `02116ece…`、alias `b3300c49…`），manifest SHA256 `d146ce11…`；builder 新增 `--base-snapshot-manifest-sha256`/`--source-commit`/`--database-commit`。跨仓审计新增 `merged.build_id_and_version_correspondence`（复算派生+严格校验，旧版无 build_id fail-closed）与三客户端 `rules.<client>.version_correspondence_recorded`：Rules product-manifest 内嵌契约块时严格校验（Rules 提交+renderer_version 必填、snapshot 绑定一致），存量产物无块如实记 `legacy-gap` 并以 correspondence 的 product_build_commit 对应，不冒充已绑定；Rules 渲染侧下次改动内嵌块后转 `bound`（Database 内闭环，未跨仓改 Rules）。correspondence 摘要刷新至当前状态（merged 新哈希/build_id、三仓审计时 main、expect 含 merged_build_id/contract_version）。文档 `docs/VERSION_CORRESPONDENCE.md`，跨仓审计文档缺口与补强项状态同步更新。
+- 跨仓勾稽审计全量重跑：43 项检查全过（新增 merged 契约 1 项 + 三客户端契约记录 3 项）；merged 与三客户端内部产物树反向扫描均 reject（未授权、内部标记、公开关闭等）。
+
+### 当前进度
+- active 1,987、pending 45；merged build_id `20270101-4f7d51d50c0cf45b`、190,553 条；公开导出仍关闭，sing review 隔离。
+- 遗留：pending 45 后续决策（P2 TLD 集 6、P3 扩大/大规模 37、P4 2）、Rules 渲染侧内嵌契约块与前导点保留适配、Snapshot CI 403、真机抽查。
+
+### 是否成功、失败与修复
+- 成功。无失败记录：分类复算首跑即与 classification 逐项一致；merged 重建数据文件哈希与重建前一致，仅 manifest 增加 build_id/契约块。推送排除 `.github/workflows/build-internal-snapshot.yml` 备件，避免 Workflows 权限 403。
+
+### 测试结果
+- 本地全量 225 tests OK（新增 12 项：分类划分/误批/漏批/明细路径门禁、build_id 派生与内容绑定、契约块合法/缺字段/schema、三客户端 bound/legacy-gap/invalid 三态；跨仓审计 fixture 同步 merged 契约块与统一 build_id 格式）。
+- 分类独立审计 13 项检查 pass；跨仓勾稽审计 43 项检查 pass、四树反向扫描 reject。CI 以本 PR checks 为准，无 check runs 时不宣称 CI 通过；提交 SHA 以 PR head 为准，合并后下一次记录回填。
+
+### 后续安排
+1. pending 45 项逐项/分档决策待用户（TLD 集是否永久分开、P3 扩大档是否接受语义增量）。
+2. Rules 侧内嵌 version-correspondence/1 块（rules commit + renderer_version）并适配 canonical-leading-dot/1；公开导出仍须真机抽查后单独批准。

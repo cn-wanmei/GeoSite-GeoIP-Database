@@ -70,6 +70,10 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from version_correspondence import (CONTRACT_VERSION, merged_build_id,
+                                    validate_block)
+
 V2FLY_FAMILY = "v2fly/domain-list-community"
 SING_FAMILY = "SagerNet/sing-geosite"
 ALLOWED_PUBLIC_SOURCES = {
@@ -737,6 +741,28 @@ def audit_all(base_dir: Path, merged_dir: Path, canonical_path: Path,
                  merged_manifest.get("base_snapshot_build_id")})
     registry_canonical_sha = sha256_text(json.dumps(
         registry, ensure_ascii=False, sort_keys=True))
+    # version-correspondence/1: merged manifest must carry its own derived
+    # build_id and a block binding the base snapshot manifest hash and the
+    # Source/Database provenance commits (legacy merged manifests without
+    # them fail closed; rebuild with the current builder).
+    expected_merged_build_id = merged_build_id(
+        build_id, canonical_sha, evidence.get("evidence_sha256"),
+        registry_canonical_sha, len(active),
+        merged_manifest.get("dropped_sing_record_count"),
+        merged_manifest.get("merged_record_count"))
+    merged_block_errors = validate_block(
+        merged_manifest.get("version_correspondence"),
+        artifact_kind="merged-snapshot",
+        build_id=expected_merged_build_id,
+        snapshot_manifest_sha256=base_manifest_sha,
+        source_repository=base_manifest.get("source_repository"),
+        database_repository=base_manifest.get("database_repository"))
+    audit.check("merged.build_id_and_version_correspondence",
+                merged_manifest.get("build_id")
+                == expected_merged_build_id and not merged_block_errors,
+                {"build_id": merged_manifest.get("build_id"),
+                 "contract_version": CONTRACT_VERSION,
+                 "errors": merged_block_errors})
     audit.check("merged.manifest_bindings",
                 merged_manifest.get("canonical_input_sha256") == canonical_sha
                 and merged_manifest.get("canonical_record_count")
@@ -823,6 +849,8 @@ def audit_all(base_dir: Path, merged_dir: Path, canonical_path: Path,
                 "alias_file_sha256": sha256_file(alias_path),
                 "merged_manifest_sha256": sha256_file(
                     merged_dir / "manifest.json"),
+                "merged_build_id": merged_manifest.get("build_id"),
+                "contract_version": CONTRACT_VERSION,
             },
         }
         expected_batches = [
@@ -951,7 +979,44 @@ def audit_all(base_dir: Path, merged_dir: Path, canonical_path: Path,
                 == set(ALLOWED_PUBLIC_SOURCES)
                 and all(s.get("license_status") == "approved"
                         for s in attribution.get("sources", [])))
+            # version-correspondence/1 for Rules products: a product
+            # manifest embedding the block is validated strictly (Rules
+            # commit + renderer_version required, snapshot binding must
+            # match); a legacy manifest without the block is recorded as
+            # a gap in the report, never silently treated as bound.
+            product_block = product.get("version_correspondence")
+            if product_block is None:
+                block_status = "legacy-gap"
+                block_errors = []
+                rules_commit = None
+                renderer_version = None
+            else:
+                block_errors = validate_block(
+                    product_block, artifact_kind="rules-product",
+                    build_id=build_id,
+                    snapshot_manifest_sha256=base_manifest_sha,
+                    source_repository=base_manifest.get(
+                        "source_repository"),
+                    database_repository=base_manifest.get(
+                        "database_repository"))
+                rules_repo = product_block.get("rules_repository") or {}
+                if rules_repo.get("repository") != \
+                        "cn-wanmei/GeoSite-GeoIP-Rules":
+                    block_errors.append("rules_repository:mismatch")
+                block_status = "bound" if not block_errors else "invalid"
+                rules_commit = rules_repo.get("commit_sha")
+                renderer_version = product_block.get("renderer_version")
+            audit.check(
+                f"rules.{client}.version_correspondence_recorded",
+                block_status in ("bound", "legacy-gap"),
+                {"status": block_status, "errors": block_errors,
+                 "rules_commit": rules_commit,
+                 "renderer_version": renderer_version})
             rules_summary[client] = {
+                "version_correspondence": {
+                    "status": block_status,
+                    "rules_commit": rules_commit,
+                    "renderer_version": renderer_version},
                 "file_count": product.get("file_count"),
                 "total_values": product.get("total_values"),
                 "accounting": accounting,
@@ -992,6 +1057,8 @@ def audit_all(base_dir: Path, merged_dir: Path, canonical_path: Path,
             "alias_file_sha256": sha256_file(alias_path),
             "merged_manifest_sha256": sha256_file(
                 merged_dir / "manifest.json"),
+            "merged_build_id": merged_manifest.get("build_id"),
+            "contract_version": CONTRACT_VERSION,
         },
         "approval_scope": {
             "candidates": len(items),

@@ -1,1 +1,218 @@
-{"$id":"geosite-merged-internal-snapshot-manifest.schema.json","$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"description":"Internal-only merged layer over approved exact-set mappings. public_export is const false and sing license_status stays review; opening public export requires license release plus a separate user decision and a new schema version.","properties":{"approved_mapping_count":{"minimum":0,"type":"integer"},"base_snapshot_build_id":{"type":["string","null"]},"canonical_input_sha256":{"pattern":"^[0-9a-f]{64}$","type":"string"},"canonical_record_count":{"minimum":0,"type":"integer"},"data_files":{"items":{"additionalProperties":false,"properties":{"path":{"minLength":1,"type":"string"},"record_count":{"minimum":0,"type":"integer"},"role":{"enum":["geosite-merged-canonical","geosite-mapping-alias"]},"sha256":{"pattern":"^[0-9a-f]{64}$","type":"string"},"size_bytes":{"minimum":0,"type":"integer"}},"required":["path","role","record_count","size_bytes","sha256"],"type":"object"},"minItems":2,"type":"array"},"dropped_sing_record_count":{"minimum":0,"type":"integer"},"evidence_sha256":{"pattern":"^[0-9a-f]{64}$","type":"string"},"license_status":{"const":"review"},"merged_record_count":{"minimum":0,"type":"integer"},"merged_record_counts_by_family":{"additionalProperties":{"minimum":0,"type":"integer"},"type":"object"},"policy_version":{"minLength":1,"type":"string"},"public_export":{"const":false},"public_export_allowed":{"const":false},"registry_sha256":{"pattern":"^[0-9a-f]{64}$","type":"string"},"schema_version":{"const":"1.0.0"},"snapshot_kind":{"const":"geosite-merged-internal"},"source_snapshots":{"type":"array"}},"required":["schema_version","snapshot_kind","policy_version","base_snapshot_build_id","canonical_input_sha256","canonical_record_count","evidence_sha256","registry_sha256","approved_mapping_count","dropped_sing_record_count","merged_record_count","merged_record_counts_by_family","source_snapshots","data_files","license_status","public_export","public_export_allowed"],"title":"Internal merged GeoSite snapshot manifest","type":"object"}
+{
+  "$id": "geosite-merged-internal-snapshot-manifest.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Internal-only merged layer over approved mappings. Schema 1.1.0 adds the merged snapshot's own derived build_id and a version-correspondence/1 block (base snapshot manifest hash + Source/Database provenance commits; rules_repository/renderer_version null). public_export is const false and sing license_status stays review; opening public export requires license release plus a separate user decision and a new schema version.",
+  "properties": {
+    "approved_mapping_count": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "base_snapshot_build_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "build_id": {
+      "pattern": "^[0-9]{8}-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "canonical_input_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "canonical_record_count": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "data_files": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "record_count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "role": {
+            "enum": [
+              "geosite-merged-canonical",
+              "geosite-mapping-alias"
+            ]
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "size_bytes": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path",
+          "role",
+          "record_count",
+          "size_bytes",
+          "sha256"
+        ],
+        "type": "object"
+      },
+      "minItems": 2,
+      "type": "array"
+    },
+    "dropped_sing_record_count": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "evidence_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "license_status": {
+      "const": "review"
+    },
+    "merged_record_count": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "merged_record_counts_by_family": {
+      "additionalProperties": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "object"
+    },
+    "policy_version": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "public_export": {
+      "const": false
+    },
+    "public_export_allowed": {
+      "const": false
+    },
+    "registry_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.1.0"
+    },
+    "snapshot_kind": {
+      "const": "geosite-merged-internal"
+    },
+    "source_snapshots": {
+      "type": "array"
+    },
+    "version_correspondence": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_kind": {
+          "const": "merged-snapshot"
+        },
+        "build_id": {
+          "pattern": "^[0-9]{8}-[0-9a-f]{16}$",
+          "type": "string"
+        },
+        "contract_version": {
+          "const": "version-correspondence/1"
+        },
+        "database_repository": {
+          "additionalProperties": false,
+          "properties": {
+            "commit_sha": {
+              "pattern": "^[0-9a-f]{40}$",
+              "type": "string"
+            },
+            "repository": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "repository",
+            "commit_sha"
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "renderer_version": {
+          "const": null
+        },
+        "rules_repository": {
+          "const": null
+        },
+        "snapshot_manifest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_repository": {
+          "additionalProperties": false,
+          "properties": {
+            "commit_sha": {
+              "pattern": "^[0-9a-f]{40}$",
+              "type": "string"
+            },
+            "repository": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "repository",
+            "commit_sha"
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "contract_version",
+        "artifact_kind",
+        "build_id",
+        "snapshot_manifest_sha256",
+        "source_repository",
+        "database_repository",
+        "rules_repository",
+        "renderer_version"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "snapshot_kind",
+    "policy_version",
+    "build_id",
+    "version_correspondence",
+    "base_snapshot_build_id",
+    "canonical_input_sha256",
+    "canonical_record_count",
+    "evidence_sha256",
+    "registry_sha256",
+    "approved_mapping_count",
+    "dropped_sing_record_count",
+    "merged_record_count",
+    "merged_record_counts_by_family",
+    "source_snapshots",
+    "data_files",
+    "license_status",
+    "public_export",
+    "public_export_allowed"
+  ],
+  "title": "Internal merged GeoSite snapshot manifest",
+  "type": "object"
+}

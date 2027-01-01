@@ -1,0 +1,234 @@
+{
+  "approval_scope": {
+    "active": 1987,
+    "active_batches": [
+      {
+        "approval_class": "exact-set",
+        "batch_id": "stage2-exact-set-v2-20270101",
+        "item_count": 1465,
+        "items_sha256": "3786c476d942e424bcb6c078be70963375bea524069c43a298d5af9afd606a5f"
+      },
+      {
+        "approval_class": "attribute-subset",
+        "batch_id": "stage2-attribute-subset-v2-20270101",
+        "item_count": 19,
+        "items_sha256": "fa247910b14be0d6cdb6c4f2b9218ba8ded474cc9df10fa405e48c674eca0412"
+      },
+      {
+        "approval_class": "matcher-equal-residual",
+        "batch_id": "stage2-matcher-equal-residual-v2-20270101",
+        "item_count": 430,
+        "items_sha256": "f338b001be1a0c2fd487b4f08c5798cbc95267a668a4a1d331e611914fbfa7c9"
+      },
+      {
+        "approval_class": "leading-dot-single-label",
+        "batch_id": "stage2-leading-dot-single-label-v2-20270102",
+        "item_count": 48,
+        "items_sha256": "e65695dbf7ef316afbe22bfbf1aa30371c74a168cfb46d2efadbc49a202fc66e"
+      },
+      {
+        "approval_class": "matcher-subset-small",
+        "batch_id": "stage2-matcher-subset-small-v2-20270102",
+        "item_count": 25,
+        "items_sha256": "f0f8953fdf0d64b73af93a6e1d194cd66708ad9b09e1b019208cfec79bb86c61"
+      }
+    ],
+    "active_by_approval_class": {
+      "attribute-subset": 19,
+      "exact-set": 1465,
+      "leading-dot-single-label": 48,
+      "matcher-equal-residual": 430,
+      "matcher-subset-small": 25
+    },
+    "license_status": "review",
+    "pending": 45,
+    "pending_by_review_class": {
+      "disjoint": 7,
+      "partial-overlap": 38
+    },
+    "pending_by_taxonomy": {
+      "P2": 6,
+      "P3": 37,
+      "P4": 2
+    },
+    "pending_by_tier": {
+      "not-approvable-all-leading-dot-tld-set": 6,
+      "not-approvable-large": 26,
+      "not-approvable-small-expanding": 11,
+      "permanent-separate": 2
+    },
+    "public_export_allowed": false
+  },
+  "candidates": 2032,
+  "checks": [
+    {
+      "name": "evidence.signature_v2_and_closed",
+      "status": "pass"
+    },
+    {
+      "name": "evidence.sha256_self_consistent",
+      "status": "pass"
+    },
+    {
+      "detail": {
+        "sha256": "89defd3d9ab847f419b9519f3142fbd89b7866de0c847006510c484cc1967d48"
+      },
+      "name": "canonical.hash_bound_to_evidence",
+      "status": "pass"
+    },
+    {
+      "detail": {
+        "by_family": {
+          "SagerNet/sing-geosite": 129022,
+          "v2fly/domain-list-community": 122085
+        },
+        "gate_bad": 0,
+        "total": 251107
+      },
+      "name": "canonical.record_count_and_gates",
+      "status": "pass"
+    },
+    {
+      "detail": {
+        "candidates": 2032,
+        "mismatched": 0
+      },
+      "name": "evidence.recomputed_all_candidates",
+      "status": "pass"
+    },
+    {
+      "detail": {
+        "taxonomy_counts": {
+          "P1": 430,
+          "P2": 54,
+          "P3": 62,
+          "P4": 2,
+          "attribute-subset": 19,
+          "exact-set": 1465
+        },
+        "tier_counts": {
+          "approvable-leading-dot-single-label": 48,
+          "approvable-matcher-subset-small-covered": 25,
+          "approved-p1-previous-batch": 430,
+          "not-approvable-all-leading-dot-tld-set": 6,
+          "not-approvable-large": 26,
+          "not-approvable-small-expanding": 11,
+          "permanent-separate": 2
+        }
+      },
+      "name": "taxonomy.partition_of_candidates",
+      "status": "pass"
+    },
+    {
+      "detail": {
+        "classification_items": 548,
+        "mismatched": 0
+      },
+      "name": "classification_file.matches_recomputation",
+      "status": "pass"
+    },
+    {
+      "detail": {
+        "bad": [],
+        "batch_count": 9,
+        "revoked": [
+          "stage2-attribute-subset-20270101",
+          "stage2-exact-set-20270101"
+        ]
+      },
+      "name": "registry.closed_and_batch_hashes",
+      "status": "pass"
+    },
+    {
+      "detail": {
+        "active": 1987
+      },
+      "name": "approval.active_items_unique_and_in_evidence",
+      "status": "pass"
+    },
+    {
+      "detail": {
+        "active": 1987,
+        "misapproved_by_class": {}
+      },
+      "name": "approval.no_misapproval",
+      "status": "pass"
+    },
+    {
+      "detail": {
+        "active": 1987,
+        "approvable": 1987,
+        "extra": 0,
+        "missed": 0
+      },
+      "name": "approval.no_missed_or_extra_approval",
+      "status": "pass"
+    },
+    {
+      "detail": {
+        "pending": 45,
+        "pending_by_review_class": {
+          "disjoint": 7,
+          "partial-overlap": 38
+        },
+        "pending_by_taxonomy": {
+          "P2": 6,
+          "P3": 37,
+          "P4": 2
+        },
+        "pending_by_tier": {
+          "not-approvable-all-leading-dot-tld-set": 6,
+          "not-approvable-large": 26,
+          "not-approvable-small-expanding": 11,
+          "permanent-separate": 2
+        }
+      },
+      "name": "pending.composition",
+      "status": "pass"
+    },
+    {
+      "detail": {
+        "alias_count": 1987,
+        "rule_count_sum": 60554
+      },
+      "name": "alias.matches_active_scope_and_decoupling",
+      "status": "pass"
+    }
+  ],
+  "conclusion": "pass",
+  "detail_item_count": 2032,
+  "errors": [],
+  "hashes": {
+    "alias_file_sha256": "b3300c49793cabf91a94fc62f5827b7f258e699035367fb3c3f073daa88e365b",
+    "canonical_full_sha256": "89defd3d9ab847f419b9519f3142fbd89b7866de0c847006510c484cc1967d48",
+    "classification_file_sha256": "41ba0dd1e14cf18233aa468f6b16b71699dd018bd46865f150aa3a42c7a24e4b",
+    "detail_file_sha256": "81d220c51ad02d33548b962eabd4adb9627b7eb5f9bd842cc9f2f240648b8cec",
+    "evidence_file_sha256": "f81ce4f3728994f32f427b0ef50db685ccfddf0eb3c1ceb01ed13efec53cd64b",
+    "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
+    "registry_canonical_json_sha256": "39ce53d92d620893ca56b454e9619a148d5fb3f5d144382c9b39bb540c7e8328",
+    "registry_file_sha256": "90ed7d78ab14be50d6f9403aad13eefcde8a01d9dbeb0b55fe2b64e325e49756"
+  },
+  "kind": "mapping-classification-independent-audit",
+  "license_status": "review",
+  "method": "second implementation recomputing semantic-signature/2, matcher/residual taxonomy (exact-set/attribute-subset/P1/P2/P3/P4) and P2/P3 approvable tiers from canonical-full records; no import of the approval implementation under audit",
+  "public_export": false,
+  "schema_version": "1.0.0",
+  "summary_only": true,
+  "taxonomy_counts": {
+    "P1": 430,
+    "P2": 54,
+    "P3": 62,
+    "P4": 2,
+    "attribute-subset": 19,
+    "exact-set": 1465
+  },
+  "tier_counts": {
+    "approvable-leading-dot-single-label": 48,
+    "approvable-matcher-subset-small-covered": 25,
+    "approved-p1-previous-batch": 430,
+    "not-approvable-all-leading-dot-tld-set": 6,
+    "not-approvable-large": 26,
+    "not-approvable-small-expanding": 11,
+    "permanent-separate": 2
+  }
+}

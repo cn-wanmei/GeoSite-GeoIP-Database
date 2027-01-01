@@ -18,6 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import audit_cross_repo_reconciliation as audit_mod  # noqa: E402
+import version_correspondence as vc_mod  # noqa: E402
 
 
 def record(cid, family, label, value, attr=None, rule_attrs=None,
@@ -236,7 +237,7 @@ class Fixture:
             encoding="utf-8")
         write_json(self.base_dir / "manifest.json", {
             "schema_version": "1.0.0", "snapshot_kind": "internal-production",
-            "build_id": "fixture-build-1", "generated_at": "2027-01-01T00:00:00Z",
+            "build_id": "20270101-0000000000000001", "generated_at": "2027-01-01T00:00:00Z",
             "publication_target": "internal", "public_export": False,
             "source_repository": {"repository": "cn-wanmei/GeoSite-GeoIP-Source",
                                   "commit_sha": "c" * 40},
@@ -267,16 +268,31 @@ class Fixture:
         alias_copy.write_bytes(self.alias.read_bytes())
         by_family = dict(sorted(Counter(
             r["source_family"] for r in merged_records).items()))
+        registry_sha = audit_mod.sha256_text(json.dumps(
+            registry, ensure_ascii=False, sort_keys=True))
+        merged_build_id = vc_mod.merged_build_id(
+            "20270101-0000000000000001", canonical_sha, evidence["evidence_sha256"],
+            registry_sha, len(approved_labels), dropped,
+            len(merged_records))
         write_json(self.merged_dir / "manifest.json", {
-            "schema_version": "1.0.0",
+            "schema_version": "1.1.0",
+            "build_id": merged_build_id,
+            "version_correspondence": vc_mod.make_block(
+                "merged-snapshot", merged_build_id,
+                audit_mod.sha256_file(self.base_dir / "manifest.json"),
+                source_repository={
+                    "repository": "cn-wanmei/GeoSite-GeoIP-Source",
+                    "commit_sha": "c" * 40},
+                database_repository={
+                    "repository": "cn-wanmei/GeoSite-GeoIP-Database",
+                    "commit_sha": "d" * 40}),
             "snapshot_kind": "geosite-merged-internal",
             "policy_version": "stage2-mapping-approval/1",
-            "base_snapshot_build_id": "fixture-build-1",
+            "base_snapshot_build_id": "20270101-0000000000000001",
             "canonical_input_sha256": canonical_sha,
             "canonical_record_count": len(self.records),
             "evidence_sha256": evidence["evidence_sha256"],
-            "registry_sha256": audit_mod.sha256_text(json.dumps(
-                registry, ensure_ascii=False, sort_keys=True)),
+            "registry_sha256": registry_sha,
             "approved_mapping_count": len(approved_labels),
             "dropped_sing_record_count": dropped,
             "merged_record_count": len(merged_records),
@@ -506,11 +522,11 @@ class PublicScanTests(unittest.TestCase):
         payload.write_text("payload:\n  - DOMAIN-SUFFIX,a.example\n",
                            encoding="utf-8")
         write_json(candidate / "attribution.json", {
-            "build_id": "fixture-build-1", "public_export": True,
+            "build_id": "20270101-0000000000000001", "public_export": True,
             "sources": [{"source_id": "geosite.v2fly.domain-list-community",
                          "license": "MIT", "license_status": "approved"}]})
         write_json(candidate / "product-manifest.json", {
-            "build_id": "fixture-build-1",
+            "build_id": "20270101-0000000000000001",
             "snapshot_manifest_sha256": "e" * 64,
             "public_export": authorized_manifest,
             "files": [{"path": "geosite/alpha.yaml",
@@ -524,7 +540,7 @@ class PublicScanTests(unittest.TestCase):
     def scan(self, candidate, authorized=True, pending=None):
         return audit_mod.scan_public_candidate(
             candidate, self.pending if pending is None else pending,
-            self.v2fly, "fixture-build-1", "e" * 64, authorized=authorized)
+            self.v2fly, "20270101-0000000000000001", "e" * 64, authorized=authorized)
 
     def test_clean_authorized_candidate_accepted(self):
         result = self.scan(self.make_candidate())

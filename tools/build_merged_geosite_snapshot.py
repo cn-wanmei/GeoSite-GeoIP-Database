@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from atomic_publish import fsync_tree, make_staging_dir, publish_dir
 from mapping_approval import (POLICY_VERSION, active_approvals, build_alias_layer,
                               load_canonical, mapping_key, validate_registry)
+from version_correspondence import make_block, merged_build_id
 
 SING = "SagerNet/sing-geosite"
 
@@ -32,7 +33,15 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 def build(canonical_path: Path, evidence: dict, registry: dict, output_dir: Path,
-          base_snapshot_build_id: str | None = None) -> dict:
+          base_snapshot_build_id: str | None = None,
+          base_snapshot_manifest_sha256: str | None = None,
+          source_repository: dict | None = None,
+          database_repository: dict | None = None) -> dict:
+    """Build the merged snapshot. The manifest (schema 1.1.0) carries its
+    own derived build_id and a version-correspondence/1 block binding the
+    base snapshot manifest hash and the Source/Database provenance commits
+    bound in that base snapshot (see tools/version_correspondence.py);
+    rules_repository/renderer_version stay null (no renderer involved)."""
     errors = validate_registry(registry)
     if errors:
         raise ValueError("invalid approval registry: " + "; ".join(errors))
@@ -65,15 +74,24 @@ def build(canonical_path: Path, evidence: dict, registry: dict, output_dir: Path
                 fh.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
         alias_path = staging / "alias.json"
         alias_path.write_text(json.dumps(layer, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        registry_sha = hashlib.sha256(json.dumps(
+            registry, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+        build_id = merged_build_id(
+            base_snapshot_build_id, canonical_sha, evidence["evidence_sha256"],
+            registry_sha, len(approved), dropped, len(retained))
         manifest = {
-            "schema_version": "1.0.0", "snapshot_kind": "geosite-merged-internal",
+            "schema_version": "1.1.0", "snapshot_kind": "geosite-merged-internal",
             "policy_version": POLICY_VERSION,
+            "build_id": build_id,
+            "version_correspondence": make_block(
+                "merged-snapshot", build_id, base_snapshot_manifest_sha256,
+                source_repository=source_repository,
+                database_repository=database_repository),
             "base_snapshot_build_id": base_snapshot_build_id,
             "canonical_input_sha256": canonical_sha,
             "canonical_record_count": len(records),
             "evidence_sha256": evidence["evidence_sha256"],
-            "registry_sha256": hashlib.sha256(json.dumps(
-                registry, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest(),
+            "registry_sha256": registry_sha,
             "approved_mapping_count": len(approved),
             "dropped_sing_record_count": dropped,
             "merged_record_count": len(retained),
@@ -106,15 +124,30 @@ def main() -> int:
     p.add_argument("--registry", type=Path, required=True)
     p.add_argument("--output-dir", type=Path, required=True)
     p.add_argument("--base-snapshot-build-id", default=None)
+    p.add_argument("--base-snapshot-manifest-sha256", default=None)
+    p.add_argument("--source-repository", default="cn-wanmei/GeoSite-GeoIP-Source")
+    p.add_argument("--source-commit", default=None)
+    p.add_argument("--database-repository", default="cn-wanmei/GeoSite-GeoIP-Database")
+    p.add_argument("--database-commit", default=None)
     a = p.parse_args()
     try:
         evidence = json.loads(a.evidence.read_text(encoding="utf-8"))
         registry = json.loads(a.registry.read_text(encoding="utf-8"))
-        manifest = build(a.canonical, evidence, registry, a.output_dir, a.base_snapshot_build_id)
+        manifest = build(
+            a.canonical, evidence, registry, a.output_dir,
+            a.base_snapshot_build_id,
+            base_snapshot_manifest_sha256=a.base_snapshot_manifest_sha256,
+            source_repository=({"repository": a.source_repository,
+                                "commit_sha": a.source_commit}
+                               if a.source_commit else None),
+            database_repository=({"repository": a.database_repository,
+                                  "commit_sha": a.database_commit}
+                                 if a.database_commit else None))
     except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
-    print(json.dumps({"approved": manifest["approved_mapping_count"],
+    print(json.dumps({"build_id": manifest["build_id"],
+                      "approved": manifest["approved_mapping_count"],
                       "dropped": manifest["dropped_sing_record_count"],
                       "merged": manifest["merged_record_count"],
                       "public_export": False}, ensure_ascii=False))

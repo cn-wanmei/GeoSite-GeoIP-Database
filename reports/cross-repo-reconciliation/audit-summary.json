@@ -292,6 +292,15 @@
     },
     {
       "detail": {
+        "build_id": "20270101-4f7d51d50c0cf45b",
+        "contract_version": "version-correspondence/1",
+        "errors": []
+      },
+      "name": "merged.build_id_and_version_correspondence",
+      "status": "pass"
+    },
+    {
+      "detail": {
         "registry_canonical_json_sha256": "39ce53d92d620893ca56b454e9619a148d5fb3f5d144382c9b39bb540c7e8328"
       },
       "name": "merged.manifest_bindings",
@@ -329,6 +338,7 @@
         "files": [
           "alias.json",
           "evidence-summary.json",
+          "p2p3-classification-summary.json",
           "partial-disjoint-report.json",
           "registry.json"
         ],
@@ -336,6 +346,16 @@
         "mismatches": []
       },
       "name": "public_summaries.summary_only_no_pending_detail",
+      "status": "pass"
+    },
+    {
+      "detail": {
+        "errors": [],
+        "renderer_version": null,
+        "rules_commit": null,
+        "status": "legacy-gap"
+      },
+      "name": "rules.mihomo.version_correspondence_recorded",
       "status": "pass"
     },
     {
@@ -354,9 +374,24 @@
         "files_bad": [],
         "files_verified": 7684,
         "product_manifest_sha256": "d027a93d40e569284e3577f0f7f9e0e4720b72fd76f68f5e5a8922f79f71ca18",
-        "total_values": 3713975
+        "total_values": 3713975,
+        "version_correspondence": {
+          "renderer_version": null,
+          "rules_commit": null,
+          "status": "legacy-gap"
+        }
       },
       "name": "rules.mihomo_bound_to_base_snapshot",
+      "status": "pass"
+    },
+    {
+      "detail": {
+        "errors": [],
+        "renderer_version": null,
+        "rules_commit": null,
+        "status": "legacy-gap"
+      },
+      "name": "rules.sing-box.version_correspondence_recorded",
       "status": "pass"
     },
     {
@@ -375,9 +410,24 @@
         "files_bad": [],
         "files_verified": 5130,
         "product_manifest_sha256": "538ae374c330f96887aef04cb547b985ab48f705a6778e0c38f9bcd7eca8a54b",
-        "total_values": 2163996
+        "total_values": 2163996,
+        "version_correspondence": {
+          "renderer_version": null,
+          "rules_commit": null,
+          "status": "legacy-gap"
+        }
       },
       "name": "rules.sing-box_bound_to_base_snapshot",
+      "status": "pass"
+    },
+    {
+      "detail": {
+        "errors": [],
+        "renderer_version": null,
+        "rules_commit": null,
+        "status": "legacy-gap"
+      },
+      "name": "rules.egern.version_correspondence_recorded",
       "status": "pass"
     },
     {
@@ -396,7 +446,12 @@
         "files_bad": [],
         "files_verified": 3433,
         "product_manifest_sha256": "c9b8e06fb4eb647f00bf52d63616d1db73a93f5a1b3b47207a445facc106f45d",
-        "total_values": 1306659
+        "total_values": 1306659,
+        "version_correspondence": {
+          "renderer_version": null,
+          "rules_commit": null,
+          "status": "legacy-gap"
+        }
       },
       "name": "rules.egern_bound_to_base_snapshot",
       "status": "pass"
@@ -413,7 +468,76 @@
   "errors": [],
   "kind": "cross-repo-reconciliation-audit",
   "license_status": "review",
-  "public_candidate_scans": [],
+  "public_candidate_scans": [
+    {
+      "authorized": false,
+      "candidate": "merged-geosite-internal",
+      "decision": "reject",
+      "files_scanned": 3,
+      "violations": {
+        "attribution_missing": 1,
+        "internal_marker:geosite-merged-internal": 1,
+        "internal_marker:merged-canonical": 1,
+        "manifest_build_id_mismatch": 1,
+        "manifest_files_missing": 1,
+        "manifest_public_export_not_true": 1,
+        "manifest_snapshot_hash_mismatch": 1,
+        "manifest_unlisted_files": 2,
+        "mapping_detail": 1,
+        "pending_label_mapping_context": 1,
+        "public_export_closed_marker": 3,
+        "review_license_status": 3,
+        "sing_provenance": 8,
+        "unauthorized_public_export": 1
+      }
+    },
+    {
+      "authorized": false,
+      "candidate": "mihomo",
+      "decision": "reject",
+      "files_scanned": 7695,
+      "violations": {
+        "attribution_public_export_not_authorized": 1,
+        "internal_marker:INTERNAL ONLY": 5127,
+        "internal_marker:internal-production": 1,
+        "manifest_public_export_not_true": 1,
+        "manifest_unlisted_files": 8,
+        "pending_label_mapping_context": 1,
+        "public_export_closed_marker": 5129,
+        "unauthorized_public_export": 1
+      }
+    },
+    {
+      "authorized": false,
+      "candidate": "sing-box",
+      "decision": "reject",
+      "files_scanned": 5141,
+      "violations": {
+        "attribution_public_export_not_authorized": 1,
+        "internal_marker:INTERNAL ONLY": 2,
+        "internal_marker:internal-production": 1,
+        "manifest_public_export_not_true": 1,
+        "manifest_unlisted_files": 8,
+        "public_export_closed_marker": 5,
+        "unauthorized_public_export": 1
+      }
+    },
+    {
+      "authorized": false,
+      "candidate": "egern",
+      "decision": "reject",
+      "files_scanned": 3445,
+      "violations": {
+        "attribution_public_export_not_authorized": 1,
+        "internal_marker:INTERNAL ONLY": 2,
+        "internal_marker:internal-production": 1,
+        "manifest_public_export_not_true": 1,
+        "manifest_unlisted_files": 9,
+        "public_export_closed_marker": 6,
+        "unauthorized_public_export": 1
+      }
+    }
+  ],
   "public_export": false,
   "record_reconciliation": {
     "canonical_by_family": {
@@ -445,7 +569,12 @@
       "files_bad": [],
       "files_verified": 3433,
       "product_manifest_sha256": "c9b8e06fb4eb647f00bf52d63616d1db73a93f5a1b3b47207a445facc106f45d",
-      "total_values": 1306659
+      "total_values": 1306659,
+      "version_correspondence": {
+        "renderer_version": null,
+        "rules_commit": null,
+        "status": "legacy-gap"
+      }
     },
     "mihomo": {
       "accounting": {
@@ -462,7 +591,12 @@
       "files_bad": [],
       "files_verified": 7684,
       "product_manifest_sha256": "d027a93d40e569284e3577f0f7f9e0e4720b72fd76f68f5e5a8922f79f71ca18",
-      "total_values": 3713975
+      "total_values": 3713975,
+      "version_correspondence": {
+        "renderer_version": null,
+        "rules_commit": null,
+        "status": "legacy-gap"
+      }
     },
     "sing-box": {
       "accounting": {
@@ -479,7 +613,12 @@
       "files_bad": [],
       "files_verified": 5130,
       "product_manifest_sha256": "538ae374c330f96887aef04cb547b985ab48f705a6778e0c38f9bcd7eca8a54b",
-      "total_values": 2163996
+      "total_values": 2163996,
+      "version_correspondence": {
+        "renderer_version": null,
+        "rules_commit": null,
+        "status": "legacy-gap"
+      }
     }
   },
   "schema_version": "1.0.0",
@@ -489,13 +628,15 @@
     "base_snapshot_build_id": "20270101-4e4359531611fc91",
     "base_snapshot_manifest_sha256": "e30ed88289a93dff9aa3d0ebd8c6ab445ba8e0b35cc3c79dd955ad6ecfeb34bd",
     "canonical_full_sha256": "89defd3d9ab847f419b9519f3142fbd89b7866de0c847006510c484cc1967d48",
+    "contract_version": "version-correspondence/1",
     "database_repository": {
       "commit_sha": "4d4da8bb951120dd3e866085443085c640eccc0f",
       "repository": "cn-wanmei/GeoSite-GeoIP-Database"
     },
     "evidence_file_sha256": "f81ce4f3728994f32f427b0ef50db685ccfddf0eb3c1ceb01ed13efec53cd64b",
     "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
-    "merged_manifest_sha256": "70a16097fc928ba7d7db7bb268a584db4386f581829527acf50886793e57920d",
+    "merged_build_id": "20270101-4f7d51d50c0cf45b",
+    "merged_manifest_sha256": "d146ce11dc43c174c0d4eb4239f2ca2e0e84be06ee6e042c98e93aac2dadcd36",
     "merged_source_snapshots": [
       {
         "license": "GPL-3.0-or-later",

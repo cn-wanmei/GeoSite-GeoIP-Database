@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Parse ipverse GeoIP products while preserving product-specific semantics and file provenance."""
+from __future__ import annotations
+import argparse
+import csv
+import hashlib
+import ipaddress
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any, Iterable
+
+PRODUCTS = {
+    "as-ip-blocks": ("geoip.ipverse.as-ip-blocks", "ipverse/as-ip-blocks", "asn-origin-prefix"),
+    "country-ip-blocks": ("geoip.ipverse.country-ip-blocks", "ipverse/country-ip-blocks", "rir-delegated-country"),
+    "geo-ip-blocks": ("geoip.ipverse.geo-ip-blocks", "ipverse/geo-ip-blocks", "network-registration-country"),
+    "as-metadata": ("geoip.ipverse.as-metadata", "ipverse/as-metadata", "asn-registration-metadata"),
+}
+
+def record_id(source_id: str, commit: str, path: str, value: str) -> str:
+    return hashlib.sha256(f"{source_id}\0{commit}\0{path}\0{value}".encode()).hexdigest()
+
+def verify_file(path: Path, item: dict[str, Any]) -> bytes:
+    data = path.read_bytes()
+    if len(data) != item["size_bytes"]:
+        raise ValueError(f"{path}: size mismatch expected={item['size_bytes']} actual={len(data)}")
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != item["sha256"]:
+        raise ValueError(f"{path}: SHA256 mismatch")
+    git_blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+    if git_blob != item["git_blob_sha"]:
+        raise ValueError(f"{path}: Git blob SHA mismatch")
+    return data
+
+def parse_prefix_document(product: str, source_path: str, data: bytes, commit: str, item: dict[str, Any]) -> list[dict[str, Any]]:
+    if product not in {"as-ip-blocks", "country-ip-blocks", "geo-ip-blocks"}:
+        raise ValueError(f"unsupported prefix product: {product}")
+    doc = json.loads(data)
+    source_id, repository, semantics = PRODUCTS[product]
+    asn = None
+    if product == "as-ip-blocks":
+        asn = doc.get("asn")
+        if not isinstance(asn, int) or asn < 0:
+            raise ValueError(f"{source_path}: invalid ASN")
+        match = re.fullmatch(r"as/(\d+)/aggregated\.json", source_path)
+        if not match or int(match.group(1)) != asn:
+            raise ValueError(f"{source_path}: ASN does not match source path")
+        metadata = doc.get("metadata") or {}
+        country_name = metadata.get("country")
+        country_code = metadata.get("countryCode")
+        delegation_status = []
+        export_mode = None
+    else:
+        country_name = doc.get("country")
+        country_code = doc.get("countryCode")
+        metadata = {}
+        delegation_status = doc.get("delegationStatus", []) if product == "country-ip-blocks" else []
+        export_mode = doc.get("exportMode")
+        if not isinstance(country_code, str) or not re.fullmatch(r"[A-Z]{2}", country_code):
+            raise ValueError(f"{source_path}: invalid countryCode")
+        if product == "country-ip-blocks" and not isinstance(delegation_status, list):
+            raise ValueError(f"{source_path}: delegationStatus must be an array")
+    prefixes = doc.get("prefixes")
+    if not isinstance(prefixes, dict):
+        raise ValueError(f"{source_path}: missing prefixes object")
+    result = []
+    for family, version in (("ipv4", 4), ("ipv6", 6)):
+        values = prefixes.get(family, [])
+        if not isinstance(values, list):
+            raise ValueError(f"{source_path}: {family} prefixes must be an array")
+        for raw in values:
+            network = ipaddress.ip_network(raw, strict=True)
+            if network.version != version:
+                raise ValueError(f"{source_path}: {raw} is in the wrong address family")
+            result.append({
+                "schema_version": "1.0.0",
+                "record_id": record_id(source_id, commit, source_path, str(network)),
+                "dataset_kind": "ip-prefix",
+                "semantics": semantics,
+                "prefix": str(network),
+                "address_family": version,
+                "asn": asn,
+                "country_name": country_name,
+                "country_code": country_code,
+                "delegation_status": delegation_status,
+                "export_mode": export_mode,
+                "metadata": metadata,
+                "source": {"source_id": source_id, "product": product, "repository": repository, "commit_sha": commit, "source_path": source_path, "license": "CC0-1.0"},
+                "provenance": {"git_blob_sha": item["git_blob_sha"], "sha256": item["sha256"], "size_bytes": item["size_bytes"]},
+            })
+    return result
+
+def parse_as_metadata_csv(source_path: str, data: bytes, commit: str, item: dict[str, Any]) -> list[dict[str, Any]]:
+    source_id, repository, _ = PRODUCTS["as-metadata"]
+    text = data.decode("utf-8-sig")
+    reader = csv.DictReader(text.splitlines())
+    required = {"asn", "handle", "description", "country-code"}
+    if not reader.fieldnames or not required.issubset(set(reader.fieldnames)):
+        raise ValueError("as.csv missing required columns")
+    result = []
+    for line_number, row in enumerate(reader, 2):
+        try:
+            asn = int(row["asn"])
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"{source_path}:{line_number}: invalid ASN") from exc
+        country = row.get("country-code") or None
+        if country is not None and not re.fullmatch(r"[A-Z]{2}", country):
+            raise ValueError(f"{source_path}:{line_number}: invalid country-code")
+        result.append({
+            "schema_version": "1.0.0",
+            "record_id": record_id(source_id, commit, source_path, str(asn)),
+            "dataset_kind": "asn-metadata",
+            "semantics": "asn-registration-metadata",
+            "asn": asn,
+            "country_name": None,
+            "country_code": country,
+            "delegation_status": [],
+            "export_mode": None,
+            "metadata": {"handle": row.get("handle") or None, "description": row.get("description") or None},
+            "source": {"source_id": source_id, "product": "as-metadata", "repository": repository, "commit_sha": commit, "source_path": source_path, "license": "CC0-1.0"},
+            "provenance": {"git_blob_sha": item["git_blob_sha"], "sha256": item["sha256"], "size_bytes": item["size_bytes"]},
+        })
+    return result
+
+def load_manifest(path: Path) -> Iterable[dict[str, Any]]:
+    with path.open(encoding="utf-8") as stream:
+        for number, line in enumerate(stream, 1):
+            if line.strip():
+                try:
+                    yield json.loads(line)
+                except json.JSONDecodeError as exc:
+                    raise ValueError(f"{path}:{number}: invalid JSONL") from exc
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-root", type=Path, required=True, help="Checked-out Source repository root")
+    parser.add_argument("--summary-dir", type=Path, required=True, help="Directory with four product summary JSON manifests")
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--schema", type=Path, required=True)
+    args = parser.parse_args()
+    from jsonschema import Draft202012Validator
+    schema = json.loads(args.schema.read_text(encoding="utf-8"))
+    validator = Draft202012Validator(schema)
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    total = 0
+    for product, (source_id, repository, semantics) in PRODUCTS.items():
+        summary_path = args.summary_dir / product / "manifest.json"
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        if summary.get("license") != "CC0-1.0" or summary.get("public_distribution_allowed") is not True:
+            raise ValueError(f"{product}: Source license/public policy is not approved")
+        commit = summary["commit_sha"]
+        manifest_path = args.source_root / summary["manifest_jsonl"]
+        out_path = args.output_dir / f"{product}.jsonl"
+        count = 0
+        with out_path.open("w", encoding="utf-8", newline="\n") as output:
+            for item in load_manifest(manifest_path):
+                source_file = args.source_root / "sources" / "geoip" / "ipverse" / product / commit / item["path"]
+                data = verify_file(source_file, item)
+                if product in {"as-ip-blocks", "country-ip-blocks", "geo-ip-blocks"}:
+                    records = parse_prefix_document(product, item["path"], data, commit, item)
+                elif item["path"] == "as.csv":
+                    records = parse_as_metadata_csv(item["path"], data, commit, item)
+                else:
+                    # Preserve as.json as an independently hash-verified source artifact until its shape is separately modeled.
+                    count += 0
+                    continue
+                for record in records:
+                    errors = list(validator.iter_errors(record))
+                    if errors:
+                        raise ValueError(f"{product}/{item['path']}: schema validation failed: {errors[0].message}")
+                    output.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+                    count += 1
+        print(f"{product}: {count} normalized records -> {out_path}")
+        total += count
+    print(f"IPVERSE GE0IP PARSE OK: {total} records; as.json preserved but not normalized")
+    return 0
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        raise SystemExit(2)

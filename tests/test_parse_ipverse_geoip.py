@@ -72,4 +72,40 @@ class IpverseGeoIPParserTests(unittest.TestCase):
   self.assertNotIn("provenance",row)
   self.assertNotIn("source",row)
 
+ def test_cli_imports_all_four_products_with_source_file_inventory(self):
+  import subprocess
+  import tempfile
+  products={
+   "as-ip-blocks":("a"*40,"as/1234/aggregated.json",json.dumps({"asn":1234,"metadata":{"handle":"TEST-AS","description":"Test","countryCode":None},"prefixes":{"ipv4":["192.0.2.0/24"],"ipv6":[]}}).encode()),
+   "country-ip-blocks":("b"*40,"country/us/aggregated.json",json.dumps({"country":"United States","countryCode":"US","delegationStatus":["allocated"],"prefixes":{"ipv4":["198.51.100.0/24"],"ipv6":[]}}).encode()),
+   "geo-ip-blocks":("c"*40,"country/us/us.json",json.dumps({"country":"United States","countryCode":"US","exportMode":"aggregated","prefixes":{"ipv4":[],"ipv6":["2001:db8::/32"]}}).encode()),
+   "as-metadata":("d"*40,"as.csv",b"asn,handle,description,country-code"+bytes([10])+b"64500,TEST-AS,Test Org,US"+bytes([10])),
+  }
+  source_ids={"as-ip-blocks":"geoip.ipverse.as-ip-blocks","country-ip-blocks":"geoip.ipverse.country-ip-blocks","geo-ip-blocks":"geoip.ipverse.geo-ip-blocks","as-metadata":"geoip.ipverse.as-metadata"}
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp); summary_root=root/"manifests/generated/geoip/ipverse"
+   for product,(commit,source_path,data) in products.items():
+    product_dir=summary_root/product; product_dir.mkdir(parents=True)
+    source_dir=root/"sources/geoip/ipverse"/product/commit/Path(source_path).parent
+    source_dir.mkdir(parents=True,exist_ok=True)
+    (source_dir/Path(source_path).name).write_bytes(data)
+    entries=[{"path":source_path,"git_blob_sha":hashlib.sha1(b"blob "+str(len(data)).encode()+bytes([0])+data).hexdigest(),"sha256":hashlib.sha256(data).hexdigest(),"size_bytes":len(data)}]
+    if product=="as-metadata":
+     extra=b'{"records":[]}'
+     extra_path=source_dir/"as.json";extra_path.write_bytes(extra)
+     entries.append({"path":"as.json","git_blob_sha":hashlib.sha1(b"blob "+str(len(extra)).encode()+bytes([0])+extra).hexdigest(),"sha256":hashlib.sha256(extra).hexdigest(),"size_bytes":len(extra)})
+    manifest_rel=f"manifests/generated/geoip/ipverse/{product}/{commit}.jsonl"
+    (root/manifest_rel).parent.mkdir(parents=True,exist_ok=True)
+    (root/manifest_rel).write_text("".join(json.dumps(x)+"\\n" for x in entries),encoding="utf-8")
+    summary={"source_id":source_ids[product],"product":product,"commit_sha":commit,"tree_sha":"e"*40,"captured_at":"2027-01-01T00:00:00Z","license":"CC0-1.0","license_scope":"repository" if product=="geo-ip-blocks" else "dataset","license_file_sha256":"f"*64,"license_file_blob_sha":"1"*40,"readme_sha256":"2"*64,"readme_blob_sha":"3"*40,"manifest_jsonl":manifest_rel,"data_file_count":len(entries),"data_total_bytes":sum(x["size_bytes"] for x in entries),"metadata_warning_count":0,"public_distribution_allowed":True}
+    (product_dir/f"{commit}.json").write_text(json.dumps(summary),encoding="utf-8")
+   out=root/"out"
+   command=[sys.executable,str(ROOT/"tools/parse_ipverse_geoip.py"),"--source-root",str(root),"--summary-dir",str(summary_root),"--output-dir",str(out),"--schema",str(ROOT/"schemas/geoip-source-record.schema.json"),"--source-file-schema",str(ROOT/"schemas/geoip-source-file.schema.json")]
+   result=subprocess.run(command,capture_output=True,text=True)
+   self.assertEqual(result.returncode,0,result.stdout+"\\n"+result.stderr)
+   self.assertEqual(len(list(out.glob("*.source-files.jsonl"))),4)
+   self.assertEqual(len(list(out.glob("*.records.jsonl"))),4)
+   self.assertEqual(len(json.loads((out/"source-snapshots.json").read_text())["sources"]),4)
+   self.assertEqual(sum(len((out/f"{p}.records.jsonl").read_text().splitlines()) for p in products),4)
+
 if __name__=="__main__": unittest.main()

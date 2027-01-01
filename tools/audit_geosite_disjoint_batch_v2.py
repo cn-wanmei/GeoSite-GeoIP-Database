@@ -83,7 +83,7 @@ def main():
   licenses={}
   for sid,meta in manifests.items():
    m=meta["m"]; lp=a.source_root/meta["root"]/m.get("license_file","LICENSE")
-   licenses[sid]={"declared_license":m.get("license"),"license_commit_sha":m.get("license_commit_sha",m.get("commit_sha")),"license_file_present":lp.is_file(),"license_file_sha256":sha(lp.read_bytes()) if lp.is_file() else None,"license_scope":m.get("license_scope")}
+   licenses[sid]={"declared_license":m.get("license"),"license_commit_sha":m.get("license_commit_sha",m.get("commit_sha")),"license_file_present":lp.is_file(),"license_file_sha256":sha(lp.read_bytes()) if lp.is_file() else None,"license_scope":m.get("license_scope"),"license_status":m.get("license_status","review"),"license_review_reason":m.get("license_review_reason",m.get("reason",""))}
   def compact(r):
    return {k:r.get(k) for k in ("canonical_id","target_label","matcher_type","matcher_value","label_attribute","rule_attributes","logical_context","invert","provenance","source_snapshots")}
   refs=sorted({(s["source_id"],s["source_path"]) for r in v2+sg for s in r.get("source_snapshots",[])})

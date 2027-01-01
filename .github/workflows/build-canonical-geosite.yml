@@ -66,12 +66,12 @@ jobs:
       PY
    - name: Parse and expand v2fly rules
      run: |
-      python tools/parse_v2fly_geosite.py --data-root geosite-source/sources/geosite/v2fly/domain-list-community/data --manifest /tmp/geosite-source/sources/geosite/v2fly/domain-list-community/UPSTREAM_MANIFEST.json --output /tmp/v2fly-rules.jsonl --summary /tmp/v2fly-summary.json
+      python tools/parse_v2fly_geosite.py --data-root geosite-source/sources/geosite/v2fly/domain-list-community/data --manifest geosite-source/sources/geosite/v2fly/domain-list-community/UPSTREAM_MANIFEST.json --output /tmp/v2fly-rules.jsonl --summary /tmp/v2fly-summary.json
       python tools/validate_geosite_rule_records.py /tmp/v2fly-rules.jsonl
-      python tools/expand_v2fly_includes.py --jsonl /tmp/v2fly-rules.jsonl --manifest /tmp/geosite-source/sources/geosite/v2fly/domain-list-community/UPSTREAM_MANIFEST.json --output /tmp/v2fly-expanded.jsonl --summary /tmp/v2fly-expanded-summary.json
+      python tools/expand_v2fly_includes.py --jsonl /tmp/v2fly-rules.jsonl --manifest geosite-source/sources/geosite/v2fly/domain-list-community/UPSTREAM_MANIFEST.json --output /tmp/v2fly-expanded.jsonl --summary /tmp/v2fly-expanded-summary.json
    - name: Parse stable and unstable sing-geosite rules
      run: |
-      python tools/parse_sing_geosite_srs.py --source-root geosite-source/sources/geosite/sagernet/sing-geosite --stable-manifest /tmp/geosite-source/sources/geosite/sagernet/sing-geosite/rule-set/UPSTREAM_MANIFEST.json --unstable-manifest /tmp/geosite-source/sources/geosite/sagernet/sing-geosite/rule-set-unstable/UPSTREAM_MANIFEST.json --sing-box "$RUNNER_TEMP/sing-box" --output /tmp/sing-rules.jsonl --summary /tmp/sing-summary.json
+      python tools/parse_sing_geosite_srs.py --source-root geosite-source/sources/geosite/sagernet/sing-geosite --stable-manifest geosite-source/sources/geosite/sagernet/sing-geosite/rule-set/UPSTREAM_MANIFEST.json --unstable-manifest geosite-source/sources/geosite/sagernet/sing-geosite/rule-set-unstable/UPSTREAM_MANIFEST.json --sing-box "$RUNNER_TEMP/sing-box" --output /tmp/sing-rules.jsonl --summary /tmp/sing-summary.json
       python tools/validate_sing_geosite_rule_records.py /tmp/sing-rules.jsonl
    - name: Build canonical source-isolated candidates
      run: |

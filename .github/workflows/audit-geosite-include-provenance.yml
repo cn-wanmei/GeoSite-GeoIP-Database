@@ -39,7 +39,7 @@ jobs:
       - name: Recheck every include edge against original Source files
         run: |
           python tools/audit_geosite_include_provenance.py \
-            --materialization-dir /tmp/materialization \
+            --materialization-dir /tmp/materialization/geosite-mapping-materialization-005 \
             --source-root source \
             --output-dir reports/geosite-include-provenance-audit-001
       - name: Record include lineage audit in Chinese development documents

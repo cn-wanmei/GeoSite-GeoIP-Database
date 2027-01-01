@@ -390,3 +390,12 @@
 - [ ] sing 固定快照许可证仍 unresolved，且双方 matcher 为 domain 与 domain_suffix 的语义差异尚未获得经授权的映射决策；approval、override、正式 Database snapshot 与 Rules handoff 保持关闭。
 
 当前进度：110 项中 9 项完成来源级技术证据审查，101 项待审；最终批准 0；公开导出关闭。GeoIP 全量采集独立未完成。
+
+
+### 2027-01-01：disjoint 第 10 项审查进度（apple-music@cn）
+- [x] 完成固定队列第 10 项 `apple-music@cn` 来源级技术审查，核对双方各 8 条完整 canonical records、16 个 canonical IDs、固定来源快照、blob SHA、SHA256、SRS v1/v2、matcher、属性和许可证状态。
+- [x] 新增 `reports/geosite-mapping-review-evidence/apple-music-cn.json`，批次报告新增第 18 节。
+- [ ] 继续审查剩余 100 项 disjoint 候选；不得自动批准。
+- [ ] matcher `domain` 与 `domain_suffix` 的语义差异及 sing 固定快照许可证 unresolved 尚未解决；approval、override、正式 Database snapshot 与 Rules handoff 保持关闭。
+
+当前进度：110 项中 10 项完成来源级技术证据审查，100 项待审；最终批准 0；公开导出关闭。GeoIP 全量采集独立未完成。

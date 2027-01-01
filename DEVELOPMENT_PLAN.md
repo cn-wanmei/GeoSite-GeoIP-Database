@@ -705,3 +705,9 @@
 - 根目录 MIT LICENSE 已落地（仅自有代码/文档，数据遵循上游）。
 - GEBSITE 拼写：`docs/V2FLY_GEOSITE_PARSER.md`、`docs/SING_GEOSITE_SRS_PARSER.md` 已更名；报告正确拼写路径 `reports/SING_GEOSITE_STABLE_UNSTABLE_DIFF.md` 已建立，旧拼写文件因 workflow 生成路径引用且 Workflows 写权限 403 暂保留，权限解决后同步 workflow 并删除旧文件。
 - 遗留：pending 45 决策、Snapshot CI 403、真机抽查、公开导出单独批准。
+
+## 2027-01-01：110 项 disjoint 证据自动分组
+
+- Actions Run：53192221187
+- 自动分组报告：reports/GEOSITE_DISJOINT_DECISION_CLASSIFICATION_001.md
+- 仅分类 matcher/value、rule_attributes、label_attribute、include chain；不批准、不 override、不开放公开导出。

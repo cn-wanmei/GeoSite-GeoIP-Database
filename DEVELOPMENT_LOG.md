@@ -2133,3 +2133,9 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 ### 后续安排
 1. 合并后小 PR 补记本批 CI/合并 SHA 与 snapshot main Run 53191515769 结果。
 2. pending 45 决策、真机抽查等遗留不变；公开导出仍须单独批准。
+
+## 2027-01-01：110 项 disjoint 证据自动分组
+
+- Actions Run：53192221187
+- 自动分组报告：reports/GEOSITE_DISJOINT_DECISION_CLASSIFICATION_001.md
+- 仅分类 matcher/value、rule_attributes、label_attribute、include chain；不批准、不 override、不开放公开导出。

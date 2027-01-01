@@ -19,6 +19,14 @@ def slug(s):
  s=s.replace("@","-").replace("!","not-")
  return re.sub(r"[^a-zA-Z0-9._-]+","-",s).strip("-").lower()
 def inputs(root):
+ # actions/download-artifact 已将 artifact 外层 ZIP 解压；优先直接读取其目录结构。
+ qfiles=list(root.rglob("geosite-mapping-review-queue.json"))
+ jfiles=list(root.rglob("geosite-canonical-candidates.jsonl"))
+ if len(qfiles)==1 and len(jfiles)==1:
+  q=json.loads(qfiles[0].read_text(encoding="utf-8")); raw=jfiles[0].read_bytes(); actual=sha(raw)
+  if actual!=CANONICAL_SHA256: raise RuntimeError("canonical JSONL SHA256 mismatch "+actual)
+  return q,jfiles[0],actual
+ # 兼容将原始 snapshot ZIP 直接放入目录的本地执行方式。
  for zp in root.rglob("*.zip"):
   with zipfile.ZipFile(zp) as z:
    ns=z.namelist()
@@ -28,7 +36,7 @@ def inputs(root):
     q=json.loads(z.read(qn)); raw=z.read(jn); actual=sha(raw)
     if actual!=CANONICAL_SHA256: raise RuntimeError("canonical JSONL SHA256 mismatch "+actual)
     p=root/"canonical-candidates.jsonl"; p.write_bytes(raw); return q,p,actual
- raise RuntimeError("complete candidate artifact not found")
+ raise RuntimeError("complete candidate artifact not found; extracted queue/jsonl or snapshot ZIP missing")
 def main():
  p=argparse.ArgumentParser()
  p.add_argument("--artifact-dir",type=Path,required=True); p.add_argument("--source-root",type=Path,required=True)

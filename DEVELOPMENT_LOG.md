@@ -1299,3 +1299,17 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 
 
 - 新增 `docs/GEOSITE_ATTRIBUTE_SEMANTICS.md`，明确 source_label/base_label、label_attribute、rule_attributes 与 include_chain.attributes 的分层语义、属性筛选规则和可逆映射门禁。
+
+## 2027-01-01：exact-set proposal 与 partial common/residual 保真物化
+
+- Actions Run：53113122084
+- Canonical Artifact：18390642608 / Run 53112571019
+- Exact-set：22725 source-paired proposals。
+- Partial：common 92766；v2fly residual 15247；sing residual 11988。
+- exact-set-proposals.jsonl.gz：5183634 bytes；SHA256 e2849d0e682171c7cba6291f638b619d6e64c5609c7388332b8a5bfeea5b746e。
+- partial-common-pairs.jsonl.gz：20156839 bytes；SHA256 3e86d73f6d27225399389986501c68ebab9a07ac675d6381fc15fca4a87c1a02。
+- partial-v2fly-residuals.jsonl.gz：2241238 bytes；SHA256 e4912fc96256929e1fe0c91a9b357f5d3b1b3e39b9af49fdd5ee75807af016da。
+- partial-sing-residuals.jsonl.gz：1566249 bytes；SHA256 fe1be9185772b9ca8bcc1ade53c350a549f55b6b6f4d7100dff1ddc1484f42ec。
+- 全部记录保留 canonical IDs、matcher、属性、logical context、invert、source snapshots 与 provenance。
+- 物化内容仅作为 90 天 Actions Artifact；仓库只提交 manifest/summary，不把中间产物写入生产数据库。
+- approved=0；auto merge=false；production merge=0；public export=false。

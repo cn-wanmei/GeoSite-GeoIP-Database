@@ -14,6 +14,19 @@ class CanonicalGeoSiteTests(unittest.TestCase):
  def write(self,v,s):self.v.write_text("".join(json.dumps(x)+"\n" for x in v),encoding="utf-8");self.s.write_text("".join(json.dumps(x)+"\n" for x in s),encoding="utf-8")
  def test_v2fly_domain_maps_to_suffix_and_idna_lowercase(self):
   self.write([self.vrec("google","BÜCHER.example.")],[]);r,_=canonicalize(self.v,self.s);self.assertEqual(r[0]["matcher_type"],"domain_suffix");self.assertEqual(r[0]["matcher_value"],"xn--bcher-kva.example")
+ def test_sing_domain_maps_to_exact_domain(self):
+  self.write([], [self.srec("geosite.sagernet.sing-geosite-stable","a"*40,"example","example.com")])
+  r,_=canonicalize(self.v,self.s);self.assertEqual(r[0]["matcher_type"],"domain")
+ def test_sing_domain_suffix_remains_suffix(self):
+  x=self.srec("geosite.sagernet.sing-geosite-stable","a"*40,"example","example.com")
+  x["rule_type"]="domain_suffix"
+  self.write([], [x]);r,_=canonicalize(self.v,self.s);self.assertEqual(r[0]["matcher_type"],"domain_suffix")
+ def test_v2fly_domain_and_sing_domain_are_not_typed_overlap(self):
+  self.write([self.vrec("example","example.com")],[self.srec("geosite.sagernet.sing-geosite-stable","a"*40,"example","example.com")])
+  r,summary=canonicalize(self.v,self.s)
+  self.assertEqual(len(r),2)
+  self.assertEqual({x["matcher_type"] for x in r},{"domain_suffix","domain"})
+  self.assertEqual(summary["cross_source_exact_candidate_group_count"],0)
  def test_leading_dot_domain_suffix_is_preserved(self):
   self.write([], [self.srec("geosite.sagernet.sing-geosite-stable","a"*40,"example",".alibaba",1)])
   r,_=canonicalize(self.v,self.s);self.assertEqual(r[0]["matcher_value"],".alibaba")

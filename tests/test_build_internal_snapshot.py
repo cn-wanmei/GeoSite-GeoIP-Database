@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from build_internal_snapshot import BuildError, IPVERSE_PINS, V2FLY_PIN, build_snapshot, prune
+from build_internal_snapshot import BuildError, CHINA_PIN, IPVERSE_PINS, V2FLY_PIN, build_snapshot, prune
 from validate_internal_snapshot import validate_snapshot
 
 NOW = datetime(2027, 1, 1, tzinfo=timezone.utc)
@@ -54,6 +54,25 @@ def build_fixture_source(root: Path) -> None:
         "captured_at": "2027-01-01T00:00:00Z",
         "file_count": len(entries),
         "files": entries,
+    }).encode())
+
+    # --- china-list (felixonmars, WTFPL, own category) ---
+    china = root / "sources/geosite/felixonmars/dnsmasq-china-list"
+    china_data = (b"# fixture\nserver=/example.com/114.114.114.114\n"
+                  b"server=/example.com/114.114.114.114\nserver=/cn/114.114.114.114\n")
+    write(china / "accelerated-domains.china.conf", china_data)
+    china_license = write(china / "LICENSE", b"WTFPL fixture license\n")
+    write(china / "UPSTREAM_MANIFEST.json", json.dumps({
+        "schema_version": "1.0.0",
+        "source_id": "geosite.felixonmars.dnsmasq-china-list",
+        "upstream_repository": "felixonmars/dnsmasq-china-list",
+        "commit_sha": CHINA_PIN["upstream_commit"],
+        "license": "WTFPL",
+        "license_scope": "repository",
+        "license_sha256": hashlib.sha256(china_license).hexdigest(),
+        "captured_at": "2027-01-02T00:00:00Z",
+        "file_count": 1,
+        "files": [manifest_item("accelerated-domains.china.conf", china_data)],
     }).encode())
 
     # --- ipverse four products, one structured file each (+ alternatives) ---
@@ -149,7 +168,7 @@ class BuildInternalSnapshotTests(unittest.TestCase):
         manifest = json.loads((snapshot / "manifest.json").read_text(encoding="utf-8"))
         self.assertIs(manifest["public_export"], False)
         self.assertEqual(manifest["publication_target"], "internal")
-        self.assertEqual(len(manifest["sources"]), 5)
+        self.assertEqual(len(manifest["sources"]), 6)
         self.assertTrue(all(s["license_status"] == "approved" for s in manifest["sources"]))
         self.assertEqual(manifest["counts"]["v2fly"], {
             "source_files": 2, "parsed_records": 4, "include_refs": 1,
@@ -161,6 +180,22 @@ class BuildInternalSnapshotTests(unittest.TestCase):
         self.assertEqual(manifest["counts"]["ipverse"]["by_semantics"]["asn-origin-prefix"], 1)
         self.assertFalse((snapshot / "work").exists(), "intermediates must not be published")
         self.assertTrue((snapshot / "licenses" / "v2fly-LICENSE").is_file())
+        self.assertTrue((snapshot / "licenses" / "china-list-LICENSE").is_file())
+        self.assertEqual(manifest["schema_version"], "1.1.0")
+        self.assertEqual(manifest["counts"]["china_list"], {
+            "source_files": 1, "total_lines": 4, "blank_lines": 0,
+            "comment_lines": 1, "parsed_records": 3, "unique_domains": 2,
+            "duplicate_records": 1, "canonical_records": 2,
+            "single_label_domains": 1,
+        })
+        china_records = [json.loads(line) for line in
+                         (snapshot / "geosite/china-list-canonical.jsonl")
+                         .read_text(encoding="utf-8").splitlines() if line.strip()]
+        self.assertEqual({r["target_label"] for r in china_records}, {"china-list"})
+        self.assertEqual({r["matcher_type"] for r in china_records}, {"domain_suffix"})
+        self.assertTrue(all(
+            snap["license"] == "WTFPL" and snap["license_status"] == "approved"
+            for r in china_records for snap in r["source_snapshots"]))
 
     def test_idempotent_rerun_reuses_snapshot(self):
         first = self.build()
@@ -189,6 +224,16 @@ class BuildInternalSnapshotTests(unittest.TestCase):
         data["license"] = "CC-BY-4.0"
         summary.write_text(json.dumps(data), encoding="utf-8")
         with self.assertRaisesRegex(BuildError, "pin drift"):
+            self.build()
+        self.assertFalse((self.output / "current").exists())
+
+    def test_china_list_license_drift_refused(self):
+        manifest_path = (self.source / "sources/geosite/felixonmars"
+                         / "dnsmasq-china-list/UPSTREAM_MANIFEST.json")
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+        data["license_status"] = "review"
+        manifest_path.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(BuildError, "china-list license_status"):
             self.build()
         self.assertFalse((self.output / "current").exists())
 

@@ -55,10 +55,6 @@ def main():
   if V2FLY_TYPE_MAP.get(typ)!=record.get("matcher_type"):raise ValueError(f"origin matcher type mismatch: {label}:{no}")
   if norm_value(record["matcher_type"],value)!=record.get("matcher_value"):raise ValueError(f"origin matcher value mismatch: {label}:{no}")
   if sorted(set(attrs))!=sorted(record.get("rule_attributes") or []):raise ValueError(f"origin rule attributes mismatch: {label}:{no}")
-  for snap in record.get("source_snapshots",[]):
-   if snap.get("source_id")!=SOURCE_ID:continue
-   if snap.get("upstream_commit")!=commit or snap.get("source_path")!="data/"+label or snap.get("content_sha256")!=sh or snap.get("git_blob_sha")!=bh:
-    raise ValueError(f"origin snapshot provenance mismatch: {label}:{no}")
   origin_refs+=1
  def check_chain(record,prov):
   nonlocal edge_refs
@@ -83,6 +79,14 @@ def main():
    edge_refs+=1;edge_seen.add((frm,line,to,tuple(filters)))
   if labels[-1]!=prov["origin_label"]:raise ValueError("include chain terminal label differs from origin")
  def walk_record(record):
+  for snap in record.get("source_snapshots",[]):
+   if snap.get("source_id")!=SOURCE_ID:continue
+   source_path=snap.get("source_path","")
+   if not source_path.startswith("data/"):raise ValueError("invalid v2fly source snapshot path: "+source_path)
+   label=source_path[5:]
+   _,file_sha,file_blob=load_file(label)
+   if snap.get("upstream_commit")!=commit or snap.get("content_sha256")!=file_sha or snap.get("git_blob_sha")!=file_blob:
+    raise ValueError("source snapshot provenance mismatch: "+source_path)
   for prov in record.get("provenance",[]):
    if not prov.get("source_record_id","").startswith("geosite-rule:"+SOURCE_ID+":"):continue
    check_origin(record,prov);check_chain(record,prov)

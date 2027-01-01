@@ -64,7 +64,7 @@ jobs:
           for name,x in d['materialized_files'].items():
               lines.append(f"- {name}：{x['compressed_bytes']} bytes；SHA256 {x['compressed_sha256']}。")
           lines += ['- 全部记录保留 canonical IDs、matcher、属性、logical context、invert、source snapshots 与 provenance。','- 物化内容仅作为 90 天 Actions Artifact；仓库只提交 manifest/summary，不把中间产物写入生产数据库。','- approved=0；auto merge=false；production merge=0；public export=false。','']
-          block='\\n'.join(lines)
+          block='\n'.join(lines)
           for name in ('DEVELOPMENT_LOG.md','DEVELOPMENT_PLAN.md'):
               p=Path(name);p.write_text(p.read_text(encoding='utf-8')+block,encoding='utf-8')
           PY

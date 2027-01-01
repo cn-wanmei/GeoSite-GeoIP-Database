@@ -1768,3 +1768,142 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 2. partial attribute 子集 21 项是否另行成批、disjoint 24 项逐项结论、LICENSE 选择，待用户决策。
 3. workflows 权限解决后统一 Source pin 并落地 snapshot CI workflow。
 4. 全程不开启公开导出、sing 保持 review 隔离。
+
+## 2027-01-01：阶段 2 partial attribute 子集 21 项成批批准
+
+### 推进详情
+- 回填：首批 exact-set 批准 PR #10 已合并（合并提交 398a82b），无 CI check runs（reports/DEVELOPMENT_LOG 路径未触发 workflow），未宣称 CI 通过。
+- 用户 2027-01-01 另行批准 partial attribute 子集子类成批（决策包 §1.2），三字段解耦不变：mapping approved / sing license_status=review / public_export_allowed=false。
+- 机器证明核对（证据源与首批相同：CI batch-004 审计 Run 53110042532，evidence_sha256 785dfb31…）：21 项全部 sing_only_count=0、exact_overlap_count == sing_rule_count、overlap_semantic_sha256 == sing_semantic_sha256，即 sing 语义集为 v2fly 语义集的真子集（v2fly 多 1–20 条）；构成 same-name 18 项 + attribute 变体（@!cn）3 项；stable/unstable 一致与 provenance 完整门禁全部满足。标签清单与 partial-disjoint-report 的 attribute-subset 档逐项一致。
+- 100% 审计（强于 exact-set 的 5% 抽样）：21 项逐项 v2fly 语义集由本地新鲜流水线 canonical 独立复算，哈希与计数零偏差；涉及的 129 个源文件（sing SRS stable/unstable + v2fly）按固定 Source manifest 重新核验 SHA256/大小，0 错误。方法边界同首批：本地 sing SRS 反编译因 sing-box 构建执行风险检查未执行，sing 子集关系引用 CI batch-004 断言，未宣称本地复算 sing 语义。
+- 机制扩展（tools/mapping_approval.py）：新增 eligible_attribute_subset（仅 sing⊂v2fly 方向合格，反向子集永不入选——批准反向子集会在合并时静默丢弃 sing 独有规则）、audit_attribute_subset、build_attribute_subset_batch 与 CLI approve-attribute-subset（强制 100% 审计，sample_count 必须等于子类项数）；classify_partial_disjoint 的 attribute-subset 档收紧为仅 sing 子集方向（实测 21 项计数不变）；validate_registry 增加子集批次校验（sing_only_count=0、rule_count < v2fly_rule_count、语义哈希与 v2fly 不同）；alias 层对子集批次按 partial-overlap + sing 哈希 + v2fly 哈希三重核对，证据漂移 fail-closed。注册表 schema 增加 approval_class 与子集 item 字段（v2fly_rule_count/v2fly_semantic_sha256/sing_only_count）。
+- 批准执行：新批次 stage2-attribute-subset-20270101 追加进 reports/mapping-approvals/registry.json（append-only，历史批次 stage2-exact-set-20270101 对象逐字未变，已程序断言），items_sha256 10632e34…，validate-registry valid、active_approvals=1,675（1,654+21）。alias.json 重新生成 1,675 条，原 1,654 条 exact-set 条目逐条未变，新增 21 条带 approval_class=attribute-subset、mapping_decision=approved、license_status=review、public_export_allowed=false。evidence-summary.json 追加 attribute_subset_batch 节；partial-disjoint-report.json 中 21 项 decision 更新为 approved 并标注批次，small-diff 3、other 330、disjoint 24 全部保持 pending。
+- 解耦保持：批准仅为技术子集关系认定；sing 许可证仍 review 隔离，合并产物只进内部 alias/snapshot，public_export=false，未开启公开导出。合并 snapshot 全量重建仍待 sing canonical 路径确认（见上条阻塞），本批次批准后预期去重数相应增加 21 项 sing 规则计数之和，待重建时对账。
+
+### 当前进度
+- mapping 批准累计 1,675 项（exact-set 1,654 + attribute 子集 21）；pending 余 partial 333（small-diff 3 + other 330）+ disjoint 24。
+- 阻塞不变：合并 snapshot 全量重建依赖 sing canonical（sing-box 本地构建执行风险检查，待用户确认构建或 CI artifact 路径）；workflow pin/GEBSITE 受 workflows 写权限 403。
+
+### 是否成功、失败与修复
+- 本次推进成功，审计 0 错误，未触发整批暂停。无新增失败。
+
+### 测试结果
+- 本地：全套 145 tests OK（原 144 + 新增子集批次测试 1，覆盖资格/反向子集拒绝/100% 审计强制/注册表+schema 校验/alias 漂移 fail-closed），Python 3.12.3；validate-registry 实测 valid、active_approvals=1,675；注册表 JSON schema 校验 0 错误。
+- CI：以本 PR checks 为准（本 PR 含 tools/tests/schemas 变更，预计触发 validate workflow），合并后下一次记录回填。提交 SHA 以 PR head 为准。
+
+### 后续安排
+1. small-diff 3 项逐项审查、disjoint 24 项逐项结论，待用户/审查节奏推进；other 330 保持 pending 不阻塞主线。
+2. 用户确认后完成合并 snapshot 全量重建与对账（含本批次 21 项去重）。
+3. 全程不开启公开导出、sing 保持 review 隔离。
+
+## 2027-01-01：ChatGPT 独立审查 R1/R2/R3/R5/R6 整改 + R4 评估方案（本地，未 push）
+
+### 推进详情
+- 背景：ChatGPT 独立审查有条件认可 1,654 技术结果，指出 R1–R6 高风险项。本次在本地工作副本（在未合并的 partial 21 项机制扩展与本地 registry 1,675 之上，未回滚、未改 registry 批准记录）修复 R1/R2/R3/R5/R6，R4 只出评估方案；未开 PR、未 push，远端仍为 1,654 且无 LICENSE。
+- R1 签名未含 label_attribute：冻结 semantic-signature/2（docs/GEOSITE_SEMANTIC_SIGNATURE.md），签名纳入 matcher type/value、label_attribute、rule_attributes、logical_context、invert 全部字段。归一化规则：effective = rule_attributes ∪ {label_attribute}；variant 比较（映射属性 A）时若 A ∈ effective 则 label_attribute:=A、rule_attributes:=effective−{A}，折叠 v2fly（label=None、A 在 rule_attributes）与 sing（label=A）两种存放层，等价集合仍相等；A ∉ effective 时保留自身 label_attribute，错误 variant（@cn 在 @ads 映射下）、缺属性记录、same-name 下的 variant 记录签名均不同；残差属性（如 v2fly [ads,cn] vs sing @ads）仍区分，比 /1 更严格。/1 保留只读兼容（build_evidence 可指定复现旧证据），新 evidence 默认 /2，新批次拒绝 /1 证据；registry 以 signature_version 区分，/2 证据下旧 /1 批准自动失效回 pending，禁止静默沿用。
+- R2 审计未绑定：audit_sample/audit_attribute_subset 输出新增 evidence_sha256、signature_version、sample_count、sample_mapping_keys、sample_keys_sha256 绑定字段（另新增 CLI audit-attribute-subset）；build_batch/build_attribute_subset_batch 强制校验上述绑定与当前 evidence/sample 一致且 error_count=0、result=pass，样本须为合格项的无重复子集，任一不一致拒绝。R2 之前的无绑定审计对新批次一律拒绝（仅作历史记录）。批次 sampling 同步记录 audit_evidence_sha256/audit_sample_keys_sha256。
+- R3 批准失效不完整：build_alias_layer 先校验 evidence 自洽哈希，再逐批次校验 evidence_sha256、canonical_input_sha256、source_snapshots 全集（含 sing stable/unstable commits）、signature_version 与当前证据全等，逐项校验 v2fly 与 sing 双侧语义哈希、双侧计数、stable/unstable 与 provenance 门禁，任一漂移拒绝（fail-closed）。新 exact-set 批次 items 新增 v2fly_semantic_sha256 与 sing_semantic_sha256 字段。旧批次缺双哈希字段的迁移规则：仅当批次全绑定与当前 /1 证据全等、且当前项仍为 exact-set 且双侧哈希均等于 semantic_sha256（sing 哈希由绑定证据证明而非假设）时兼容读取；任何漂移（含 /2 证据）拒绝，历史记录不改写，重新验证须新批次。
+- R5 validate_registry 未调用 JSON Schema：现实际加载 schemas/geosite-mapping-approval-registry.schema.json 用 Draft202012Validator 校验并与结构/哈希错误合并返回，jsonschema 或 schema 不可用时 fail-closed 报错而非跳过。schema 本身与现 registry 相符、无需修正既有约束，仅扩展：sing_semantic_sha256 字段、signature_version 枚举（/1、/2）、sampling 审计绑定字段、source_snapshots 结构、approve/revoke/attribute-subset 条件必填。现本地 registry（1,675）实测 validate-registry valid、active_approvals=1,675。
+- R6 snapshot 原子性：新增 tools/atomic_publish.py——staging 为目标同文件系统唯一兄弟目录、发布前 fsync 全部文件与目录、替换已有目录用 renameat2(RENAME_EXCHANGE) 原子交换（本机实测可用）、不支持时回退「旧目录改名让位→新目录改名就位→失败恢复旧版」（平台限制：回退路径存在目标名短暂缺失窗口，但永不出现半成品）；current 切换为临时 symlink+os.replace+父目录 fsync。build_merged 改用该方案（删除原 rmtree+rename 窗口）；build_internal_snapshot 保留同文件系统 staging+fsync+os.rename 发布（目标名事先不存在），新增父目录 fsync 与同文件系统断言，switch_current 改用原子 symlink 切换。
+- R4 内部元数据已公开：新增 docs/INTERNAL_MAPPING_METADATA_EXPOSURE_ASSESSMENT.md 评估方案——公开范围为 1,654 项标签对/计数/语义哈希/批次绑定与审计摘要（不含规则值；本地 21 项未 push 未公开），public_export=false 非访问控制；评估维持现状文档化、后续批次只留 hash 承诺+明细迁私有存储（推荐）、删明细改写历史、仓库转私有四选项与代价。未删除或修改任何已合并记录，未 push，执行待用户决策。
+
+### 当前进度
+- R1/R2/R3/R5/R6 代码+负例测试本地完成；R4 方案文档完成。partial 21 项与 MIT LICENSE 继续暂停合并，等待下述重新验证与用户决策。
+- 改动文件：tools/mapping_approval.py、tools/atomic_publish.py（新增）、tools/build_merged_geosite_snapshot.py、tools/build_internal_snapshot.py、schemas/geosite-mapping-approval-registry.schema.json、tests/test_review_remediation.py（新增 16 项负例）、tests/test_mapping_approval.py（1 处变异后重算 evidence hash 以适配自洽校验）、docs/GEOSITE_SEMANTIC_SIGNATURE.md（新增）、docs/INTERNAL_MAPPING_METADATA_EXPOSURE_ASSESSMENT.md（新增）、DEVELOPMENT_LOG.md（本条）。registry/alias 等批准记录未改动。
+
+### 是否成功、失败与修复
+- 整改成功。过程中 1 项既有测试因 classify_partial_disjoint 新增 evidence 自洽校验而失败（测试直接变异证据未更新 hash），已改为变异后重算 hash 模拟合法再生证据；2 项新增负例初版未隔离校验层级（先触发 evidence hash 漂移而非目标检查），已修正测试隔离。无其他失败。
+
+### 测试结果
+- 本地全套 161 tests OK（基线 145 + 新增 R1–R6 负例 16：label_attribute 不一致签名不同、/1 证据拒绝新批次、旧批次仅绑定证据可读、审计绑定篡改/缺失拒绝、批次绑定与双哈希漂移拒绝、schema 错误合并报告、原子发布替换/回退恢复/current 切换/失败保留上一版），Python 3.12。
+- validate-registry 实测现 registry valid、active_approvals=1,675；renameat2(RENAME_EXCHANGE) 本机实测可用。
+- 未开 PR、未 push，无 CI 记录，不宣称 CI 通过；提交 SHA 待后续获批推送时记录。
+
+### 后续安排
+1. canonical 全量文件就绪后：1,654 项按 semantic-signature/2 重新验证（残差属性更严格，个别 exact-set 可能降级，须如实报告）+ 额外 10% 多维分层抽样审计，通过后以新批次记录（历史批次不改写）。
+2. partial 21 项与 LICENSE 继续暂停，待重新验证结论与 R4 私有存储决策后汇报用户再执行。
+3. R4 待用户决策：已公开元数据风险接受与否、私有存储选型；决策前不向公开仓库新增逐项映射明细。
+4. 全程不开启公开导出、sing 保持 review 隔离。
+
+## 2027-01-01：R4 整改执行——用户决策 A，公开仓库只留摘要、明细转内部存储（本地，未 push）
+
+### 推进详情
+- 用户决策：选 A——公开仓库只留计数/批次/哈希/结论摘要，alias/evidence 明细转内部存储；后续 PR 不再往公开仓库写逐项明细。公开导出与许可证放行继续关闭，sing 保持 license_status=review 隔离。本次本地准备，未 push、未开 PR、不删 Git 历史。
+- 明细程度评估：alias.json 含 1,675 条逐项标签对（exact-set 1,654 + attribute-subset 21）；registry.json 含 2 批次逐项 items 与抽样键清单（83+21）；partial-disjoint-report.json 含 partial 354 + disjoint 24 逐项标签/计数；evidence-summary.json 本已是计数/哈希/审计结论摘要、无逐项明细。四者当前树全部摘要化（evidence 保留原文加追溯字段）。
+- 当前树摘要化：reports/mapping-approvals/ 四文件改为 summary_only 摘要——alias（alias_count 1,675、mapping_type 计数 1,212/463、逐批 aliases_sha256、结论）、registry（batch_count 2、active_approval_count 1,675、逐批 item_count/items_sha256/evidence 与 canonical 哈希/source_snapshots/抽样计数与 sample_keys_sha256/审计 pass 结论，无 items、无抽样键）、partial-disjoint（三档计数 21/3/330 与决策计数、disjoint 24 pending、attribute-subset 批准摘要）、evidence-summary（候选 2,032 分类计数、canonical 251,107、审计结论）。每份摘要以 internal_detail_file 的 filename/sha256/byte_size 标识内部明细，不写内部路径细节。公开树四文件合计约 13.5KB（原明细约 1.46MB）。
+- 明细内部存储：四份完整明细原样保存至 goal hidden_files/internal-mapping-details/（alias.json、registry.json、evidence-summary.json、partial-disjoint-report.json），并生成 MANIFEST.json 记录每文件 sha256、字节数、来源批次（exact-set/attribute-subset）、来源说明与保存日期 2027-01-01：alias 67e822c6…（753,592 B）、registry 968d5202…（542,026 B）、evidence-summary 8107caef…（3,204 B）、partial-disjoint f014cb5f…（156,775 B）。内部 registry 为权威明细。
+- 历史不可抹除（如实记录）：exact-set 1,654 明细已随 PR #10（合并提交 398a82b）进入公开仓库，Git 历史、fork、clone、缓存中的副本无法通过摘要化当前树抹除；本次不删除、不改写历史。attribute-subset 21 明细此前仅本地、从未 push，摘要化后亦不进公开树。reports/ 下其他历史审计报告不在本次范围、未改动。评估文档 docs/INTERNAL_MAPPING_METADATA_EXPOSURE_ASSESSMENT.md 已追加 §6 执行记录。
+- 门禁/工具（tools/mapping_approval.py，R1/R2/R3/R5/R6 逻辑未动）：新增 summarize-public（由内部明细目录生成四份公开摘要并自检）、check-public-summaries（扫描公开树 JSON，aliases/items/sample_mapping_keys/partial_tiers/disjoint 明细容器、sing/v2fly 标签字段、逐项语义哈希、序列化映射键一律拒绝；计数与批次哈希放行）。工具此前无指向公开 reports 的默认输出路径（均为显式参数）；现明细类命令（evidence/sample/audit-sample/audit-attribute-subset/approve/approve-attribute-subset/alias/report-partial-disjoint）输出路径及 approve 的 registry 路径若指向 reports/mapping-approvals/ 直接拒绝并提示改内部存储+summarize-public。validate-registry 改对内部明细 registry 运行（公开摘要不再冒充明细 registry，旧测试已相应更新）。
+
+### 当前进度
+- R4 本地整改完成：当前树摘要化、内部存储+MANIFEST、门禁测试、评估文档与本日志记录。待用户批准后随后续 PR 推送（推送时公开树只含摘要；历史中 1,654 明细仍在，如实保留）。
+- 后续 PR 规则：新批次/新证据明细先入内部存储并更新 MANIFEST，再 summarize-public 生成摘要提交公开仓库；禁止逐项 alias/registry/partial 明细写入公开树，check-public-summaries 与测试拦截。
+
+### 是否成功、失败与修复
+- 成功，无失败。摘要由新工具从内部明细生成并经门禁自检；内部明细与原当前树逐字节一致（复制后断言）。
+
+### 测试结果
+- 本地全套 169 tests OK（基线 161 + 新增 tests/test_public_mapping_summaries.py 8 项：当前公开树过门禁、摘要计数/批次/哈希断言、明细形状负例、计数放行、摘要生成器、CLI 拒绝公开明细路径），Python 3.12。
+- validate-registry 对内部明细 registry 实测 valid、active_approvals=1,675；check-public-summaries 对公开树 valid。
+- 未 push、未开 PR，无 CI 记录，不宣称 CI 通过。
+
+### 后续安排
+1. 用户批准后推送本批改动（摘要+门禁+文档）；推送前复核内部存储备份。
+2. canonical 全量就绪后 semantic-signature/2 重新验证与额外抽样：明细入内部存储，公开只提交摘要。
+3. 全程不开启公开导出、sing 保持 review 隔离。
+
+## 2027-01-01：sing-box 构建、canonical 对账、semantic-signature/2 重新验证与额外 10% 多维分层抽样（本地内部，未 push）
+
+### 推进详情
+- 范围与底线：本地内部执行，未 push、未开 PR、未改 registry 批准记录（内部 registry 文件 SHA256 968d5202… 未变，validate-registry valid、active_approvals=1,675）；公开导出继续关闭，sing 保持 license_status=review 隔离；逐项明细只存内部存储（goal hidden_files/internal-mapping-details/，MANIFEST 已更新，MANIFEST 文件 SHA256 e3bc333e…），本日志只写计数、哈希与摘要。partial attribute 子集 21 项与 MIT LICENSE 继续暂停合并，等待用户决策。
+- sing-box 构建成功：固定 commit 6ce13cc0689d78a035b90d350103a7a5ac3f592c（与 CI pin 一致），Go 1.27.5，二进制 57,353,715 字节、SHA256 dc13b545…，`sing-box version` Revision 与固定 commit 一致。样本 SRS 反编译成功（rule-set version=1，域名值 962）。sing 全量解析成功：4,064 个 SRS 文件逐文件校验 size/SHA256/Git blob SHA，258,044 条（stable 2,032 文件/129,022 条、unstable 2,032 文件/129,022 条），validate 通过。完整 canonical（v2fly+sing）生成成功：输入 383,330（v2fly 125,286 + sing 258,044）→ canonical 251,107 条（v2fly 家族 122,085 + sing 家族 129,022），SHA256 89defd3d9ab847f419b9519f3142fbd89b7866de0c847006510c484cc1967d48，validate 通过，全部记录 public_export_allowed=false、sing 快照引用 license_status=review。
+- canonical 对账（hash 差异原因已定位）：旧 evidence 绑定 batch-004 历史 canonical SHA256 8a000cb7…、251,107 条；本地 canonical 记录数一致、SHA256 为 89defd3d…，且与仓库内更新的 CI 产物记录（materialization-005 / evidence-v3）逐字一致，即本地流水线逐字节复现了当前 CI canonical。差异来源为历史 canonical 生成时 sing 许可证曾误标 approved、后更正为 review 等许可证元数据内嵌于每条 sing 记录，元数据更正必然改变文件 hash 而规则语义不变；5 种许可证元数据回退变体均未回到 8a000cb7…，说明历史版本还有其他 snapshot 字段差异，未猜测凑数、未改 evidence。按 semantic-signature/1 从本地 canonical 复算：候选 2,032（exact-set 1,654 / partial-overlap 354 / disjoint 24），与旧 evidence 的 2,008 项明细逐项比对 0 处不一致（旧 evidence 明细未含 24 项 disjoint）。
+- /2 重新验证：用 semantic-signature/2 从 canonical-full 生成新 evidence 存内部（evidence-v2.json，文件 SHA256 f81ce4f3…，evidence_sha256 e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c，候选 2,032，分类 exact-set 1,465 / partial-overlap 443 / disjoint 124；/1 复算对照 evidence 亦存内部，evidence_sha256 afb25b60…，仅作对照、不用于新批准）。已批准 1,654 项逐项比对：仍 exact-set 1,465 项，降级 189 项（降至 partial-overlap 89、disjoint 100）。降级全部为 attribute-variant 映射（same-name 1,194 项全部仍 exact；variant 460 项中 271 项仍 exact、189 项降级；按属性降级计数 telemetry 89、ads 84、cn 8、!cn 8）。降级原因单一且已逐项核实：/1 的 variant 比较忽略 rule_attributes 与 label_attribute，/2 折叠映射属性但保留残差属性；189 项全部为 v2fly 侧存在残差属性、sing 侧残差恒空（如映射属性与另一属性叠加的记录在 /2 下不再相等），受影响规则 2,540 条（降级项规则总数 7,096，其中仍重叠 4,556）。全部 2,032 候选的 v2fly/sing 规则计数在 /1 与 /2 间无一变化，仅 overlap 计数变化 191 项（exact-set 189 + attribute 子集 partial 2）。逐项明细与示例只存内部 revalidation-v2-report.json（文件 SHA256 0e8d6675…）。
+- partial 21 项在 /2 下的状态（仅报告、未改记录、继续暂停）：21 项中 19 项仍满足 sing 语义集为 v2fly 真子集的机器证明，2 项（均为 attribute-variant）因同一残差属性机制出现 sing 独有规则（5 条、7 条），子集证明在 /2 下不再成立。/2 下全量 eligible attribute-subset 恰为这 19 项，无新增。
+- 额外 10% 多维分层抽样：在既有 5% 抽样（83 项）之外，从已批准 1,654 项中排除已抽 83 项后，按 mapping_type × attribute × 规则数规模（1 / 2–5 / 6–20 / 21–100 / >100）主分层比例分配（最大余数法），层内再按 label 前缀桶（category- / digit / a-d / e-h / i-l / m-p / q-t / u-z）比例分配，确定性哈希排序抽取 166 项（占已批准 10.0%，与既有抽样零重叠，累计唯一审计 249 项）；种子与清单只存内部（sample-10pct-multidim.json，文件 SHA256 1a4805ae…），公开只留 sample_keys_sha256 162360a806228a28f826b450d4f224d418560caae73600afae9dd5e6c250b49f。样本边际：mapping_type same-name 120 / variant 46；attribute 无 120、cn 15、ads 14、telemetry 11、!cn 6；规模 1:27、2–5:80、6–20:38、21–100:18、>100:3；label 前缀 category- 18、digit 2、a-d 38、e-h 21、i-l 15、m-p 26、q-t 27、u-z 19，与总体比例基本一致。独立复算（不使用 canonical-full：v2fly 侧用 expanded 全量 125,286 条、sing 侧用 SRS 反编译全量 258,044 条且 stable/unstable 分开复算）：166 项与 evidence-v2 的双侧计数、三组语义哈希、分类逐项一致，复算错误 0 项；166 项 /1 原始等价性（双侧集合相等且哈希与 registry 记录一致）全部确认；stable/unstable 集合全部相等。样本中 /2 降级 21 项（exact 145 / partial 10 / disjoint 11，降级率 12.7%，总体降级率 11.4%），降级全部为 variant（telemetry 10、ads 9、!cn 2、cn 0），与全量降级分布一致；降级属签名收紧的预期结果，非数据错误。方法边界：复算起点为两侧全量本地中间数据并复用 canonicalize 归一化与冻结的 semantic() 定义，本次未重新解析上游源文件/SRS。
+- 合并 snapshot 阻塞与选项（试算只存内部 merged-snapshot-options-trial.json，文件 SHA256 184c1f9b…，明确标注试算/非正式；未生成冒充正式的合并 snapshot）：现状 fail-closed 已实测——旧 evidence + canonical-full 被合并构建器拒绝（canonical hash 不匹配，exit 2，无输出目录）；evidence-v2 + 现 registry 被拒绝（批次 evidence_sha256 漂移，exit 2，无输出目录）。选项与 merged 预期计数（canonical 251,107 基数）：A（推荐）按 /2 重建——append-only 撤销 /1 exact-set 批次（及已暂停的 /1 子集批次），以 evidence-v2 新批批准仍 exact 的 1,465 项，189 项降级回 pending，预期去重 sing 记录 15,629、merged 235,478；内存试算（撤销+新批+5% 正式样本 74 项审计 0 错误）registry 校验与 alias 层构建均通过。A2 在 A 基础上另批批准 /2 下仍合格的 attribute 子集 19 项，merged 预期 234,737，须用户单独决策（21 项旧决策不自动延续，且只有 19 项合格）。B 用新 canonical 重算 /1 evidence 再批 1,654 项，merged 预期 228,382，但新批工具拒绝 /1 evidence，须回退 R1 签名修复，不推荐。C 字节复现历史 canonical 8a000cb7… 保留旧绑定，merged 预期 228,382（加 21 项为 227,189），但回退变体已实测无法复现、历史元数据含许可证误标且 /1 缺陷保留，不推荐。D 不动维持 fail-closed，无 merged 产物，为安全中间状态。另注意：build_batch 将 sampling.rate 写死为 0.05，正式新批若用 5% 样本（74 项，试算审计已通过）可直接执行；若要把 10% 抽样记为批准样本，须先修复 rate 字段并对仍 exact 子集做 R2 审计绑定。
+
+### 当前进度
+- sing-box 构建、sing 全量解析、完整 canonical、/2 重新验证、额外 10% 多维分层抽样、合并路径评估均已完成（本地内部）。
+- 待用户决策：是否批准选项 A（撤销 /1 批次并按 /2 重批 1,465 项）及 A2 子集 19 项是否另批；189 项降级与 2 项子集失效项回 pending 后逐项审查节奏；partial 21 项与 LICENSE 继续暂停；推送时机（公开树只含摘要，本日志只含计数/哈希）。
+- 底线不变：公开导出关闭、sing review 隔离、合并产物只进内部 snapshot、registry 批准记录未擅自修改。
+
+### 是否成功、失败与修复
+- 本次推进成功，抽样复算 0 错误，未触发整批暂停；降级 189 项为 /2 签名收紧的真实结果，已如实报告，未沿用旧批准掩盖。
+- 失败与修复记录：sing-box 首次构建因 /tmp 为 512MiB tmpfs、编译临时文件超限报 no space left on device，将 GOTMPDIR/GOCACHE 重定向到 workspace 工具链目录后重建成功（187 秒）；中间一次环境变量与 time 组合写法错误（exit 127）改用 date 计时。canonical hash 与旧 evidence 不一致经对账确认为历史许可证元数据更正所致，非生成错误。合并构建两次试运行均按设计 fail-closed 拒绝且不产生输出，属门禁正常工作。
+
+### 测试结果
+- 本地全套 169 tests OK（工作副本，Python 3.12）；validate-registry 对内部 registry valid、active_approvals=1,675；check-public-summaries 对公开树 valid。
+- 试算验证：内存中撤销两旧批次 + /2 新批 1,465（正式样本 74 项独立审计 0 错误）及再加子集 19 项（100% 审计 0 错误），registry 校验错误均为 0、alias 层构建成功；试算未写入 registry、未生成 snapshot。
+- 未 push、未开 PR，无 CI 记录，不宣称 CI 通过；提交 SHA 待后续获批推送时记录。
+
+### 后续安排
+1. 用户决策选项 A/A2 后，正式执行撤销+新批（明细入内部存储、公开只提交摘要），再构建内部合并 snapshot 并对账 merged 计数（A: 235,478；A2: 234,737）。
+2. 189 项降级、2 项子集失效、partial 其余与 disjoint 按 /2 口径逐项审查（/2 分类 partial 443 / disjoint 124）。
+3. partial 21 项与 LICENSE 继续暂停，待用户决策；全程不开启公开导出、sing 保持 review 隔离。
+
+## 2027-01-01：选项 A 执行——撤销 /1 批次、semantic-signature/2 重批 1,465 项、合并 snapshot 全量重建
+
+### 推进详情
+- 用户批准选项 A（撤销旧批次、按新签名重批 1,465 项并推送整改）；partial 子集与 MIT LICENSE 本轮未批准，继续暂停。
+- 正式抽样审计：eligible exact-set 1,465 项 5% 分层抽样 74 项（same-name 60、attribute-variant 14，确定性种子=evidence_sha256），独立复算（v2fly-only canonical + sing SRS 反编译记录新鲜转换，不用 canonical-full）0 错误、audit pass；样本与审计明细只存内部存储（sample-v2-formal.json / audit-v2-formal.json），公开只留计数与 sample_keys_sha256。
+- append-only 撤销：新增 revoke-stage2-exact-set-20270101 与 revoke-stage2-attribute-subset-20270101 两条撤销记录（留痕不删历史），189 项降级回 pending，/1 子集 21 项随撤销回 pending 继续暂停。新批 stage2-exact-set-v2-20270101 批准 1,465 项，items_sha256 3786c476…，绑定 evidence-v2（e67c2628…）与 canonical-full（89defd3d…），license_status_at_approval=review、public_export_allowed=false。active_approvals=1,465；pending 合计 567（partial 443：attribute-subset 19 / small-diff 4 / other 420；disjoint 124）。
+- R4 决策 A 落地：公开树 reports/mapping-approvals/ 四文件只含计数/批次/哈希摘要（合计约 14KB），alias/registry/evidence 明细只存内部存储并以 sha256 引用，check-public-summaries 门禁通过；Git 历史已公开的 1,654 条明细无法抹除，如实记录。
+- 合并 snapshot 全量重建成功（内部，work/snapshots/merged-geosite-internal）：canonical 251,107 → dropped sing 15,629 → merged 235,478（v2fly 122,085 + sing 113,393），与选项 A 预期逐项一致；manifest license_status=review、public_export=false，merged-canonical.jsonl SHA256 94f5d852…，失败保留上一版（原子发布 R6）。
+- 审查整改 R1–R6 随本批一并推送：semantic-signature/2 纳入 label_attribute、审计证据强绑定、批准失效全绑定、公开摘要门禁、validate_registry 实调 JSON Schema、原子发布。
+
+### 当前进度
+- 阶段 2 核心完成：mapping 治理（/2 重批 1,465 + pending 567 分档）、parity 门禁、批准/撤销 append-only 机制、内部合并 snapshot。遗留：workflow pin 与 GEBSITE 改名受 workflows 写权限 403 阻塞；partial 子集 19 项与 MIT LICENSE 待用户决策；189 降级项逐项审查节奏待定；公开导出仍关闭，待阶段 3 适配与真机抽查后单独批准。
+
+### 是否成功、失败与修复
+- 本次推进成功，抽样审计 0 错误未触发整批暂停，合并计数与预期零偏差。
+- 失败与修复：摘要更新后 2 项测试仍断言旧计数 1,675，已更新为选项 A 状态（1,465、新批次、/2 分档 19/4/420、disjoint 124）并加撤销记录断言，复跑全过。
+
+### 测试结果
+- 本地全套 169 tests OK（Python 3.12）；validate-registry 对内部明细 registry valid、active_approvals=1,465；check-public-summaries 对公开树 valid。
+- CI 结果与合并提交 SHA 见本 PR 记录（推送后补记于后续日志）。
+
+### 后续安排
+1. 阶段 3：Mihomo / sing-box / Egern 适配与 Raw 分发准备，公开导出须真机抽查后用户单独批准。
+2. pending 567 项按 /2 口径逐项审查；子集 19 项与 LICENSE 待用户决策。
+3. workflow 权限解锁后统一 pin 并落地 CI snapshot workflow。

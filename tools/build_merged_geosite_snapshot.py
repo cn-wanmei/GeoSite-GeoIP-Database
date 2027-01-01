@@ -7,7 +7,10 @@ exact-set alias are dropped (the v2fly records plus the alias layer represent
 them); all other records are retained unchanged. This is an internal-only
 artifact: sing license_status stays review and public_export stays false.
 Any evidence drift, count mismatch or registry invalidity fails closed and
-leaves the previous output untouched (staging + atomic rename).
+leaves the previous output untouched. Publication is crash-safe (R6):
+staging is a unique sibling of the output (same filesystem), contents are
+fsynced, and the swap uses renameat2(RENAME_EXCHANGE) where available
+(see tools/atomic_publish.py for the fallback and its platform limits).
 """
 from __future__ import annotations
 import argparse, hashlib, json, os, shutil, sys
@@ -15,6 +18,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from atomic_publish import fsync_tree, make_staging_dir, publish_dir
 from mapping_approval import (POLICY_VERSION, active_approvals, build_alias_layer,
                               load_canonical, mapping_key, validate_registry)
 
@@ -51,10 +55,9 @@ def build(canonical_path: Path, evidence: dict, registry: dict, output_dir: Path
         family_counts[record["source_family"]] += 1
     if dropped != expected_dropped:
         raise ValueError(f"dropped sing records {dropped} != approved rule total {expected_dropped}")
-    staging = output_dir.with_name(output_dir.name + ".staging")
-    if staging.exists():
-        raise ValueError(f"staging directory already exists: {staging}")
-    staging.mkdir(parents=True)
+    # Unique staging sibling of output_dir: same filesystem, so the final
+    # rename/exchange is atomic and never a copy (R6).
+    staging = make_staging_dir(output_dir, prefix=".staging-merged-")
     try:
         merged_path = staging / "merged-canonical.jsonl"
         with merged_path.open("w", encoding="utf-8", newline="\n") as fh:
@@ -87,9 +90,10 @@ def build(canonical_path: Path, evidence: dict, registry: dict, output_dir: Path
             "public_export_allowed": False}
         (staging / "manifest.json").write_text(
             json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        if output_dir.exists():
-            shutil.rmtree(output_dir)
-        os.rename(staging, output_dir)
+        fsync_tree(staging)
+        # Atomic swap with any previous output; on failure the previous
+        # version remains in place (never rmtree-then-rename, R6).
+        publish_dir(staging, output_dir)
     except BaseException:
         shutil.rmtree(staging, ignore_errors=True)
         raise

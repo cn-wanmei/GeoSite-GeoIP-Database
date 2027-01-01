@@ -6,10 +6,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from mapping_approval import (build_alias_layer, build_batch, build_evidence,
-                              audit_sample, classify_partial_disjoint,
-                              eligible_exact, mapping_key,
-                              stratified_sample, validate_registry)
+from mapping_approval import (audit_attribute_subset, build_alias_layer,
+                              compute_evidence_sha256,
+                              build_attribute_subset_batch, build_batch,
+                              build_evidence, audit_sample,
+                              classify_partial_disjoint,
+                              eligible_attribute_subset, eligible_exact,
+                              mapping_key, stratified_sample, validate_registry)
 
 def snap(source_id, repo, commit="a" * 40, license_status="approved"):
     return {"source_id": source_id, "upstream_repository": repo, "upstream_commit": commit,
@@ -146,6 +149,52 @@ class MappingApprovalTests(unittest.TestCase):
         self.assertEqual(report["disjoint_count"], 1)
         self.assertEqual(report["disjoint"][0]["sing_source_label"], "delta")
         self.assertEqual(report["disjoint"][0]["decision"], "pending")
+
+    def test_attribute_subset_batch_alias_and_guards(self):
+        ev = self.evidence()
+        subset = eligible_attribute_subset(ev)
+        # gamma (sing 1 of v2fly 2) and beta same-name (sing 1 of v2fly 2)
+        self.assertEqual(sorted(x["sing_source_label"] for x in subset), ["beta", "gamma"])
+        records = fixture_records()
+        audit = audit_attribute_subset(ev, subset,
+                                       [r for r in records if r["source_family"] == V2],
+                                       [r for r in records if r["source_family"] == SING])
+        self.assertEqual(audit["result"], "pass")
+        # 100% audit is mandatory: a partial audit must be refused
+        with self.assertRaisesRegex(ValueError, "100% audit"):
+            build_attribute_subset_batch(ev, {**audit, "sample_count": 1}, "sub-1", "user", "2027-01-01")
+        batch = build_attribute_subset_batch(ev, audit, "sub-1", "user", "2027-01-01")
+        self.assertEqual(batch["approval_class"], "attribute-subset")
+        self.assertTrue(all(i["sing_only_count"] == 0 and i["rule_count"] < i["v2fly_rule_count"]
+                            for i in batch["items"]))
+        registry = {"schema_version": "1.0.0", "policy_version": batch["policy_version"],
+                    "batches": [batch], "public_export_allowed": False}
+        self.assertEqual(validate_registry(registry), [])
+        from jsonschema import Draft202012Validator
+        schema = json.loads((ROOT / "schemas/geosite-mapping-approval-registry.schema.json").read_text())
+        self.assertEqual(list(Draft202012Validator(schema).iter_errors(registry)), [])
+        layer = build_alias_layer(ev, registry)
+        self.assertEqual(layer["alias_count"], 2)
+        self.assertTrue(all(a["approval_class"] == "attribute-subset"
+                            and a["license_status"] == "review"
+                            and not a["public_export_allowed"] for a in layer["aliases"]))
+        # drift: sing set no longer a subset -> alias build must refuse
+        drifted = json.loads(json.dumps(ev))
+        for item in drifted["items"]:
+            if item["sing_source_label"] == "gamma":
+                item["sing_only_count"] = 1
+        with self.assertRaisesRegex(ValueError, "drifted"):
+            build_alias_layer(drifted, registry)
+        # reverse subset (v2fly strict subset of sing) is never eligible/tiered
+        rev = json.loads(json.dumps(ev))
+        for item in rev["items"]:
+            if item["sing_source_label"] == "gamma":
+                item["v2fly_only_count"], item["sing_only_count"] = 0, 1
+        rev["evidence_sha256"] = compute_evidence_sha256(rev)  # simulate a legitimately regenerated evidence清单
+        self.assertNotIn("gamma", [x["sing_source_label"] for x in eligible_attribute_subset(rev)])
+        report = classify_partial_disjoint(rev, records)
+        self.assertNotIn("gamma", [x["sing_source_label"]
+                                   for x in report["partial_tiers"]["attribute-subset"]])
 
     def test_merged_snapshot_build_and_schema(self):
         from build_merged_geosite_snapshot import build as build_merged

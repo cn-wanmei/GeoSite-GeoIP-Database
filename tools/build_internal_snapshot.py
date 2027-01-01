@@ -4,7 +4,10 @@
 Orchestrates the existing parse/expand/canonicalize (v2fly-only) and
 parse_ipverse tools as subprocesses into a staging directory, writes
 manifest.json last, validates the whole snapshot, then atomically publishes
-it (os.rename) and switches the `current` symlink (os.replace). Any failure
+it (fsync + os.rename from a same-filesystem staging sibling; the target
+name never exists beforehand, so rename is the atomic publish) and
+switches the `current` symlink (temporary symlink + os.replace, then
+parent-directory fsync; see tools/atomic_publish.py, R6). Any failure
 renames staging to `.failed-<build_id>-<timestamp>` for inspection and leaves
 the previous snapshot and `current` untouched. Public export stays disabled:
 the manifest schema pins public_export=false and only the five approved
@@ -30,6 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from atomic_publish import fsync_dir, fsync_tree, switch_current_symlink
 from validate_internal_snapshot import EXPECTED_DATA_FILES, sha256_file, validate_snapshot
 
 BUILDER_VERSION = "1.0.0"
@@ -203,25 +207,10 @@ def count_jsonl(path: Path) -> int:
     return count
 
 
-def fsync_tree(root: Path) -> None:
-    for path in sorted(root.rglob("*")):
-        if path.is_file():
-            with path.open("rb") as stream:
-                os.fsync(stream.fileno())
-    for path in sorted([root, *[p for p in root.rglob("*") if p.is_dir()]], reverse=True):
-        fd = os.open(path, os.O_RDONLY)
-        try:
-            os.fsync(fd)
-        finally:
-            os.close(fd)
-
-
 def switch_current(output_root: Path, build_id: str) -> None:
-    tmp_link = output_root / f".current.tmp-{os.getpid()}"
-    if tmp_link.is_symlink() or tmp_link.exists():
-        tmp_link.unlink()
-    tmp_link.symlink_to(build_id)
-    os.replace(tmp_link, output_root / "current")
+    # Atomic symlink swap + parent fsync (R6); unique temp name avoids
+    # clobbering a concurrent switch.
+    switch_current_symlink(output_root, build_id)
 
 
 def prune(output_root: Path, keep: int, current_build_id: str) -> None:
@@ -526,7 +515,16 @@ def build_snapshot(
         print(f"[build] validation passed for {build_id}", flush=True)
 
         fsync_tree(staging)
+        # staging is a sibling of target under output_root (same
+        # filesystem) and target does not exist, so rename publishes the
+        # complete snapshot atomically; fsync the parent so the rename
+        # itself is durable before switching `current` (R6). If the
+        # switch then fails, `current` still points at the previous
+        # snapshot and a rerun idempotently completes the switch.
+        if staging.stat().st_dev != output_root.stat().st_dev:
+            raise BuildError("staging and output_root are on different filesystems; atomic publish impossible")
         os.rename(staging, target)
+        fsync_dir(output_root)
         switch_current(output_root, build_id)
         prune(output_root, keep, build_id)
     except BaseException:

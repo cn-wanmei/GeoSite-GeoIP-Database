@@ -7,13 +7,19 @@ class CanonicalGeoSiteTests(unittest.TestCase):
  def tearDown(self):self.tmp.cleanup()
  def vrec(self,label,value,attrs=None,chain=None):
   return {"target_label":label,"rule_type":"domain","rule_value":value,"attributes":attrs or [],
-   "origin":{"source_label":"source-label","record_id":"v-id","source_snapshot":{"source_id":"geosite.v2fly.domain-list-community","upstream_repository":"v2fly/domain-list-community","upstream_commit":"a"*40,"source_path":"data/a","line_number":2,"git_blob_sha":"b"*40,"content_sha256":"c"*64},"raw_line":value},"include_chain":chain or []}
+   "origin":{"source_label":"source-label","record_id":"v-id","source_snapshot":{"source_id":"geosite.v2fly.domain-list-community","upstream_repository":"v2fly/domain-list-community","upstream_commit":"a"*40,"source_path":"data/a","line_number":2,"git_blob_sha":"b"*40,"content_sha256":"c"*64,"license":"MIT","license_scope":"repository","license_status":"approved","license_evidence_url":"https://example.com/LICENSE"},"raw_line":value},"include_chain":chain or []}
  def srec(self,source_id,commit,label,value,version=1,path=[0]):
   return {"source_label":label,"base_label":label,"attribute":None,"rule_set_version":version,"rule_type":"domain","rule_value":value,"logical_context":[{"mode":"and","invert":False,"path":path}],"invert":False,"record_id":"s-"+source_id,
-   "source_snapshot":{"source_id":source_id,"upstream_repository":"SagerNet/sing-geosite","upstream_commit":commit,"source_path":"geosite-"+label+".srs","git_blob_sha":"d"*40,"content_sha256":"e"*64}}
+   "source_snapshot":{"source_id":source_id,"upstream_repository":"SagerNet/sing-geosite","upstream_commit":commit,"source_path":"geosite-"+label+".srs","git_blob_sha":"d"*40,"content_sha256":"e"*64,"license":"GPL-3.0-or-later","license_scope":"repository","license_status":"review","license_commit":"f"*40,"license_review_reason":"test fixture pending review","license_evidence_url":"https://example.com/LICENSE"}}
  def write(self,v,s):self.v.write_text("".join(json.dumps(x)+"\n" for x in v),encoding="utf-8");self.s.write_text("".join(json.dumps(x)+"\n" for x in s),encoding="utf-8")
  def test_v2fly_domain_maps_to_suffix_and_idna_lowercase(self):
   self.write([self.vrec("google","BÜCHER.example.")],[]);r,_=canonicalize(self.v,self.s);self.assertEqual(r[0]["matcher_type"],"domain_suffix");self.assertEqual(r[0]["matcher_value"],"xn--bcher-kva.example")
+ def test_license_review_metadata_is_preserved(self):
+  self.write([], [self.srec("geosite.sagernet.sing-geosite-stable","a"*40,"example","example.com")])
+  r,_=canonicalize(self.v,self.s)
+  snap=r[0]["source_snapshots"][0]
+  self.assertEqual(snap["license_status"],"review")
+  self.assertEqual(snap["license_review_reason"],"test fixture pending review")
  def test_sing_domain_maps_to_exact_domain(self):
   self.write([], [self.srec("geosite.sagernet.sing-geosite-stable","a"*40,"example","example.com")])
   r,_=canonicalize(self.v,self.s);self.assertEqual(r[0]["matcher_type"],"domain")

@@ -5824,5 +5824,8 @@
       "approval_status": "pending",
       "public_export_allowed": false
     }
-  ]
+  ],
+  "status": "superseded",
+  "superseded_reason": "canonicalize_geosite_candidates.py previously mapped sing-box domain to domain_suffix; this queue is historical and must not be used for current mapping decisions.",
+  "superseded_by": "source-specific matcher semantics fix and new canonical candidate artifact"
 }

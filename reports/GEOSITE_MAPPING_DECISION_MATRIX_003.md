@@ -1,5 +1,7 @@
 # GeoSite 2,032 项映射候选统一审计矩阵 003
 
+> **历史版本 / 已被许可证状态纠正取代：** 本报告或产物使用的 sing-geosite Source manifest 曾将 GPL-3.0-or-later 标为 approved。Source 已将该状态更正为 review；请等待新 canonical artifact 与重新生成的 license evidence。不得据此进行公开分发或映射批准。
+
 审计日期：2027-01-01
 Canonical Artifact：18389848552（Run 53110042532）
 Canonical JSONL SHA256：8a000cb7919ea3d59db009a2a9a062ba0d134b84043988e9fa8905d35bd2bdd4

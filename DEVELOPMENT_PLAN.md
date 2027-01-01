@@ -518,3 +518,16 @@
 - [x] 对候选涉及的唯一原始文件重新验证 SHA256、Git blob SHA、大小和固定 commit provenance。
 - [ ] matcher / attribute / include / license 的正式决策仍需独立门禁；不自动批准。
 - 本次审查 Run：53110557940；报告见 GEOSITE_DISJOINT_REVIEW_BATCH_003.md。
+
+
+## Matcher 修复后的真实队列与批量进度（2027-01-01）
+
+- [x] Canonical rebuild Run 53110042532 success，Artifact 18389848552，251,107 条 canonical records。
+- [x] 修正 sing-box domain exact / domain_suffix 语义，canonical JSONL SHA256 为 8a000cb7919ea3d59db009a2a9a062ba0d134b84043988e9fa8905d35bd2bdd4。
+- [x] 重新生成 2,032 项 review queue：disjoint 24、exact-set 1,654、partial-overlap 354。
+- [x] disjoint 24/24 批量来源审查完成（Run 53110557940），112 个唯一 Source 文件哈希复核通过，include provenance 429 条。
+- [ ] partial-overlap 354 项批量审查与残差拆分。
+- [ ] exact-set 1,654 项批量审核许可证、属性、provenance 与维护策略。
+- [ ] 属性标准化、include 传递闭包和跨来源可逆映射规范。
+- [ ] sing GPL-3.0-or-later 对固定历史快照的适用范围最终确认。
+- **统一门禁：** 2,032 项均未批准；override 0；production merge 0；public export false。旧 110 项队列已被 matcher 修复后的新队列取代。

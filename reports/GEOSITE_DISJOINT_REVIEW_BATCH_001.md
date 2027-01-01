@@ -156,3 +156,16 @@ v2fly 的 `full:` 在 canonical model 中为 `domain`；sing 的 SRS domain matc
 
 ### CI 状态补充：alphabet@!cn
 - 对计划更新提交 `5f672b1348aa32e67056f687ae0dc19c2211a281` 查询 GitHub Actions push event，API 返回空 workflow_runs 数组；该提交未触发 push workflow，本轮没有新的 CI 通过或失败结果。
+
+
+## 14. 单项来源级审查：alphabet@telemetry（2027-01-01）
+
+- Mapping ID：`label-map-candidate:7feef1cc24346e0e05d49f2bd0bfeb8d0aa050c788a7cbc2e5bdae9814863acb`；队列第 6 项，双方各 5 条，exact overlap=0。
+- v2fly 固定来源：`data/firebase`，commit `a54b319844636541ebe75d7b0d35cf390cd631a6`，blob `2f5fabdcb9a80298a606ef92f00480b5ed00d0d5`，SHA256 `816b85c8cf0e9f686ab3ba332029b3f3ab8f602b01b930a42e4c4bdfee4b07fa`。候选五条规则位于第 10、11、21、22、25 行。
+- include provenance：`data/alphabet` 第 4 行 include `google`（blob `e05894e78543a8c5c481d73786fe216934582fbc`）；`data/google` 第 6 行 include `firebase`（blob `414ceafe639961932fe4d4024c83bc6b37c9a7ba`）。候选规则均实际来源于叶文件 `data/firebase`。
+- 属性差异：五条 v2fly 规则中，3 条同时携带 `@cn @telemetry`，2 条仅携带 `@telemetry`；sing 标签名为 `alphabet@telemetry`，未体现那三条规则额外的 `cn` 属性。不能在标准化时静默丢弃这一差异。
+- sing stable：`geosite-alphabet@telemetry.srs`，commit `5bc9041258ec02e28d4a92d26524bdb3cbb3097f`，blob `1970ef60f37521e2ff1481f2c8513a50ce880e94`，SHA256 `acf101ad33f19c79694bfb396c5b624e9f0c0fda3de751f42605869d0dca9434`，139 bytes，SRS v1。
+- sing unstable：同路径，commit `8faf00604aab4e74f42767c5d8a221d75e1c47c6`，blob `4a35afa129427d98c63921f0f044dd8591842238`，SHA256 `c246b855e4ccc48e945c97e6268f76334f27801a7cff9483790d9972bc294bcd`，139 bytes，SRS v2。两份文件独立下载并与 canonical manifest 哈希一致。
+- 五个域名值完全相同，但 v2fly matcher 为 `domain`，sing matcher 为 `domain_suffix`，不能视为等价。
+- v2fly 固定 commit LICENSE 为 MIT；sing 两个固定 commit 的 LICENSE 路径均返回 404，许可证 unresolved。
+- 单项机器可读证据：`reports/geosite-mapping-review-evidence/alphabet-telemetry.json`。处置：pending，不批准、不 override、不合并、不公开导出。

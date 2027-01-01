@@ -355,3 +355,11 @@
 - [ ] 继续完成剩余 105 项 disjoint 候选来源级审查。
 
 当前进度：110 项中 5 项完成来源级技术证据审查；最终批准 0；公开导出关闭。
+
+
+### 2027-01-01：逐项审查进度更新（alphabet@telemetry）
+- [x] 完成第六项 disjoint 候选 `alphabet@telemetry` 来源级技术证据审查；核验全部 5+5 canonical records、include 链、每条规则属性、stable/unstable SRS 哈希及许可证状态。
+- [x] 新增 `reports/geosite-mapping-review-evidence/alphabet-telemetry.json`，批次报告新增第 14 节。
+- [ ] 继续完成剩余 104 项 disjoint 候选来源级审查。
+
+当前进度：110 项中 6 项完成来源级技术证据审查；最终批准 0；公开导出关闭。

@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tools"))
-from parse_ipverse_geoip import parse_prefix_document, parse_as_metadata_csv, verify_file
+from parse_ipverse_geoip import parse_prefix_document, parse_as_metadata_csv, verify_file, build_source_file_record, source_file_id
 
 def item(data):
  return {"size_bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"git_blob_sha":hashlib.sha1(b"blob "+str(len(data)).encode()+b"\\0"+data).hexdigest()}
@@ -55,5 +55,21 @@ class IpverseGeoIPParserTests(unittest.TestCase):
    path.write_bytes(data)
    with self.assertRaisesRegex(ValueError,"SHA256 mismatch"):
     verify_file(path,{"size_bytes":len(data),"sha256":"0"*64,"git_blob_sha":"0"*40})
+
+ def test_file_inventory_record_preserves_license_and_hash_evidence(self):
+  summary={"license_scope":"dataset","captured_at":"2027-01-01T00:00:00Z","tree_sha":"a"*40,"license_file_sha256":"b"*64,"license_file_blob_sha":"c"*40,"readme_sha256":"d"*64,"readme_blob_sha":"e"*40}
+  item={"git_blob_sha":"f"*40,"sha256":"1"*64,"size_bytes":123}
+  row=build_source_file_record("country-ip-blocks","country/us/aggregated.json","2"*40,item,summary)
+  self.assertEqual(row["license_scope"],"dataset")
+  self.assertEqual(row["license_file_sha256"],"b"*64)
+  self.assertEqual(row["git_blob_sha"],"f"*40)
+  self.assertEqual(row["source_file_id"],source_file_id("geoip.ipverse.country-ip-blocks","2"*40,"country/us/aggregated.json"))
+
+ def test_normalized_record_references_source_file_without_repeating_hashes(self):
+  data=json.dumps({"country":"Example","countryCode":"EX","prefixes":{"ipv4":["192.0.2.0/24"],"ipv6":[]}}).encode()
+  row=parse_prefix_document("geo-ip-blocks","country/ex/ex.json",data,"c"*40,item(data))[0]
+  self.assertIn("source_file_id",row)
+  self.assertNotIn("provenance",row)
+  self.assertNotIn("source",row)
 
 if __name__=="__main__": unittest.main()

@@ -2161,3 +2161,32 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 ### 后续安排
 1. 一次性 workflow 触发治理（去 push paths / 串行回推）单独 PR 决策执行。
 2. pending 45 决策、真机抽查等遗留不变；公开导出仍须单独批准。
+
+## 2027-01-02：Workflow failure 治理（Database：一次性审计归档 + 回推串行化/重试）
+
+### 推进详情
+- 根因定性（已逐 run 读取 job 日志实证，修正此前「竞态推断」为日志实证）：钉版 PR #22 合并提交 `782806afb44171488d3b32999465f02296450ff1` 同时改动全部 workflow 文件，paths 含自身文件，14 个 workflow 同批触发；7 个 contents:write 一次性历史审计 workflow 并发回推 main（既有 concurrency 组为每 workflow 独立组，跨 workflow 不串行），classify 成功回推 `076127b03902c3849ca2b0129dda6ef2225ed9d8`，其余 6 个 failure 分三类：
+  - 回推竞态（3 个）：Triage Run 53192221365 pull 显示 up to date 后 push 仍被 ref lock 拒绝（main 已被并发回推推进）；Materialize Run 53192221282 与 Mapping classes Run 53192221335 在 `git pull --rebase` 时 DEVELOPMENT_LOG.md/DEVELOPMENT_PLAN.md 追加冲突。
+  - 一次性证据守卫（2 个）：Parallel audit batch Run 53192221249 `previous evidence count is not 10`；batch-v2 Run 53192221344 `refuse to overwrite prior v2 evidence`。证据已入库，重跑必然 fail-closed，问题在触发方式而非守卫。
+  - 历史 artifact 布局不匹配（1 个）：Include provenance Run 53192221290 下载旧 materialization artifact 后 `missing materialization file exact-set-proposals.jsonl.gz`，该一次性审计依赖的历史 artifact 结构已不复现。
+- 治理措施：
+  1. 7 个一次性历史审计 workflow 归档为仅 workflow_dispatch（文件头 ARCHIVED 说明，保留文件、历史 run 与已入库报告证据，不删历史记录）：audit-geosite-disjoint-batch、audit-geosite-disjoint-batch-v2、audit-geosite-include-provenance、audit-geosite-mapping-classes、classify-geosite-disjoint-evidence、materialize-geosite-mapping-proposals、triage-geosite-disjoint-decisions。手动 dispatch 重跑时证据守卫拒绝覆盖属预期 fail-closed，不得绕过；include-provenance 的历史 artifact 缺失问题随归档不再自动触发，如需复现须先重建对应 materialization artifact。
+  2. 全部回推 workflow 共享 concurrency 组 `database-main-writeback`（cancel-in-progress: false，queue: max 排队不互取消；queue: max 已在 Rules PR #16 CI 实测接受）。
+  3. 回推步改为至多 5 次 `git pull --rebase -X union origin main && git push origin HEAD:main` 重试（退避 10/20/30/40 秒），覆盖 ref lock 竞态。
+  4. 新增 `.gitattributes`：DEVELOPMENT_LOG.md/DEVELOPMENT_PLAN.md merge=union。
+  5. 回推 commit 前无变更守卫。
+  6. 只读常驻 workflow 补 concurrency 组（同 ref 串行）：audit-metacubex、build-canonical、parse-sing、parse-v2fly、validate-database-manifest、validate-geosite-label-index。
+- 底线不变：public_export=false，sing review 隔离，公开树只摘要；未改数据、批准状态（approved 不变）与公开门禁，未自动批准任何 pending mapping。
+
+### 当前进度
+- 治理随本 PR 提交；PR 号、CI run、合并 SHA 与合并后 main 运行结果于合并后核对回填。归档后合并 push 预期仅触发只读常驻 workflow，不再触发一次性审计。
+
+### 是否成功、失败与修复
+- 日志定性成功：6 个 failure 逐 run 实证（见上）。本地 YAML 解析与触发器核对通过。CI 以本 PR checks 与合并后 main runs 为准。
+
+### 测试结果
+- 本地：PyYAML 解析 13 个修改 workflow 成功。PR CI 待回填。
+
+### 后续安排
+1. 合并后核对 main runs 无一次性 workflow 被 push 触发、无新增 failure。
+2. pending 45 决策、真机抽查等遗留不变；公开导出仍须单独批准。

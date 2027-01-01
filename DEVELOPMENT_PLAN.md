@@ -665,3 +665,10 @@
 - [x] 四产品端到端小型 fixture 通过；Run 53119444470 success，118/118 tests；同一 CI 在线校验 Source current policy index 成功。
 - [ ] 尚未运行真实全量导入；需要在 CI checkout Source 固定版本目录并对 294,806 个文件执行完整 hash verification / parse。
 - [ ] as.json 仍只做原始文件 inventory，不进入规范化 ASN metadata；需与 as.csv 做一致性校验后再决定导入。
+
+## 2027-01-01：启动真实 ipverse GeoIP 全量导入
+
+- [x] 新增固定 Source commit 的 sparse checkout 全量导入 workflow；执行 file-level hash verification、count/bytes reconciliation、metadata warning 和 prefix record count 检查。
+- [ ] Run 53119692827 正在 checkout Source 归档；等待全量 parser、summary、artifact upload 结果。
+- [ ] 只有完整 Source files、record counts、byte totals 和 warnings 全部核对通过，才可将四产品全量导入标记完成。
+- [ ] as.json 仍为 hash-verified inventory only，待与 as.csv parity review 后再决定标准化。

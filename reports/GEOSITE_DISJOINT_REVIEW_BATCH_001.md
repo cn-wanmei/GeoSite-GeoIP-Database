@@ -1,0 +1,72 @@
+# GeoSite disjoint 高优先级映射审查批次 001
+
+> 状态：自动化技术预审（technical-triage-only），不是最终人工批准。110 项仍全部 pending；approved=0；public_export_allowed=false。
+
+## 1. 固定构建证据
+
+- Database Actions Run：`53088664433`，completed/success，99/99 tests。
+- Artifact：`18380389283`，SHA256：`e56de6e26540abff2ea341cc3e73c84e0d89744d28e49760f4d650eb6b029aa5`。
+- canonical input SHA256：`bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6`。
+- mapping registry SHA256：`e21248bb62529ce388b8e469fff3d963d11ff9362f69fc7288c25fdec02ef714`。
+- 固定 Source snapshots：v2fly `a54b319844636541ebe75d7b0d35cf390cd631a6`；sing stable `5bc9041258ec02e28d4a92d26524bdb3cbb3097f`；sing unstable `8faf00604aab4e74f42767c5d8a221d75e1c47c6`。
+
+## 2. 本批次实际复核结果
+
+- 110 项 disjoint：77 项属性变体映射、33 项同名基础标签映射。
+- 全量 canonical records 已从 Artifact 中提取核对：v2fly 2,145 条、sing 2,143 条，精确签名交集 0；每项实际记录数均与 review queue 计数一致，共核验 4,288 条。
+- 77 项属性变体中，77/77 项在仅忽略 matcher_type 的诊断比较下出现相同 matcher/value/context/invert 签名，共 324 条。
+- 33 项同名基础标签中，9 项在该诊断比较下出现相同签名，共 268 条；另有 24 项仍无匹配签名。
+- 上述 592 条仅是“忽略 matcher_type 后的诊断匹配”，不是 exact overlap，更不是语义等价或批准依据。
+
+## 3. 关键语义风险
+
+### 3.1 domain 与 domain_suffix 不可直接互换
+
+v2fly 的 `full:` 在 canonical model 中为 `domain`；sing 的 SRS domain matcher 在 canonical model 中为 `domain_suffix`。前者精确匹配域名，后者匹配域名及其子域后缀。相同字符串不代表相同匹配范围。
+
+77 项属性变体均出现 v2fly `domain` 对 sing `domain_suffix`。不得因域名文本相同而批准合并。
+
+### 3.2 属性过滤必须保留完整属性集合
+
+属性变体比较按 v2fly 基础标签中是否包含目标 rule attribute 进行筛选。原始 `rule_attributes` 必须保留；同一规则可以同时含 `ads` 与 `telemetry`，不能将属性切片误写成原始规则只含单一属性。
+
+### 3.3 同名标签也可能完全不同
+
+- `tld-!cn`：双方各 817 条，精确重叠 0。
+- `category-cn-expat`：v2fly 394 条、sing 392 条，精确重叠 0。
+- 另有 24 个同名基础标签即使忽略 matcher_type，仍无相同签名。
+
+这些候选必须审查规则内容、属性、逻辑上下文及标签定义，不能以名称相同推定等价。
+
+## 4. 110 项清单
+
+### 属性变体映射（77）
+
+`acfun@ads`、`acfun@telemetry`、`alibaba@cn`、`alibabacloud@cn`、`alphabet@!cn`、`alphabet@telemetry`、`amd@cn`、`amp@cn`、`anthropic@telemetry`、`apple-music@cn`、`apple-pki@cn`、`apple-podcasts@cn`、`avito@ads`、`avito@telemetry`、`bilibili-cdn@!cn`、`carrotquest@ads`、`category-ai-!cn@ads`、`category-ai-!cn@telemetry`、`category-ai-chat-!cn@ads`、`category-ai-chat-!cn@telemetry`、`category-ecommerce-ru@ads`、`category-ecommerce-ru@telemetry`、`category-ecommerce@telemetry`、`category-game-platforms-download@cn`、`category-netdisk-!cn@ads`、`category-netdisk-!cn@telemetry`、`category-orgs@telemetry`、`category-retail-ru@ads`、`category-retail-ru@telemetry`、`category-social-media-!cn@telemetry`、`category-speedtest@!cn`、`disney@ads`、`disney@telemetry`、`entrust@cn`、`firebase@cn`、`firebase@telemetry`、`fqnovel@ads`、`fqnovel@telemetry`、`github-copilot@telemetry`、`gog@cn`、`google-trust-services@cn`、`google@!cn`、`google@telemetry`、`googlefcm@!cn`、`hetzner@ads`、`hetzner@telemetry`、`kontur@ads`、`kontur@telemetry`、`kuaishou@telemetry`、`microsoft-dev@telemetry`、`mindbox@telemetry`、`mozilla@ads`、`mozilla@telemetry`、`oneplus@!cn`、`openai@ads`、`openai@telemetry`、`openjsfoundation@cn`、`oppo@!cn`、`osu@telemetry`、`ozon@ads`、`ozon@telemetry`、`peppy@telemetry`、`picacg@ads`、`pikpak@ads`、`pikpak@telemetry`、`rostelecom@ads`、`rostelecom@telemetry`、`spotify@ads`、`thelinuxfoundation@cn`、`twitter@telemetry`、`vk@telemetry`、`wildberries@ads`、`wildberries@telemetry`、`wordpress@telemetry`、`x5@ads`、`x5@telemetry`、`x@telemetry`。
+
+### 同名基础标签映射（33）
+
+`adjust`、`adobe-activation`、`alibabacloud`、`apple-intelligence`、`apple-pki`、`aws-cn`、`bytedance-ai-!cn`、`category-cn-expat`、`category-httpdns-cn`、`category-ntp-cn`、`chinapower`、`clearbit`、`cloudflare-cn`、`ctexcel`、`dola`、`google-registry-tld`、`google-scholar`、`googlefcm`、`hamivideo`、`ogury`、`openx`、`osu`、`rsshub-3rd`、`segment`、`supersonic`、`test`、`tiktok`、`tld-!cn`、`tld-cn`、`tld-opennic`、`tld-ru`、`tor`、`webnovel`。
+
+## 5. 首项 acfun@ads 的来源级证据
+
+- v2fly：`data/acfun`，commit `a54b319844636541ebe75d7b0d35cf390cd631a6`，文件 SHA256 `8830180640b2d91017d76651bd8f95adcbbbe36acfe87b0ca621290cb47405b5`，原始第 12 行：`full:apilog-web.acfun.cn @ads @telemetry`。
+- sing stable：`geosite-acfun@ads.srs`，commit `5bc9041258ec02e28d4a92d26524bdb3cbb3097f`，文件 SHA256 `f8cbe5674d4b41dae8c392b7ff4ba2b1c4a920148fbe8c4351b1bec31338f24b`。
+- sing unstable：`geosite-acfun@ads.srs`，commit `8faf00604aab4e74f42767c5d8a221d75e1c47c6`，文件 SHA256 `43e9c25bcf64905bc15dfae9356376abba18c0f83439e7f51f68aa8798e64626`。
+- canonical records 同时保留 stable/unstable 两份 provenance；不将其折叠成单一来源。
+
+## 6. 许可证及正式审批边界
+
+- 本批次是规则内容与来源定位的技术预审，不等于许可证审核完成。
+- v2fly 仓库级许可证元数据为 MIT，sing-geosite 仓库级许可证元数据为 GPL-3.0；仓库级 LICENSE 不能代替逐文件来源与派生义务审查。
+- 每项正式批准必须关联双方实际 file-level manifest、许可证证据、source path、commit、内容 SHA256、canonical ID、source record ID、适用范围和理由。
+- 正式决定还必须记录 reviewer、reviewed_at、decision、reason、evidence_refs，并保留被覆盖的历史决定。
+- 当前 110 项全部 pending；本批次没有写入批准或 override，也没有开放任何公开导出。
+
+## 7. 后续安排
+
+1. 逐项完成 110 项的标签定义、属性语义、规则差异、许可证、上游维护和 provenance 审查。
+2. 先审查 77 项属性变体的 exact-domain / suffix 差异，明确是否存在安全的格式转换表达；不将两者当作等价。
+3. 对 33 项同名基础标签重点检查 `tld-!cn`、`category-cn-expat` 和其余 24 项无放宽签名匹配的候选。
+4. 110 项审查证据闭环后，再进入 521 项 partial-overlap；之后才审核 1,401 项 exact-set。
+5. mapping approval / override registry、质量门禁、正式 Database snapshot 和 Rules handoff 均保持未完成状态。

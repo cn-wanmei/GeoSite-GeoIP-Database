@@ -2062,3 +2062,10 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 ### 后续安排
 1. pending 45 项逐项/分档决策待用户（TLD 集是否永久分开、P3 扩大档是否接受语义增量）。
 2. Rules 侧内嵌 version-correspondence/1 块（rules commit + renderer_version）并适配 canonical-leading-dot/1；公开导出仍须真机抽查后单独批准。
+
+## 2027-01-02 决策简报摘要（pending 45）
+
+- pending 45（P2 全前导点 TLD 集 6/P3 小规模扩大 11/P3 大规模 26/P4 双向差异 2）与 Source 存储五项已整理为一页中文决策简报（每项选项/推荐/影响），存内部存储，公开树只记本摘要计数。
+- 推荐要点：P2 TLD 集与 P4 永久分开；P3 扩大 11 逐项审查 uncovered 增量后部分批准、不整档盲批；P3 大规模 26 保持 pending、不放宽阈值。
+- 当前进度：active 1,987/pending 45 不变，未批准新类别；公开导出关闭、sing review 隔离。是否成功：简报完成，无失败。本记录仅文档变更，未改代码（本地 225 tests 代码未变），CI 以 PR checks 为准。
+- 后续：待用户决策后按 append-only 批次执行获批项并重建 merged snapshot+勾稽；未获批项保持 pending。

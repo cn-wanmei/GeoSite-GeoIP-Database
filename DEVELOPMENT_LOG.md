@@ -2112,3 +2112,24 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 ### 后续安排
 1. CI success 后下载 manifest artifact 与基线对照，核对大 artifact 名称/大小/digest，再合并；合并后 push main 应再触发一轮并确认。
 2. 随后将既有 14 个 workflow 的 `uses:` 全量钉 SHA（另行 PR），并实测 download-artifact `artifact-ids` 落盘语义。
+
+## 2027-01-02：既有 workflow 全量钉 SHA（46 处）+ download-artifact artifact-ids 语义实测
+
+### 推进详情
+- 回填 Snapshot CI：PR #21 已合并（合并提交 `7a0ca5aabf2d0b12b3b0269839fd86f60f52d5e2`）；PR CI Build internal snapshot Run 53190469369 success，artifact `internal-snapshot-20270101-35797df122daaa64`（129,988,335 bytes，digest `sha256:c5df3edb…`）与 manifest artifact（3,239 bytes，digest `sha256:f2c889b5…`，解压 manifest.json SHA256 `0d1d526a…`）。manifest 对照：v2fly canonical 122,085、ipverse normalized 1,701,814 与本地基线完全一致，`public_export=false`、publication_target=internal、validation passed、sources 仅 v2fly(MIT)+ipverse(CC0) 且 license_status=approved、Source 钉 `c58065a1…` 一致；build_id 后缀与本地 `20270101-4e4359531611fc91` 不同（CI 为 `20270101-35797df122daaa64`），系 Database 提交不同（PR 构建为 merge test commit `04fa1c91…`）导致内容派生后缀不同，计数/来源/门禁无差异。合并后 push main 触发 Run 53191515769，结果下次记录回填。
+- 本批基于合并后 main `7a0ca5a…` 新建分支 `muse/workflow-pin-sha-20270102`，将既有 14 个 workflow 共 46 处 `uses:` 钉完整 commit SHA（只改 uses 行，逐文件 diff 已核）：`actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1`（23 处）、`actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0`（7 处）、`actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0`（2 处）、`actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2`（8 处）、`actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2`（6 处）。连同 snapshot workflow 的 5 处，仓库 workflow actions 已全量钉版。
+- download-artifact `artifact-ids` 语义实测（临时分支 `muse/artifact-ids-probe-20270102`，探针 workflow 不入钉版分支、运行后分支已删除）：job1 以钉版 upload-artifact 上传含子目录树（top.txt、sub/inner.txt、sub/deep/deep.txt）并输出 artifact-id，job2 以钉版 download-artifact 用 `artifact-ids` 下载到 `path: downloaded`。首跑 Run 53190563973 success（ls -R/find 记录于 step summary）；因 helper 无日志接口，次跑 Run 53190737546 改严格断言并 success，实证落盘结构为 direct：`downloaded/top.txt`、`downloaded/sub/inner.txt`、`downloaded/sub/deep/deep.txt`，无 artifact 名包装层（`downloaded/probe-artifact` 不存在），子目录保留。与既有 5 处 `artifact-ids + path` 后接 `--artifact-dir <path>` 的用法兼容，钉版不改变落盘语义。探针 dispatch 首试 404（workflow_dispatch 需 workflow 文件在默认分支），改 push 触发后成功，如实记录。
+
+### 当前进度
+- 46 处钉版随本 PR 提交；多数 workflow 仅 push main paths / workflow_dispatch 触发，PR CI 覆盖范围以 checks 为准，不预先宣称全量 CI 通过；合并后 push main 将触发 paths 命中的 workflow，结果补记。
+- 公开导出仍关闭，sing review 隔离，公开树只摘要；本次未改任何数据、批准状态、workflow 逻辑（uses 行除外）与公开门禁。
+
+### 是否成功、失败与修复
+- 探针实测成功（两跑 success）；dispatch 404 原因与修复（改 push 触发）如上。钉版提交成功与否以本 PR checks 与合并后 main runs 为准。
+
+### 测试结果
+- 本地逐文件 diff 核验：14 文件仅 uses 行变更、行数不变、46 处全部钉版、无残留浮动 tag。CI 以本 PR checks 为准。
+
+### 后续安排
+1. 合并后小 PR 补记本批 CI/合并 SHA 与 snapshot main Run 53191515769 结果。
+2. pending 45 决策、真机抽查等遗留不变；公开导出仍须单独批准。

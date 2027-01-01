@@ -146,7 +146,7 @@ def main():
       "共同子集与残差必须分别保存，不得以整体重叠率批准整个标签。","",
       "## C 组：同值但 matcher 类型不同（78）","",", ".join(names["C_same_value_different_matcher"]),"",
       "domain 精确匹配与 domain_suffix 后缀匹配不得合并成同一 matcher；相同字符串不构成匹配语义等价。","",
-      "## D 组：无 matcher_value 重叠（15）","",", ".join(names["D_no_value_overlap"]),"",
+      "## D 组：无 matcher_value 重叠（7）","",", ".join(names["D_no_value_overlap"]),"",
       "当前没有直接 alias 的值证据；保留独立标签。","",
       "## 下一阶段并行工作包","",
       "1. 属性模型：为 rule_attributes、label_attribute、标签属性建立独立字段和可逆转换，不丢失来源语义。",
@@ -162,6 +162,6 @@ def main():
     class_lines=["# GeoSite disjoint 110 项 matcher 证据分类纠正版 002","","- 证据总数：110；新旧结构均已归一化提取 matcher_type 与 matcher_value。",f"- 分组：A={groups['A_full_typed_matcher']}；B={groups['B_partial_typed_overlap']}；C={groups['C_same_value_different_matcher']}；D={groups['D_no_value_overlap']}。","- 更正：旧版分类脚本未读取早期 10 份证据的旧 schema，误将其中 9 项同值候选计为无值重叠；本次完成兼容解析。","- 所有候选仍 pending；approved=0；override=0；public export=false。",""]
     for key,title in [("A_full_typed_matcher","A 完整 typed matcher"),("B_partial_typed_overlap","B 部分 typed 重叠"),("C_same_value_different_matcher","C 同值但 matcher 不同"),("D_no_value_overlap","D 无值重叠")]:
         class_lines += [f"## {title}（{groups[key]}）","",", ".join(names[key]),""]
-    OUT_CLASS.write_text("\\n".join(class_lines),encoding="utf-8")
+    OUT_CLASS.write_text("\n".join(class_lines),encoding="utf-8")
     print(json.dumps({"evidence":110,"groups":dict(groups),"attrs":dict(attr_pairs),"include_chains":include_total,"approval_count":0},ensure_ascii=False))
 if __name__=="__main__": main()

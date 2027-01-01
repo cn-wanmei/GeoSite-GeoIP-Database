@@ -1692,3 +1692,28 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 1. 批准记录 schema + 批次留痕工具（只建机制）。
 2. exact-set 证据清单生成与 5% 分层抽样审计。
 3. 全程不开启公开导出、sing 保持 review 隔离。
+
+## 2027-01-01：阶段 2 PR-2/3 mapping 批准机制与证据/抽样工具
+
+### 推进详情
+- 回填：parity 门禁 PR #7 已合并（合并提交 ffec4f6），CI validate Run 53137426127 success，本地 136 tests。
+- 新增 `tools/mapping_approval.py`：冻结签名定义（semantic-signature/1，同名含 rule_attributes、属性变体排除属性，与既有 audit/queue 语义一致）；evidence 子命令从 canonical 全量生成证据清单（逐项语义集合 SHA256、计数、分类、stable/unstable 一致性、provenance 完整性、输入快照与 canonical hash、evidence_sha256）；sample 子命令按 mapping_type 分层确定性抽样（种子=evidence hash，5% 且不少于 50，最大余数法分配配额）；audit-sample 子命令以独立构建的 v2fly-only / sing-only canonical 复算抽样项语义集合并比对 hash；approve 子命令在抽样审计通过后生成 append-only 批准批次（审计失败拒绝批准，整批暂停）；validate-registry 校验批次 hash、重复批准、撤销引用；alias 子命令生成内部 alias 层（sing 标签→v2fly 标签/属性），批准证据漂移（输入变化）时 fail-closed 拒绝，批准自动失效待重审。
+- 新增 `schemas/geosite-mapping-approval-registry.schema.json`：注册表与批次结构、public_export_allowed 恒 false、license_status_at_approval 恒 review，三字段解耦（mapping_decision / license_status / public_export_allowed）写进 alias 层。
+- 设计要点：批准状态不写回 review queue（其 schema 将 approved 写死为 0），独立注册表留痕；合并做成可逆 alias 层而非物理删记录，避免 attribute-variant 多属性上下文塌缩；stable/unstable 一致性以每条 sing canonical 记录同时携带双快照 provenance 为判据，不一致项不进入批量批准资格。
+- 本 PR 只建机制，未执行任何批准（approved 仍为 0）。
+
+### 当前进度
+- 阶段 2：决策包 PR、parity 门禁、批准机制完成；下一步全量生成证据清单 + 5% 抽样审计，审计通过后执行首批 exact-set 批准。
+
+### 是否成功、失败与修复
+- 本次推进成功。失败记录：首跑新增测试 3 项失败——抽样配额余数分配与比例预期不符（改为最大余数法）、fixture 中 beta 同名实为 partial 而非 exact（修正测试预期，工具分类正确）。修复后全绿。
+
+### 测试结果
+- 本地：全套 141 tests OK（原 136 + 新增 5），Python 3.12.3。覆盖证据分类与资格过滤（stable/unstable 不一致排除）、抽样确定性与分层配额、批准/撤销/alias、证据漂移 fail-closed、审计失败阻断批准、注册表 schema 负例。
+- CI：以本 PR checks 为准，合并后下一次记录回填。提交 SHA 以 PR head 为准。
+
+### 后续安排
+1. 全量 canonical（v2fly+sing）生成证据清单，核对 1,654/354/24 与资格数。
+2. 5% 分层抽样审计（独立复算）；发现实质错误按策略暂停整批并上报。
+3. 审计通过后首批批准 + alias 层 + 内部合并 snapshot 重建对账。
+4. 全程不开启公开导出、sing 保持 review 隔离。

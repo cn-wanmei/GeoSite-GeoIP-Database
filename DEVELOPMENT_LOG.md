@@ -2139,3 +2139,25 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - Actions Run：53192221187
 - 自动分组报告：reports/GEOSITE_DISJOINT_DECISION_CLASSIFICATION_001.md
 - 仅分类 matcher/value、rule_attributes、label_attribute、include chain；不批准、不 override、不开放公开导出。
+
+## 2027-01-02：钉版 PR #22 合并回填 + main push workflow 结果（含 6 个一次性 workflow failure 如实记录）
+
+### 推进详情
+- Snapshot CI 合并后 main 轮：push main Run 53191515769 success（head `7a0ca5a…`），artifact `internal-snapshot-20270101-35797df122daaa64`（129,988,332 bytes，digest `sha256:c6d396cb…`）+ manifest artifact（3,236 bytes，digest `sha256:074b95fa…`），build_id 与 PR 轮一致。
+- 钉版 PR #22 已合并（合并提交 `782806afb44171488d3b32999465f02296450ff1`，head `a2c7ff2…`）。PR CI 6 个 pull_request workflow 全部 success：Validate GeoSite label index 53191659502、Validate Database manifest 53191659731、Parse pinned v2fly 53191659558、Audit MetaCubeX 53191659608、Parse pinned sing-geosite SRS 53191659571、Build canonical GeoSite 53191659589。
+- 合并 push main（head `782806a…`）因各 workflow paths 含自身文件，共触发 14 个 workflow：contents:read 的 7 个全部 success（Validate Database manifest 53192221324、Audit MetaCubeX 53192221461、Validate GeoSite label index 53192221269、Parse v2fly 53192221210、Parse sing SRS 53192221328、Build canonical 53192221291、Import ipverse 53192221219）；contents:write 且回推 main 的 7 个一次性历史审计 workflow 中，Classify disjoint evidence 53192221187 success 并由 github-actions[bot] 回推提交 `076127b03902c3849ca2b0129dda6ef2225ed9d8`（在 DEVELOPMENT_LOG.md 末尾追加一条 2027-01-01 历史分组记录，属该 workflow 既定行为），其余 6 个 failure：Triage disjoint decisions 53192221365、Parallel audit remaining disjoint (batch-v2) 53192221344、Materialize mapping proposals 53192221282、Independently audit include provenance 53192221290、Parallel source audit disjoint (batch) 53192221249、Parallel audit mapping classes 53192221335。
+
+### 当前进度
+- 仓库 15 个 workflow 共 51 处 actions 已全量钉 SHA（snapshot 5 + 既有 46）；main 现为 bot 回推后 `076127b…`，本条以该 main 为基线补记。
+- 公开导出仍关闭（public_export=false），sing review 隔离，公开树只摘要；6 个 failure 未改变任何批准状态与公开门禁，未产生公开产物。
+
+### 是否成功、失败与修复
+- 钉版本身成功：PR CI 6/6 success、main 上 contents:read 7/7 success、snapshot 两轮 success。6 个 failure 如实记录，不冒充全绿。证据指向并发回推竞态而非钉版破坏：失败恰为 contents:write+git push 回推 main 的一次性 workflow（7 个同批并发 append DEVELOPMENT_LOG.md 并 pull --rebase/push，先完成者 classify 成功回推，其余在竞态中失败）；其中 Materialize 与 Mapping classes 已产出 upload artifact（`geosite-mapping-materialization-005` 29,151,394 bytes、`mapping-review-exact-set/partial-overlap`），证明钉版 download-artifact v8 的 artifact-ids 下载与后续处理在实仓已跑通，失败发生在上传之后的记录/回推阶段；Triage 无 artifact-ids、仅 checkout 钉版亦 failure，进一步排除 download-artifact 语义为共同原因。helper 无日志接口，未逐 run 读取失败步骤日志，故竞态为证据推断而非日志实证，特此注明。
+- 修复方向（待用户/后续 PR 决策，本批不擅自改逻辑）：一次性历史审计 workflow 应移除 push paths 触发或改为仅 workflow_dispatch，避免改动 workflow 文件时全批重跑并并发回推 main；或给回推加串行 concurrency 组与 rebase 重试。本批仅补记，不重跑、不改其逻辑。
+
+### 测试结果
+- PR #22 CI 6/6 success；main push contents:read 7/7 success、snapshot main 轮 success；6 个一次性 write workflow failure 如上。本小 PR 仅 DEVELOPMENT_LOG.md 文档变更，CI 以 checks 为准（paths 命中的 validate 类 workflow）。
+
+### 后续安排
+1. 一次性 workflow 触发治理（去 push paths / 串行回推）单独 PR 决策执行。
+2. pending 45 决策、真机抽查等遗留不变；公开导出仍须单独批准。

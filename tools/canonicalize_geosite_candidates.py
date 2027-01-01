@@ -4,8 +4,8 @@ from __future__ import annotations
 import argparse,hashlib,json,sys
 from collections import defaultdict
 from pathlib import Path
-TYPE_MAP={"domain":"domain_suffix","full":"domain","keyword":"domain_keyword","regexp":"domain_regex",
- "domain_suffix":"domain_suffix","domain_keyword":"domain_keyword","domain_regex":"domain_regex"}
+V2FLY_TYPE_MAP={"domain":"domain_suffix","full":"domain","keyword":"domain_keyword","regexp":"domain_regex"}
+SING_TYPE_MAP={"domain":"domain","domain_suffix":"domain_suffix","domain_keyword":"domain_keyword","domain_regex":"domain_regex"}
 def norm_value(kind,value):
  if not isinstance(value,str) or not value.strip():raise ValueError("empty rule value")
  value=value.strip()
@@ -38,8 +38,9 @@ def convert(record,kind):
   label_attribute=record.get("attribute");attrs=[];logical=context_semantics(record.get("logical_context",[]))
   invert=bool(record.get("invert",False));source_record_id=record["record_id"];chain=[];raw_line=None
  else:raise ValueError(f"unknown input kind {kind}")
- if raw_type not in TYPE_MAP:raise ValueError(f"unsupported rule type: {raw_type}")
- matcher=TYPE_MAP[raw_type];value=norm_value(matcher,record["rule_value"])
+ type_map=V2FLY_TYPE_MAP if kind=="v2fly" else SING_TYPE_MAP
+ if raw_type not in type_map:raise ValueError(f"unsupported rule type: {raw_type}")
+ matcher=type_map[raw_type];value=norm_value(matcher,record["rule_value"])
  if not isinstance(attrs,list) or any(not isinstance(x,str) for x in attrs):raise ValueError("invalid rule attributes")
  family=snap.get("upstream_repository")
  if not family:raise ValueError("missing upstream repository provenance")

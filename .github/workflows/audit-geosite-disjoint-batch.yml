@@ -1,0 +1,80 @@
+name: Parallel audit of remaining GeoSite disjoint mappings
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/audit_geosite_disjoint_batch.py"
+      - ".github/workflows/audit-geosite-disjoint-batch.yml"
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: geosite-disjoint-parallel-audit-main
+  cancel-in-progress: false
+jobs:
+  parallel-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout Database repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Checkout pinned Source archive
+        uses: actions/checkout@v4
+        with:
+          repository: cn-wanmei/GeoSite-GeoIP-Source
+          ref: 3c1ebca4b766164ef19d8ee728f0768b011cdc29
+          path: source
+      - name: Download complete canonical candidate artifact
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18380389283
+          repository: cn-wanmei/GeoSite-GeoIP-Database
+          run-id: 53088664433
+          github-token: \${{ github.token }}
+          path: /tmp/canonical-artifact
+      - name: Run batch review and verify all referenced raw files
+        run: |
+          python tools/audit_geosite_disjoint_batch.py --artifact-dir /tmp/canonical-artifact --source-root source
+      - name: Record batch result in Chinese development documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f reports/GEOSITE_DISJOINT_REVIEW_BATCH_002.md
+          {
+            echo
+            echo "## 2027-01-01：GeoSite disjoint 剩余 100 项并行来源审查"
+            echo
+            echo "- 使用 Artifact 18380389283 / Run 53088664433 的完整 canonical JSONL。"
+            echo "- 按候选过滤完整 canonical records，并按来源文件去重；逐个文件重新计算 SHA256、Git blob SHA、大小，与 Source 固定 commit manifest 及 canonical snapshot 三方校验。"
+            echo "- 生成 100 份独立机器证据与批次汇总报告；任一文件、计数、commit、blob SHA、SHA256 或公开导出门禁不符均使工作流失败。"
+            echo "- 不批准映射、不创建 override、不修改生产数据库或 Rules 输出；所有候选维持 pending，公开导出关闭。"
+            echo "- 完整统计见 reports/GEOSITE_DISJOINT_REVIEW_BATCH_002.md；逐项证据见 reports/geosite-mapping-review-evidence/。"
+            echo
+            echo "### 并行审查工作流执行结果"
+            echo "- GitHub Actions Run：\${GITHUB_RUN_ID}"
+            echo "- Workflow：\${GITHUB_WORKFLOW}"
+            echo "- Head commit：\${GITHUB_SHA}"
+          } >> DEVELOPMENT_LOG.md
+          {
+            echo
+            echo "## GeoSite disjoint 候选并行来源审查（2027-01-01）"
+            echo "- [x] 建立批量审查工具，读取固定 artifact 的完整 queue 与 canonical JSONL。"
+            echo "- [x] 对剩余 100 项并行生成独立证据，不再按候选逐个串行等待。"
+            echo "- [x] 对候选涉及的唯一 Source 原始文件重新校验大小、SHA256、Git blob SHA 和固定 commit manifest。"
+            echo "- [x] 保留 matcher 类型差异、规则属性、逻辑上下文和 include provenance。"
+            echo "- [ ] 映射批准与公开导出仍需独立语义/许可证审查；本批不自动批准。"
+            echo "- 本轮 Actions Run：\${GITHUB_RUN_ID}；结果见 reports/GEOSITE_DISJOINT_REVIEW_BATCH_002.md。"
+          } >> DEVELOPMENT_PLAN.md
+      - name: Commit batch evidence and development records
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/geosite-mapping-review-evidence reports/GEOSITE_DISJOINT_REVIEW_BATCH_002.md DEVELOPMENT_LOG.md DEVELOPMENT_PLAN.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "audit(geosite): review remaining disjoint mappings in parallel"
+          git push origin HEAD:main

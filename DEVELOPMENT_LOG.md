@@ -1475,3 +1475,35 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 根因是第一次替换只修改了 `--data-root` 与 `--source-root`，遗漏 v2fly 与 include expander 的 manifest 路径。
 - 修复提交 `4a0be8d8017ae774370444b9c160b5554883c05a`：统一将 workflow 中所有 `/tmp/geosite-source/` 改为 `geosite-source/`。新 Run `53120577756` 已排队。
 - 当前 run 53120388894 的 sing parser、candidate builder 等步骤因 v2fly step 失败而被跳过；不能把它视为 candidate rebuild 成功。
+
+## 2027-01-01：妙思正式接管与阶段 0 基线记录（Database）
+
+### 授权与分工
+- 用户已确认妙思拥有三仓库完整权限并完全接手 GeoSite-GeoIP-Source、GeoSite-GeoIP-Database、GeoSite-GeoIP-Rules，负责日常维护、修复错误与保证项目运行稳定。
+- 妙思负责工程执行与总协调；ChatGPT 在阶段门禁、许可证等关键节点独立审查；用户保留许可证风险、批量审批策略、存储迁移、客户端优先级与正式公开发布决策。
+- 底线不变：review/restricted 数据不得进入公开分发；技术规则相同不代表许可证允许合并；RIR 注册国家不得冒充真实 IP 地理位置；未经用户批准不得开启公开导出；不得自动批量批准 pending mapping；构建失败保留上一版有效产物。
+- 所有修改走独立分支与 PR，不直接推送 main。
+
+### 开发文档规范
+- 每次推进必须在本文件用中文详细记录：推进详情、当前进度、是否成功、失败原因与修复方法、后续安排，并附测试结果、提交 SHA 与 CI 记录。
+- 状态结论以最新实测为准；旧结论被推翻时必须明确标注作废，不得让新旧数字并存而不说明。
+
+### 当前进度（阶段 0 实测）
+- 基线 HEAD：`cf1bd9d066906c36c1f0bcea3ebfdb73a01e32a2`（main，工作区干净，跟踪文件 265，workflows 14，schemas 8，tools 25）。
+- 已有资产：v2fly 全量解析、sing SRS 解码、canonical candidates 与 2,032 项 mapping 队列；mapping 全部 pending、approved=0、production merge=0、public_export=false。
+- 未完成：GeoIP 全量导入最终对账、内部生产 snapshot、Rules 交接。README 中 mapping 队列存在两个版本数字（旧 1,401/521/110 与修复后 1,654/354/24），真值待重跑审计确认。
+- 历史失败记录（接管前日志已有）：ipverse 双格式重复计数、per-file metadata 计数差 97,779、canonical sparse checkout 路径遗漏，均已有修复提交；最终全量 CI 结果须在阶段 1 对账中复核，不得凭日志宣称成功。
+
+### 本次推进详情
+- 完成接管计划、阶段 0 本地实测与关键计数核对；本 PR 追加本接管记录，作为写入权限验证的第一步。
+
+- 本次推进是否成功：接管记录与阶段 0 基线核验成功；本 PR 仅追加开发文档，不修改代码与数据，不开启公开导出。
+- 失败与修复：本次无新增失败。已知问题与修复安排见下文“后续安排”；后续每次失败必须在此记录根因、修复提交与复验结果，未复验不得宣称成功。
+- 测试结果：阶段 0 本地实测三仓库合计 270 tests 全部通过（Source 136、Database 118、Rules 16；Python 3.12.3，`python -m unittest discover -s tests`，venv 位于仓库外）。测试以 fixture 为主，全量数据路径仍需阶段 1 对账复现。
+- 提交与 CI：基线 HEAD 见下文；本 PR 的提交 SHA 与 CI 结果以 PR 页面为准，合并后在下一次推进记录中回填核对。
+
+### 后续安排
+1. 阶段 1 第一步全量对账：本地/CI 复现 v2fly 解析计数与 ipverse GeoIP 全量导入计数，核对 mapping 队列真值，差异逐项记录根因。
+2. 仅用 v2fly（MIT）+ ipverse（CC0）生成内部生产 snapshot（public_export=false），保留 provenance 与许可证义务，失败保留上一版。
+3. mapping 批量批准必须先经用户批准策略与证据标准，代理不得自行批准；sing 数据保持 review 隔离。
+4. 合并一次性审计 workflow、Actions pin SHA、补 .gitignore、修正 docs 中 GEBSITE 拼写并同步引用；根目录 LICENSE 待用户决策。

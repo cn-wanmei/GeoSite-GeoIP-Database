@@ -41,7 +41,7 @@ acfun@ads, acfun@telemetry, adobe-activation, alibaba@cn, alibabacloud@cn, alpha
 
 domain 精确匹配与 domain_suffix 后缀匹配不得合并成同一 matcher；相同字符串不构成匹配语义等价。
 
-## D 组：无 matcher_value 重叠（15）
+## D 组：无 matcher_value 重叠（7）
 
 amd@cn, google-registry-tld, tld-cn, tld-!cn, tld-opennic, tld-ru, tor
 

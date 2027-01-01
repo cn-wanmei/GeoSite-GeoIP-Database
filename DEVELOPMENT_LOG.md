@@ -1162,3 +1162,14 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 许可阻断：sing-geosite 固定数据 commit 与独立 GPL-3.0-or-later LICENSE commit 的适用范围仍待确认。
 - 不批准映射、不创建 override、不修改生产 canonical database 或 Rules 输出；approved=0，public export=false。
 - Actions Run：53109623030；详细结果见决策矩阵与 JSON 队列。
+
+## 2027-01-01：110 项 disjoint 候选并行决策矩阵
+
+- 新增工具：tools/triage_geosite_disjoint_decisions.py。
+- 输入：reports/geosite-mapping-review-evidence/ 下 110 份已核验来源证据；逐一检查 mapping_id 唯一性、候选数量、来源完整性状态。
+- 输出：reports/GEOSITE_DISJOINT_DECISION_TRIAGE_002.md 与 reports/geosite-disjoint-decision-queue.json。
+- 分组：13 项完整 typed matcher 集合、4 项部分重叠、78 项同值但 matcher 类型不同、15 项无值重叠。
+- 统一处置：110 项均拒绝直接 alias；按组分别保留属性、拆分残差、保留 matcher 类型或独立标签。
+- 许可阻断：sing-geosite 固定数据 commit 与独立 GPL-3.0-or-later LICENSE commit 的适用范围仍待确认。
+- 不批准映射、不创建 override、不修改生产 canonical database 或 Rules 输出；approved=0，public export=false。
+- Actions Run：53109642391；详细结果见决策矩阵与 JSON 队列。

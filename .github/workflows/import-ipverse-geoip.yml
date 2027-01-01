@@ -13,7 +13,7 @@ on:
       source_ref:
         description: "Immutable cn-wanmei/GeoSite-GeoIP-Source commit to import"
         required: true
-        default: "a2296df63c076bd406ef5a0d1442e60d25c00cec"
+        default: "477a118e52442c645a323eee95131cb1728d2cd8"
 
 permissions:
   contents: read
@@ -34,12 +34,11 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: cn-wanmei/GeoSite-GeoIP-Source
-          ref: ${{ github.event.inputs.source_ref || 'a2296df63c076bd406ef5a0d1442e60d25c00cec' }}
+          ref: ${{ github.event.inputs.source_ref || '477a118e52442c645a323eee95131cb1728d2cd8' }}
           path: source
           fetch-depth: 1
           sparse-checkout: |
             manifests/generated/geoip/ipverse
-            sources/geoip/ipverse
           sparse-checkout-cone-mode: true
 
       - name: Set up Python
@@ -50,11 +49,27 @@ jobs:
       - name: Install Database validation dependencies
         run: python -m pip install -r requirements-dev.txt
 
+      # Storage policy (2027-01-02): ipverse data lives in immutable
+      # Release assets (r2); Git keeps summary JSON only. Download and
+      # extract into the Source layout in CI temp.
+      - name: Download pinned ipverse Release assets (r2)
+        run: |
+          set -euo pipefail
+          for spec in "as-ip-blocks 40ffa5748c259b53601693136b2c0c2edeab875e" "as-metadata 9559136c58f952ffdb49409b60df0b61d646746a" "country-ip-blocks fb7e0ec0b31775074eb1c5c6e663561a657ce99c" "geo-ip-blocks 30183ebfa7696511c2cb0f0516def6d171176695"; do
+            set -- $spec
+            curl -fsSL --retry 3 -o "/tmp/$1-$2.tar.gz" "https://github.com/cn-wanmei/GeoSite-GeoIP-Source/releases/download/geoip-ipverse-$1-$2-r2/$1-$2.tar.gz"
+            tar -xzf "/tmp/$1-$2.tar.gz" -C source
+          done
+
       - name: Verify and normalize all four ipverse products
         run: |
           python tools/parse_ipverse_geoip.py \
             --source-root source \
             --summary-dir source/manifests/generated/geoip/ipverse \
+            --pin as-ip-blocks=40ffa5748c259b53601693136b2c0c2edeab875e \
+            --pin as-metadata=9559136c58f952ffdb49409b60df0b61d646746a \
+            --pin country-ip-blocks=fb7e0ec0b31775074eb1c5c6e663561a657ce99c \
+            --pin geo-ip-blocks=30183ebfa7696511c2cb0f0516def6d171176695 \
             --output-dir /tmp/geoip-import \
             --schema schemas/geoip-source-record.schema.json \
             --source-file-schema schemas/geoip-source-file.schema.json

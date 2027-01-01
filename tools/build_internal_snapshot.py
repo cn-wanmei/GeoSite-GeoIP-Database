@@ -42,7 +42,7 @@ SCHEMA_PATH = ROOT / "schemas" / "internal-snapshot-manifest.schema.json"
 V2FLY_SOURCE_ID = "geosite.v2fly.domain-list-community"
 V2FLY_PIN = {
     "upstream_repository": "v2fly/domain-list-community",
-    "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+    "upstream_commit": "6b562c47662274fd1c274e0ff6add469d31e3d14",
     "license": "MIT",
     "license_scope": "repository",
 }
@@ -51,63 +51,63 @@ IPVERSE_PINS = {
     "as-ip-blocks": {
         "source_id": "geoip.ipverse.as-ip-blocks",
         "upstream_repository": "ipverse/as-ip-blocks",
-        "upstream_commit": "5e04faf85910a460da324ac2fae514f890fc7d22",
+        "upstream_commit": "40ffa5748c259b53601693136b2c0c2edeab875e",
         "license": "CC0-1.0",
         "license_scope": "dataset",
     },
     "as-metadata": {
         "source_id": "geoip.ipverse.as-metadata",
         "upstream_repository": "ipverse/as-metadata",
-        "upstream_commit": "88e788704a02e73521e64e092fc576ba3fd24787",
+        "upstream_commit": "9559136c58f952ffdb49409b60df0b61d646746a",
         "license": "CC0-1.0",
         "license_scope": "dataset",
     },
     "country-ip-blocks": {
         "source_id": "geoip.ipverse.country-ip-blocks",
         "upstream_repository": "ipverse/country-ip-blocks",
-        "upstream_commit": "69be18f77c1e71c7875682ed4cd3702bb324109a",
+        "upstream_commit": "fb7e0ec0b31775074eb1c5c6e663561a657ce99c",
         "license": "CC0-1.0",
         "license_scope": "dataset",
     },
     "geo-ip-blocks": {
         "source_id": "geoip.ipverse.geo-ip-blocks",
         "upstream_repository": "ipverse/geo-ip-blocks",
-        "upstream_commit": "3111af18fd633592809f0610378d726c6c9f7bc1",
+        "upstream_commit": "30183ebfa7696511c2cb0f0516def6d171176695",
         "license": "CC0-1.0",
         "license_scope": "repository",
     },
 }
 
-# Stage-1 truth counts for the pinned inputs (reconciliation 2027-01-01).
-# Asserted only with --assert-stage1-counts; a deviation fails the build and
+# Truth counts for the pinned inputs (pin upgrade reconciliation 2027-01-02).
+# Asserted only with --assert-pinned-counts; a deviation fails the build and
 # must be investigated, never accommodated by editing these numbers silently.
-STAGE1_COUNTS = {
+PINNED_COUNTS = {
     "v2fly": {
         "source_files": 1572,
-        "parsed_records": 43754,
+        "parsed_records": 43759,
         "include_refs": 1836,
-        "expanded_contributions": 125286,
-        "canonical_records": 122085,
+        "expanded_contributions": 125297,
+        "canonical_records": 122094,
         "labels": 1572,
         "expanded_records_with_attributes": 11970,
     },
     "ipverse": {
-        "source_files": 294806,
-        "normalized_records": 1701814,
+        "source_files": 294767,
+        "normalized_records": 1698102,
         "by_product": {
-            "as-ip-blocks": 625935,
-            "as-metadata": 126882,
+            "as-ip-blocks": 625709,
+            "as-metadata": 126896,
             "country-ip-blocks": 250989,
-            "geo-ip-blocks": 698008,
+            "geo-ip-blocks": 694508,
         },
         "by_semantics": {
-            "asn-origin-prefix": 528156,
-            "asn-origin-metadata": 97779,
+            "asn-origin-prefix": 527943,
+            "asn-origin-metadata": 97766,
             "rir-delegated-country": 250751,
             "rir-delegated-country-metadata": 238,
-            "network-registration-country": 697755,
+            "network-registration-country": 694255,
             "network-registration-country-metadata": 253,
-            "asn-registration-metadata": 126882,
+            "asn-registration-metadata": 126896,
         },
     },
 }
@@ -169,10 +169,12 @@ def load_ipverse_summaries(source_root: Path) -> dict[str, dict]:
     summary_dir = source_root / "manifests/generated/geoip/ipverse"
     summaries = {}
     for product, pin in IPVERSE_PINS.items():
-        files = sorted((summary_dir / product).glob("*.json"))
-        if len(files) != 1:
-            raise BuildError(f"{product}: expected exactly one summary JSON, found {len(files)}")
-        summary = json.loads(files[0].read_text(encoding="utf-8"))
+        # Storage policy (2027-01-02): old and new pin summaries coexist in
+        # Git; select exactly the pinned commit summary, fail closed if absent.
+        summary_path = summary_dir / product / f"{pin['upstream_commit']}.json"
+        if not summary_path.is_file():
+            raise BuildError(f"{product}: pinned summary JSON missing: {summary_path}")
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
         checks = {
             "source_id": pin["source_id"],
             "upstream_repository": pin["upstream_repository"],
@@ -234,7 +236,7 @@ def build_snapshot(
     keep: int = 3,
     source_commit: str | None = None,
     database_commit: str | None = None,
-    assert_stage1_counts: bool = False,
+    assert_pinned_counts: bool = False,
     min_free_bytes: int = 2 * 1024**3,
     now: datetime | None = None,
 ) -> dict:
@@ -323,6 +325,8 @@ def build_snapshot(
              [python, str(ROOT / "tools/parse_ipverse_geoip.py"),
               "--source-root", str(source_root),
               "--summary-dir", str(source_root / "manifests/generated/geoip/ipverse"),
+              *[arg for product, pin in IPVERSE_PINS.items()
+                for arg in ("--pin", f"{product}={pin['upstream_commit']}")],
               "--output-dir", str(staging / "geoip"),
               "--schema", str(ROOT / "schemas/geoip-source-record.schema.json"),
               "--source-file-schema", str(ROOT / "schemas/geoip-source-file.schema.json")],
@@ -383,13 +387,13 @@ def build_snapshot(
                 "source_files": source_files_total,
                 "normalized_records": sum(by_product.values()),
                 "by_product": by_product,
-                "by_semantics": {key: by_semantics.get(key, 0) for key in STAGE1_COUNTS["ipverse"]["by_semantics"]},
+                "by_semantics": {key: by_semantics.get(key, 0) for key in PINNED_COUNTS["ipverse"]["by_semantics"]},
             },
         }
-        if assert_stage1_counts and counts != STAGE1_COUNTS:
+        if assert_pinned_counts and counts != PINNED_COUNTS:
             raise BuildError(
-                "stage-1 count reconciliation failed (investigate, do not edit expectations): "
-                f"expected={json.dumps(STAGE1_COUNTS, sort_keys=True)} actual={json.dumps(counts, sort_keys=True)}"
+                "pinned count reconciliation failed (investigate, do not edit expectations): "
+                f"expected={json.dumps(PINNED_COUNTS, sort_keys=True)} actual={json.dumps(counts, sort_keys=True)}"
             )
 
         # License text copies (MIT notice obligation; CC0 provenance evidence).
@@ -556,7 +560,8 @@ def main() -> int:
     parser.add_argument("--keep", type=int, default=3, help="Successful snapshots to retain")
     parser.add_argument("--source-commit", help="Source commit SHA (default: git HEAD of --source-root)")
     parser.add_argument("--database-commit", help="Database commit SHA (default: GITHUB_SHA or git HEAD)")
-    parser.add_argument("--assert-stage1-counts", action="store_true",
+    parser.add_argument("--assert-pinned-counts", "--assert-stage1-counts",
+                        dest="assert_pinned_counts", action="store_true",
                         help="Fail unless counts equal the stage-1 reconciliation truth values")
     parser.add_argument("--min-free-gb", type=float, default=2.0, help="Free-space precheck threshold")
     args = parser.parse_args()
@@ -564,7 +569,7 @@ def main() -> int:
         build_snapshot(
             args.source_root, args.output_root, keep=args.keep,
             source_commit=args.source_commit, database_commit=args.database_commit,
-            assert_stage1_counts=args.assert_stage1_counts,
+            assert_pinned_counts=args.assert_pinned_counts,
             min_free_bytes=int(args.min_free_gb * 1024**3),
         )
     except (BuildError, OSError, KeyError, ValueError, json.JSONDecodeError) as exc:

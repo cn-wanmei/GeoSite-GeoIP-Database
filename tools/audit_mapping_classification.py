@@ -287,7 +287,7 @@ def classify(item: dict, v2_records: list[dict],
         taxonomy = "P4"
     tier = None
     if taxonomy == "P1":
-        tier = "approved-p1-previous-batch"
+        tier = "approvable-matcher-equal-residual"
     elif taxonomy == "P2":
         approvable = (
             1 <= exp["leading_dot_count"] <= P2_MAX_LEADING_DOT

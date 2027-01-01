@@ -3,69 +3,68 @@
   "summary_only": true,
   "r4_decision": "R4 user decision A (2027-01-01): public repository keeps counts, batch ids, hashes and conclusion summaries only; per-item mapping detail is held in internal storage outside the public tree and identified here by SHA256. Detail published before this decision remains in Git history/forks/clones and cannot be erased by summarizing the current tree. public_export_allowed=false is a data field, not access control.",
   "policy_version": "stage2-mapping-approval/1",
-  "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
-  "canonical_input_sha256": "89defd3d9ab847f419b9519f3142fbd89b7866de0c847006510c484cc1967d48",
-  "alias_count": 1987,
+  "evidence_sha256": "6a8054de8f5894980e74bb4e068535de08a844ef4618a57d41dd03c16d0e3198",
+  "canonical_input_sha256": "80b6bf38a11c9b73bf0a6f0da970d514e437334a253d4c13c51e32ba11674dc9",
+  "alias_count": 2005,
   "mapping_type_counts": {
-    "attribute-variant-to-base-label": 462,
-    "same-name-base-label": 1525
+    "attribute-variant-to-base-label": 463,
+    "same-name-base-label": 1542
   },
   "batches": [
     {
-      "batch_id": "stage2-attribute-subset-v2-20270101",
-      "alias_count": 19,
+      "batch_id": "stage2-attribute-subset-v2-pin20270102",
+      "alias_count": 12,
       "mapping_type_counts": {
-        "attribute-variant-to-base-label": 1,
-        "same-name-base-label": 18
+        "same-name-base-label": 12
       },
-      "aliases_sha256": "6cad3a030b50b444f171eab9ceee26dbb970ec57ef15b8d76381ff8d8f5a6faa",
+      "aliases_sha256": "25f85385ccbc8309ae9aef7a8744003e2847e695e6ae633310b56a285ac04915",
       "mapping_decision": "approved",
       "license_status": "review",
       "public_export_allowed": false
     },
     {
-      "batch_id": "stage2-exact-set-v2-20270101",
-      "alias_count": 1465,
+      "batch_id": "stage2-exact-set-v2-pin20270102",
+      "alias_count": 1475,
       "mapping_type_counts": {
-        "attribute-variant-to-base-label": 271,
-        "same-name-base-label": 1194
+        "attribute-variant-to-base-label": 272,
+        "same-name-base-label": 1203
       },
-      "aliases_sha256": "163ae2a205f9d84e04abdeae5c935b28acc676a63720aa7a35aaeeb84a562a38",
+      "aliases_sha256": "209f82c17b0ead5865b07671a30dbb8044fac88e17d9e0e5e27d2ec385a1938a",
       "mapping_decision": "approved",
       "license_status": "review",
       "public_export_allowed": false
     },
     {
-      "batch_id": "stage2-leading-dot-single-label-v2-20270102",
-      "alias_count": 48,
+      "batch_id": "stage2-leading-dot-single-label-v2-pin20270102",
+      "alias_count": 53,
       "mapping_type_counts": {
-        "same-name-base-label": 48
+        "same-name-base-label": 53
       },
-      "aliases_sha256": "650c2177147869dfb7dc10395f3bc5a4b2fcfb5c4eb3725d43119d5eaa2eed61",
+      "aliases_sha256": "81456866b042912829cb8a5292156184926b20588c77daa3aad659dbf800aed1",
       "mapping_decision": "approved",
       "license_status": "review",
       "public_export_allowed": false
     },
     {
-      "batch_id": "stage2-matcher-equal-residual-v2-20270101",
-      "alias_count": 430,
+      "batch_id": "stage2-matcher-equal-residual-v2-pin20270102",
+      "alias_count": 435,
       "mapping_type_counts": {
         "attribute-variant-to-base-label": 189,
-        "same-name-base-label": 241
+        "same-name-base-label": 246
       },
-      "aliases_sha256": "849054898aa6d1609e5eef94523e9ad387edbfbb6a891f8e1b47e2035b864e66",
+      "aliases_sha256": "7106be028cc7f41e88e34427b135183a7a684b7c44325a7179d94524f512ecc6",
       "mapping_decision": "approved",
       "license_status": "review",
       "public_export_allowed": false
     },
     {
-      "batch_id": "stage2-matcher-subset-small-v2-20270102",
-      "alias_count": 25,
+      "batch_id": "stage2-matcher-subset-small-v2-pin20270102",
+      "alias_count": 30,
       "mapping_type_counts": {
-        "attribute-variant-to-base-label": 1,
-        "same-name-base-label": 24
+        "attribute-variant-to-base-label": 2,
+        "same-name-base-label": 28
       },
-      "aliases_sha256": "16b1af54d4c2942383536b2d7f69814e9bf0fb8821df1898f147b1c8bdcd0a9d",
+      "aliases_sha256": "eb67034eff045d44b3a82fa2177936c4109e88dbb512e6592f1e3021f97b46d7",
       "mapping_decision": "approved",
       "license_status": "review",
       "public_export_allowed": false
@@ -76,8 +75,8 @@
   "public_export_allowed": false,
   "internal_detail_file": {
     "filename": "alias.json",
-    "sha256": "b3300c49793cabf91a94fc62f5827b7f258e699035367fb3c3f073daa88e365b",
-    "byte_size": 1450204,
+    "sha256": "d63afffcdc79667591f249c017a411393fd4aba323e57ade4f254763cdfe90fd",
+    "byte_size": 1482056,
     "storage": "internal storage outside the public repository (identified by sha256 only; no detail in public tree)"
   }
 }

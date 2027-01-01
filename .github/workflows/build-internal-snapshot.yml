@@ -14,7 +14,7 @@ name: Build internal snapshot (v2fly + ipverse)
 #   workflow_dispatch deliberately takes no source_ref input, so a manual
 #   run cannot silently build from a different Source tree. Updating the
 #   pin requires a reviewed PR that records the reason and the expected
-#   count changes; --assert-stage1-counts fails closed on any drift.
+#   count changes; --assert-pinned-counts fails closed on any drift.
 # - Failure keeps the previous version: the builder publishes atomically
 #   (staging sibling + os.rename + current symlink switch) and leaves the
 #   previous snapshot untouched on failure; in CI the upload steps only run
@@ -26,11 +26,12 @@ name: Build internal snapshot (v2fly + ipverse)
 # - 750735a81f13f42cc97d17de410604e6f332dc0e: Source tree the local stage-1
 #   snapshot (build_id 20270101-4e4359531611fc91) was built from.
 # - be285244dd2e0f2c11e313818887d075cd610da1: + takeover DEVELOPMENT_LOG only.
-# - c58065a1aad66ff31fd257b0b6cc54b42589c9d3: current Source main
-#   (2027-01-01, PR #3 MIT LICENSE merge). Commits since 750735a touch only
-#   DEVELOPMENT_LOG.md / LICENSE; the five upstream data pins are unchanged.
-#   If that ever stops being true, --assert-stage1-counts fails the build
-#   instead of producing a silently different snapshot.
+# - c58065a1aad66ff31fd257b0b6cc54b42589c9d3: Source main 2027-01-01.
+# - 477a118e52442c645a323eee95131cb1728d2cd8: pin upgrade 2027-01-02
+#   (v2fly/ipverse/sing same batch; Source PR #17/#18 + ipverse r2 Release
+#   summaries). ipverse data is fetched from immutable Release assets
+#   (storage policy), v2fly from Git, sing never enters this job.
+#   --assert-pinned-counts fails the build on any count drift.
 
 on:
   push:
@@ -81,7 +82,7 @@ permissions:
   contents: read
 
 env:
-  SOURCE_COMMIT: "c58065a1aad66ff31fd257b0b6cc54b42589c9d3"
+  SOURCE_COMMIT: "477a118e52442c645a323eee95131cb1728d2cd8"
   SNAPSHOT_ROOT: "build/snapshots"
 
 concurrency:
@@ -96,9 +97,9 @@ jobs:
       - name: Checkout Database
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # Sparse checkout: only the ipverse archive (~295k files, required for
-      # per-file hash verification) and the v2fly data tree. No other Source
-      # dataset (sing included) is fetched into this job at all.
+      # Sparse checkout: ipverse summary JSON + v2fly data tree only.
+      # ipverse data files come from immutable Release assets (below);
+      # no other Source dataset (sing included) is fetched into this job.
       - name: Checkout pinned Source archive (sparse)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -108,9 +109,18 @@ jobs:
           fetch-depth: 1
           sparse-checkout: |
             manifests/generated/geoip/ipverse
-            sources/geoip/ipverse
             sources/geosite/v2fly/domain-list-community
           sparse-checkout-cone-mode: true
+
+      - name: Download pinned ipverse Release assets (r2)
+        run: |
+          set -euo pipefail
+          for spec in "as-ip-blocks 40ffa5748c259b53601693136b2c0c2edeab875e" "as-metadata 9559136c58f952ffdb49409b60df0b61d646746a" "country-ip-blocks fb7e0ec0b31775074eb1c5c6e663561a657ce99c" "geo-ip-blocks 30183ebfa7696511c2cb0f0516def6d171176695"; do
+            set -- $spec
+            curl -fsSL --retry 3 -o "/tmp/$1-$2.tar.gz" "https://github.com/cn-wanmei/GeoSite-GeoIP-Source/releases/download/geoip-ipverse-$1-$2-r2/$1-$2.tar.gz"
+            tar -xzf "/tmp/$1-$2.tar.gz" -C source
+          done
+          df -h .
 
       - name: Verify pinned Source commit
         run: |
@@ -136,7 +146,7 @@ jobs:
       # snapshots); on a fresh runner this only bounds the workspace.
       # Explicit commit arguments keep the manifest provenance independent
       # of sparse-checkout git state.
-      - name: Build internal snapshot (stage-1 counts asserted)
+      - name: Build internal snapshot (pinned counts asserted)
         id: snapshot
         run: |
           set -euo pipefail
@@ -146,7 +156,7 @@ jobs:
             --keep 3 \
             --source-commit "${SOURCE_COMMIT}" \
             --database-commit "${GITHUB_SHA}" \
-            --assert-stage1-counts
+            --assert-pinned-counts
           build_id="$(readlink "${SNAPSHOT_ROOT}/current")"
           test -n "${build_id}"
           echo "build_id=${build_id}" >> "$GITHUB_OUTPUT"

@@ -32,42 +32,49 @@ class CurrentPublicTreeTests(unittest.TestCase):
     def test_summaries_carry_counts_batches_hashes_not_detail(self):
         alias = load("alias.json")
         self.assertTrue(alias["summary_only"])
-        # Option A (2027-01-01): /1 batches revoked append-only, 1,465
-        # re-approved under semantic-signature/2; step 1 then approved the
-        # attribute-subset 19 under /2 (2 invalidated /1 items stay pending).
-        self.assertEqual(alias["alias_count"], 1987)
+        # Pin upgrade 2027-01-02: the five /2 batches were formally
+        # invalidated by the new upstream pins, revoked append-only, and
+        # re-approved under new evidence (fresh 5% sample audit).
+        self.assertEqual(alias["alias_count"], 2005)
         self.assertEqual({b["batch_id"]: b["alias_count"]
                           for b in alias["batches"]},
-                         {"stage2-exact-set-v2-20270101": 1465,
-                          "stage2-attribute-subset-v2-20270101": 19,
-                          "stage2-matcher-equal-residual-v2-20270101": 430,
-                          "stage2-leading-dot-single-label-v2-20270102": 48,
-                          "stage2-matcher-subset-small-v2-20270102": 25})
+                         {"stage2-exact-set-v2-pin20270102": 1475,
+                          "stage2-attribute-subset-v2-pin20270102": 12,
+                          "stage2-matcher-equal-residual-v2-pin20270102": 435,
+                          "stage2-leading-dot-single-label-v2-pin20270102": 53,
+                          "stage2-matcher-subset-small-v2-pin20270102": 30})
         self.assertTrue(all(len(b["aliases_sha256"]) == 64
                             for b in alias["batches"]))
         registry = load("registry.json")
         self.assertTrue(registry["summary_only"])
-        self.assertEqual(registry["active_approval_count"], 1987)
-        # append-only history: 1,654 + 21 revoked /1 items + 1,465 + 19 /2 items
+        self.assertEqual(registry["active_approval_count"], 2005)
+        # append-only history: /1 1,654+21, /2 1,465+19+430+48+25,
+        # pin-upgrade re-approval 1,475+12+435+53+30
         self.assertEqual(sum(b.get("item_count", 0) for b in registry["batches"]),
-                         1654 + 21 + 1465 + 19 + 430 + 48 + 25)
+                         1654 + 21 + 1465 + 19 + 430 + 48 + 25
+                         + 1475 + 12 + 435 + 53 + 30)
         self.assertEqual(
             {b["revokes_batch_id"] for b in registry["batches"]
              if b["decision"] == "revoke"},
-            {"stage2-exact-set-20270101", "stage2-attribute-subset-20270101"})
+            {"stage2-exact-set-20270101", "stage2-attribute-subset-20270101",
+             "stage2-exact-set-v2-20270101",
+             "stage2-attribute-subset-v2-20270101",
+             "stage2-matcher-equal-residual-v2-20270101",
+             "stage2-leading-dot-single-label-v2-20270102",
+             "stage2-matcher-subset-small-v2-20270102"})
         self.assertTrue(all(len(b["items_sha256"]) == 64
                             for b in registry["batches"]
                             if b["decision"] == "approve"))
         partial = load("partial-disjoint-report.json")
         self.assertEqual(partial["partial_tier_counts"],
-                         {"attribute-subset": 19, "small-diff": 4,
+                         {"attribute-subset": 12, "small-diff": 4,
                           "other": 420})
         self.assertEqual(partial["partial_tier_summaries"]["attribute-subset"]
-                         ["decision_counts"], {"approved": 19})
+                         ["decision_counts"], {"approved": 12})
         self.assertEqual(partial["disjoint_count"], 124)
-        self.assertEqual(partial["disjoint_decision_counts"], {"approved": 117, "pending": 7})
+        self.assertEqual(partial["disjoint_decision_counts"], {"approved": 118, "pending": 6})
         evidence = load("evidence-summary.json")
-        self.assertEqual(evidence["candidate_count"], 2032)
+        self.assertEqual(evidence["candidate_count"], 2035)
         for summary in (alias, registry, partial, evidence):
             self.assertIs(summary["public_export_allowed"], False)
             ref = summary["internal_detail_file"]

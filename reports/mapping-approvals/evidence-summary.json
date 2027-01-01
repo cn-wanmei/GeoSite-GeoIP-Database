@@ -2,156 +2,102 @@
   "schema_version": "1.0.0",
   "policy_version": "stage2-mapping-approval/1",
   "signature_version": "semantic-signature/2",
-  "canonical_input_sha256": "89defd3d9ab847f419b9519f3142fbd89b7866de0c847006510c484cc1967d48",
-  "canonical_record_count": 251107,
+  "canonical_input_sha256": "80b6bf38a11c9b73bf0a6f0da970d514e437334a253d4c13c51e32ba11674dc9",
+  "canonical_record_count": 251556,
   "source_snapshots": [
     {
       "source_id": "geosite.sagernet.sing-geosite-stable",
       "upstream_repository": "SagerNet/sing-geosite",
-      "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+      "upstream_commit": "7eae2783c9cbb5e1e8fbf69e65f13f8935583ec9",
       "license": "GPL-3.0-or-later",
       "license_status": "review"
     },
     {
       "source_id": "geosite.sagernet.sing-geosite-unstable",
       "upstream_repository": "SagerNet/sing-geosite",
-      "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+      "upstream_commit": "2d2ed8f6def9c5f8b125098806f66ead18343435",
       "license": "GPL-3.0-or-later",
       "license_status": "review"
     },
     {
       "source_id": "geosite.v2fly.domain-list-community",
       "upstream_repository": "v2fly/domain-list-community",
-      "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "upstream_commit": "6b562c47662274fd1c274e0ff6add469d31e3d14",
       "license": "MIT",
       "license_status": "approved"
     }
   ],
-  "candidate_count": 2032,
+  "candidate_count": 2035,
   "review_class_counts": {
+    "exact-set": 1475,
     "disjoint": 124,
-    "exact-set": 1465,
-    "partial-overlap": 443
+    "partial-overlap": 436
   },
-  "evidence_source": "local full canonical (v2fly+sing, sing-box fixed commit decompile) semantic-signature/2 revalidation; detail evidence-v2.json internal",
-  "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
-  "eligible_exact_count": 1465,
-  "approved_batch_id": "stage2-exact-set-v2-20270101",
-  "approved_count": 1465,
-  "revoked_batch_ids": [
-    "stage2-exact-set-20270101",
-    "stage2-attribute-subset-20270101"
+  "evidence_source": "pin upgrade 2027-01-02 full canonical (v2fly+sing, sing-box fixed commit decompile) semantic-signature/2; detail evidence-20270102.json internal",
+  "evidence_sha256": "6a8054de8f5894980e74bb4e068535de08a844ef4618a57d41dd03c16d0e3198",
+  "eligible_exact_count": 1475,
+  "approved_batches": [
+    {
+      "batch_id": "stage2-exact-set-v2-pin20270102",
+      "approval_class": "exact-set",
+      "item_count": 1475,
+      "items_sha256": "da539901734486dd7b7a7926c40bbf2b10645dc5d5c97992142157650ded069e"
+    },
+    {
+      "batch_id": "stage2-attribute-subset-v2-pin20270102",
+      "approval_class": "attribute-subset",
+      "item_count": 12,
+      "items_sha256": "4d348589e65a270eee9d24746cebf536e91217b293fed5f05a0b0b2f83dcb228"
+    },
+    {
+      "batch_id": "stage2-matcher-equal-residual-v2-pin20270102",
+      "approval_class": "matcher-equal-residual",
+      "item_count": 435,
+      "items_sha256": "085b91d392f9f771bbb205095d17ab2577cfe2d41239522a44b95eb50d6b798e"
+    },
+    {
+      "batch_id": "stage2-leading-dot-single-label-v2-pin20270102",
+      "approval_class": "leading-dot-single-label",
+      "item_count": 53,
+      "items_sha256": "d181a08c44981f80750135acbd45d1f11a2c1c521c01707d4fae8cfdb9c493a2"
+    },
+    {
+      "batch_id": "stage2-matcher-subset-small-v2-pin20270102",
+      "approval_class": "matcher-subset-small",
+      "item_count": 30,
+      "items_sha256": "aceac0084df2bb5348e0fc87e3f7c264fbad3e1ac3b24a9cdeabc0d6c6a4d403"
+    }
   ],
-  "downgraded_to_pending_count": 189,
+  "revoked_batch_ids": [
+    "stage2-exact-set-v2-20270101",
+    "stage2-attribute-subset-v2-20270101",
+    "stage2-matcher-equal-residual-v2-20270101",
+    "stage2-leading-dot-single-label-v2-20270102",
+    "stage2-matcher-subset-small-v2-20270102"
+  ],
+  "active_approvals_total": 2005,
+  "pending_total": 30,
+  "pending_breakdown": {
+    "p2_tld_permanent_separate": 6,
+    "p3_small_expanding_kept_pending": 1,
+    "p3_large_kept_pending": 21,
+    "p4_permanent_separate": 2
+  },
   "formal_sample": {
     "rate": 0.05,
     "sample_count": 74,
-    "sample_keys_sha256": "95be00bab9733b6255da28b685bfd0d3aed2e4b590ebe1c0e6fadf88fee7b42f",
+    "sample_keys_sha256": "7838a170b584652363f91c21dd68d3d8e8920766b3af6f47ce7bf9bcb2201eaa",
     "audit_result": "pass",
     "audit_error_count": 0
   },
   "license_status": "review",
   "public_export_allowed": false,
-  "attribute_subset_v2_batch": {
-    "batch_id": "stage2-attribute-subset-v2-20270101",
-    "approval_class": "attribute-subset",
-    "approved_count": 19,
-    "active_approvals_total": 1484,
-    "items_sha256": "fa247910b14be0d6cdb6c4f2b9218ba8ded474cc9df10fa405e48c674eca0412",
-    "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
-    "subset_proof": "sing_only_count=0, exact_overlap_count == sing_rule_count, overlap_semantic_sha256 == sing_semantic_sha256 for all 19",
-    "audit": {
-      "sample_count": 19,
-      "error_count": 0,
-      "result": "pass",
-      "method": "100% recomputation of all 19 attribute-subset items: v2fly-only canonical + sing SRS-decompiled records converted fresh (canonical-full not used); strict-subset + dual semantic hash equality per item under semantic-signature/2",
-      "sample_keys_sha256": "d4f42b8bb18e9ed7ed588d19706ab673403bb205dcb21e1506dfd8d62b7408a4"
-    },
-    "invalidated_from_v1_subset_pending_count": 2,
-    "remaining_pending": {
-      "partial_small_diff": 4,
-      "partial_other": 420,
-      "disjoint": 124
-    },
-    "mapping_decision": "approved",
-    "license_status": "review",
-    "public_export_allowed": false
-  },
-  "p1_matcher_equal_residual_batch": {
-    "batch_id": "stage2-matcher-equal-residual-v2-20270101",
-    "approval_class": "matcher-equal-residual",
-    "approved_count": 430,
-    "active_approvals_total": 1914,
-    "items_sha256": "f338b001be1a0c2fd487b4f08c5798cbc95267a668a4a1d331e611914fbfa7c9",
-    "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
-    "audit": {
-      "full_verified_count": 430,
-      "sample_count": 46,
-      "error_count": 0,
-      "result": "pass",
-      "sample_keys_sha256": "3ae10a4d6fdf75036262cd8a06b5a5dc8ec68f86aa033395ea0118b2373afc41"
-    },
-    "remaining_pending": {
-      "P2": 54,
-      "P3": 62,
-      "P4": 2
-    },
-    "mapping_decision": "approved",
-    "license_status": "review",
-    "public_export_allowed": false
-  },
-  "p2_leading_dot_single_label_batch": {
-    "batch_id": "stage2-leading-dot-single-label-v2-20270102",
-    "approval_class": "leading-dot-single-label",
-    "approved_count": 48,
-    "items_sha256": "e65695dbf7ef316afbe22bfbf1aa30371c74a168cfb46d2efadbc49a202fc66e",
-    "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
-    "audit": {
-      "full_verified_count": 48,
-      "sample_count": 12,
-      "error_count": 0,
-      "result": "pass",
-      "sample_keys_sha256": "f2123302bd09d6044f4c7e69ab408a2cbcba4153cdcfc5cffefeb2285f70b433"
-    },
-    "leading_dot_count": 64,
-    "bare_root_delta_count": 56,
-    "bare_root_covered_count": 8,
-    "mapping_decision": "approved",
-    "license_status": "review",
-    "public_export_allowed": false
-  },
-  "p3_matcher_subset_small_batch": {
-    "batch_id": "stage2-matcher-subset-small-v2-20270102",
-    "approval_class": "matcher-subset-small",
-    "approved_count": 25,
-    "active_approvals_total": 1987,
-    "items_sha256": "f0f8953fdf0d64b73af93a6e1d194cd66708ad9b09e1b019208cfec79bb86c61",
-    "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
-    "audit": {
-      "full_verified_count": 25,
-      "sample_count": 25,
-      "error_count": 0,
-      "result": "pass",
-      "sample_keys_sha256": "d371dbed01ae5d86d64fb7df5df78d0f7c95e50e91446793058b3bff07e7f410"
-    },
-    "covered_v2fly_only_count": 92,
-    "uncovered_v2fly_only_count": 0,
-    "bare_root_delta_count": 27,
-    "remaining_pending": {
-      "P2": 6,
-      "P3": 37,
-      "P4": 2
-    },
-    "mapping_decision": "approved",
-    "license_status": "review",
-    "public_export_allowed": false
-  },
   "summary_only": true,
   "r4_decision": "R4 user decision A (2027-01-01): public repository keeps counts, batch ids, hashes and conclusion summaries only; per-item mapping detail is held in internal storage outside the public tree and identified here by SHA256. Detail published before this decision remains in Git history/forks/clones and cannot be erased by summarizing the current tree. public_export_allowed=false is a data field, not access control.",
   "internal_detail_file": {
     "filename": "evidence-summary.json",
-    "sha256": "acae2e4436fec7e7c090cb029c8b64a95893163901859645a8347e3f840c7fe3",
-    "byte_size": 5704,
+    "sha256": "afc55f6e6a7183b2d2e56007606af8c7c6e28344525dc31f9e9b4dcc7fb6b6a7",
+    "byte_size": 3467,
     "storage": "internal storage outside the public repository (identified by sha256 only; no detail in public tree)"
   }
 }

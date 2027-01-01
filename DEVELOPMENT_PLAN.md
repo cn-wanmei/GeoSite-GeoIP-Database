@@ -694,3 +694,14 @@
 - [x] 为 as-ip-blocks、country-ip-blocks、geo-ip-blocks 各 JSON 新增一条 metadata record；TXT 仍仅 inventory。
 - [x] Schema 新增 country-metadata 与三类 metadata semantics；Egern renderer 忽略 metadata-only country records。
 - [ ] 重新运行真实全量导入，核验 625,935 / 250,989 / 698,008 的产品 validation_record_count，并完成 294,806 文件 hash/size reconciliation。
+
+## 2027-01-02：文档治理与当前状态（取代上方过期「当前」表述）
+
+上方各节为按日期追加的历史计划与当时状态，其中「approved=0、全部 pending、尚未全量导入/适配、LICENSE 待决策」等表述已被后续推进取代，不再代表现状；当前真值以 README「当前状态（2027-01-02，单一事实源）」为准，要点：
+
+- mapping active 1,987、pending 45（P2 TLD 集 6、P3 扩大/大规模 37、P4 永久分开 2），分类独立审计逐项一致。
+- 内部合并 snapshot 190,553 条，build_id `20270101-4f7d51d50c0cf45b`，public_export=false，只存内部；公开树只摘要。
+- Rules 阶段 3/4 九客户端内部适配已完成；公开导出关闭、sing review 隔离、真机抽查未做。
+- 根目录 MIT LICENSE 已落地（仅自有代码/文档，数据遵循上游）。
+- GEBSITE 拼写：`docs/V2FLY_GEOSITE_PARSER.md`、`docs/SING_GEOSITE_SRS_PARSER.md` 已更名；报告正确拼写路径 `reports/SING_GEOSITE_STABLE_UNSTABLE_DIFF.md` 已建立，旧拼写文件因 workflow 生成路径引用且 Workflows 写权限 403 暂保留，权限解决后同步 workflow 并删除旧文件。
+- 遗留：pending 45 决策、Snapshot CI 403、真机抽查、公开导出单独批准。

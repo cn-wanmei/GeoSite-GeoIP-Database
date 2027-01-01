@@ -2062,3 +2062,25 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 ### 后续安排
 1. pending 45 项逐项/分档决策待用户（TLD 集是否永久分开、P3 扩大档是否接受语义增量）。
 2. Rules 侧内嵌 version-correspondence/1 块（rules commit + renderer_version）并适配 canonical-leading-dot/1；公开导出仍须真机抽查后单独批准。
+
+## 2027-01-02：三仓库文档治理（Database，含 GEBSITE 更名）
+
+### 推进详情
+- 回填：分类独立审计+build_id 统一 PR #17 已合并（合并提交 0464d61，CI validate Run 53166452781 success，本地 225 tests）；远端 main 现为 0464d61，本次以远端 main 新鲜内容为基线。
+- README 新增「当前状态（2027-01-02，单一事实源）」：active 1,987、pending 45、内部合并 snapshot 190,553、阶段 3/4 适配、MIT LICENSE 范围；阶段 1 收口段降为历史记录，修正「全部 pending/134 tests/parity 未做」等过期现在时表述。
+- GEBSITE 拼写修正：docs/V2FLY_GEOSITE_PARSER.md、docs/SING_GEOSITE_SRS_PARSER.md 更名建立（后者同步更正 sing 许可证「已批准」为 review 隔离），旧拼写 docs 文件删除；reports/SING_GEOSITE_STABLE_UNSTABLE_DIFF.md 正确拼写路径建立并更新 README 链接，旧拼写报告因 .github/workflows/parse-sing-geosite-srs.yml 生成路径引用且 Workflows 写权限 403 暂保留，权限解决后同步 workflow 并删除。历史日志旧路径保留为当时记录。
+- DEVELOPMENT_PLAN、docs/PIPELINE.md 追加 2027-01-02 当前状态/mapping 治理节；新增 tests/test_docs_governance.py 守卫并触发 CI validate。
+
+### 当前进度
+- 三仓库 README/状态文档已与实测一致：active 1,987、pending 45、内部合并 snapshot 190,553、阶段 3/4 内部适配完成、根目录 MIT LICENSE（仅自有代码/文档）。
+- 公开导出保持关闭，sing review 隔离，公开树只摘要；本次未改任何数据、批准状态与公开门禁。
+
+### 是否成功、失败与修复
+- 本次推进成功（文档与守卫测试）。无失败；GEBSITE 报告旧文件因 workflow 引用与 Workflows 403 暂保留，已如实记录，不冒充已删除。
+
+### 测试结果
+- 本地新增文档治理守卫测试 2 项 OK（README 当前状态真值、MIT LICENSE 范围）；全量套件以本 PR CI checks 为准，无 check runs 时不宣称 CI 通过。提交 SHA 以 PR head 为准，合并后下一次记录回填。
+
+### 后续安排
+1. pending 45 决策、Snapshot CI Workflows 403、真机抽查、存储决策等遗留不变，待用户决策/配合。
+2. 公开导出仍须单独批准；真值变更时同步 README 当前状态段与守卫测试。

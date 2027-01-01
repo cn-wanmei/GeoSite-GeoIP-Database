@@ -34,26 +34,33 @@ def verify_file(path: Path, item: dict[str, Any]) -> bytes:
         raise ValueError(f"{path}: Git blob SHA mismatch")
     return data
 
-def source_evidence(product: str, commit: str, source_path: str, summary: dict[str, Any] | None = None) -> dict[str, Any]:
+def source_file_id(source_id: str, commit: str, source_path: str) -> str:
+    return hashlib.sha256(f"{source_id}\\0{commit}\\0{source_path}".encode()).hexdigest()
+
+def build_source_file_record(product: str, source_path: str, commit: str, item: dict[str, Any], summary: dict[str, Any]) -> dict[str, Any]:
     source_id, repository, _ = PRODUCTS[product]
-    summary = summary or {}
     return {
+        "schema_version": "1.0.0",
+        "source_file_id": source_file_id(source_id, commit, source_path),
         "source_id": source_id,
         "product": product,
         "repository": repository,
         "commit_sha": commit,
         "source_path": source_path,
+        "git_blob_sha": item["git_blob_sha"],
+        "sha256": item["sha256"],
+        "size_bytes": item["size_bytes"],
         "license": "CC0-1.0",
-        "license_scope": summary.get("license_scope", "dataset"),
-        "captured_at": summary.get("captured_at"),
-        "tree_sha": summary.get("tree_sha"),
-        "license_file_sha256": summary.get("license_file_sha256"),
-        "license_file_blob_sha": summary.get("license_file_blob_sha"),
-        "readme_sha256": summary.get("readme_sha256"),
-        "readme_blob_sha": summary.get("readme_blob_sha"),
+        "license_scope": summary["license_scope"],
+        "captured_at": summary["captured_at"],
+        "tree_sha": summary["tree_sha"],
+        "license_file_sha256": summary["license_file_sha256"],
+        "license_file_blob_sha": summary["license_file_blob_sha"],
+        "readme_sha256": summary["readme_sha256"],
+        "readme_blob_sha": summary["readme_blob_sha"],
     }
 
-def parse_prefix_document(product: str, source_path: str, data: bytes, commit: str, item: dict[str, Any], summary: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+def parse_prefix_document(product: str, source_path: str, data: bytes, commit: str, item: dict[str, Any]) -> list[dict[str, Any]]:
     if product not in {"as-ip-blocks", "country-ip-blocks", "geo-ip-blocks"}:
         raise ValueError(f"unsupported prefix product: {product}")
     doc = json.loads(data)
@@ -106,12 +113,12 @@ def parse_prefix_document(product: str, source_path: str, data: bytes, commit: s
                 "delegation_status": delegation_status,
                 "export_mode": export_mode,
                 "metadata": metadata,
-                "source": source_evidence(product, commit, source_path, summary),
+                "source_file_id": source_file_id(source_id, commit, source_path),
                 "provenance": {"git_blob_sha": item["git_blob_sha"], "sha256": item["sha256"], "size_bytes": item["size_bytes"]},
             })
     return result
 
-def parse_as_metadata_csv(source_path: str, data: bytes, commit: str, item: dict[str, Any], summary: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+def parse_as_metadata_csv(source_path: str, data: bytes, commit: str, item: dict[str, Any]) -> list[dict[str, Any]]:
     source_id, repository, _ = PRODUCTS["as-metadata"]
     text = data.decode("utf-8-sig")
     reader = csv.DictReader(io.StringIO(text, newline=""))
@@ -138,7 +145,7 @@ def parse_as_metadata_csv(source_path: str, data: bytes, commit: str, item: dict
             "delegation_status": [],
             "export_mode": None,
             "metadata": {"handle": row.get("handle") or None, "description": row.get("description") or None},
-            "source": source_evidence("as-metadata", commit, source_path, summary),
+            "source_file_id": source_file_id(source_id, commit, source_path),
             "provenance": {"git_blob_sha": item["git_blob_sha"], "sha256": item["sha256"], "size_bytes": item["size_bytes"]},
         })
     return result
@@ -158,10 +165,13 @@ def main() -> int:
     parser.add_argument("--summary-dir", type=Path, required=True, help="Directory with four product summary JSON manifests")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--schema", type=Path, required=True)
+    parser.add_argument("--source-file-schema", type=Path, required=True)
     args = parser.parse_args()
     from jsonschema import Draft202012Validator
     schema = json.loads(args.schema.read_text(encoding="utf-8"))
     validator = Draft202012Validator(schema)
+    file_schema = json.loads(args.source_file_schema.read_text(encoding="utf-8"))
+    file_validator = Draft202012Validator(file_schema)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     total = 0
     for product, (source_id, repository, semantics) in PRODUCTS.items():
@@ -180,10 +190,15 @@ def main() -> int:
             for item in load_manifest(manifest_path):
                 source_file = args.source_root / "sources" / "geoip" / "ipverse" / product / commit / item["path"]
                 data = verify_file(source_file, item)
+                file_record = build_source_file_record(product, item["path"], commit, item, summary)
+                file_errors = list(file_validator.iter_errors(file_record))
+                if file_errors:
+                    raise ValueError(f"{product}/{item['path']}: source file schema validation failed: {file_errors[0].message}")
+                file_output.write(json.dumps(file_record, ensure_ascii=False, sort_keys=True) + "\\n")
                 if product in {"as-ip-blocks", "country-ip-blocks", "geo-ip-blocks"}:
-                    records = parse_prefix_document(product, item["path"], data, commit, item, summary)
+                    records = parse_prefix_document(product, item["path"], data, commit, item)
                 elif item["path"] == "as.csv":
-                    records = parse_as_metadata_csv(item["path"], data, commit, item, summary)
+                    records = parse_as_metadata_csv(item["path"], data, commit, item)
                 else:
                     # Preserve as.json as an independently hash-verified source artifact until its shape is separately modeled.
                     count += 0
@@ -194,9 +209,9 @@ def main() -> int:
                         raise ValueError(f"{product}/{item['path']}: schema validation failed: {errors[0].message}")
                     output.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
                     count += 1
-        print(f"{product}: {count} normalized records -> {out_path}")
+        print(f"{product}: {count} normalized records -> {out_path}; file inventory -> {file_out_path}")
         total += count
-    print(f"IPVERSE GE0IP PARSE OK: {total} records; as.json preserved but not normalized")
+    print(f"IPVERSE GEOIP PARSE OK: {total} normalized records; source-file inventories emitted; as.json preserved but not normalized")
     return 0
 
 if __name__ == "__main__":

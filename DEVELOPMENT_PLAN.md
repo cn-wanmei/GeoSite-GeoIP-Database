@@ -293,3 +293,19 @@
 - [x] 六个 workflow 的分项计数已与 Actions API 对账，总数 67。
 - [x] 最新 Build Run 53088664433 和 manifest Run 53088664322 均 success；99/99 tests。
 - [x] mapping review queue 2,032 条，exact-set 1,401 / partial 521 / disjoint 110；全部待审，批准数 0。
+
+
+## 2027-01-01：GeoSite mapping 人工审查阶段（当前执行基线）
+
+- [x] 核验 2,032 条 mapping review queue：1,401 exact-set / 521 partial-overlap / 110 disjoint；approved=0、public export=false。
+- [x] 完成 disjoint 批次 001 的自动化技术预审：110 项、4,288 条 canonical records 逐项计数对账；77 项属性变体、33 项同名基础标签。
+- [x] 建立批次报告 `reports/GEOSITE_DISJOINT_REVIEW_BATCH_001.md`，固定 Artifact、输入 SHA256、Source commits 和逐项标签清单。
+- [x] 识别 77 项属性变体中的 domain / domain_suffix matcher 语义差异；识别 33 项同名标签中 24 项即使忽略 matcher_type 仍无匹配签名。
+- [ ] 继续完成 110 项逐项人工证据审核；自动化预审不得替代人工批准。
+- [ ] 审核 521 项 partial-overlap，保留双方独有规则。
+- [ ] 审核 1,401 项 exact-set，仍需逐项检查来源许可证、维护责任和 provenance。
+- [ ] 在候选审查完成后建立 append-only mapping approval / override registry，记录 reviewer、reviewed_at、decision、reason、evidence_refs、source file manifests、canonical IDs、适用范围和历史 supersedes 关系。
+- [ ] 质量门禁通过后再构建正式可复现 Database snapshot；Rules handoff、Egern 与其他客户端适配器、GitHub Raw 分发继续关闭。
+
+### 当前安全状态
+所有 2,032 项仍 pending，批准数 0，公开导出关闭。GeoIP 全量采集单独跟踪，不得计入 GeoSite 完成度。

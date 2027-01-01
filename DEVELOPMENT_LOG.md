@@ -1398,3 +1398,25 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 修复提交 0dd0750639d508bcbdef2a147692f3956ba6273e：改为修改嵌套 source entry 的 license_status 与 public_distribution_allowed。Run 53118174545 的 Validate internal fixture、Validate public DB-IP fixture、Run unit tests 均已通过；当前仅剩 post-checkout 清理步骤，待 workflow 最终 completed。
 - 该工具尚未连接生产 Source index 下载/Database importer；当前是可执行验证组件和回归测试，不代表 Database 已导入全部 Source manifests。
 - Source current policy index 尚待 Source publisher CI 成功生成并提交；在此之前所有 sing-geosite 历史 approved artifact 仍按 review 隔离。
+
+## 2027-01-01：Source current policy index 跨仓库 CI 验证通过；ipverse GeoIP parser 首轮实现
+
+### 1. Source policy index 消费闭环
+- Database workflow 新增从 Source main Raw 下载 `license-policy-index.json` 和其指向的 7 个不可变 JSONL manifest；使用 7 路并发下载，避免串行下载 15MB manifest 的长等待。
+- Run 53118615942 completed/success：Database fixture tests、单元测试、Source current index 与全部 7 个当前 manifest 的实际下载/哈希 revision 校验全部通过。
+- 后续 Run 53118954493 completed/success：在新增 GeoIP parser 代码同时再次验证真实 Source policy index，unit tests 115/115 通过，Source index download 和 policy index validation 均成功。
+- 该步骤目前是 Database CI 的在线跨仓库门禁；生产 canonical import / snapshot 尚未接入。sing stable/unstable 继续由 current index 强制标记 review、public=false。
+
+### 2. ipverse GeoIP 第一版标准化实现
+- 新增 `schemas/geoip-source-record.schema.json`，明确区分 `asn-origin-prefix`、`rir-delegated-country`、`network-registration-country`、`asn-registration-metadata` 四种语义。
+- 新增 `tools/parse_ipverse_geoip.py`：流式读取四个 Source 产品 JSONL manifest，逐文件验证大小、SHA256、Git blob SHA；再解析 ASN prefix、RIR delegation country、network registration country 和 as.csv ASN metadata。
+- 每条标准化记录保留 source_id、产品、repository、固定 commit、原始 source_path、CC0 license、license_scope、captured_at、tree SHA、LICENSE/README hashes、原始 Git blob SHA、SHA256 与 size。
+- 56 个 as-ip-blocks 元数据缺失项允许 handle/description 缺失，不伪造补值；country-ip-blocks 与 geo-ip-blocks 不合并，避免把 RIR 注册国家和网络注册国家误称为真实流量地理位置。
+- as.json 目前只执行文件级 SHA256/Git blob/size 验证并保留原始文件，尚未纳入 ASN metadata 标准化；当前 importer 不声称完整消费 as.json。
+- 新增 7 项 parser / integrity tests。Run 53118954493 success，unit tests 115/115；之前测试失败的根因是测试 CSV fixture 写入了字面量 `\\n`，已改为真实 LF；哈希失败测试也改用临时文件，使其先通过 size 检查再验证 SHA256 拒绝。
+
+### 3. 当前未完成边界
+- parser 目前已实现并通过单元测试，但尚未在 CI 中 checkout Source 全量数据并实际运行 294,806 文件导入；尚无真实标准化输出、全量 prefix 数量或生产 GeoIP snapshot。
+- CLI 需以 Source 仓库 checkout 为 `--source-root`，`--summary-dir` 指向 `manifests/generated/geoip/ipverse`，`--output-dir` 指向临时构建目录，schema 使用 `schemas/geoip-source-record.schema.json`。
+- 需要进一步处理 as.json 与 as.csv 一致性、统计 56 个 warning、前缀去重/冲突报告、country semantics、输出记录数和完整 provenance coverage。
+- Rules 仍未接入 GeoIP 标准化结果；公开导出继续关闭。

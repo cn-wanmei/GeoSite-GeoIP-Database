@@ -26,8 +26,8 @@ class SourcePolicyIndexTests(unittest.TestCase):
  def test_rejects_stale_approved_manifest_when_index_says_review(self):
   with tempfile.TemporaryDirectory() as tmp:
    root=Path(tmp); index,manifest=self.fixture(root,status="approved",public=True)
-   index["license_status"]="review"
-   index["public_distribution_allowed"]=False
+   index["sources"][0]["license_status"]="review"
+   index["sources"][0]["public_distribution_allowed"]=False
    errors=validate_policy_index(index,root)
    self.assertTrue(any("license status differs" in x for x in errors))
    self.assertTrue(any("public_distribution_allowed differs" in x for x in errors))

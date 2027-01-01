@@ -22,7 +22,8 @@
     "dataset_kind": {
       "enum": [
         "ip-prefix",
-        "asn-metadata"
+        "asn-metadata",
+        "country-metadata"
       ]
     },
     "semantics": {
@@ -30,7 +31,10 @@
         "asn-origin-prefix",
         "rir-delegated-country",
         "network-registration-country",
-        "asn-registration-metadata"
+        "asn-registration-metadata",
+        "asn-origin-metadata",
+        "rir-delegated-country-metadata",
+        "network-registration-country-metadata"
       ]
     },
     "prefix": {
@@ -130,6 +134,26 @@
           "asn": {
             "type": "integer",
             "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataset_kind": {
+            "const": "country-metadata"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "country_code"
+        ],
+        "properties": {
+          "country_code": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
           }
         }
       }

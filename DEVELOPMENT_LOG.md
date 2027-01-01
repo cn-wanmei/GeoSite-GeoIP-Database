@@ -901,3 +901,24 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 
 ### CI 状态补充：alibabacloud@cn
 - 对本轮计划更新提交 `c689920ac4f4bbdac1c787d699d311754ee7dd1b` 查询 Actions push event，API 返回空 workflow_runs 数组；该提交未触发 push workflow，因此本轮没有新的 CI 通过或失败结果。
+
+
+## 2027-01-01：disjoint 候选逐项来源审查推进——alphabet@!cn
+
+### 实际执行
+- 重新从 GitHub Actions Artifact 18380389283 下载候选快照，大小 22,730,087 bytes，SHA256 `e56de6e26540abff2ea341cc3e73c84e0d89744d28e49760f4d650eb6b029aa5`，与此前记录一致；从 ZIP 内真实 review queue 确认第五项为 `alphabet@!cn`，mapping ID `label-map-candidate:92b98543c61e184da3065fe1636e1110cb15f8e3aa476d1a6ba89d78b9048d79`。
+- 解析完整 canonical JSONL，而非只依赖 queue samples，确认 v2fly 与 sing 各 7 条候选记录，逐一核对全部 14 个 canonical IDs、matcher 值、source_record_ids、source paths、commits、blob SHA 和 content SHA256。
+- 下载 v2fly `data/googlefcm`，本地计算 SHA256 与 manifest 一致；确认七条 `@!cn` 规则为第 1–6、11 行。额外核对父链：`alphabet` 第 4 行 include `google`，`google` 第 14 行 include `googlefcm`，记录两个父级 blob SHA 与 include record IDs。
+- 下载 sing stable / unstable `geosite-alphabet@!cn.srs`，独立 SHA256 分别为 `bcf22e0c0fca3cac6aba25e672808005e064ee853ce43b0afe29c36a57ec6dfd` 和 `e4aa25a26e59058630fd9bf9e4c3f846ebc118de9fd4ab233dc05ed87b678ff0`，与 canonical manifest 一致；stable 为 SRS v1，unstable 为 SRS v2。
+- v2fly 固定 commit LICENSE 确认为 MIT；sing stable 与 unstable 固定 commit 的 LICENSE 路径均返回 404。
+
+### 技术审查结论
+- 七个域名值相同，但 v2fly matcher 为 `domain`，sing matcher 为 `domain_suffix`，不能视为同义。
+- `!cn` 是否定属性，必须原样保留；v2fly 规则属性和 sing 标签属性表达方式不同。
+- 叶文件 `googlefcm` 还包含未带 `!cn` 的其他规则，不能把整个文件全部归入此属性变体。
+- sing stable / unstable 文件格式版本与 SHA256 均不同，分别保留；固定快照许可证 unresolved。
+- 机器可读证据写入 `reports/geosite-mapping-review-evidence/alphabet-not-cn.json`，批次报告新增第 13 节。
+
+### CI 与状态
+- 本轮只新增审查证据和文档，没有改动生产解析器或映射逻辑；提交后将按真实 commit 查询 Actions。
+- 当前 110 项中 5 项完成来源级技术证据审查，105 项仍待审；批准数 0，公开导出关闭。GeoIP 全量采集独立未完成。

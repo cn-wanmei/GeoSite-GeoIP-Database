@@ -2238,3 +2238,12 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 
 ### 后续
 - 本 PR 合并后以合并提交重建最终 base/merged snapshot 并安装到内部 snapshot 根；Rules 九客户端按新 base 重生成对账；跨仓勾稽后三仓回填 PR 记录 PR/CI/build_id。public_export 仍关闭。
+
+### 回填（2027-01-02，pin 升级批次收口）
+- Database PR #26 已合并，合并提交 `c1fbe58e0d49f164c088e143275c7de78d24c680`，head `d231e30d976d3f0925a33401487c8f12d94da66e`（首 head `904cadfc…` Parse v2fly CI failure：manifest URL 仍指旧 Source commit，修复后 success，如实记录）。
+- PR CI 6/6 success：Validate manifest 53204812361、Validate label index 53204812405、Parse v2fly 53204812503、Parse sing SRS 53204812346、Build canonical 53204812418、Build internal snapshot 53204812372。
+- 最终内部生产 snapshot build_id `20270101-ee51cd50a5cb7881`（Source `477a118e…` + Database `c1fbe58e…`，--assert-pinned-counts 通过，validate 通过，current 已切换、旧 snapshot 保留）；manifest 副本更新至 reports/internal-snapshot-manifest.json。
+- 最终内部合并 snapshot build_id `20270101-ad617660e628d81f`，185,655 条（canonical 251,556 − 去重 65,901），旧 merged 已备份保留。
+- Rules 九客户端按新 base 重生成：独立对账全过、双跑确定性 diff 为空、merged 负例拒绝通过。
+- 跨仓勾稽审计 43/43 pass（reports/cross-repo-reconciliation/，含 version-correspondence expect）；公开候选反向扫描 merged/mihomo/sing-box 均 reject。首跑因 base 目录传 current symlink 出现 symlink_entries FAIL，改传真实目录后全过，如实记录。
+- 本回填含 reports 与 README/日志，预计触发 Validate manifest 等只读 CI，以实际结果为准。public_export=false、sing review 隔离不变。

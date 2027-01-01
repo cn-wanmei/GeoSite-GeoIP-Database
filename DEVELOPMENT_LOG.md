@@ -817,3 +817,29 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 风险：如果 mapping 审查延续至到期后，单独引用该 Artifact 将无法保证审查样本及其完整 canonical JSONL 可取回。
 - 处理要求：正式 approval / override registry 不得只存 Artifact URL；必须保存 canonical IDs、file-level manifest refs、SHA256、source record IDs 和 builder commit。到期前完成所需证据持久化，或使用固定 builder commit `49f3f17f462483793ebfa51f5c8e6069ee46c920` 和固定 Source commits 重新构建并复核输入哈希。
 - 本次未将 8.4 MB 本地提取 JSON 声称已提交至 GitHub；仓库持久化的是批次 Markdown 报告，完整规则仍可由当前 Artifact 重建/提取。
+
+
+## 2027-01-01：disjoint 候选逐项来源审查推进——acfun@ads
+
+### 实际执行
+- 重新下载 Artifact 18380389283（22,730,087 bytes）；本地重新计算 ZIP SHA256 为 `e56de6e26540abff2ea341cc3e73c84e0d89744d28e49760f4d650eb6b029aa5`，与 GitHub Artifact digest 完全一致。
+- 从完整 Artifact 提取 canonical JSONL 和 review queue，定位第一项高优先级候选 `acfun@ads`，核对两侧 canonical_id、source_record_id、source path、commit、blob SHA、content SHA256。
+- v2fly `data/acfun` 在固定 commit 下实际读取成功；第 12 行原始内容为 `full:apilog-web.acfun.cn @ads @telemetry`。固定 commit 的 LICENSE 读取并确认 MIT。
+- sing stable / unstable 两个 `geosite-acfun@ads.srs` 均通过 GitHub API 下载 base64 原始字节；分别计算 SHA256，与 canonical manifest 中的两份 content_sha256 完全一致。
+- sing 两个固定 commit 的 `LICENSE` 路径均返回 404；较新 commit `dd64ae0ebf2ee69166c0510042b3e96c085f27df` 存在 GPL-3.0 LICENSE，但不能据此推定历史快照文件的许可证，已标记为 unresolved。
+
+### 技术审查结论
+- v2fly matcher 为 `domain`，sing matcher 为 `domain_suffix`，同名域名值不等于相同匹配语义。
+- v2fly 原始规则同时带 `ads` 和 `telemetry`；sing 的标签只表达 `ads`。不能丢弃 v2fly 的多属性信息。
+- 该项 1 对 1 精确签名重叠为 0；当前不批准、不 override、不合并、不公开导出。
+- 机器可读证据：`reports/geosite-mapping-review-evidence/acfun-ads.json`；批次报告同步追加第 9 节。
+
+### CI 与状态
+- 本轮仅增加审查证据 JSON 与 Markdown 文档，未修改生产代码；提交未触发新的 push workflow，不宣称本轮 CI 通过。
+- 当前 110 项候选中，本轮完成 1 项来源级技术证据审查；最终批准仍为 0，公开导出关闭。其余 109 项仍待逐项审查。
+- GeoIP 全量采集仍独立未完成。
+
+### 下一步
+1. 继续第二项及后续 disjoint 候选，沿用相同证据模板，逐项固定 raw source、canonical IDs、matcher、attributes、license 与 provenance。
+2. 遇到固定 commit 缺少许可证证据时继续保持 unresolved，不从当前分支反推历史许可。
+3. 完成 110 项后再进入 521 项 partial-overlap。

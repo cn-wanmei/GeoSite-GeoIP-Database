@@ -64,7 +64,6 @@ def main():
   global edge_refs
   chain=prov.get("include_chain") or []
   if not chain:return
-  record_refs+=0
   labels=[]
   for i,edge in enumerate(chain):
    frm=edge["from_label"];to=edge["to_label"];line=edge["include_line"];attrs=edge.get("attributes",[])

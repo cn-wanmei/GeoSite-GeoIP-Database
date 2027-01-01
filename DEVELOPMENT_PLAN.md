@@ -593,3 +593,6 @@
 - [ ] 用新 artifact 刷新 2,032 项的 license evidence，并重新物化 exact/partial 输出。
 - [ ] sing GPL-3.0-or-later 的 branch snapshot 适用范围完成独立审查。
 - 所有旧 artifact 只作为历史记录；mapping approval=0，public export=false。
+
+
+- [x] 新增 `docs/GEOSITE_ATTRIBUTE_SEMANTICS.md`，固化标签属性、规则属性和 include 属性的分层规则。

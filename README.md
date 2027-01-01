@@ -105,3 +105,10 @@ Source 已归档 ipverse 四个 CC0 产品共 294,806 个数据文件、172,032,
 - [x] canonical build 已改为固定读取最新 Source policy revision commit，并增加 sing review preflight。
 - [ ] Run 53120388894 已排队，等待重新生成候选与 2,032 项 review queue。
 - 公开审批仍为 0，自动跨源合并关闭。
+
+## GeoIP 导入计数模型更新（2027-01-01）
+
+- 每个结构化 JSON 产生一条 ASN / country metadata record，加上其 IPv4/IPv6 prefix records。
+- TXT 是同产品的替代导出，只做 file inventory 与 hash verification。
+- 当前 parser 已补齐 per-file metadata records；等待新一轮 294,806 文件全量验证。
+- as.json 仍只做原始文件完整性验证，不进入规范化记录。

@@ -1066,3 +1066,18 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - GitHub Contents API 回读：单项证据 blob `b5430d0b58875b35aaf9f6fd50f2e293a91e379d`、批次报告 blob `2695a60462ede1977b9d444a776770d198cc9a1f`、计划 blob `349f4ca5d7c51f03740a25a7652313ce47f31eed`、日志 blob `8b051a7f328fa9ffe3399246f3e062f940d3cab2`；四个文件均已成功回读，确认含本项审查记录和 10/110 进度。
 - 对本轮最终文档提交 `6221e5e89681918ecce2ec6f118130604c7525df` 查询 Actions push event，API 返回空 `workflow_runs`。本轮未触发 push workflow，没有 CI 通过或失败结论。
 - 本轮变更仅为审查证据、批次报告、计划和日志；未更改正式映射批准状态、生产数据库或 Rules 分发文件。
+
+
+## 2027-01-01：剩余 100 项并行审查流水线建设（待运行）
+
+### 实际变更
+- 新增 `tools/audit_geosite_disjoint_batch.py`（提交 `23967089fea5024d44caf643a3e62d9e7be75262`），从固定 Artifact 18380389283 读取完整 queue 与 canonical JSONL，按候选过滤 canonical records，并按来源文件去重校验。
+- 新增 `.github/workflows/audit-geosite-disjoint-batch.yml`（初始提交 `3d71943c33a174e9cbfcf24fcffa8eb6ea00a152`，表达式修复提交 `7571fd97c6e64276ae5e834cdecb442cfd5e6d35`），固定 checkout Source commit `3c1ebca4b766164ef19d8ee728f0768b011cdc29`，设计为一次并行生成剩余 100 项独立证据及批次报告。
+- 工具对每个候选核验双方完整 canonical 记录数量、matcher 类型和值、属性、逻辑上下文、include provenance；对去重后的来源文件重新计算大小、SHA256、Git blob SHA，并与 Source manifest 和 canonical snapshot 三方比对。任一缺失或不一致均失败关闭。
+- 证据生成后所有候选仍保持 pending，不批准、不 override、不修改生产规则、不开放 public export。
+
+### 执行状态与限制
+- 已查询两个初始实现提交的 GitHub Actions push workflow；API 均未返回 workflow run。GitHub 连接当前没有可用的 workflow_dispatch 写操作，因此本轮尚未实际执行该批处理脚本，不能把 100 项记为已审完，也不能声称 CI 通过。
+- 当前可确认进度仍为来源级技术证据 10/110，剩余 100；映射批准 0；公开导出关闭。
+- 下一步需通过 GitHub Actions 的 Run workflow（workflow_dispatch）启动该工作流，随后按真实 run、生成的 100 份证据、批次报告和回读结果更新进度。若运行失败，按 job log 修复后复跑。
+- GeoIP 独立审计发现 Source 当前已有 IPverse 校验器和三个样本文件，但没有 IPverse 全量采集器或对应采集 workflow；不能把样本或校验器视为全量采集。后续并行评估并实现四个 IPverse 产品的固定版本采集与文件级 manifest。

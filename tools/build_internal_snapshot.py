@@ -1,0 +1,579 @@
+#!/usr/bin/env python3
+"""Build the stage-1 internal production snapshot (v2fly MIT + ipverse CC0).
+
+Orchestrates the existing parse/expand/canonicalize (v2fly-only) and
+parse_ipverse tools as subprocesses into a staging directory, writes
+manifest.json last, validates the whole snapshot, then atomically publishes
+it (os.rename) and switches the `current` symlink (os.replace). Any failure
+renames staging to `.failed-<build_id>-<timestamp>` for inspection and leaves
+the previous snapshot and `current` untouched. Public export stays disabled:
+the manifest schema pins public_export=false and only the five approved
+sources below may enter; sing/review data is never read.
+
+build_id is deterministic for a given UTC date: sha256 over the sorted
+upstream source pins plus the builder and manifest-schema file hashes.
+Re-running with identical inputs reuses the existing validated snapshot.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from validate_internal_snapshot import EXPECTED_DATA_FILES, sha256_file, validate_snapshot
+
+BUILDER_VERSION = "1.0.0"
+SCHEMA_PATH = ROOT / "schemas" / "internal-snapshot-manifest.schema.json"
+
+V2FLY_SOURCE_ID = "geosite.v2fly.domain-list-community"
+V2FLY_PIN = {
+    "upstream_repository": "v2fly/domain-list-community",
+    "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+    "license": "MIT",
+    "license_scope": "repository",
+}
+# product -> pinned upstream snapshot (changing a pin requires a reviewed PR)
+IPVERSE_PINS = {
+    "as-ip-blocks": {
+        "source_id": "geoip.ipverse.as-ip-blocks",
+        "upstream_repository": "ipverse/as-ip-blocks",
+        "upstream_commit": "5e04faf85910a460da324ac2fae514f890fc7d22",
+        "license": "CC0-1.0",
+        "license_scope": "dataset",
+    },
+    "as-metadata": {
+        "source_id": "geoip.ipverse.as-metadata",
+        "upstream_repository": "ipverse/as-metadata",
+        "upstream_commit": "88e788704a02e73521e64e092fc576ba3fd24787",
+        "license": "CC0-1.0",
+        "license_scope": "dataset",
+    },
+    "country-ip-blocks": {
+        "source_id": "geoip.ipverse.country-ip-blocks",
+        "upstream_repository": "ipverse/country-ip-blocks",
+        "upstream_commit": "69be18f77c1e71c7875682ed4cd3702bb324109a",
+        "license": "CC0-1.0",
+        "license_scope": "dataset",
+    },
+    "geo-ip-blocks": {
+        "source_id": "geoip.ipverse.geo-ip-blocks",
+        "upstream_repository": "ipverse/geo-ip-blocks",
+        "upstream_commit": "3111af18fd633592809f0610378d726c6c9f7bc1",
+        "license": "CC0-1.0",
+        "license_scope": "repository",
+    },
+}
+
+# Stage-1 truth counts for the pinned inputs (reconciliation 2027-01-01).
+# Asserted only with --assert-stage1-counts; a deviation fails the build and
+# must be investigated, never accommodated by editing these numbers silently.
+STAGE1_COUNTS = {
+    "v2fly": {
+        "source_files": 1572,
+        "parsed_records": 43754,
+        "include_refs": 1836,
+        "expanded_contributions": 125286,
+        "canonical_records": 122085,
+        "labels": 1572,
+        "expanded_records_with_attributes": 11970,
+    },
+    "ipverse": {
+        "source_files": 294806,
+        "normalized_records": 1701814,
+        "by_product": {
+            "as-ip-blocks": 625935,
+            "as-metadata": 126882,
+            "country-ip-blocks": 250989,
+            "geo-ip-blocks": 698008,
+        },
+        "by_semantics": {
+            "asn-origin-prefix": 528156,
+            "asn-origin-metadata": 97779,
+            "rir-delegated-country": 250751,
+            "rir-delegated-country-metadata": 238,
+            "network-registration-country": 697755,
+            "network-registration-country-metadata": 253,
+            "asn-registration-metadata": 126882,
+        },
+    },
+}
+
+
+class BuildError(RuntimeError):
+    pass
+
+
+def git_head(path: Path) -> str | None:
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(path), "rev-parse", "HEAD"],
+            capture_output=True, text=True, timeout=30,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    sha = result.stdout.strip()
+    return sha if result.returncode == 0 and len(sha) == 40 else None
+
+
+def compute_build_id(now: datetime) -> str:
+    pins = sorted(
+        [f"{V2FLY_SOURCE_ID}@{V2FLY_PIN['upstream_commit']}"]
+        + [f"{pin['source_id']}@{pin['upstream_commit']}" for pin in IPVERSE_PINS.values()]
+    )
+    material = {
+        "pins": pins,
+        "builder_version": BUILDER_VERSION,
+        "builder_sha256": sha256_file(Path(__file__).resolve()),
+        "schema_sha256": sha256_file(SCHEMA_PATH),
+    }
+    digest = hashlib.sha256(
+        json.dumps(material, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+    return f"{now.strftime('%Y%m%d')}-{digest[:16]}"
+
+
+def load_v2fly_manifest(source_root: Path) -> dict:
+    path = source_root / "sources/geosite/v2fly/domain-list-community/UPSTREAM_MANIFEST.json"
+    if not path.is_file():
+        raise BuildError(f"v2fly UPSTREAM_MANIFEST.json missing: {path}")
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    checks = {
+        "source_id": V2FLY_SOURCE_ID,
+        "upstream_repository": V2FLY_PIN["upstream_repository"],
+        "commit_sha": V2FLY_PIN["upstream_commit"],
+        "license": "MIT",
+        "license_scope": "repository",
+        "license_status": "approved",
+    }
+    for key, expected in checks.items():
+        if manifest.get(key) != expected:
+            raise BuildError(f"v2fly manifest {key}={manifest.get(key)!r}, expected {expected!r} (pin drift refused)")
+    return manifest
+
+
+def load_ipverse_summaries(source_root: Path) -> dict[str, dict]:
+    summary_dir = source_root / "manifests/generated/geoip/ipverse"
+    summaries = {}
+    for product, pin in IPVERSE_PINS.items():
+        files = sorted((summary_dir / product).glob("*.json"))
+        if len(files) != 1:
+            raise BuildError(f"{product}: expected exactly one summary JSON, found {len(files)}")
+        summary = json.loads(files[0].read_text(encoding="utf-8"))
+        checks = {
+            "source_id": pin["source_id"],
+            "upstream_repository": pin["upstream_repository"],
+            "commit_sha": pin["upstream_commit"],
+            "license": "CC0-1.0",
+            "license_scope": pin["license_scope"],
+            "public_distribution_allowed": True,
+        }
+        for key, expected in checks.items():
+            if summary.get(key) != expected:
+                raise BuildError(
+                    f"{product} summary {key}={summary.get(key)!r}, expected {expected!r} (pin drift refused)"
+                )
+        summaries[product] = summary
+    return summaries
+
+
+def run_step(name: str, argv: list[str], recorded: list[str], display: str) -> None:
+    print(f"[build] {name}: {display}", flush=True)
+    recorded.append(display)
+    result = subprocess.run(argv)
+    if result.returncode != 0:
+        raise BuildError(f"step {name} failed with exit {result.returncode}: {display}")
+
+
+def count_jsonl(path: Path) -> int:
+    count = 0
+    with path.open("rb") as stream:
+        for line in stream:
+            if line.strip():
+                count += 1
+    return count
+
+
+def fsync_tree(root: Path) -> None:
+    for path in sorted(root.rglob("*")):
+        if path.is_file():
+            with path.open("rb") as stream:
+                os.fsync(stream.fileno())
+    for path in sorted([root, *[p for p in root.rglob("*") if p.is_dir()]], reverse=True):
+        fd = os.open(path, os.O_RDONLY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+
+
+def switch_current(output_root: Path, build_id: str) -> None:
+    tmp_link = output_root / f".current.tmp-{os.getpid()}"
+    if tmp_link.is_symlink() or tmp_link.exists():
+        tmp_link.unlink()
+    tmp_link.symlink_to(build_id)
+    os.replace(tmp_link, output_root / "current")
+
+
+def prune(output_root: Path, keep: int, current_build_id: str) -> None:
+    snapshots = [
+        p for p in output_root.iterdir()
+        if p.is_dir() and not p.is_symlink() and len(p.name) == 25 and p.name[8] == "-"
+    ]
+    snapshots.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+    kept = 0
+    for path in snapshots:
+        if path.name == current_build_id or kept < keep:
+            kept += 1
+            continue
+        shutil.rmtree(path)
+        print(f"[build] pruned old snapshot {path.name}", flush=True)
+
+
+def build_snapshot(
+    source_root: Path,
+    output_root: Path,
+    keep: int = 2,
+    source_commit: str | None = None,
+    database_commit: str | None = None,
+    assert_stage1_counts: bool = False,
+    min_free_bytes: int = 2 * 1024**3,
+    now: datetime | None = None,
+) -> dict:
+    started = time.monotonic()
+    now = now or datetime.now(timezone.utc)
+    source_root = source_root.resolve()
+    output_root.mkdir(parents=True, exist_ok=True)
+    output_root = output_root.resolve()
+
+    free = shutil.disk_usage(output_root).free
+    if free < min_free_bytes:
+        raise BuildError(
+            f"insufficient free space at {output_root}: {free} bytes < required {min_free_bytes} "
+            "(snapshot intermediates exceed tmpfs; build on workspace disk)"
+        )
+
+    v2fly_manifest = load_v2fly_manifest(source_root)
+    ipverse_summaries = load_ipverse_summaries(source_root)
+
+    source_commit = source_commit or git_head(source_root)
+    if not source_commit:
+        raise BuildError("cannot resolve Source commit; pass --source-commit")
+    database_commit = database_commit or os.environ.get("GITHUB_SHA") or git_head(ROOT)
+    if not database_commit or len(database_commit) != 40:
+        raise BuildError("cannot resolve Database commit; pass --database-commit")
+
+    build_id = compute_build_id(now)
+    target = output_root / build_id
+    if target.is_dir():
+        errors = validate_snapshot(target)
+        if errors:
+            raise BuildError(f"existing snapshot {build_id} failed validation, refusing to overwrite: {errors}")
+        existing = json.loads((target / "manifest.json").read_text(encoding="utf-8"))
+        pins_match = {s["source_id"]: s["upstream_commit"] for s in existing["sources"]} == {
+            V2FLY_SOURCE_ID: V2FLY_PIN["upstream_commit"],
+            **{pin["source_id"]: pin["upstream_commit"] for pin in IPVERSE_PINS.values()},
+        }
+        if not pins_match:
+            raise BuildError(f"existing snapshot {build_id} has different source pins; refusing to reuse")
+        switch_current(output_root, build_id)
+        print(f"[build] idempotent: snapshot {build_id} already published and valid; current switched", flush=True)
+        return {"build_id": build_id, "path": str(target), "idempotent": True,
+                "elapsed_seconds": round(time.monotonic() - started, 3)}
+
+    staging = output_root / f".staging-{build_id}"
+    if staging.exists():
+        raise BuildError(f"staging directory already exists (concurrent build?): {staging}")
+    (staging / "geosite").mkdir(parents=True)
+    (staging / "geoip").mkdir()
+    (staging / "licenses").mkdir()
+    work = staging / "work"
+    work.mkdir()
+    commands: list[str] = []
+    python = sys.executable
+    v2fly_root = source_root / "sources/geosite/v2fly/domain-list-community"
+    try:
+        steps = [
+            ("parse-v2fly",
+             [python, str(ROOT / "tools/parse_v2fly_geosite.py"),
+              "--data-root", str(v2fly_root / "data"),
+              "--manifest", str(v2fly_root / "UPSTREAM_MANIFEST.json"),
+              "--output", str(work / "v2fly-rules.jsonl"),
+              "--summary", str(work / "v2fly-parse-summary.json")],
+             "python tools/parse_v2fly_geosite.py --data-root <source-root>/sources/geosite/v2fly/domain-list-community/data --manifest <source-root>/sources/geosite/v2fly/domain-list-community/UPSTREAM_MANIFEST.json --output <staging>/work/v2fly-rules.jsonl --summary <staging>/work/v2fly-parse-summary.json"),
+            ("validate-v2fly-records",
+             [python, str(ROOT / "tools/validate_geosite_rule_records.py"), str(work / "v2fly-rules.jsonl")],
+             "python tools/validate_geosite_rule_records.py <staging>/work/v2fly-rules.jsonl"),
+            ("expand-v2fly",
+             [python, str(ROOT / "tools/expand_v2fly_includes.py"),
+              "--jsonl", str(work / "v2fly-rules.jsonl"),
+              "--manifest", str(v2fly_root / "UPSTREAM_MANIFEST.json"),
+              "--output", str(work / "v2fly-expanded.jsonl"),
+              "--summary", str(work / "v2fly-expand-summary.json")],
+             "python tools/expand_v2fly_includes.py --jsonl <staging>/work/v2fly-rules.jsonl --manifest <source-root>/sources/geosite/v2fly/domain-list-community/UPSTREAM_MANIFEST.json --output <staging>/work/v2fly-expanded.jsonl --summary <staging>/work/v2fly-expand-summary.json"),
+            ("canonicalize-v2fly-only",
+             [python, str(ROOT / "tools/canonicalize_geosite_candidates.py"),
+              "--v2fly", str(work / "v2fly-expanded.jsonl"),
+              "--output", str(staging / "geosite/v2fly-canonical.jsonl"),
+              "--summary", str(work / "v2fly-canonical-summary.json")],
+             "python tools/canonicalize_geosite_candidates.py --v2fly <staging>/work/v2fly-expanded.jsonl --output <staging>/geosite/v2fly-canonical.jsonl --summary <staging>/work/v2fly-canonical-summary.json  # no --sing: review data excluded"),
+            ("validate-canonical",
+             [python, str(ROOT / "tools/validate_geosite_canonical_candidates.py"),
+              str(staging / "geosite/v2fly-canonical.jsonl")],
+             "python tools/validate_geosite_canonical_candidates.py <staging>/geosite/v2fly-canonical.jsonl"),
+            ("parse-ipverse",
+             [python, str(ROOT / "tools/parse_ipverse_geoip.py"),
+              "--source-root", str(source_root),
+              "--summary-dir", str(source_root / "manifests/generated/geoip/ipverse"),
+              "--output-dir", str(staging / "geoip"),
+              "--schema", str(ROOT / "schemas/geoip-source-record.schema.json"),
+              "--source-file-schema", str(ROOT / "schemas/geoip-source-file.schema.json")],
+             "python tools/parse_ipverse_geoip.py --source-root <source-root> --summary-dir <source-root>/manifests/generated/geoip/ipverse --output-dir <staging>/geoip --schema schemas/geoip-source-record.schema.json --source-file-schema schemas/geoip-source-file.schema.json"),
+        ]
+        for name, argv, display in steps:
+            run_step(name, argv, commands, display)
+
+        parse_summary = json.loads((work / "v2fly-parse-summary.json").read_text(encoding="utf-8"))
+        expand_report = json.loads((work / "v2fly-expand-summary.json").read_text(encoding="utf-8"))
+        canonical_summary = json.loads((work / "v2fly-canonical-summary.json").read_text(encoding="utf-8"))
+        if canonical_summary.get("input_families") != ["v2fly/domain-list-community"]:
+            raise BuildError(f"canonical input_families must be v2fly-only, got {canonical_summary.get('input_families')}")
+        if canonical_summary.get("public_export_allowed") is not False:
+            raise BuildError("canonical public_export_allowed must be false")
+        (staging / "geosite/v2fly-summary.json").write_text(
+            json.dumps({"parse": parse_summary, "expand": expand_report["summary"],
+                        "canonical": canonical_summary}, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+        expanded_with_attributes = 0
+        with (work / "v2fly-expanded.jsonl").open(encoding="utf-8") as stream:
+            for line in stream:
+                if line.strip() and json.loads(line).get("attributes"):
+                    expanded_with_attributes += 1
+        labels = set()
+        with (staging / "geosite/v2fly-canonical.jsonl").open(encoding="utf-8") as stream:
+            for line in stream:
+                if line.strip():
+                    labels.add(json.loads(line)["target_label"])
+
+        by_product: dict[str, int] = {}
+        by_semantics: Counter = Counter()
+        source_files_total = 0
+        for product in IPVERSE_PINS:
+            records_path = staging / "geoip" / f"{product}.records.jsonl"
+            count = 0
+            with records_path.open(encoding="utf-8") as stream:
+                for line in stream:
+                    if line.strip():
+                        count += 1
+                        by_semantics[json.loads(line)["semantics"]] += 1
+            by_product[product] = count
+            source_files_total += count_jsonl(staging / "geoip" / f"{product}.source-files.jsonl")
+
+        counts = {
+            "v2fly": {
+                "source_files": parse_summary["source_file_count"],
+                "parsed_records": parse_summary["parsed_record_count"],
+                "include_refs": parse_summary["include_reference_count"],
+                "expanded_contributions": expand_report["summary"]["expanded_contribution_count"],
+                "canonical_records": canonical_summary["canonical_record_count"],
+                "labels": len(labels),
+                "expanded_records_with_attributes": expanded_with_attributes,
+            },
+            "ipverse": {
+                "source_files": source_files_total,
+                "normalized_records": sum(by_product.values()),
+                "by_product": by_product,
+                "by_semantics": {key: by_semantics.get(key, 0) for key in STAGE1_COUNTS["ipverse"]["by_semantics"]},
+            },
+        }
+        if assert_stage1_counts and counts != STAGE1_COUNTS:
+            raise BuildError(
+                "stage-1 count reconciliation failed (investigate, do not edit expectations): "
+                f"expected={json.dumps(STAGE1_COUNTS, sort_keys=True)} actual={json.dumps(counts, sort_keys=True)}"
+            )
+
+        # License text copies (MIT notice obligation; CC0 provenance evidence).
+        license_sources = {
+            V2FLY_SOURCE_ID: (v2fly_root / "LICENSE", "licenses/v2fly-LICENSE", None),
+        }
+        for product, pin in IPVERSE_PINS.items():
+            license_sources[pin["source_id"]] = (
+                source_root / f"sources/geoip/ipverse/{product}/{pin['upstream_commit']}/LICENSE",
+                f"licenses/ipverse-{product}-LICENSE",
+                ipverse_summaries[product]["license_file_sha256"],
+            )
+        license_files = []
+        license_sha = {}
+        for source_id, (origin, relative, expected_sha) in license_sources.items():
+            if not origin.is_file():
+                raise BuildError(f"license file missing for {source_id}: {origin}")
+            destination = staging / relative
+            shutil.copyfile(origin, destination)
+            digest = sha256_file(destination)
+            if expected_sha and digest != expected_sha:
+                raise BuildError(f"{source_id}: LICENSE sha256 {digest} != summary {expected_sha}")
+            license_sha[source_id] = digest
+            license_files.append({"path": relative, "source_id": source_id,
+                                  "size_bytes": destination.stat().st_size, "sha256": digest})
+
+        sources = [{
+            "source_id": V2FLY_SOURCE_ID,
+            "upstream_repository": V2FLY_PIN["upstream_repository"],
+            "upstream_commit": V2FLY_PIN["upstream_commit"],
+            "license": "MIT",
+            "license_scope": "repository",
+            "license_status": "approved",
+            "license_evidence_url": v2fly_manifest["license_evidence_url"],
+            "attribution_text": "Domain List Community by v2fly contributors (MIT)",
+            "captured_at": v2fly_manifest["captured_at"],
+            "file_count": v2fly_manifest["file_count"],
+            "total_bytes": parse_summary["source_bytes"],
+            "license_file_sha256": license_sha[V2FLY_SOURCE_ID],
+        }]
+        for product, pin in IPVERSE_PINS.items():
+            summary = ipverse_summaries[product]
+            sources.append({
+                "source_id": pin["source_id"],
+                "upstream_repository": pin["upstream_repository"],
+                "upstream_commit": pin["upstream_commit"],
+                "license": "CC0-1.0",
+                "license_scope": pin["license_scope"],
+                "license_status": "approved",
+                "license_evidence_url": f"https://github.com/{pin['upstream_repository']}/blob/{pin['upstream_commit']}/LICENSE",
+                "attribution_text": f"{pin['upstream_repository']} (CC0-1.0)",
+                "captured_at": summary["captured_at"],
+                "file_count": summary["data_file_count"],
+                "total_bytes": summary["data_total_bytes"],
+                "tree_sha": summary["tree_sha"],
+                "license_file_sha256": summary["license_file_sha256"],
+                "readme_sha256": summary["readme_sha256"],
+            })
+
+        # Intermediates never enter the published snapshot.
+        shutil.rmtree(work)
+
+        data_files = []
+        for path, (role, source_id, schema) in EXPECTED_DATA_FILES.items():
+            target_file = staging / path
+            if not target_file.is_file():
+                raise BuildError(f"expected snapshot file missing: {path}")
+            data_files.append({
+                "path": path,
+                "role": role,
+                "source_id": source_id,
+                "record_count": count_jsonl(target_file) if path.endswith(".jsonl") else 1,
+                "size_bytes": target_file.stat().st_size,
+                "sha256": sha256_file(target_file),
+                "schema": schema,
+            })
+
+        try:
+            from importlib.metadata import version as pkg_version
+
+            jsonschema_version = pkg_version("jsonschema")
+        except Exception:
+            jsonschema_version = "unknown"
+        manifest = {
+            "schema_version": "1.0.0",
+            "snapshot_kind": "internal-production",
+            "build_id": build_id,
+            "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "publication_target": "internal",
+            "public_export": False,
+            "source_repository": {"repository": "cn-wanmei/GeoSite-GeoIP-Source", "commit_sha": source_commit},
+            "database_repository": {"repository": "cn-wanmei/GeoSite-GeoIP-Database", "commit_sha": database_commit},
+            "sources": sources,
+            "data_files": data_files,
+            "license_files": license_files,
+            "counts": counts,
+            "excluded_from_client": [
+                {"semantics": "asn-origin-prefix",
+                 "record_count": counts["ipverse"]["by_semantics"]["asn-origin-prefix"],
+                 "reason": "per-ASN client files (~190k) are out of stage-1 scope; data is fully retained in the snapshot for a stage-3 presentation decision"},
+                {"semantics": "country-metadata",
+                 "record_count": counts["ipverse"]["by_semantics"]["rir-delegated-country-metadata"]
+                 + counts["ipverse"]["by_semantics"]["network-registration-country-metadata"],
+                 "reason": "country metadata produces no client rules (renderer skips it)"},
+            ],
+            "generation": {
+                "builder": "tools/build_internal_snapshot.py",
+                "commands": commands + ["python tools/validate_internal_snapshot.py <snapshot-dir>"],
+                "tool_versions": {"python": sys.version.split()[0], "jsonschema": jsonschema_version,
+                                  "builder": BUILDER_VERSION},
+            },
+            "validation": {"status": "passed",
+                           "checks": ["schema", "const", "allowlist", "sha256", "counts", "referential", "licenses"]},
+        }
+        # Manifest is written last: its presence means the snapshot is complete.
+        (staging / "manifest.json").write_text(
+            json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+
+        errors = validate_snapshot(staging)
+        if errors:
+            raise BuildError(f"snapshot validation failed: {errors}")
+        print(f"[build] validation passed for {build_id}", flush=True)
+
+        fsync_tree(staging)
+        os.rename(staging, target)
+        switch_current(output_root, build_id)
+        prune(output_root, keep, build_id)
+    except BaseException:
+        if staging.exists():
+            failed = output_root / f".failed-{build_id}-{now.strftime('%Y%m%dT%H%M%S')}"
+            if failed.exists():
+                shutil.rmtree(failed)
+            os.rename(staging, failed)
+            for old in output_root.glob(".failed-*"):
+                if old != failed:
+                    shutil.rmtree(old, ignore_errors=True)
+            print(f"[build] FAILED; staging preserved at {failed}; current untouched", file=sys.stderr, flush=True)
+        raise
+
+    total_bytes = sum(p.stat().st_size for p in target.rglob("*") if p.is_file())
+    elapsed = round(time.monotonic() - started, 3)
+    print(f"[build] published {build_id} at {target} ({total_bytes} bytes, {elapsed}s); "
+          f"canonical={counts['v2fly']['canonical_records']} ipverse={counts['ipverse']['normalized_records']}; "
+          "public_export=false", flush=True)
+    return {"build_id": build_id, "path": str(target), "idempotent": False,
+            "total_bytes": total_bytes, "elapsed_seconds": elapsed, "counts": counts}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-root", type=Path, required=True, help="Checked-out GeoSite-GeoIP-Source root")
+    parser.add_argument("--output-root", type=Path, default=ROOT / "build" / "snapshots",
+                        help="Snapshot root on workspace disk (never /tmp tmpfs)")
+    parser.add_argument("--keep", type=int, default=2, help="Successful snapshots to retain")
+    parser.add_argument("--source-commit", help="Source commit SHA (default: git HEAD of --source-root)")
+    parser.add_argument("--database-commit", help="Database commit SHA (default: GITHUB_SHA or git HEAD)")
+    parser.add_argument("--assert-stage1-counts", action="store_true",
+                        help="Fail unless counts equal the stage-1 reconciliation truth values")
+    parser.add_argument("--min-free-gb", type=float, default=2.0, help="Free-space precheck threshold")
+    args = parser.parse_args()
+    try:
+        build_snapshot(
+            args.source_root, args.output_root, keep=args.keep,
+            source_commit=args.source_commit, database_commit=args.database_commit,
+            assert_stage1_counts=args.assert_stage1_counts,
+            min_free_bytes=int(args.min_free_gb * 1024**3),
+        )
+    except (BuildError, OSError, KeyError, ValueError, json.JSONDecodeError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

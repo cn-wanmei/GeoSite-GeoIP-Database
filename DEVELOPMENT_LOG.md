@@ -1558,3 +1558,36 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 1. PR-3：`tools/build_internal_snapshot.py` 编排器（staging、manifest 最后写、原子发布、current 符号链接切换、保留最近 2 版、失败保留上一版、空间预检、build_id 确定性、幂等）+ fixture 端到端/失败保留/幂等测试；合并前本地全量首跑对账真值，manifest 副本提交 `reports/internal-snapshot-manifest.json`。
 2. PR-4：CI workflow 固定 Source commit 构建 snapshot 并上传 artifact（名含 build_id）。
 3. 全程不开启公开导出、不批量批准 pending mapping、sing 数据保持 review 隔离。
+
+## 2027-01-01：阶段 1 PR-3 内部 snapshot 构建编排器与本地全量首跑
+
+### 推进详情
+- 回填 PR-2 记录：Database PR #3（manifest schema 与 validator，head 31a0ef8）CI validate Run 53127516970 success，已合并，合并提交 4d4da8b。
+- 新增 `tools/build_internal_snapshot.py` 编排器：子进程依次调用现有 parse_v2fly → validate_geosite_rule_records → expand_v2fly → canonicalize（v2fly-only，不传 `--sing`，并断言 summary `input_families` 仅 v2fly）→ validate_geosite_canonical_candidates → parse_ipverse（四产品），不重写解析逻辑。启动空间预检（默认 ≥2GB，不足提前失败，避免 /tmp 512M tmpfs 写满）；五来源 upstream pin 写死在构建器常量中，manifest/summary 与 pin 或许可证不符即拒绝（防静默换源，变更 pin 须走 PR）；LICENSE 文本拷贝入 `licenses/` 并校验 sha256（MIT notice、CC0 provenance）。
+- 发布语义：staging 目录构建、中间文件（parse/expanded）发布前删除不进 snapshot、`manifest.json` 最后写、全量 `validate_internal_snapshot` 校验通过后 fsync 并 `os.rename` 原子发布、`current` 符号链接以临时链接 + `os.replace` 原子切换、保留最近 2 版成功 snapshot。任一步失败：staging 改名 `.failed-<build_id>-<时间>` 保留现场（只留最新 1 份），`current` 与上一版不动，退出码非零。
+- `build_id` 确定性：UTC 日期前缀 + sha256（排序后的五来源 pin + builder 版本/文件 hash + manifest schema 文件 hash）前 16 位；同输入重跑命中已发布且校验通过的同 build_id snapshot 直接复用（幂等，不覆盖）。`--assert-stage1-counts` 时计数必须与阶段 1 对账真值逐项相等，偏差即失败查因，不改预期迁就。
+- 新增 5 项测试（`tests/test_build_internal_snapshot.py`，小型假 Source 树含 include+attribute 与 ipverse 四产品各 1 结构化文件）：fixture 端到端构建与 manifest/计数/current 断言、幂等重跑、注入坏数据失败保留上一版且 current 不变、pin/许可证漂移拒绝、空间预检失败关闭。
+
+### 本地全量首跑对账（合并前实测）
+- 命令：`python tools/build_internal_snapshot.py --source-root <Source 本地克隆> --output-root <工作区磁盘>/snapshots --database-commit 4d4da8bb951120dd3e866085443085c640eccc0f --assert-stage1-counts`，输出在工作区磁盘（非 /tmp）。耗时 9 分 27 秒（566.5s），snapshot 体积 1,354,417,741 bytes（约 1.35GB，未压缩），build_id `20270101-4e4359531611fc91`，`current` 已切换，validator 全量校验通过。
+- 计数逐项与真值一致、零偏差：v2fly 1,572 文件 / 43,754 原始 / 1,836 include / 125,286 contributions / canonical 122,085 / labels 1,572 / 带 attributes 的 expanded 记录 11,970；ipverse 294,806 文件（逐文件 size/SHA256/Git blob SHA 校验）/ 1,701,814 记录（as-ip-blocks 625,935、as-metadata 126,882、country-ip-blocks 250,989、geo-ip-blocks 698,008）；semantics 分布 asn-origin-prefix 528,156、asn-origin-metadata 97,779、rir-delegated-country 250,751、rir-delegated-country-metadata 238、network-registration-country 697,755、network-registration-country-metadata 253、asn-registration-metadata 126,882。1,828,696 − 1,701,814 = 126,882 为 as.json 未规范化口径差（设计如此）。
+- manifest 记录的 Source commit 为本地克隆 HEAD `750735a81f13f42cc97d17de410604e6f332dc0e`（实际使用的数据）；远端 Source main `be28524` 仅多接管日志文档提交，v2fly/ipverse 数据与五来源 pin 不变，PR-4 CI 将固定 `be285244dd2e0f2c11e313818887d075cd610da1` 复跑并以同一真值断言验证等价。manifest 记录的 Database commit 为构建时 main `4d4da8b`（PR-2 合并提交）；构建器代码本身在本 PR 中，build_id 由 pin+builder/schema 文件 hash 决定，不依赖该字段。
+- snapshot 数据不进 Git；仅 manifest 副本提交 `reports/internal-snapshot-manifest.json`（元数据可审计）。`excluded_from_client` 登记 asn-origin-prefix 528,156（逐 ASN 文件约 19 万个，阶段 1 不生成、数据完整保留）与 country-metadata 491。
+
+### 当前进度
+- 阶段 1 Database PR-1（9aebc07）、PR-2（4d4da8b）已合并；本 PR 为 PR-3，本地全量首跑已完成且对账零偏差。
+- 产物先不公开：`public_export=false`，无公开导出、无 pending mapping 批量批准、sing review 数据未进入 snapshot。
+
+### 是否成功、失败与修复
+- 本次推进成功：fixture 测试与本地全量首跑均通过（见下）。
+- 失败记录：无新增失败。canonical JSONL 实测 184,861,981 bytes，高于设计估算约 110MB；snapshot 总体积约 1.35GB，CI artifact 体积与耗时在 PR-4 实测后记录，必要时再评估 gzip 存储编码（不改记录格式）。
+
+### 测试结果
+- 本地：`python -m unittest discover -s tests`，134 tests OK（原 129 + 新增 5），Python 3.12.3。
+- 本地全量首跑：`--assert-stage1-counts` 通过，validator 全量校验通过，build_id `20270101-4e4359531611fc91`。
+- CI：以本 PR checks 为准（validate workflow 覆盖 tools/tests 路径）；合并后在下一次记录回填核对。提交 SHA 以 PR head 为准。
+
+### 后续安排
+1. PR-4：CI workflow 固定 Source commit `be285244dd2e0f2c11e313818887d075cd610da1`（显式变更并记录理由）构建 snapshot 并上传 artifact（名含 build_id），验证 workflow 成功与 artifact manifest 校验。
+2. Rules 侧消费 snapshot 生成 internal Egern 产物（后续 PR）。
+3. 全程不开启公开导出、不批量批准 pending mapping、sing 数据保持 review 隔离。

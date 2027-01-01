@@ -617,3 +617,14 @@
 - [x] 对候选涉及的唯一原始文件重新验证 SHA256、Git blob SHA、大小和固定 commit provenance。
 - [ ] matcher / attribute / include / license 的正式决策仍需独立门禁；不自动批准。
 - 本次审查 Run：53113167321；报告见 GEOSITE_DISJOINT_REVIEW_BATCH_004.md。
+
+## 2027-01-01：物化候选 include provenance 独立回查
+
+- 固定 v2fly commit：a54b319844636541ebe75d7b0d35cf390cd631a6
+- 物化记录引用：142726
+- origin provenance：134333
+- include edge 引用：149320
+- 去重 include edges：1834
+- 重新校验 Source 原始文件：1568
+- 已逐条核对 include_record_id、原始行号、目标标签、属性筛选、链连续性、循环和 origin raw_line。
+- 本次只验证来源 lineage，不批准映射，不合并规则，不开放 public export。

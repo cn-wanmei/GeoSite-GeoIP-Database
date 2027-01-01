@@ -1367,3 +1367,14 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 之前三次失败均保留历史记录：第一次 artifact 路径错误；第二次计数器作用域 NameError；第三次多来源 snapshot 误判。修复均通过新的 commit 触发完整 workflow，而不是篡改旧 run 结论。
 - 下一步：等待 Run 53113727274。若通过，核验输出 summary 的 source files / provenance / include edge 数量并确认 workflow 自动提交报告；若失败，读取新的完整日志继续修复。
 - mapping approved=0；override=0；production merge=0；public export=false。
+
+## 2027-01-01：物化候选 include provenance 独立回查
+
+- 固定 v2fly commit：a54b319844636541ebe75d7b0d35cf390cd631a6
+- 物化记录引用：142726
+- origin provenance：134333
+- include edge 引用：149320
+- 去重 include edges：1834
+- 重新校验 Source 原始文件：1568
+- 已逐条核对 include_record_id、原始行号、目标标签、属性筛选、链连续性、循环和 origin raw_line。
+- 本次只验证来源 lineage，不批准映射，不合并规则，不开放 public export。

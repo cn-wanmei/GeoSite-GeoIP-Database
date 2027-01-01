@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "source_id": "geosite.v2fly.domain-list-community",
+  "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+  "materialized_record_references_scanned": 142726,
+  "v2fly_origin_provenance_references_verified": 134333,
+  "include_edge_references_verified": 149320,
+  "unique_include_edges": 1834,
+  "unique_source_files_rehashed": 1568,
+  "source_file_integrity": "verified",
+  "include_chain_continuity": "verified",
+  "include_directive_targets_and_attributes": "verified",
+  "origin_raw_lines_match_source": "verified",
+  "origin_matcher_and_attributes_match_canonical": "verified",
+  "approved_mapping_count": 0,
+  "public_export_allowed": false
+}

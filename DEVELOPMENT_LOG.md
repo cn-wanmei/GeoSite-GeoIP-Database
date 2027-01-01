@@ -716,3 +716,12 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - Artifact 18380612957，22,369,179 bytes，SHA256 \`f543acf29cb24c217906132d82a311fc285a3eaed723c35b551d392db0a01a98\`，expires 2027-04-01。
 - 从该 artifact 的实际 JSON mapping registry 进一步统计候选差异类别：同名基础标签 1,569 项中 exact-set 1,097、partial-overlap 439、disjoint 33；属性变体 463 项中 exact-set 304、partial-overlap 82、disjoint 77。合计 exact-set 1,401、partial-overlap 521、disjoint 110。这里的 exact-set 仅表示当前候选比较器所定义的规则签名集合相同，不代表许可证或语义审批。
 - 所有 2,032 项仍为 candidate-review，public_export_allowed=false；不得把 exact-set 候选自动批准。
+
+
+## 2027-01-01：GeoSite mapping review queue 首版实现（等待 CI）
+- 从 Artifact 18380612957 实际检查 mapping registry 与 canonical JSONL；2,032 条候选分层为 exact-set 1,401、partial-overlap 521、disjoint 110。
+- 新增 \`tools/build_geosite_mapping_review_queue.py\`：逐候选重新计算 canonical 规则集合，与 mapping registry 计数逐项对账；任何差异均失败关闭。
+- 每项队列保留 mapping_id、规则计数、精确重叠、双方独有规则、最多 5 条定位样本、六个审查维度和 pending 状态。
+- 保留三份固定 Source snapshots 摘要、canonical input SHA256、mapping registry SHA256；public_export_allowed=false。
+- 新增严格 JSON Schema、7 项单元测试和说明文档；本地真实 Artifact 构建输出 2,032 条，exact 1,401 / partial 521 / disjoint 110；7/7 fixture tests passed。
+- 完整 canonical workflow 已接入队列构建、分类数量门禁和 artifact 上传；GitHub CI 待验收，未将本地检查冒充 CI。

@@ -265,3 +265,12 @@
 - [x] 从真实 artifact 统计 2,032 候选：1,401 exact-set、521 partial-overlap、110 disjoint；所有 mapping 仍未批准。
 - [ ] 下一步建立可追溯的 mapping review queue / conflict queue，并按差异级别分层，不自动批准。
 - [ ] 之后才进入人工 mapping approval、冲突 override、质量门禁和生产 snapshot。
+
+
+## GeoSite mapping review queue
+- [x] 构建来源可追溯的人工审查队列。
+- [x] 按 exact-set / partial-overlap / disjoint 分层，优先级 high / normal / low。
+- [x] 每项保留 mapping_id、规则计数、双方差异样本、源快照摘要、输入 SHA256 和审查维度。
+- [x] 新增 Schema、7 项测试和说明文档；本地真实 Artifact 检查 2,032 候选与 1,401 / 521 / 110 分类吻合。
+- [ ] GitHub Actions 完整重建与队列生成待验收。
+- [ ] 人工审核映射、冲突决策和证据登记；当前批准数保持 0。

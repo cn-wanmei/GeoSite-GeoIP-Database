@@ -1094,3 +1094,29 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - GitHub Actions Run：53106822971
 - Workflow：Parallel audit of remaining GeoSite disjoint mappings
 - Head commit：071af9b564ad5e14bcf24bca859a4aabc6638178
+
+
+## 2027-01-01：disjoint 剩余 100 项批量核验最终验收
+
+### 批量结果
+- GitHub Actions Run：`53106822971`，最终 conclusion：success。
+- 结果提交：`6ee680856d0177a66b2fd7c01f4de1b5ed1a582b`，已推送 main。
+- 从完整 Artifact `18380389283` 读取 canonical JSONL，SHA256 `bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6`。
+- 本批 100 项全部生成独立证据文件；加上此前 10 项，固定 disjoint 队列的来源级技术证据现为 110/110。
+- 本批核验 canonical records：v2fly 2,111 条、sing 2,109 条，合计 4,220 条；去重原始来源文件 305 个，全部重新计算大小、SHA256、Git blob SHA，并与 Source manifest、canonical snapshot 三方核对；保留 include provenance 引用 534 条。
+- matcher/value 对比：跨源同值重叠累计 1,182 项；matcher 类型和值完全相同的重叠累计 570 项。逐候选明细见批次报告。
+- 新增 100 份 JSON 证据；仓库目录回读确认审查证据总数 110 份。新增报告 `reports/GEOSITE_DISJOINT_REVIEW_BATCH_002.md`。
+
+### 失败、根因与修复
+1. Run `53106704083`：Artifact 下载动作已将外层 ZIP 解压到子目录，脚本却只搜索目录中的内层 ZIP，报 `complete candidate artifact not found`。修复：脚本优先递归定位解压后的 queue JSON 与 canonical JSONL，保留原始 ZIP 兼容路径，并继续强制校验 canonical SHA256。
+2. Run `53106772322`：100 项审查脚本、305 个来源文件校验和报告生成全部成功；提交步骤失败，原因是在生成未暂存文件后才执行 `git pull --rebase`。修复：将同步 main 前移到 checkout 后、生成证据前。
+3. Run `53106822971`：重跑后审查、开发文档更新、100 份证据提交及 main push 全部 success；最终 main commit 已回读确认。
+
+### 处置与边界
+- 110 项均完成来源级技术证据，但这不代表 110 项映射已批准。当前正式批准 0、override 0、生产规则映射变更 0、公开导出关闭。
+- 主要阻断仍为跨来源 matcher 语义差异和 sing-geosite 数据快照与独立 GPL-3.0-or-later LICENSE commit 的适用范围确认。所有候选保持 pending，不能自动合并。
+- 本轮没有修改生产 canonical database 或 Rules 分发产物。
+
+### 当前状态
+- 来源级技术证据：110/110 完成；待最终语义/许可证决策：110；approved：0；public export：false。
+- 下一阶段改为按 matcher 类型、属性语义、include 链和许可证组进行并行决策审查，不再回到单项串行取证。

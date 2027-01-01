@@ -76,3 +76,11 @@ Source 已归档 ipverse 四个 CC0 产品共 294,806 个数据文件、172,032,
 - Source 已完成 ipverse 四产品全量归档；Database GeoIP importer、生产 snapshot 和 Rules handoff 尚未完成。
 
 公开导出门禁保持关闭；本仓库尚无正式生产数据库快照。
+
+## GeoIP Database 实施状态（2027-01-01）
+
+- [x] Source current license-policy index 已在 Database CI 在线下载并验证（Run 53118615942、53118954493 success）。
+- [x] ipverse GeoIP source record schema 与 parser 第一版已提交；Run 53118954493：115/115 tests。
+- [ ] 尚未执行四个产品的真实全量导入；尚无 production GeoIP snapshot。
+- [ ] as.json 标准化、全量前缀质量审计、跨产品语义隔离报告和 Rules 输出待推进。
+- 公开导出仍关闭。

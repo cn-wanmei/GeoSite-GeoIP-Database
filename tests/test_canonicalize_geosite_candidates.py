@@ -28,7 +28,8 @@ class CanonicalGeoSiteTests(unittest.TestCase):
   self.assertEqual({x["matcher_type"] for x in r},{"domain_suffix","domain"})
   self.assertEqual(summary["cross_source_exact_candidate_group_count"],0)
  def test_leading_dot_domain_suffix_is_preserved(self):
-  self.write([], [self.srec("geosite.sagernet.sing-geosite-stable","a"*40,"example",".alibaba",1)])
+  x=self.srec("geosite.sagernet.sing-geosite-stable","a"*40,"example",".alibaba",1);x["rule_type"]="domain_suffix"
+  self.write([], [x])
   r,_=canonicalize(self.v,self.s);self.assertEqual(r[0]["matcher_value"],".alibaba")
  def test_full_maps_to_exact_domain(self):
   x=self.vrec("x","example.com");x["rule_type"]="full";self.write([x],[]);r,_=canonicalize(self.v,self.s);self.assertEqual(r[0]["matcher_type"],"domain")

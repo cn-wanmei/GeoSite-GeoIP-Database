@@ -1,0 +1,486 @@
+{
+  "$id": "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Database/main/schemas/internal-snapshot-manifest.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Manifest for the stage-1 internal snapshot. publication_target and public_export are const: opening public export requires a new schema version and a separate user decision, never a flag flip. Sources are restricted to the five approved v2fly (MIT) / ipverse (CC0-1.0) snapshots; the validator enforces the exact allowlist mapping.",
+  "properties": {
+    "build_id": {
+      "pattern": "^[0-9]{8}-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "counts": {
+      "additionalProperties": false,
+      "properties": {
+        "ipverse": {
+          "additionalProperties": false,
+          "properties": {
+            "by_product": {
+              "additionalProperties": false,
+              "properties": {
+                "as-ip-blocks": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "as-metadata": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "country-ip-blocks": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "geo-ip-blocks": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "as-ip-blocks",
+                "as-metadata",
+                "country-ip-blocks",
+                "geo-ip-blocks"
+              ],
+              "type": "object"
+            },
+            "by_semantics": {
+              "additionalProperties": false,
+              "properties": {
+                "asn-origin-metadata": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "asn-origin-prefix": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "asn-registration-metadata": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "network-registration-country": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "network-registration-country-metadata": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "rir-delegated-country": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "rir-delegated-country-metadata": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "asn-origin-prefix",
+                "asn-origin-metadata",
+                "rir-delegated-country",
+                "rir-delegated-country-metadata",
+                "network-registration-country",
+                "network-registration-country-metadata",
+                "asn-registration-metadata"
+              ],
+              "type": "object"
+            },
+            "normalized_records": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "source_files": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "source_files",
+            "normalized_records",
+            "by_product",
+            "by_semantics"
+          ],
+          "type": "object"
+        },
+        "v2fly": {
+          "additionalProperties": false,
+          "properties": {
+            "canonical_records": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "expanded_contributions": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "expanded_records_with_attributes": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "include_refs": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "labels": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "parsed_records": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "source_files": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "source_files",
+            "parsed_records",
+            "include_refs",
+            "expanded_contributions",
+            "canonical_records",
+            "labels",
+            "expanded_records_with_attributes"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "v2fly",
+        "ipverse"
+      ],
+      "type": "object"
+    },
+    "data_files": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "record_count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "role": {
+            "enum": [
+              "geosite-canonical",
+              "geosite-summary",
+              "geoip-records",
+              "geoip-source-files",
+              "geoip-source-snapshots"
+            ]
+          },
+          "schema": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "size_bytes": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "source_id": {
+            "enum": [
+              "geosite.v2fly.domain-list-community",
+              "geoip.ipverse.as-ip-blocks",
+              "geoip.ipverse.as-metadata",
+              "geoip.ipverse.country-ip-blocks",
+              "geoip.ipverse.geo-ip-blocks",
+              null
+            ]
+          }
+        },
+        "required": [
+          "path",
+          "role",
+          "source_id",
+          "record_count",
+          "size_bytes",
+          "sha256",
+          "schema"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "database_repository": {
+      "additionalProperties": false,
+      "properties": {
+        "commit_sha": {
+          "pattern": "^[0-9a-f]{40}$",
+          "type": "string"
+        },
+        "repository": {
+          "const": "cn-wanmei/GeoSite-GeoIP-Database"
+        }
+      },
+      "required": [
+        "repository",
+        "commit_sha"
+      ],
+      "type": "object"
+    },
+    "excluded_from_client": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "record_count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "semantics": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "semantics",
+          "record_count",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "generated_at": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "generation": {
+      "additionalProperties": false,
+      "properties": {
+        "builder": {
+          "const": "tools/build_internal_snapshot.py"
+        },
+        "commands": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "tool_versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "builder",
+        "commands",
+        "tool_versions"
+      ],
+      "type": "object"
+    },
+    "license_files": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "pattern": "^licenses/[^/]+$",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "size_bytes": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "source_id": {
+            "enum": [
+              "geosite.v2fly.domain-list-community",
+              "geoip.ipverse.as-ip-blocks",
+              "geoip.ipverse.as-metadata",
+              "geoip.ipverse.country-ip-blocks",
+              "geoip.ipverse.geo-ip-blocks"
+            ]
+          }
+        },
+        "required": [
+          "path",
+          "source_id",
+          "size_bytes",
+          "sha256"
+        ],
+        "type": "object"
+      },
+      "maxItems": 5,
+      "minItems": 5,
+      "type": "array"
+    },
+    "public_export": {
+      "const": false
+    },
+    "publication_target": {
+      "const": "internal"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "snapshot_kind": {
+      "const": "internal-production"
+    },
+    "source_repository": {
+      "additionalProperties": false,
+      "properties": {
+        "commit_sha": {
+          "pattern": "^[0-9a-f]{40}$",
+          "type": "string"
+        },
+        "repository": {
+          "const": "cn-wanmei/GeoSite-GeoIP-Source"
+        }
+      },
+      "required": [
+        "repository",
+        "commit_sha"
+      ],
+      "type": "object"
+    },
+    "sources": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "attribution_text": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "captured_at": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "file_count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "license": {
+            "enum": [
+              "MIT",
+              "CC0-1.0"
+            ]
+          },
+          "license_evidence_url": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "license_file_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "license_scope": {
+            "enum": [
+              "repository",
+              "dataset"
+            ]
+          },
+          "license_status": {
+            "const": "approved"
+          },
+          "readme_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "source_id": {
+            "enum": [
+              "geosite.v2fly.domain-list-community",
+              "geoip.ipverse.as-ip-blocks",
+              "geoip.ipverse.as-metadata",
+              "geoip.ipverse.country-ip-blocks",
+              "geoip.ipverse.geo-ip-blocks"
+            ]
+          },
+          "total_bytes": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "tree_sha": {
+            "pattern": "^[0-9a-f]{40}$",
+            "type": "string"
+          },
+          "upstream_commit": {
+            "pattern": "^[0-9a-f]{40}$",
+            "type": "string"
+          },
+          "upstream_repository": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "upstream_repository",
+          "upstream_commit",
+          "license",
+          "license_scope",
+          "license_status",
+          "license_evidence_url",
+          "attribution_text",
+          "captured_at",
+          "file_count",
+          "total_bytes"
+        ],
+        "type": "object"
+      },
+      "maxItems": 5,
+      "minItems": 5,
+      "type": "array"
+    },
+    "validation": {
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "status": {
+          "const": "passed"
+        }
+      },
+      "required": [
+        "status",
+        "checks"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "snapshot_kind",
+    "build_id",
+    "generated_at",
+    "publication_target",
+    "public_export",
+    "source_repository",
+    "database_repository",
+    "sources",
+    "data_files",
+    "license_files",
+    "counts",
+    "excluded_from_client",
+    "generation",
+    "validation"
+  ],
+  "title": "Internal Production Snapshot Manifest (v2fly + ipverse, public export disabled)",
+  "type": "object"
+}

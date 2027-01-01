@@ -5,12 +5,24 @@
   "policy_version": "stage2-mapping-approval/1",
   "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
   "canonical_input_sha256": "89defd3d9ab847f419b9519f3142fbd89b7866de0c847006510c484cc1967d48",
-  "alias_count": 1465,
+  "alias_count": 1484,
   "mapping_type_counts": {
-    "attribute-variant-to-base-label": 271,
-    "same-name-base-label": 1194
+    "attribute-variant-to-base-label": 272,
+    "same-name-base-label": 1212
   },
   "batches": [
+    {
+      "batch_id": "stage2-attribute-subset-v2-20270101",
+      "alias_count": 19,
+      "mapping_type_counts": {
+        "attribute-variant-to-base-label": 1,
+        "same-name-base-label": 18
+      },
+      "aliases_sha256": "6cad3a030b50b444f171eab9ceee26dbb970ec57ef15b8d76381ff8d8f5a6faa",
+      "mapping_decision": "approved",
+      "license_status": "review",
+      "public_export_allowed": false
+    },
     {
       "batch_id": "stage2-exact-set-v2-20270101",
       "alias_count": 1465,
@@ -29,8 +41,8 @@
   "public_export_allowed": false,
   "internal_detail_file": {
     "filename": "alias.json",
-    "sha256": "596678e8c9fcf3b0afed7a2547aba14a459ed6bc197fed31cedd36981855ccff",
-    "byte_size": 655728,
+    "sha256": "a2620e3f6fd2749ba5b3fe9a168cab6c661cb5e95566da5a03218603d5f2e135",
+    "byte_size": 668318,
     "storage": "internal storage outside the public repository (identified by sha256 only; no detail in public tree)"
   }
 }

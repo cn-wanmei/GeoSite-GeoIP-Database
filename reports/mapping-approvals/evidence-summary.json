@@ -52,12 +52,37 @@
   },
   "license_status": "review",
   "public_export_allowed": false,
+  "attribute_subset_v2_batch": {
+    "batch_id": "stage2-attribute-subset-v2-20270101",
+    "approval_class": "attribute-subset",
+    "approved_count": 19,
+    "active_approvals_total": 1484,
+    "items_sha256": "fa247910b14be0d6cdb6c4f2b9218ba8ded474cc9df10fa405e48c674eca0412",
+    "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
+    "subset_proof": "sing_only_count=0, exact_overlap_count == sing_rule_count, overlap_semantic_sha256 == sing_semantic_sha256 for all 19",
+    "audit": {
+      "sample_count": 19,
+      "error_count": 0,
+      "result": "pass",
+      "method": "100% recomputation of all 19 attribute-subset items: v2fly-only canonical + sing SRS-decompiled records converted fresh (canonical-full not used); strict-subset + dual semantic hash equality per item under semantic-signature/2",
+      "sample_keys_sha256": "d4f42b8bb18e9ed7ed588d19706ab673403bb205dcb21e1506dfd8d62b7408a4"
+    },
+    "invalidated_from_v1_subset_pending_count": 2,
+    "remaining_pending": {
+      "partial_small_diff": 4,
+      "partial_other": 420,
+      "disjoint": 124
+    },
+    "mapping_decision": "approved",
+    "license_status": "review",
+    "public_export_allowed": false
+  },
   "summary_only": true,
   "r4_decision": "R4 user decision A (2027-01-01): public repository keeps counts, batch ids, hashes and conclusion summaries only; per-item mapping detail is held in internal storage outside the public tree and identified here by SHA256. Detail published before this decision remains in Git history/forks/clones and cannot be erased by summarizing the current tree. public_export_allowed=false is a data field, not access control.",
   "internal_detail_file": {
     "filename": "evidence-summary.json",
-    "sha256": "b4e09630f1fb2eee6f321eaeaea123e12fd0f0de047254445762da9c00b89525",
-    "byte_size": 1991,
+    "sha256": "2af84335f04225a815eb6707cf5f13a61eef6365c9bcd571bc0bc9a626e45c95",
+    "byte_size": 3214,
     "storage": "internal storage outside the public repository (identified by sha256 only; no detail in public tree)"
   }
 }

@@ -33,19 +33,21 @@ class CurrentPublicTreeTests(unittest.TestCase):
         alias = load("alias.json")
         self.assertTrue(alias["summary_only"])
         # Option A (2027-01-01): /1 batches revoked append-only, 1,465
-        # re-approved under semantic-signature/2.
-        self.assertEqual(alias["alias_count"], 1465)
+        # re-approved under semantic-signature/2; step 1 then approved the
+        # attribute-subset 19 under /2 (2 invalidated /1 items stay pending).
+        self.assertEqual(alias["alias_count"], 1484)
         self.assertEqual({b["batch_id"]: b["alias_count"]
                           for b in alias["batches"]},
-                         {"stage2-exact-set-v2-20270101": 1465})
+                         {"stage2-exact-set-v2-20270101": 1465,
+                          "stage2-attribute-subset-v2-20270101": 19})
         self.assertTrue(all(len(b["aliases_sha256"]) == 64
                             for b in alias["batches"]))
         registry = load("registry.json")
         self.assertTrue(registry["summary_only"])
-        self.assertEqual(registry["active_approval_count"], 1465)
-        # append-only history: 1,654 + 21 revoked /1 items + 1,465 /2 items
+        self.assertEqual(registry["active_approval_count"], 1484)
+        # append-only history: 1,654 + 21 revoked /1 items + 1,465 + 19 /2 items
         self.assertEqual(sum(b.get("item_count", 0) for b in registry["batches"]),
-                         1654 + 21 + 1465)
+                         1654 + 21 + 1465 + 19)
         self.assertEqual(
             {b["revokes_batch_id"] for b in registry["batches"]
              if b["decision"] == "revoke"},
@@ -57,7 +59,10 @@ class CurrentPublicTreeTests(unittest.TestCase):
         self.assertEqual(partial["partial_tier_counts"],
                          {"attribute-subset": 19, "small-diff": 4,
                           "other": 420})
+        self.assertEqual(partial["partial_tier_summaries"]["attribute-subset"]
+                         ["decision_counts"], {"approved": 19})
         self.assertEqual(partial["disjoint_count"], 124)
+        self.assertEqual(partial["disjoint_decision_counts"], {"pending": 124})
         evidence = load("evidence-summary.json")
         self.assertEqual(evidence["candidate_count"], 2032)
         for summary in (alias, registry, partial, evidence):

@@ -60,5 +60,6 @@ rule_attributes；variant 比较排除全部属性，`label_attribute` 一律排
 - 旧 `/1` 批次仅当当前证据仍是其绑定的那份 `/1` 证据（evidence /
   canonical hash、source_snapshots、签名版本全等）时可生成 alias；
   `/2` 证据下旧批准自动失效、回 pending 重审，禁止静默沿用。
-- 1,654 项按 `/2` 重新验证 + 额外 10% 多维分层抽样，待 canonical 全量
-  文件就绪后执行；在新批次批准前，partial 21 项与 LICENSE 合并暂停。
+- 1,654 项已按 `/2` 重新验证并完成额外 10% 多维分层抽样；选项 A 已撤销
+  `/1` 批次并按 `/2` 重批 exact-set 1,465 项，第 1 步再批准 attribute
+  子集 19 项（`/1` 子集 2 项失效保持 pending），active 合计 1,484 项。

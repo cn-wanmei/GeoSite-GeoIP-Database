@@ -24,7 +24,7 @@ Database 接收 Source 提供的固定版本输入，完成解析、规范化、
 - [x] canonical candidates：383,330 输入 -> 251,107 canonical records，保留全部 provenance。
 - [x] matcher 语义修复后重建 2,032 项队列：disjoint 24、exact-set 1,654、partial-overlap 354；旧 110 项 disjoint 队列作废。
 - [x] 2,032/2,032 项来源级技术审计已并行完成；exact-set 22,725 组语义完全相同；partial-overlap 共同子集 92,766 条、v2fly residual 15,247 条、sing residual 11,988 条。
-- [x] exact-set proposals 与 partial common/residual 已保真物化为可审查 artifact（当时全部 pending；现 active 1,987、pending 45，见文末当前状态）。
+- [x] exact-set proposals 与 partial common/residual 已保真物化为可审查 artifact（当时全部 pending；现 active 2,005、pending 30，见文末当前状态）。
 - [ ] sing-geosite GPL-3.0-or-later 对两个固定历史数据快照的适用范围仍待独立确认；Source 当前 license_status=review，旧 approved artifact 已作废，必须重建当前许可证证据。
 - [x] include provenance 独立回查已完成（历史失败与修复见 DEVELOPMENT_LOG）。
 - [x] 阶段 1 内部生产 snapshot 已本地全量生成（build_id `20270101-4e4359531611fc91`，`public_export=false`，数据不进 Git）；GeoIP 全量导入已跑通；Rules 已消费该 snapshot 生成 internal Egern 产物（未公开、未 App 真机实测）。CI snapshot artifact（设计 PR-4）因 GitHub App 缺 workflows 写权限（403）未完成，属阶段 1 遗留。
@@ -35,7 +35,7 @@ Source 已归档 ipverse 四个 CC0 产品共 294,806 个数据文件、172,032,
 
 语义隔离保持：country-ip-blocks = RIR 注册国家、geo-ip-blocks = 网络注册国家、as-ip-blocks = ASN 起源前缀，均不冒充真实 IP 地理位置。DB-IP Country Lite 仍受 CC BY 4.0 署名义务约束，其他 review/restricted 来源继续隔离。
 
-内部生产 snapshot 与内部合并 snapshot（190,553 条）已生成（见文末「当前状态」）；公开导出保持关闭，尚无公开正式数据库产物。
+内部生产 snapshot 与内部合并 snapshot（185,655 条）已生成（见文末「当前状态」）；公开导出保持关闭，尚无公开正式数据库产物。
 
 ## GeoSite 处理报告
 
@@ -64,7 +64,7 @@ Source 已归档 ipverse 四个 CC0 产品共 294,806 个数据文件、172,032,
 - Artifact ID：18333947250（287,645 bytes，90 天保留）。
 
 
-- [历史记录，已作废] mapping review queue 旧分层 exact-set 1,401、partial-overlap 521、disjoint 110（Run 53088664433）为 canonicalizer 把 sing `domain` 误映射为 `domain_suffix` 时期的产物，**已作废**；其后 /1 分层 exact-set 1,654、partial-overlap 354、disjoint 24 亦已被 semantic-signature/2 重新分类取代；当前真值见文末「当前状态」：active 1,987、pending 45。
+- [历史记录，已作废] mapping review queue 旧分层 exact-set 1,401、partial-overlap 521、disjoint 110（Run 53088664433）为 canonicalizer 把 sing `domain` 误映射为 `domain_suffix` 时期的产物，**已作废**；其后 /1 分层 exact-set 1,654、partial-overlap 354、disjoint 24 亦已被 semantic-signature/2 重新分类取代；当前真值见文末「当前状态」：active 2,005、pending 30。
 
 
 ## 阶段 1 收口状态（2027-01-01，历史记录）
@@ -84,11 +84,12 @@ Source 已归档 ipverse 四个 CC0 产品共 294,806 个数据文件、172,032,
 
 以下为当前真值，取代上方阶段 1 收口段及此前各段中与此冲突的旧结论（旧段保留为历史记录）：
 
-- **mapping 批准状态**：active **1,987**、pending **45**（P2 全前导点 TLD 集 6、P3 扩大/大规模 37、P4 永久分开 2），合计候选 2,032。active 五批构成：exact-set（semantic-signature/2）1,465、attribute-subset 19、P1 matcher-equal-residual 430、P2 leading-dot 48、P3 matcher-subset-small 25；分类经第二实现独立审计逐项一致（docs/CLASSIFICATION_INDEPENDENT_AUDIT.md）。三字段解耦：`mapping_decision=approved` 不等于许可证放行，sing 侧 `license_status=review`、`public_export_allowed=false` 不变。
-- **内部合并 snapshot**：**190,553** 条（canonical 251,107 − 去重 60,554），build_id `20270101-4f7d51d50c0cf45b`（version-correspondence/1，见 docs/VERSION_CORRESPONDENCE.md），`public_export=false`，只存内部、不进 Git、不公开分发；公开树只保留计数/哈希/摘要，逐项明细内部存储。
-- **sing 隔离**：sing-geosite license_status=review。已批准 mapping 的合并结果仅进入内部 snapshot；未批准 45 项与 sing 原始数据不进入任何公开产物，公开导出门禁保持关闭，开启须用户单独批准。
-- **下游适配**：Rules 阶段 3（Mihomo/sing-box/Egern）与阶段 4（Surge/Shadowrocket/Quantumult X/Loon/V2Ray/Xray）内部适配已完成并全量对账，产物不公开、无订阅地址；真机抽查未做，iOS 客户端保持 research。
+- **上游 pin（2027-01-02 同批次升级）**：v2fly `6b562c47662274fd1c274e0ff6add469d31e3d14`、sing stable `7eae2783c9cbb5e1e8fbf69e65f13f8935583ec9` / unstable `2d2ed8f6def9c5f8b125098806f66ead18343435`（各 2,035 个 SRS）、ipverse 四产品新 pin（数据在 Source 不可变 Release 资产 r2，Git 只留 summary）。三上游许可证文本无变化；sing 仍 `license_status=review` 隔离，公开树只留计数/哈希/摘要，逐项明细内部存储。
+- **mapping 批准状态**：active **2,005**、pending **30**（P2 全前导点 TLD 集 6 永久分开、P3 小规模扩大 1 逐项审查后保持 pending、P3 大规模 21 保持 pending、P4 永久分开 2），合计候选 2,035。换 pin 使旧五批形式失效，已 append-only revoke 并按新 evidence（`6a8054de…`）整批重跑证据、重新 5% 抽样审计后重批：exact-set 1,475（含新 sing 标签 kingdee/nfnews/xinhua，均 same-name exact）、attribute-subset 12、P1 matcher-equal-residual 435、P2 leading-dot 53、P3 matcher-subset-small-covered 30；分类经第二实现独立审计 13 项全过（reports/classification-audit/summary.json）。三字段解耦：`mapping_decision=approved` 不等于许可证放行，sing 侧 `license_status=review`、`public_export_allowed=false` 不变。
+- **内部生产 snapshot**：v2fly canonical 122,094 + ipverse normalized 1,698,102（as-ip-blocks 625,709、as-metadata 126,896、country-ip-blocks 250,989、geo-ip-blocks 694,508），`public_export=false`，只存内部、不进 Git、不公开分发。
+- **内部合并 snapshot**：**185,655** 条（canonical 251,556 − 去重 65,901），build_id 见 DEVELOPMENT_LOG 本批次回填（version-correspondence/1，见 docs/VERSION_CORRESPONDENCE.md），`public_export=false`，只存内部、不进 Git、不公开分发；公开树只保留计数/哈希/摘要，逐项明细内部存储。
+- **sing 隔离**：sing-geosite license_status=review。已批准 mapping 的合并结果仅进入内部 snapshot；未批准 30 项与 sing 原始数据不进入任何公开产物，公开导出门禁保持关闭，开启须用户单独批准。
+- **下游适配**：Rules 九客户端内部适配按新 snapshot 重生成并全量对账，产物不公开、无订阅地址；真机抽查未做，iOS 客户端保持 research。
 - **许可证**：根目录 `LICENSE` 为 MIT（Copyright cn-wanmei），仅覆盖本仓库自有代码与文档，不重新许可任何上游数据，review/restricted 数据不因该文件获得额外权利。
-- **测试**：本地 225 tests OK（2027-01-02 分类审计 PR #17 合并时）；跨仓勾稽 43 项全过。
-- **遗留**：pending 45 后续决策、Snapshot CI workflow 受 GitHub App Workflows 写权限 403 阻塞、真机抽查、旧拼写报告文件待 workflow 同步后删除（见 DEVELOPMENT_PLAN 2027-01-02 节）。
-
+- **测试**：本地 229 tests OK（2027-01-02 pin 升级批次）；跨仓勾稽结果见 DEVELOPMENT_LOG 本批次回填。
+- **遗留**：pending 30（TLD 6 + P4 2 永久分开、P3 22 保持 pending 待后续决策）、真机抽查、旧拼写报告文件待 workflow 同步后删除（见 DEVELOPMENT_PLAN 2027-01-02 节）。

@@ -245,6 +245,9 @@ def main() -> int:
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--schema", type=Path, required=True)
     parser.add_argument("--source-file-schema", type=Path, required=True)
+    parser.add_argument("--pin", action="append", default=[], metavar="PRODUCT=COMMIT",
+                        help="Pinned upstream commit per product; required when "
+                             "old and new pin summaries coexist (storage policy)")
     args = parser.parse_args()
     from jsonschema import Draft202012Validator
     schema = json.loads(args.schema.read_text(encoding="utf-8"))
@@ -255,11 +258,25 @@ def main() -> int:
     total_records = 0
     total_files = 0
     snapshots = []
+    pins = {}
+    for entry in args.pin:
+        product, sep, commit = entry.partition("=")
+        if not sep or product not in PRODUCTS or len(commit) != 40:
+            raise ValueError(f"invalid --pin {entry!r}; expected PRODUCT=<40-char commit>")
+        pins[product] = commit
     for product, (source_id, repository, semantics) in PRODUCTS.items():
-        summary_files = sorted((args.summary_dir / product).glob("*.json"))
-        if len(summary_files) != 1:
-            raise ValueError(f"{product}: expected exactly one pinned summary JSON, found {len(summary_files)}")
+        if product in pins:
+            summary_path = args.summary_dir / product / f"{pins[product]}.json"
+            if not summary_path.is_file():
+                raise ValueError(f"{product}: pinned summary JSON missing: {summary_path}")
+            summary_files = [summary_path]
+        else:
+            summary_files = sorted((args.summary_dir / product).glob("*.json"))
+            if len(summary_files) != 1:
+                raise ValueError(f"{product}: expected exactly one pinned summary JSON, found {len(summary_files)} (pass --pin when old/new summaries coexist)")
         summary = json.loads(summary_files[0].read_text(encoding="utf-8"))
+        if product in pins and summary.get("commit_sha") != pins[product]:
+            raise ValueError(f"{product}: summary commit {summary.get('commit_sha')} != pin {pins[product]}")
         if summary.get("license") != "CC0-1.0" or summary.get("public_distribution_allowed") is not True:
             raise ValueError(f"{product}: Source license/public policy is not approved")
         commit = summary["commit_sha"]

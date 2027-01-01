@@ -3,7 +3,7 @@
   "summary_only": true,
   "r4_decision": "R4 user decision A (2027-01-01): public repository keeps counts, batch ids, hashes and conclusion summaries only; per-item mapping detail is held in internal storage outside the public tree and identified here by SHA256. Detail published before this decision remains in Git history/forks/clones and cannot be erased by summarizing the current tree. public_export_allowed=false is a data field, not access control.",
   "policy_version": "stage2-mapping-approval/1",
-  "batch_count": 9,
+  "batch_count": 19,
   "batches": [
     {
       "batch_id": "stage2-exact-set-20270101",
@@ -363,15 +363,313 @@
         "full_verified_count": 25
       },
       "public_export_allowed": false
+    },
+    {
+      "batch_id": "revoke-stage2-exact-set-v2-20270101-pin-upgrade-20270102",
+      "decision": "revoke",
+      "policy_version": "stage2-mapping-approval/1",
+      "approved_by": "user（2027-01-02 批准三上游同批次 pin 升级 + pending45 按推荐；形式失效整批重跑证据与抽样）",
+      "approved_at": "2027-01-02",
+      "reason": "upstream pin upgrade 2027-01-02 (v2fly/ipverse/sing same batch): evidence binding formally invalidated by new pins; batch superseded by re-approval under new evidence after full evidence re-run and fresh 5% sampling; append-only, history not rewritten",
+      "revokes_batch_id": "stage2-exact-set-v2-20270101",
+      "public_export_allowed": false
+    },
+    {
+      "batch_id": "revoke-stage2-attribute-subset-v2-20270101-pin-upgrade-20270102",
+      "decision": "revoke",
+      "policy_version": "stage2-mapping-approval/1",
+      "approved_by": "user（2027-01-02 批准三上游同批次 pin 升级 + pending45 按推荐；形式失效整批重跑证据与抽样）",
+      "approved_at": "2027-01-02",
+      "reason": "upstream pin upgrade 2027-01-02 (v2fly/ipverse/sing same batch): evidence binding formally invalidated by new pins; batch superseded by re-approval under new evidence after full evidence re-run and fresh 5% sampling; append-only, history not rewritten",
+      "revokes_batch_id": "stage2-attribute-subset-v2-20270101",
+      "public_export_allowed": false
+    },
+    {
+      "batch_id": "revoke-stage2-matcher-equal-residual-v2-20270101-pin-upgrade-20270102",
+      "decision": "revoke",
+      "policy_version": "stage2-mapping-approval/1",
+      "approved_by": "user（2027-01-02 批准三上游同批次 pin 升级 + pending45 按推荐；形式失效整批重跑证据与抽样）",
+      "approved_at": "2027-01-02",
+      "reason": "upstream pin upgrade 2027-01-02 (v2fly/ipverse/sing same batch): evidence binding formally invalidated by new pins; batch superseded by re-approval under new evidence after full evidence re-run and fresh 5% sampling; append-only, history not rewritten",
+      "revokes_batch_id": "stage2-matcher-equal-residual-v2-20270101",
+      "public_export_allowed": false
+    },
+    {
+      "batch_id": "revoke-stage2-leading-dot-single-label-v2-20270102-pin-upgrade-20270102",
+      "decision": "revoke",
+      "policy_version": "stage2-mapping-approval/1",
+      "approved_by": "user（2027-01-02 批准三上游同批次 pin 升级 + pending45 按推荐；形式失效整批重跑证据与抽样）",
+      "approved_at": "2027-01-02",
+      "reason": "upstream pin upgrade 2027-01-02 (v2fly/ipverse/sing same batch): evidence binding formally invalidated by new pins; batch superseded by re-approval under new evidence after full evidence re-run and fresh 5% sampling; append-only, history not rewritten",
+      "revokes_batch_id": "stage2-leading-dot-single-label-v2-20270102",
+      "public_export_allowed": false
+    },
+    {
+      "batch_id": "revoke-stage2-matcher-subset-small-v2-20270102-pin-upgrade-20270102",
+      "decision": "revoke",
+      "policy_version": "stage2-mapping-approval/1",
+      "approved_by": "user（2027-01-02 批准三上游同批次 pin 升级 + pending45 按推荐；形式失效整批重跑证据与抽样）",
+      "approved_at": "2027-01-02",
+      "reason": "upstream pin upgrade 2027-01-02 (v2fly/ipverse/sing same batch): evidence binding formally invalidated by new pins; batch superseded by re-approval under new evidence after full evidence re-run and fresh 5% sampling; append-only, history not rewritten",
+      "revokes_batch_id": "stage2-matcher-subset-small-v2-20270102",
+      "public_export_allowed": false
+    },
+    {
+      "batch_id": "stage2-exact-set-v2-pin20270102",
+      "decision": "approve",
+      "approval_class": "exact-set",
+      "policy_version": "stage2-mapping-approval/1",
+      "signature_version": "semantic-signature/2",
+      "approved_by": "user（2027-01-02 批准三上游同批次 pin 升级 + pending45 按推荐；形式失效整批重跑证据与抽样）",
+      "approved_at": "2027-01-02",
+      "evidence_sha256": "6a8054de8f5894980e74bb4e068535de08a844ef4618a57d41dd03c16d0e3198",
+      "canonical_input_sha256": "80b6bf38a11c9b73bf0a6f0da970d514e437334a253d4c13c51e32ba11674dc9",
+      "source_snapshots": [
+        {
+          "source_id": "geosite.sagernet.sing-geosite-stable",
+          "upstream_repository": "SagerNet/sing-geosite",
+          "upstream_commit": "7eae2783c9cbb5e1e8fbf69e65f13f8935583ec9",
+          "license": "GPL-3.0-or-later",
+          "license_status": "review"
+        },
+        {
+          "source_id": "geosite.sagernet.sing-geosite-unstable",
+          "upstream_repository": "SagerNet/sing-geosite",
+          "upstream_commit": "2d2ed8f6def9c5f8b125098806f66ead18343435",
+          "license": "GPL-3.0-or-later",
+          "license_status": "review"
+        },
+        {
+          "source_id": "geosite.v2fly.domain-list-community",
+          "upstream_repository": "v2fly/domain-list-community",
+          "upstream_commit": "6b562c47662274fd1c274e0ff6add469d31e3d14",
+          "license": "MIT",
+          "license_status": "approved"
+        }
+      ],
+      "item_count": 1475,
+      "items_sha256": "da539901734486dd7b7a7926c40bbf2b10645dc5d5c97992142157650ded069e",
+      "license_status_at_approval": "review",
+      "sampling": {
+        "rate": 0.05,
+        "sample_count": 74,
+        "sample_keys_sha256": "7838a170b584652363f91c21dd68d3d8e8920766b3af6f47ce7bf9bcb2201eaa",
+        "audit_result": "pass",
+        "audit_error_count": 0,
+        "audit_evidence_sha256": "6a8054de8f5894980e74bb4e068535de08a844ef4618a57d41dd03c16d0e3198",
+        "audit_sample_keys_sha256": "7838a170b584652363f91c21dd68d3d8e8920766b3af6f47ce7bf9bcb2201eaa"
+      },
+      "public_export_allowed": false
+    },
+    {
+      "batch_id": "stage2-attribute-subset-v2-pin20270102",
+      "decision": "approve",
+      "approval_class": "attribute-subset",
+      "policy_version": "stage2-mapping-approval/1",
+      "signature_version": "semantic-signature/2",
+      "approved_by": "user（2027-01-02 批准三上游同批次 pin 升级 + pending45 按推荐；形式失效整批重跑证据与抽样）",
+      "approved_at": "2027-01-02",
+      "evidence_sha256": "6a8054de8f5894980e74bb4e068535de08a844ef4618a57d41dd03c16d0e3198",
+      "canonical_input_sha256": "80b6bf38a11c9b73bf0a6f0da970d514e437334a253d4c13c51e32ba11674dc9",
+      "source_snapshots": [
+        {
+          "source_id": "geosite.sagernet.sing-geosite-stable",
+          "upstream_repository": "SagerNet/sing-geosite",
+          "upstream_commit": "7eae2783c9cbb5e1e8fbf69e65f13f8935583ec9",
+          "license": "GPL-3.0-or-later",
+          "license_status": "review"
+        },
+        {
+          "source_id": "geosite.sagernet.sing-geosite-unstable",
+          "upstream_repository": "SagerNet/sing-geosite",
+          "upstream_commit": "2d2ed8f6def9c5f8b125098806f66ead18343435",
+          "license": "GPL-3.0-or-later",
+          "license_status": "review"
+        },
+        {
+          "source_id": "geosite.v2fly.domain-list-community",
+          "upstream_repository": "v2fly/domain-list-community",
+          "upstream_commit": "6b562c47662274fd1c274e0ff6add469d31e3d14",
+          "license": "MIT",
+          "license_status": "approved"
+        }
+      ],
+      "item_count": 12,
+      "items_sha256": "4d348589e65a270eee9d24746cebf536e91217b293fed5f05a0b0b2f83dcb228",
+      "reason": "partial attribute-subset subclass: sing semantic set is a strict subset of the v2fly set (sing_only_count=0, overlap hash == sing hash); user approved this subclass as a separate batch 2027-01-01; 100% audit",
+      "license_status_at_approval": "review",
+      "sampling": {
+        "rate": 1.0,
+        "sample_count": 12,
+        "sample_keys_sha256": "815c4bdc9aa6236b0d9566ee60eb599b8cab021d16e5b9d0f10cb9478067fa96",
+        "audit_result": "pass",
+        "audit_error_count": 0,
+        "audit_evidence_sha256": "6a8054de8f5894980e74bb4e068535de08a844ef4618a57d41dd03c16d0e3198",
+        "audit_sample_keys_sha256": "815c4bdc9aa6236b0d9566ee60eb599b8cab021d16e5b9d0f10cb9478067fa96"
+      },
+      "public_export_allowed": false
+    },
+    {
+      "batch_id": "stage2-matcher-equal-residual-v2-pin20270102",
+      "decision": "approve",
+      "approval_class": "matcher-equal-residual",
+      "policy_version": "stage2-mapping-approval/1",
+      "signature_version": "semantic-signature/2",
+      "approved_by": "user（2027-01-02 批准三上游同批次 pin 升级 + pending45 按推荐；形式失效整批重跑证据与抽样）",
+      "approved_at": "2027-01-02",
+      "evidence_sha256": "6a8054de8f5894980e74bb4e068535de08a844ef4618a57d41dd03c16d0e3198",
+      "canonical_input_sha256": "80b6bf38a11c9b73bf0a6f0da970d514e437334a253d4c13c51e32ba11674dc9",
+      "classification_sha256": "1b192576a07f9ed1902bc9cdacb6ba965689894c54c64e38d4795c87b988ece2",
+      "source_snapshots": [
+        {
+          "source_id": "geosite.sagernet.sing-geosite-stable",
+          "upstream_repository": "SagerNet/sing-geosite",
+          "upstream_commit": "7eae2783c9cbb5e1e8fbf69e65f13f8935583ec9",
+          "license": "GPL-3.0-or-later",
+          "license_status": "review"
+        },
+        {
+          "source_id": "geosite.sagernet.sing-geosite-unstable",
+          "upstream_repository": "SagerNet/sing-geosite",
+          "upstream_commit": "2d2ed8f6def9c5f8b125098806f66ead18343435",
+          "license": "GPL-3.0-or-later",
+          "license_status": "review"
+        },
+        {
+          "source_id": "geosite.v2fly.domain-list-community",
+          "upstream_repository": "v2fly/domain-list-community",
+          "upstream_commit": "6b562c47662274fd1c274e0ff6add469d31e3d14",
+          "license": "MIT",
+          "license_status": "approved"
+        }
+      ],
+      "item_count": 435,
+      "items_sha256": "085b91d392f9f771bbb205095d17ab2577cfe2d41239522a44b95eb50d6b798e",
+      "reason": "P1 matcher-equal-residual: matcher-only sets exactly equal (no leading-dot normalization), /2 difference only v2fly residual attribute superset; eligibility recomputed from canonical records matches classification P1 item for item; 100% machine verification (residual direction, stable/unstable, source hashes) plus stratified sample audit >=46 covering small-diff and special attributes; user approved P1 only 2027-01-01 (P3 deferred, P2/P4 not approved)",
+      "license_status_at_approval": "review",
+      "sampling": {
+        "rate": 0.10574712643678161,
+        "sample_count": 46,
+        "sample_keys_sha256": "66d9aa9ddcbb47cd50c98f695bc51a0318b07696e20ba435874383346fcc6411",
+        "audit_result": "pass",
+        "audit_error_count": 0,
+        "audit_evidence_sha256": "6a8054de8f5894980e74bb4e068535de08a844ef4618a57d41dd03c16d0e3198",
+        "audit_sample_keys_sha256": "66d9aa9ddcbb47cd50c98f695bc51a0318b07696e20ba435874383346fcc6411",
+        "audit_classification_sha256": "1b192576a07f9ed1902bc9cdacb6ba965689894c54c64e38d4795c87b988ece2",
+        "full_verified_count": 435
+      },
+      "public_export_allowed": false
+    },
+    {
+      "batch_id": "stage2-leading-dot-single-label-v2-pin20270102",
+      "decision": "approve",
+      "approval_class": "leading-dot-single-label",
+      "policy_version": "stage2-mapping-approval/1",
+      "signature_version": "semantic-signature/2",
+      "approved_by": "user（2027-01-02 批准三上游同批次 pin 升级 + pending45 按推荐；形式失效整批重跑证据与抽样）",
+      "approved_at": "2027-01-02",
+      "evidence_sha256": "6a8054de8f5894980e74bb4e068535de08a844ef4618a57d41dd03c16d0e3198",
+      "canonical_input_sha256": "80b6bf38a11c9b73bf0a6f0da970d514e437334a253d4c13c51e32ba11674dc9",
+      "classification_sha256": "1b192576a07f9ed1902bc9cdacb6ba965689894c54c64e38d4795c87b988ece2",
+      "source_snapshots": [
+        {
+          "source_id": "geosite.sagernet.sing-geosite-stable",
+          "upstream_repository": "SagerNet/sing-geosite",
+          "upstream_commit": "7eae2783c9cbb5e1e8fbf69e65f13f8935583ec9",
+          "license": "GPL-3.0-or-later",
+          "license_status": "review"
+        },
+        {
+          "source_id": "geosite.sagernet.sing-geosite-unstable",
+          "upstream_repository": "SagerNet/sing-geosite",
+          "upstream_commit": "2d2ed8f6def9c5f8b125098806f66ead18343435",
+          "license": "GPL-3.0-or-later",
+          "license_status": "review"
+        },
+        {
+          "source_id": "geosite.v2fly.domain-list-community",
+          "upstream_repository": "v2fly/domain-list-community",
+          "upstream_commit": "6b562c47662274fd1c274e0ff6add469d31e3d14",
+          "license": "MIT",
+          "license_status": "approved"
+        }
+      ],
+      "item_count": 53,
+      "items_sha256": "d181a08c44981f80750135acbd45d1f11a2c1c521c01707d4fae8cfdb9c493a2",
+      "reason": "P2 leading-dot-single-label (canonical-leading-dot/1): canonical retains original matcher values; normalized matcher sets equal, 1..8 leading-dot domain_suffix rules, all roots single-label, leading-dot rules a minority of the label, residual direction only equal/v2fly-superset; only host delta is the enumerated bare single-label root(s); all-leading-dot TLD-set labels excluded; 100% machine verification plus stratified sample >=12",
+      "license_status_at_approval": "review",
+      "sampling": {
+        "rate": 0.22641509433962265,
+        "sample_count": 12,
+        "sample_keys_sha256": "6b6bd9ff10adc918248188cd1fb151fbbbc225d054135290388252ca6ecfa5bf",
+        "audit_result": "pass",
+        "audit_error_count": 0,
+        "audit_evidence_sha256": "6a8054de8f5894980e74bb4e068535de08a844ef4618a57d41dd03c16d0e3198",
+        "audit_sample_keys_sha256": "6b6bd9ff10adc918248188cd1fb151fbbbc225d054135290388252ca6ecfa5bf",
+        "audit_classification_sha256": "1b192576a07f9ed1902bc9cdacb6ba965689894c54c64e38d4795c87b988ece2",
+        "full_verified_count": 53
+      },
+      "public_export_allowed": false
+    },
+    {
+      "batch_id": "stage2-matcher-subset-small-v2-pin20270102",
+      "decision": "approve",
+      "approval_class": "matcher-subset-small",
+      "policy_version": "stage2-mapping-approval/1",
+      "signature_version": "semantic-signature/2",
+      "approved_by": "user（2027-01-02 批准三上游同批次 pin 升级 + pending45 按推荐；形式失效整批重跑证据与抽样）",
+      "approved_at": "2027-01-02",
+      "evidence_sha256": "6a8054de8f5894980e74bb4e068535de08a844ef4618a57d41dd03c16d0e3198",
+      "canonical_input_sha256": "80b6bf38a11c9b73bf0a6f0da970d514e437334a253d4c13c51e32ba11674dc9",
+      "classification_sha256": "1b192576a07f9ed1902bc9cdacb6ba965689894c54c64e38d4795c87b988ece2",
+      "source_snapshots": [
+        {
+          "source_id": "geosite.sagernet.sing-geosite-stable",
+          "upstream_repository": "SagerNet/sing-geosite",
+          "upstream_commit": "7eae2783c9cbb5e1e8fbf69e65f13f8935583ec9",
+          "license": "GPL-3.0-or-later",
+          "license_status": "review"
+        },
+        {
+          "source_id": "geosite.sagernet.sing-geosite-unstable",
+          "upstream_repository": "SagerNet/sing-geosite",
+          "upstream_commit": "2d2ed8f6def9c5f8b125098806f66ead18343435",
+          "license": "GPL-3.0-or-later",
+          "license_status": "review"
+        },
+        {
+          "source_id": "geosite.v2fly.domain-list-community",
+          "upstream_repository": "v2fly/domain-list-community",
+          "upstream_commit": "6b562c47662274fd1c274e0ff6add469d31e3d14",
+          "license": "MIT",
+          "license_status": "approved"
+        }
+      ],
+      "item_count": 30,
+      "items_sha256": "aceac0084df2bb5348e0fc87e3f7c264fbad3e1ac3b24a9cdeabc0d6c6a4d403",
+      "reason": "P3-small matcher-subset-small (tightened 2027-01-02): sing matcher set a strict subset of v2fly under domain_suffix leading-dot normalization, v2fly-only matchers <=20 and <=5% of v2fly_rule_count AND every v2fly-only matcher already host-covered by the sing set (overlap proof, uncovered=0), residual direction only equal/v2fly-superset; the only possible host delta is the enumerated bare single-label root(s) of leading-dot rules; eligibility recomputed from canonical records matches classification item for item; 100% audit",
+      "license_status_at_approval": "review",
+      "sampling": {
+        "rate": 1.0,
+        "sample_count": 30,
+        "sample_keys_sha256": "8ef87af232ad1e9a9c6e0251de27e01e307a05f600a3536703999d4884621f54",
+        "audit_result": "pass",
+        "audit_error_count": 0,
+        "audit_evidence_sha256": "6a8054de8f5894980e74bb4e068535de08a844ef4618a57d41dd03c16d0e3198",
+        "audit_sample_keys_sha256": "8ef87af232ad1e9a9c6e0251de27e01e307a05f600a3536703999d4884621f54",
+        "audit_classification_sha256": "1b192576a07f9ed1902bc9cdacb6ba965689894c54c64e38d4795c87b988ece2",
+        "full_verified_count": 30
+      },
+      "public_export_allowed": false
     }
   ],
-  "active_approval_count": 1987,
+  "active_approval_count": 2005,
   "conclusion": "append-only approval batches summarized by count and items_sha256; the authoritative per-item registry is the internal detail file (validate-registry runs against it, not against this summary)",
   "public_export_allowed": false,
   "internal_detail_file": {
     "filename": "registry.json",
-    "sha256": "90ed7d78ab14be50d6f9403aad13eefcde8a01d9dbeb0b55fe2b64e325e49756",
-    "byte_size": 2057658,
+    "sha256": "fc3585fcd8b2feb97f5c4d1b9cae82d58baa2461478125f71a67a0dbc80d81df",
+    "byte_size": 3601413,
     "storage": "internal storage outside the public repository (identified by sha256 only; no detail in public tree)"
   }
 }

@@ -4,7 +4,7 @@ on:
   branches: [main]
   paths: ['tools/parse_sing_geosite_srs.py','tools/compare_sing_geosite_snapshots.py','tools/validate_sing_geosite_rule_records.py','schemas/sing-geosite-rule-record.schema.json','tests/test_parse_sing_geosite_srs.py','tests/test_compare_sing_geosite_snapshots.py','.github/workflows/parse-sing-geosite-srs.yml']
  pull_request:
-  paths: ['tools/parse_sing_geosite_srs.py','tools/validate_sing_geosite_rule_records.py','schemas/sing-geosite-rule-record.schema.json','tests/test_parse_sing_geosite_srs.py','.github/workflows/parse-sing-geosite-srs.yml']
+  paths: ['tools/parse_sing_geosite_srs.py','tools/validate_sing_geosite_rule_records.py','schemas/sing-geosite-rule-record.schema.json','tests/test_parse_sing_geosite_srs.py','tools/prepare_sing_snapshot_manifests.py','tests/test_prepare_sing_snapshot_manifests.py','.github/workflows/parse-sing-geosite-srs.yml']
  workflow_dispatch:
 permissions:
  contents: read
@@ -42,18 +42,37 @@ jobs:
      run: python -m pip install -r requirements-dev.txt
    - name: Run unit tests
      run: python -m unittest discover -s tests -v
-   - name: Download pinned Source archive
+   # Storage policy (2027-01-02): sing-geosite is license_status=review.
+   # SRS content is fetched from the pinned upstream commits into CI temp
+   # only; it is never committed to public Git and never uploaded as an
+   # artifact. Only counts/hashes/summaries leave this job.
+   - name: Checkout pinned sing-geosite stable (CI temp only)
+     uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+     with:
+      repository: SagerNet/sing-geosite
+      ref: 7eae2783c9cbb5e1e8fbf69e65f13f8935583ec9
+      path: sing-src/rule-set
+      fetch-depth: 1
+   - name: Checkout pinned sing-geosite unstable (CI temp only)
+     uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+     with:
+      repository: SagerNet/sing-geosite
+      ref: 2d2ed8f6def9c5f8b125098806f66ead18343435
+      path: sing-src/rule-set-unstable
+      fetch-depth: 1
+   - name: Prepare sing snapshot manifests (local CI input)
      run: |
-      set -euo pipefail
-      mkdir -p /tmp/geosite-source
-      curl -fsSL --retry 3 'https://codeload.github.com/cn-wanmei/GeoSite-GeoIP-Source/tar.gz/ca35792ad4b45f8bcbe15b93edb9354a353fa3b4' -o /tmp/geosite-source.tar.gz
-      tar -xzf /tmp/geosite-source.tar.gz -C /tmp/geosite-source --strip-components=1
+      python tools/prepare_sing_snapshot_manifests.py \
+       --stable-dir sing-src/rule-set \
+       --stable-commit 7eae2783c9cbb5e1e8fbf69e65f13f8935583ec9 \
+       --unstable-dir sing-src/rule-set-unstable \
+       --unstable-commit 2d2ed8f6def9c5f8b125098806f66ead18343435
    - name: Decompile and verify stable and unstable SRS snapshots
      run: |
       python tools/parse_sing_geosite_srs.py \
-       --source-root /tmp/geosite-source/sources/geosite/sagernet/sing-geosite \
-       --stable-manifest /tmp/geosite-source/sources/geosite/sagernet/sing-geosite/rule-set/UPSTREAM_MANIFEST.json \
-       --unstable-manifest /tmp/geosite-source/sources/geosite/sagernet/sing-geosite/rule-set-unstable/UPSTREAM_MANIFEST.json \
+       --source-root sing-src \
+       --stable-manifest sing-src/rule-set/UPSTREAM_MANIFEST.json \
+       --unstable-manifest sing-src/rule-set-unstable/UPSTREAM_MANIFEST.json \
        --sing-box "$RUNNER_TEMP/sing-box" \
        --output /tmp/sing-geosite-rules.jsonl \
        --summary reports/sing-geosite-srs-parse-summary.json
@@ -70,18 +89,18 @@ jobs:
       import json
       with open('reports/sing-geosite-srs-parse-summary.json', encoding='utf-8') as f:
           s=json.load(f)
-      assert s['source_file_count']==4064, s
+      assert s['source_file_count']==4070, s
       assert s['public_export_allowed'] is False, s
-      assert [x['source_file_count'] for x in s['snapshots']]==[2032,2032], s
+      assert [x['source_file_count'] for x in s['snapshots']]==[2035,2035], s
+      assert s['parsed_record_count']==258924, s
       print('SING-GEOSITE FULL PARSE VERIFIED:', s['source_file_count'], 'SRS files;', s['parsed_record_count'], 'records')
       PY
-   - name: Upload parsed sing-geosite rules
+   # Summary-only artifact: parsed rule content (review) stays in CI temp.
+   - name: Upload sing-geosite parse summaries (no rule content)
      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
      with:
-      name: sing-geosite-parsed-rules
+      name: sing-geosite-parse-summaries
       path: |
-       /tmp/sing-geosite-rules.jsonl
        reports/sing-geosite-srs-parse-summary.json
        reports/sing-geosite-stable-unstable-diff.json
-       reports/SING_GEBSITE_STABLE_UNSTABLE_DIFF.md
       retention-days: 90

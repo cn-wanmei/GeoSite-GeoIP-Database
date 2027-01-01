@@ -48,9 +48,9 @@ jobs:
       - name: Fetch immutable Source GeoSite file-level manifests
         run: |
           mkdir -p /tmp/source-geosite-manifests
-          curl -fsSL --retry 3 'https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Source/main/manifests/generated/geosite/geosite.v2fly.domain-list-community@a54b319844636541ebe75d7b0d35cf390cd631a6.jsonl' -o /tmp/source-geosite-manifests/v2fly.jsonl
-          curl -fsSL --retry 3 'https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Source/main/manifests/generated/geosite/geosite.sagernet.sing-geosite-stable@5bc9041258ec02e28d4a92d26524bdb3cbb3097f.jsonl' -o /tmp/source-geosite-manifests/sing-stable.jsonl
-          curl -fsSL --retry 3 'https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Source/main/manifests/generated/geosite/geosite.sagernet.sing-geosite-unstable@8faf00604aab4e74f42767c5d8a221d75e1c47c6.jsonl' -o /tmp/source-geosite-manifests/sing-unstable.jsonl
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Source/main/manifests/generated/geosite/geosite.v2fly.domain-list-community@6b562c47662274fd1c274e0ff6add469d31e3d14.policy-4c651bb04f3728fd.jsonl' -o /tmp/source-geosite-manifests/v2fly.jsonl
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Source/main/manifests/generated/geosite/geosite.sagernet.sing-geosite-stable@7eae2783c9cbb5e1e8fbf69e65f13f8935583ec9.policy-56a0c7cef819b26d.jsonl' -o /tmp/source-geosite-manifests/sing-stable.jsonl
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Source/main/manifests/generated/geosite/geosite.sagernet.sing-geosite-unstable@2d2ed8f6def9c5f8b125098806f66ead18343435.policy-8ad502d5d5e03296.jsonl' -o /tmp/source-geosite-manifests/sing-unstable.jsonl
       - name: Import supported Source GeoSite file manifests (metadata only)
         run: python tools/import_source_geosite_labels.py --input tests/fixtures/source_geosite_file_manifests.jsonl --output /tmp/geosite-label-index.json
       - name: Import full approved Source GeoSite label metadata
@@ -71,12 +71,12 @@ jobs:
           kinds = Counter(x["record_kind"] for x in index["records"])
           expected = {
               "geosite.v2fly.domain-list-community": 1572,
-              "geosite.sagernet.sing-geosite-stable": 2032,
-              "geosite.sagernet.sing-geosite-unstable": 2032,
+              "geosite.sagernet.sing-geosite-stable": 2035,
+              "geosite.sagernet.sing-geosite-unstable": 2035,
           }
           if dict(counts) != expected:
               raise SystemExit(f"source label counts mismatch: {dict(counts)} != {expected}")
-          if dict(kinds) != {"base-label": 4710, "attribute-variant": 926}:
+          if dict(kinds) != {"base-label": 4716, "attribute-variant": 926}:
               raise SystemExit(f"record kind counts mismatch: {dict(kinds)}")
           if any(x["public_export_allowed"] for x in index["records"]):
               raise SystemExit("public export gate unexpectedly enabled")

@@ -143,7 +143,7 @@ def build_fixture(root: Path, approve_labels=None):
              "attribute": None, "classification": taxonomy,
              "p2p3_tier": tier}
             for label, taxonomy, tier in [
-                ("p1", "P1", "approved-p1-previous-batch"),
+                ("p1", "P1", "approvable-matcher-equal-residual"),
                 ("p2ok", "P2", "approvable-leading-dot-single-label"),
                 ("p2tld", "P2", "not-approvable-all-leading-dot-tld-set"),
                 ("p3ok", "P3", "approvable-matcher-subset-small-covered"),

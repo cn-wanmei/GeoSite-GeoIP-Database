@@ -2196,3 +2196,45 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - PR CI 6/6 success：Validate Database manifest 53194594966、Validate GeoSite label index 53194594911、Parse v2fly 53194594942、Audit MetaCubeX 53194595046、Parse sing SRS 53194595031、Build canonical 53194594941。
 - 合并 push main 验证（head `2e4a8fb3…`）：仅触发 6 个只读常驻 workflow 且全部 success（Validate manifest 53195285366、Validate label index 53195285302、Parse v2fly 53195285342、Audit MetaCubeX 53195285372、Parse sing SRS 53195285437、Build canonical 53195285297）；7 个已归档一次性审计 workflow 均未被 push 触发，无新增 failure——治理目标达成。
 - 本回填仅 DEVELOPMENT_LOG.md，预计无 CI check，如实记录。public_export=false、sing review 隔离、approved 不变。
+
+## 2027-01-02：三上游同批次 pin 升级 + pending45 按推荐（Database 阶段）
+
+### 背景与授权
+- 用户批准：v2fly/ipverse/sing 同批次升级 pin；pending45 按推荐（P2 TLD 6 永久分开、P3 扩大逐项审只批可接受、P3 大规模保持 pending、P4 永久分开、新 sing 标签分类处理）。底线不变：公开导出关闭、sing `license_status=review`、公开树只摘要明细内部、append-only。
+
+### 上游新 pin 与采集形态
+- v2fly `a54b3198…` → `6b562c47662274fd1c274e0ff6add469d31e3d14`（Git 归档，1,572 文件）。
+- sing stable `5bc90412…` → `7eae2783c9cbb5e1e8fbf69e65f13f8935583ec9`、unstable `8faf0060…` → `2d2ed8f6def9c5f8b125098806f66ead18343435`（各 2,035 SRS；metadata-only 入公开树，内容只内部归档/CI 临时）。
+- ipverse 四产品新 pin（as-ip-blocks `40ffa574…`、as-metadata `9559136c…`、country-ip-blocks `fb7e0ec0…`、geo-ip-blocks `30183ebf…`），数据走 Source 不可变 Release 资产 r2，Git 只留 summary。
+- 三上游许可证文本逐字节无变化；sing 新 tree 仍无 LICENSE，review 不变。
+
+### canonical / evidence / 分类
+- v2fly parse 43,759（+5）、expand 125,297（+11）、v2fly-only canonical 122,094（+9）。
+- sing parse 4,070 SRS、258,924 条（+880）；canonical-full 251,556（+449），evidence_sha256 `6a8054de8f5894980e74bb4e068535de08a844ef4618a57d41dd03c16d0e3198`，候选 2,035。
+- 分类：exact 1,475、attribute-subset 12、P1 435、P2 53+6、P3 covered 30 / expanding 1 / large 21、P4 2。新 sing 标签 kingdee/nfnews/xinhua 均为 same-name exact，随 exact 批次批准。旧 pending45 中 15 项因 sing 数据补齐变为可批（P1 5、P2 5、P3 covered 5），expanding 由 11 降为 1、large 由 26 降为 21，不机械套旧计数。
+
+### 批准失效与重批（append-only）
+- 换 pin 使旧五批形式失效：整批重跑 evidence、重新抽样；旧五批以 revoke 批次追加撤销（不改历史），新五批 `stage2-*-v2-pin20270102` 重批。
+- 审计：exact 5% 分层抽样 74（seed=新 evidence_sha256，v2fly-only + sing-only canonical 独立复算）pass；attribute-subset 12/12 100% pass；P1 435/435 机验 + 抽样 46 pass；P2 53/53 机验 + 抽样 12 pass；P3 covered 30/30 100% pass。
+- 结果：active 1,987 → **2,005**，pending 45 → **30**（P2 TLD 6 永久分开、P3 expanding 1、P3 large 21、P4 2 永久分开）。
+- P3 expanding 唯一项 `category-social-media-!cn` 逐项审查：uncovered 为 `licdn.cn`、`linkedin.cn` 两个 CN 后缀，批准会把 CN 后缀加入 !cn 类别、与标签语义相悖，sing 侧疑似有意排除；结论不批准、保持 pending（只批可接受 = 本档 0 项）。
+- 执行前已备份内部明细并做恢复演练；公开摘要重生成且 public summary gate 通过；classification 第二实现独立审计 13/13 pass（P1 tier 命名同步为 approvable-matcher-equal-residual）。
+
+### snapshot
+- 内部生产 snapshot：v2fly canonical 122,094 + ipverse normalized 1,698,102（旧 1,701,814，-3,712：as-ip-blocks -226、as-metadata +14、country 0、geo -3,500；源文件 294,767，-39），public_export=false。
+- 内部合并 snapshot：185,655 条（canonical 251,556 − 去重 65,901），public_export=false、license review。最终 build_id 与跨仓勾稽结果在本批次回填段记录。
+
+### 代码/workflow 改造
+- `build_internal_snapshot.py`：新 pin、按 pin 精确选 summary（新旧并存）、PINNED_COUNTS 新真值、`--assert-pinned-counts`。
+- `parse_ipverse_geoip.py`：新增 `--pin PRODUCT=COMMIT` 选择，fail-closed。
+- `parse_sing_geosite_srs.py`：删除硬编码 2,032，改 manifest file_count 一致性校验。
+- 新增 `prepare_sing_snapshot_manifests.py`（+测试）：CI 临时生成 sing manifest。
+- workflows：build-internal-snapshot / import-ipverse 改 Release r2 取数；parse-sing / build-canonical 改上游 pin 临时采集、只上传摘要（review 规则内容不进 artifact）；validate-label-index 改 policy manifest 与 2,035 计数；parse-v2fly 新 pin。
+
+### 失败与修复
+- Source 首批 ipverse r1 资产 manifest 未压缩（压缩步骤在 legacy publish workflow），Database snapshot 构建 KeyError: path、Source verify 失败；已在 Source 修复 collector 并以 r2 资产超越（详见 Source DEVELOPMENT_LOG），未改下游契约迁就缺陷、未强推。
+- classification 审计首跑 FAIL（P1 tier 命名不一致 435 项），同步命名后 13/13 pass。
+- 本地 as-ip-blocks 浅克隆 checkout 不完整（大量 unable to write file），计数以 git 对象级 ls-tree 与 CI 采集为准，已如实记录。
+
+### 后续
+- 本 PR 合并后以合并提交重建最终 base/merged snapshot 并安装到内部 snapshot 根；Rules 九客户端按新 base 重生成对账；跨仓勾稽后三仓回填 PR 记录 PR/CI/build_id。public_export 仍关闭。

@@ -66,7 +66,7 @@ def parse_snapshot(directory:Path,manifest_path:Path,sing_box:Path):
  if license_status not in {"approved","review","restricted"}: raise ValueError("invalid sing-geosite license_status")
  if not isinstance(license_review_reason,str) or not license_review_reason.strip(): raise ValueError("sing-geosite license review reason is required")
  entries=m.get("files")
- if not isinstance(entries,list) or m.get("file_count")!=len(entries) or len(entries)!=2032: raise ValueError("sing-geosite manifest must contain exactly 2,032 SRS files")
+ if not isinstance(entries,list) or m.get("file_count")!=len(entries): raise ValueError("sing-geosite manifest file_count mismatch")
  expected={}
  for item in entries:
   name=safe_srs_name(item.get("path",""))

@@ -2,17 +2,17 @@
   "schema_version": "1.0.0",
   "summary_only": true,
   "r4_decision": "R4 user decision A (2027-01-01): public repository keeps counts, batch ids, hashes and conclusion summaries only; per-item mapping detail is held in internal storage outside the public tree and identified here by SHA256. Detail published before this decision remains in Git history/forks/clones and cannot be erased by summarizing the current tree. public_export_allowed=false is a data field, not access control.",
-  "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
+  "evidence_sha256": "6a8054de8f5894980e74bb4e068535de08a844ef4618a57d41dd03c16d0e3198",
   "partial_tier_counts": {
-    "attribute-subset": 19,
+    "attribute-subset": 12,
     "small-diff": 4,
     "other": 420
   },
   "partial_tier_summaries": {
     "attribute-subset": {
-      "count": 19,
+      "count": 12,
       "decision_counts": {
-        "approved": 19
+        "approved": 12
       }
     },
     "small-diff": {
@@ -24,23 +24,23 @@
     "other": {
       "count": 420,
       "decision_counts": {
-        "approved": 382,
-        "pending": 38
+        "approved": 396,
+        "pending": 24
       }
     }
   },
   "disjoint_count": 124,
   "disjoint_decision_counts": {
-    "approved": 117,
-    "pending": 7
+    "approved": 118,
+    "pending": 6
   },
   "attribute_subset_approval": null,
   "conclusion": "partial small-diff/other and disjoint items stay pending per-item review; no new approvals in this summary",
   "public_export_allowed": false,
   "internal_detail_file": {
     "filename": "partial-disjoint-report.json",
-    "sha256": "19d3e75692ea215db769ede318947978565d25371508195e4bf3af9818d470ce",
-    "byte_size": 276769,
+    "sha256": "2fa1af52cc75a23e71e93de21473c2f285138ab3488fd1409058c4182b5a8848",
+    "byte_size": 235580,
     "storage": "internal storage outside the public repository (identified by sha256 only; no detail in public tree)"
   }
 }

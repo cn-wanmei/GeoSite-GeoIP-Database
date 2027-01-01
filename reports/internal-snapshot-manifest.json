@@ -1,94 +1,94 @@
 {
   "schema_version": "1.0.0",
   "snapshot_kind": "internal-production",
-  "build_id": "20270101-4e4359531611fc91",
-  "generated_at": "2027-01-01T10:47:08Z",
+  "build_id": "20270101-ee51cd50a5cb7881",
+  "generated_at": "2027-01-01T22:01:00Z",
   "publication_target": "internal",
   "public_export": false,
   "source_repository": {
     "repository": "cn-wanmei/GeoSite-GeoIP-Source",
-    "commit_sha": "750735a81f13f42cc97d17de410604e6f332dc0e"
+    "commit_sha": "477a118e52442c645a323eee95131cb1728d2cd8"
   },
   "database_repository": {
     "repository": "cn-wanmei/GeoSite-GeoIP-Database",
-    "commit_sha": "4d4da8bb951120dd3e866085443085c640eccc0f"
+    "commit_sha": "c1fbe58e0d49f164c088e143275c7de78d24c680"
   },
   "sources": [
     {
       "source_id": "geosite.v2fly.domain-list-community",
       "upstream_repository": "v2fly/domain-list-community",
-      "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "upstream_commit": "6b562c47662274fd1c274e0ff6add469d31e3d14",
       "license": "MIT",
       "license_scope": "repository",
       "license_status": "approved",
-      "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE",
+      "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/6b562c47662274fd1c274e0ff6add469d31e3d14/LICENSE",
       "attribution_text": "Domain List Community by v2fly contributors (MIT)",
-      "captured_at": "2026-12-31T12:28:17Z",
+      "captured_at": "2027-01-01T21:04:12Z",
       "file_count": 1572,
-      "total_bytes": 835107,
+      "total_bytes": 835276,
       "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2"
     },
     {
       "source_id": "geoip.ipverse.as-ip-blocks",
       "upstream_repository": "ipverse/as-ip-blocks",
-      "upstream_commit": "5e04faf85910a460da324ac2fae514f890fc7d22",
+      "upstream_commit": "40ffa5748c259b53601693136b2c0c2edeab875e",
       "license": "CC0-1.0",
       "license_scope": "dataset",
       "license_status": "approved",
-      "license_evidence_url": "https://github.com/ipverse/as-ip-blocks/blob/5e04faf85910a460da324ac2fae514f890fc7d22/LICENSE",
+      "license_evidence_url": "https://github.com/ipverse/as-ip-blocks/blob/40ffa5748c259b53601693136b2c0c2edeab875e/LICENSE",
       "attribution_text": "ipverse/as-ip-blocks (CC0-1.0)",
-      "captured_at": "2027-01-01T07:42:04.757772+00:00",
-      "file_count": 293337,
-      "total_bytes": 58982501,
-      "tree_sha": "2203da170367cd3ed7aace2b1dab2baea54db006",
+      "captured_at": "2027-01-01T21:26:00.759034+00:00",
+      "file_count": 293298,
+      "total_bytes": 58969822,
+      "tree_sha": "f83a937d7fedb6af8c7c4430e32a1e18b9b4d1c3",
       "license_file_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
       "readme_sha256": "3ab567362fcf6795b51d8d5e012be9df558d302dad33512e3a7478987f476777"
     },
     {
       "source_id": "geoip.ipverse.as-metadata",
       "upstream_repository": "ipverse/as-metadata",
-      "upstream_commit": "88e788704a02e73521e64e092fc576ba3fd24787",
+      "upstream_commit": "9559136c58f952ffdb49409b60df0b61d646746a",
       "license": "CC0-1.0",
       "license_scope": "dataset",
       "license_status": "approved",
-      "license_evidence_url": "https://github.com/ipverse/as-metadata/blob/88e788704a02e73521e64e092fc576ba3fd24787/LICENSE",
+      "license_evidence_url": "https://github.com/ipverse/as-metadata/blob/9559136c58f952ffdb49409b60df0b61d646746a/LICENSE",
       "attribution_text": "ipverse/as-metadata (CC0-1.0)",
-      "captured_at": "2027-01-01T07:39:58.738304+00:00",
+      "captured_at": "2027-01-01T21:24:10.008563+00:00",
       "file_count": 2,
-      "total_bytes": 78996337,
-      "tree_sha": "8bdb49255c9e9f46d4589014c0efe99f4c07dd67",
+      "total_bytes": 78936303,
+      "tree_sha": "8628c4c321a9ab1401d01ab261ee4e12e76e9a8c",
       "license_file_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
       "readme_sha256": "0caf781bd368c06626da73d27748d2d7619d7ab09fdc45065d1b3adb1cc1f650"
     },
     {
       "source_id": "geoip.ipverse.country-ip-blocks",
       "upstream_repository": "ipverse/country-ip-blocks",
-      "upstream_commit": "69be18f77c1e71c7875682ed4cd3702bb324109a",
+      "upstream_commit": "fb7e0ec0b31775074eb1c5c6e663561a657ce99c",
       "license": "CC0-1.0",
       "license_scope": "dataset",
       "license_status": "approved",
-      "license_evidence_url": "https://github.com/ipverse/country-ip-blocks/blob/69be18f77c1e71c7875682ed4cd3702bb324109a/LICENSE",
+      "license_evidence_url": "https://github.com/ipverse/country-ip-blocks/blob/fb7e0ec0b31775074eb1c5c6e663561a657ce99c/LICENSE",
       "attribution_text": "ipverse/country-ip-blocks (CC0-1.0)",
-      "captured_at": "2027-01-01T07:39:42.625567+00:00",
+      "captured_at": "2027-01-01T21:24:07.946035+00:00",
       "file_count": 708,
-      "total_bytes": 8736648,
-      "tree_sha": "fb2e43c4e761297c9f437128281e774060c5e55f",
+      "total_bytes": 8736640,
+      "tree_sha": "8e5241d13bab2e04c8963f158d19124df942be81",
       "license_file_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
       "readme_sha256": "025a84626d4501d896e43a82ab474e61992f5cdf07ae1c12e435dfc2b5d68472"
     },
     {
       "source_id": "geoip.ipverse.geo-ip-blocks",
       "upstream_repository": "ipverse/geo-ip-blocks",
-      "upstream_commit": "3111af18fd633592809f0610378d726c6c9f7bc1",
+      "upstream_commit": "30183ebfa7696511c2cb0f0516def6d171176695",
       "license": "CC0-1.0",
       "license_scope": "repository",
       "license_status": "approved",
-      "license_evidence_url": "https://github.com/ipverse/geo-ip-blocks/blob/3111af18fd633592809f0610378d726c6c9f7bc1/LICENSE",
+      "license_evidence_url": "https://github.com/ipverse/geo-ip-blocks/blob/30183ebfa7696511c2cb0f0516def6d171176695/LICENSE",
       "attribution_text": "ipverse/geo-ip-blocks (CC0-1.0)",
-      "captured_at": "2027-01-01T07:39:43.270875+00:00",
+      "captured_at": "2027-01-01T21:24:07.492059+00:00",
       "file_count": 759,
-      "total_bytes": 25317274,
-      "tree_sha": "df45ca9d82425fd28d10986e5eba9921086e220e",
+      "total_bytes": 25166484,
+      "tree_sha": "9496d6a30a1a37d1261aeb4e5081c4746bc8e2c1",
       "license_file_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
       "readme_sha256": "c232b06c274492fe90710a21dbb537459feacbdd3eedb35848a8c74eafc9271d"
     }
@@ -98,9 +98,9 @@
       "path": "geosite/v2fly-canonical.jsonl",
       "role": "geosite-canonical",
       "source_id": "geosite.v2fly.domain-list-community",
-      "record_count": 122085,
-      "size_bytes": 184861981,
-      "sha256": "c570cff80f17a8089f7d571a896de11bb19a983d51b9a3fb7c868f16e53d87a7",
+      "record_count": 122094,
+      "size_bytes": 184877213,
+      "sha256": "52f88a0135779469a25d80c2a5a3ab20df0ce92fe9481624ed60577c44cbc992",
       "schema": "schemas/geosite-canonical-candidate.schema.json"
     },
     {
@@ -109,7 +109,7 @@
       "source_id": "geosite.v2fly.domain-list-community",
       "record_count": 1,
       "size_bytes": 2848,
-      "sha256": "84d17d5bd0692c48936fa4fb376a9c2d619b8134867f99ba6ac20da31303db36",
+      "sha256": "343f149fe4ef2dc81799a53c78fea05ecbfd58faa6d4f1781ec000ff28bb47c6",
       "schema": null
     },
     {
@@ -117,35 +117,35 @@
       "role": "geoip-source-snapshots",
       "source_id": null,
       "record_count": 1,
-      "size_bytes": 7964125,
-      "sha256": "8fe8f55f14e4f833f93183a4eeccc86847faf4ba5917d3771e724d6c6095a6be",
+      "size_bytes": 7963282,
+      "sha256": "43478f8700062e555551bad93de35fbe31f0426cc823518005d9ce1261458435",
       "schema": null
     },
     {
       "path": "geoip/as-ip-blocks.records.jsonl",
       "role": "geoip-records",
       "source_id": "geoip.ipverse.as-ip-blocks",
-      "record_count": 625935,
-      "size_bytes": 389752988,
-      "sha256": "686da105f634ff9520e5c7af6c28b2eb86e853021139e93a3fe64b226652fb57",
+      "record_count": 625709,
+      "size_bytes": 389614373,
+      "sha256": "b85561d6cceaa9903d77b8cf8ab682eb87d3b3e0f03bf0fbb40daf447b0df7b9",
       "schema": "schemas/geoip-source-record.schema.json"
     },
     {
       "path": "geoip/as-ip-blocks.source-files.jsonl",
       "role": "geoip-source-files",
       "source_id": "geoip.ipverse.as-ip-blocks",
-      "record_count": 293337,
-      "size_bytes": 277976134,
-      "sha256": "a40680b7dbf4e17c2c04fcb816f5352e1b878c6617a9c505cd6a6fbba0359252",
+      "record_count": 293298,
+      "size_bytes": 277939188,
+      "sha256": "52a6c5185d41307cdc04629392531679738563b615d05251b16e7826dcefba00",
       "schema": "schemas/geoip-source-file.schema.json"
     },
     {
       "path": "geoip/as-metadata.records.jsonl",
       "role": "geoip-records",
       "source_id": "geoip.ipverse.as-metadata",
-      "record_count": 126882,
-      "size_bytes": 58065708,
-      "sha256": "bfb0d496c1f186520bee3e2fc68d9b184ecc8cec8cc51bc509136b42fa38a089",
+      "record_count": 126896,
+      "size_bytes": 58072022,
+      "sha256": "ce1cfdda2d37fe0cf89942c6e2151c77acff6939f1113d3a94ec6644c2a2b21f",
       "schema": "schemas/geoip-source-record.schema.json"
     },
     {
@@ -154,7 +154,7 @@
       "source_id": "geoip.ipverse.as-metadata",
       "record_count": 2,
       "size_bytes": 1858,
-      "sha256": "5e8631cf0cb720c09585273f7ffd969c016ed61e5a6bfcde8c9e0254c66da982",
+      "sha256": "3153565cd13fbed4f2be7cb4f0acf476083a57d94a1a145ec279d03d8c95fc35",
       "schema": "schemas/geoip-source-file.schema.json"
     },
     {
@@ -162,8 +162,8 @@
       "role": "geoip-records",
       "source_id": "geoip.ipverse.country-ip-blocks",
       "record_count": 250989,
-      "size_bytes": 117593176,
-      "sha256": "773c258ca9103bf61cc35a2e23d8b17826279adc18e796ffaa629796a58028ab",
+      "size_bytes": 117593193,
+      "sha256": "6668635e9ad5592adc4a240525840839f5e527c0a4357d47aec5679afa27409e",
       "schema": "schemas/geoip-source-record.schema.json"
     },
     {
@@ -172,16 +172,16 @@
       "source_id": "geoip.ipverse.country-ip-blocks",
       "record_count": 708,
       "size_bytes": 683501,
-      "sha256": "f2183ab578352bd014ec40b7986ac40e0cbdafcfa9003e3a14aeb28b7f496345",
+      "sha256": "89954a3bcdaf3ecfa315bb833ba49e1d0365fe21c2c2a3f871c156aa353b06b8",
       "schema": "schemas/geoip-source-file.schema.json"
     },
     {
       "path": "geoip/geo-ip-blocks.records.jsonl",
       "role": "geoip-records",
       "source_id": "geoip.ipverse.geo-ip-blocks",
-      "record_count": 698008,
-      "size_bytes": 316753519,
-      "sha256": "65570e94510b6a056d9c838f702bfa1178762ace06943a895a13f682d33d4e90",
+      "record_count": 694508,
+      "size_bytes": 315157403,
+      "sha256": "3bb2032732ec754b3b9a5859930093ccfc3981ff93bfc7dee030d71cf9e29187",
       "schema": "schemas/geoip-source-record.schema.json"
     },
     {
@@ -189,8 +189,8 @@
       "role": "geoip-source-files",
       "source_id": "geoip.ipverse.geo-ip-blocks",
       "record_count": 759,
-      "size_bytes": 720098,
-      "sha256": "9ea01ae9314fd2e81d2a27e9d31d4c651cd3473c28c34ced4bae779754ddb01f",
+      "size_bytes": 720069,
+      "sha256": "18489eb2a4fa942dc91d4a6eb74d2cc954d143c604a599bb497462be5030efb2",
       "schema": "schemas/geoip-source-file.schema.json"
     }
   ],
@@ -229,37 +229,37 @@
   "counts": {
     "v2fly": {
       "source_files": 1572,
-      "parsed_records": 43754,
+      "parsed_records": 43759,
       "include_refs": 1836,
-      "expanded_contributions": 125286,
-      "canonical_records": 122085,
+      "expanded_contributions": 125297,
+      "canonical_records": 122094,
       "labels": 1572,
       "expanded_records_with_attributes": 11970
     },
     "ipverse": {
-      "source_files": 294806,
-      "normalized_records": 1701814,
+      "source_files": 294767,
+      "normalized_records": 1698102,
       "by_product": {
-        "as-ip-blocks": 625935,
-        "as-metadata": 126882,
+        "as-ip-blocks": 625709,
+        "as-metadata": 126896,
         "country-ip-blocks": 250989,
-        "geo-ip-blocks": 698008
+        "geo-ip-blocks": 694508
       },
       "by_semantics": {
-        "asn-origin-prefix": 528156,
-        "asn-origin-metadata": 97779,
+        "asn-origin-prefix": 527943,
+        "asn-origin-metadata": 97766,
         "rir-delegated-country": 250751,
         "rir-delegated-country-metadata": 238,
-        "network-registration-country": 697755,
+        "network-registration-country": 694255,
         "network-registration-country-metadata": 253,
-        "asn-registration-metadata": 126882
+        "asn-registration-metadata": 126896
       }
     }
   },
   "excluded_from_client": [
     {
       "semantics": "asn-origin-prefix",
-      "record_count": 528156,
+      "record_count": 527943,
       "reason": "per-ASN client files (~190k) are out of stage-1 scope; data is fully retained in the snapshot for a stage-3 presentation decision"
     },
     {
@@ -281,7 +281,7 @@
     ],
     "tool_versions": {
       "python": "3.12.3",
-      "jsonschema": "4.25.1",
+      "jsonschema": "4.10.3",
       "builder": "1.0.0"
     }
   },

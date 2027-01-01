@@ -87,9 +87,9 @@ Source 已归档 ipverse 四个 CC0 产品共 294,806 个数据文件、172,032,
 - **上游 pin（2027-01-02 同批次升级）**：v2fly `6b562c47662274fd1c274e0ff6add469d31e3d14`、sing stable `7eae2783c9cbb5e1e8fbf69e65f13f8935583ec9` / unstable `2d2ed8f6def9c5f8b125098806f66ead18343435`（各 2,035 个 SRS）、ipverse 四产品新 pin（数据在 Source 不可变 Release 资产 r2，Git 只留 summary）。三上游许可证文本无变化；sing 仍 `license_status=review` 隔离，公开树只留计数/哈希/摘要，逐项明细内部存储。
 - **mapping 批准状态**：active **2,005**、pending **30**（P2 全前导点 TLD 集 6 永久分开、P3 小规模扩大 1 逐项审查后保持 pending、P3 大规模 21 保持 pending、P4 永久分开 2），合计候选 2,035。换 pin 使旧五批形式失效，已 append-only revoke 并按新 evidence（`6a8054de…`）整批重跑证据、重新 5% 抽样审计后重批：exact-set 1,475（含新 sing 标签 kingdee/nfnews/xinhua，均 same-name exact）、attribute-subset 12、P1 matcher-equal-residual 435、P2 leading-dot 53、P3 matcher-subset-small-covered 30；分类经第二实现独立审计 13 项全过（reports/classification-audit/summary.json）。三字段解耦：`mapping_decision=approved` 不等于许可证放行，sing 侧 `license_status=review`、`public_export_allowed=false` 不变。
 - **内部生产 snapshot**：v2fly canonical 122,094 + ipverse normalized 1,698,102（as-ip-blocks 625,709、as-metadata 126,896、country-ip-blocks 250,989、geo-ip-blocks 694,508），`public_export=false`，只存内部、不进 Git、不公开分发。
-- **内部合并 snapshot**：**185,655** 条（canonical 251,556 − 去重 65,901），build_id 见 DEVELOPMENT_LOG 本批次回填（version-correspondence/1，见 docs/VERSION_CORRESPONDENCE.md），`public_export=false`，只存内部、不进 Git、不公开分发；公开树只保留计数/哈希/摘要，逐项明细内部存储。
+- **内部合并 snapshot**：**185,655** 条（canonical 251,556 − 去重 65,901），build_id `20270101-ad617660e628d81f`（version-correspondence/1，见 docs/VERSION_CORRESPONDENCE.md），`public_export=false`，只存内部、不进 Git、不公开分发；公开树只保留计数/哈希/摘要，逐项明细内部存储。
 - **sing 隔离**：sing-geosite license_status=review。已批准 mapping 的合并结果仅进入内部 snapshot；未批准 30 项与 sing 原始数据不进入任何公开产物，公开导出门禁保持关闭，开启须用户单独批准。
 - **下游适配**：Rules 九客户端内部适配按新 snapshot 重生成并全量对账，产物不公开、无订阅地址；真机抽查未做，iOS 客户端保持 research。
 - **许可证**：根目录 `LICENSE` 为 MIT（Copyright cn-wanmei），仅覆盖本仓库自有代码与文档，不重新许可任何上游数据，review/restricted 数据不因该文件获得额外权利。
-- **测试**：本地 229 tests OK（2027-01-02 pin 升级批次）；跨仓勾稽结果见 DEVELOPMENT_LOG 本批次回填。
+- **测试**：本地 229 tests OK（2027-01-02 pin 升级批次）；跨仓勾稽 43/43 全过。
 - **遗留**：pending 30（TLD 6 + P4 2 永久分开、P3 22 保持 pending 待后续决策）、真机抽查、旧拼写报告文件待 workflow 同步后删除（见 DEVELOPMENT_PLAN 2027-01-02 节）。

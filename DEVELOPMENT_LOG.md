@@ -1151,3 +1151,14 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 证据中许可证声明计数 MIT 100、GPL-3.0-or-later 200（sing stable/unstable 两份 snapshot provenance）；这不是法律适用范围批准。
 - 首次 classifier Run `53107827913`：分类与文档生成成功，但提交时 main 已由 `3cc351d` 前进至 `5df792b`，push 被拒绝。修复方式：使用最新 workflow head 重新运行；Run `53107841945` 成功提交，未覆盖他人变更。
 - 结论：110 项没有一项同时通过 matcher/value 与属性集合门禁；全部继续 pending，批准 0，override 0，public export false。下一步需要先定义 matcher 转换与属性保留规则，再对可拆分候选作正式处置。
+
+## 2027-01-01：110 项 disjoint 候选并行决策矩阵
+
+- 新增工具：tools/triage_geosite_disjoint_decisions.py。
+- 输入：reports/geosite-mapping-review-evidence/ 下 110 份已核验来源证据；逐一检查 mapping_id 唯一性、候选数量、来源完整性状态。
+- 输出：reports/GEOSITE_DISJOINT_DECISION_TRIAGE_002.md 与 reports/geosite-disjoint-decision-queue.json。
+- 分组：13 项完整 typed matcher 集合、4 项部分重叠、78 项同值但 matcher 类型不同、15 项无值重叠。
+- 统一处置：110 项均拒绝直接 alias；按组分别保留属性、拆分残差、保留 matcher 类型或独立标签。
+- 许可阻断：sing-geosite 固定数据 commit 与独立 GPL-3.0-or-later LICENSE commit 的适用范围仍待确认。
+- 不批准映射、不创建 override、不修改生产 canonical database 或 Rules 输出；approved=0，public export=false。
+- Actions Run：53109623030；详细结果见决策矩阵与 JSON 队列。

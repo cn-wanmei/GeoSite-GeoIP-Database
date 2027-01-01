@@ -1120,3 +1120,12 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 ### 当前状态
 - 来源级技术证据：110/110 完成；待最终语义/许可证决策：110；approved：0；public export：false。
 - 下一阶段改为按 matcher 类型、属性语义、include 链和许可证组进行并行决策审查，不再回到单项串行取证。
+
+
+## 2027-01-01：100 项 disjoint 候选 matcher 证据分组
+- 新增 `reports/GEOSITE_DISJOINT_DECISION_TRIAGE_001.md`，提交 `30ff6cb881b5515917a9aa0057dd5ced7b406408`。
+- 100 项按 matcher/value 证据分为：13 项完整 typed matcher/value 集合一致；4 项部分一致；77 项存在同值但 typed matcher 交集为 0；6 项完全无 matcher_value 重叠。
+- 94 项有至少一个相同 matcher_value；同值重叠累计 1,182，typed matcher/value 完全重叠累计 570；13 项完整一致共 136 条规则，4 项部分一致共 434 条规则；77 项有 612 个同值但 matcher 类型不一致的重叠。
+- 代表性核验显示 apple-pki@cn、google@telemetry 的 v2fly matcher=domain、sing matcher=domain_suffix；值相同不代表匹配行为相同。
+- 本报告仅作并行决策分组，不批准任何候选。13 项完整 typed matcher 仍需核验 rule_attributes/label_attribute、include provenance 和许可证；4 项要拆共同子集与残差；77 项按 matcher 转换关系聚类；6 项评估拒绝直接映射或保留独立标签。
+- 当前总状态仍为来源级技术证据 110/110 完成，mapping approval 0/110，全部 pending，override 0，public export false。

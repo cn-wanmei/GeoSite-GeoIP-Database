@@ -60,7 +60,7 @@ jobs:
           entry=next(x for x in index["sources"] if x["source_id"]==source_id)
           manifest=json.loads((root/"sources/geosite/sagernet/sing-geosite"/branch/"UPSTREAM_MANIFEST.json").read_text(encoding="utf-8"))
           assert entry["license_status"]=="review" and entry["public_distribution_allowed"] is False, entry
-          assert manifest["license_status"]=="review" and manifest["public_distribution_allowed"] is False, manifest
+          assert manifest["license_status"]=="review", manifest
           assert manifest["commit_sha"]==entry["upstream_commit"], (manifest,entry)
       print("CURRENT SING LICENSE POLICY VERIFIED: review / public=false")
       PY

@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0.0",
+  "review_id": "geosite-disjoint-review:amp-cn",
+  "queue_position": 8,
+  "mapping_id": "label-map-candidate:b53e536bd792a0767fb37c547f7698563a8220df60c141f61be9534860cee314",
+  "mapping_type": "attribute-variant-to-base-label",
+  "review_class": "disjoint",
+  "priority": "high",
+  "source_labels": {
+    "v2fly": "amp",
+    "sing": "amp@cn",
+    "attribute": "cn"
+  },
+  "review_status": "pending",
+  "approved": false,
+  "public_export_allowed": false,
+  "candidate_counts": {
+    "v2fly": 1,
+    "sing": 1,
+    "exact_overlap": 0,
+    "v2fly_only": 1,
+    "sing_only": 1
+  },
+  "canonical_records": [
+    {
+      "canonical_id": "geosite-canonical:592cfaef542763fd81d035fd83b58b571e3e30bde6b4e0a838f4426b39043897",
+      "target_label": "amp",
+      "source_family": "v2fly/domain-list-community",
+      "source_snapshot_id": "geosite.v2fly.domain-list-community",
+      "source_repository": "v2fly/domain-list-community",
+      "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "source_path": "data/amp",
+      "source_line": 6,
+      "raw_line": "full:cdn.ampproject.org @cn",
+      "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:amp:6",
+      "git_blob_sha": "060156fd2c4e824f2b139ce963ae72db60d33f16",
+      "content_sha256": "a586cbb380b62a4c7f21c4c8c78bd5e5ca895a2f13c5e14266f2ec75be473ea6",
+      "matcher_type": "domain",
+      "matcher_value": "cdn.ampproject.org",
+      "rule_attributes": [
+        "cn"
+      ],
+      "label_attribute": null,
+      "logical_context": [],
+      "invert": false,
+      "include_chain": []
+    },
+    {
+      "canonical_id": "geosite-canonical:1ffd024d149e3d174f1c4b13cde1dcd72d722eb863fe421af6bcb91cc2e21d9e",
+      "target_label": "amp@cn",
+      "source_family": "SagerNet/sing-geosite",
+      "source_repository": "SagerNet/sing-geosite",
+      "source_record_ids": [
+        "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:amp@cn:0:domain:0",
+        "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:amp@cn:0:domain:0"
+      ],
+      "matcher_type": "domain_suffix",
+      "matcher_value": "cdn.ampproject.org",
+      "rule_attributes": [],
+      "label_attribute": "cn",
+      "logical_context": [],
+      "invert": false,
+      "include_chain": [],
+      "source_snapshots": [
+        {
+          "source_id": "geosite.sagernet.sing-geosite-stable",
+          "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+          "source_path": "geosite-amp@cn.srs",
+          "git_blob_sha": "b1f50679c45f511059102c54c5fa3cf87a47e960",
+          "content_sha256": "1eb2f340cd88873b6788ad1d1ef05bf537c083bb51ee1003fb07597e0be37f39",
+          "srs_version": 1,
+          "byte_length": 51
+        },
+        {
+          "source_id": "geosite.sagernet.sing-geosite-unstable",
+          "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+          "source_path": "geosite-amp@cn.srs",
+          "git_blob_sha": "38642a28a0d6d803ef078f5a480cf147fb662176",
+          "content_sha256": "eda67f0c81afc5ddebd10830e257bd8cb6822567db2cefb2c1a951d154b2cba3",
+          "srs_version": 2,
+          "byte_length": 51
+        }
+      ]
+    }
+  ],
+  "source_file_findings": {
+    "v2fly": {
+      "retrieved": true,
+      "source_path": "data/amp",
+      "git_blob_sha": "060156fd2c4e824f2b139ce963ae72db60d33f16",
+      "content_sha256": "a586cbb380b62a4c7f21c4c8c78bd5e5ca895a2f13c5e14266f2ec75be473ea6",
+      "license": "MIT",
+      "license_blob_sha": "1f086538ba3a1d26f46ec44cfda12c2a0c4753a6",
+      "raw_rule": "full:cdn.ampproject.org @cn"
+    },
+    "sing": {
+      "stable": {
+        "retrieved": true,
+        "srs_version": 1,
+        "byte_length": 51,
+        "content_sha256": "1eb2f340cd88873b6788ad1d1ef05bf537c083bb51ee1003fb07597e0be37f39"
+      },
+      "unstable": {
+        "retrieved": true,
+        "srs_version": 2,
+        "byte_length": 51,
+        "content_sha256": "eda67f0c81afc5ddebd10830e257bd8cb6822567db2cefb2c1a951d154b2cba3"
+      },
+      "stable_license_path_result": "404 Not Found at fixed commit",
+      "unstable_license_path_result": "404 Not Found at fixed commit",
+      "license_status": "unresolved"
+    }
+  },
+  "findings": [
+    "双方 matcher_value 均为 cdn.ampproject.org，但 v2fly matcher_type=domain，sing matcher_type=domain_suffix，匹配范围与语义不等价。",
+    "v2fly 原始规则为 full:cdn.ampproject.org @cn，canonical rule_attributes=[cn]；sing 标签 amp@cn 以 label_attribute=cn 表达属性。来源属性必须保留。",
+    "sing stable 与 unstable 文件均为 51 bytes，SRS 格式版本分别为 v1 与 v2；解码后的压缩 payload 一致。版本差异不消除 matcher 语义差异。",
+    "v2fly 固定快照 LICENSE 为 MIT；sing stable 与 unstable 两个固定 commit 的 LICENSE 路径均返回 404，许可证证据 unresolved。不得以其他 commit 的许可证推断固定快照许可。",
+    "双方各 1 条 canonical rule，exact overlap=0；无 include 链。"
+  ],
+  "disposition": "保持 pending；不批准、不创建 override、不合并至 canonical mapping、不允许公开导出。",
+  "evidence_integrity": {
+    "canonical_jsonl_sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
+    "review_queue_artifact_id": 18380389283,
+    "artifact_sha256": "e56de6e26540abff2ea341cc3e73c84e0d89744d28e49760f4d650eb6b029aa5"
+  }
+}

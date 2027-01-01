@@ -1,5 +1,8 @@
 # GeoSite disjoint 110 项 matcher 证据分类纠正版 002
 
+> **历史结果 / 已暂停用于决策：** 后续发现 canonicalizer 曾将 sing-box `domain` 错误转换为 `domain_suffix`。本报告基于旧 matcher 语义，必须等待修复后的 canonical rebuild 与新 review queue；不得据此批准或拒绝任何新映射。
+
+
 - 证据总数：110；新旧结构均已归一化提取 matcher_type 与 matcher_value。
 - 分组：A=13；B=4；C=86；D=7。
 - 更正：旧版分类脚本未读取早期 10 份证据的旧 schema，误将其中 9 项同值候选计为无值重叠；本次完成兼容解析。

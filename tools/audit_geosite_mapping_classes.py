@@ -109,7 +109,7 @@ def main():
  license_evidence={}
  for sid,meta in manifests.items():
   m=meta["m"]; lp=a.source_root/meta["root"]/m.get("license_file","LICENSE")
-  license_evidence[sid]={"declared_license":m.get("license"),"license_commit_sha":m.get("license_commit_sha",m.get("commit_sha")),"license_file_present":lp.is_file(),"license_file_sha256":sha(lp.read_bytes()) if lp.is_file() else None,"license_scope":m.get("license_scope")}
+  license_evidence[sid]={"declared_license":m.get("license"),"license_commit_sha":m.get("license_commit_sha",m.get("commit_sha")),"license_file_present":lp.is_file(),"license_file_sha256":sha(lp.read_bytes()) if lp.is_file() else None,"license_scope":m.get("license_scope"),"license_status":m.get("license_status","review"),"license_review_reason":m.get("license_review_reason",m.get("reason",""))}
  out={"schema_version":"1.0.0","review_date":"2027-01-01","review_class":a.review_class,
   "artifact_id":a.artifact_id,"workflow_run_id":a.workflow_run_id,
   "canonical_jsonl_sha256":canonical_sha,"canonical_record_count":canonical_count,

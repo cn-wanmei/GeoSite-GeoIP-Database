@@ -46,6 +46,10 @@ def convert(record,kind):
  if not family:raise ValueError("missing upstream repository provenance")
  snapshot={"source_id":snap["source_id"],"upstream_repository":family,"upstream_commit":snap["upstream_commit"],
   "source_path":snap["source_path"],"git_blob_sha":snap["git_blob_sha"],"content_sha256":snap["content_sha256"]}
+ for key in ("license","license_scope","license_status","license_commit","license_review_reason","license_evidence_url"):
+  if key in snap:snapshot[key]=snap[key]
+ if not all(snapshot.get(k) for k in ("license","license_scope","license_status","license_evidence_url")):
+  raise ValueError("source snapshot is missing license provenance fields")
  provenance={"source_record_id":source_record_id,"origin_label":origin.get("source_label") if kind=="v2fly" else source_label,
   "source_line":snap.get("line_number"),"include_chain":chain,"raw_line":raw_line}
  return {"source_family":family,"target_label":source_label,"matcher_type":matcher,"matcher_value":value,

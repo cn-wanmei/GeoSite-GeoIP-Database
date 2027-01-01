@@ -41,7 +41,7 @@ jobs:
      run: |
       set -euo pipefail
       mkdir -p /tmp/geosite-source
-      curl -fsSL --retry 3 'https://codeload.github.com/cn-wanmei/GeoSite-GeoIP-Source/tar.gz/01ee1ce13b483a5b9c0458e11b367379bab6fc39' -o /tmp/geosite-source.tar.gz
+      curl -fsSL --retry 3 'https://codeload.github.com/cn-wanmei/GeoSite-GeoIP-Source/tar.gz/ca35792ad4b45f8bcbe15b93edb9354a353fa3b4' -o /tmp/geosite-source.tar.gz
       tar -xzf /tmp/geosite-source.tar.gz -C /tmp/geosite-source --strip-components=1
    - name: Decompile and verify stable and unstable SRS snapshots
      run: |

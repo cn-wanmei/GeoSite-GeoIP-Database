@@ -1286,3 +1286,13 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - Run `53111028935` 在更新换行处理后重复执行；四个压缩物化文件重新生成并上传成功，但最后 rebase 时与先完成的 Run `53111008534` 已提交的 summary/开发文档发生 add/add 与 content 冲突。
 - 该冲突是重复 workflow 对同一输出路径并发/串行重复发布造成，不是 canonical 数据或物化数据错误；未执行 force push，未覆盖 main。
 - 最终有效提交仍为 Run `53111008534` 的 commit `c950f190ab47216578fff22f79a42dd6b8d26345`，Artifact `18390450599`。已下载 ZIP 并独立解压核对四个 gzip 文件的记录数、压缩 SHA256 和大小，与 summary 一致。
+
+
+## 2027-01-01：纠正 sing-geosite GPL license_status 传播并重建下游证据
+
+- 回查用户上下文后确认：用户接受按上游开源许可证分发的总体原则，但没有找到将 repository-level GPL-3.0-or-later 明确适用于两个无父提交的 sing-geosite 分支快照的单独确认。Source 将两项标为 approved 是过度推断，已更正为 review。
+- Source main 新提交：`ca35792ad4b45f8bcbe15b93edb9354a353fa3b4`；stable/unstable 的 Source manifest 现包含 license_status=review、license_review_reason、独立 license commit 与数据快照 commit 的关系证据。
+- Database `parse_sing_geosite_srs.py` 已改为从 Source manifest 读取并传播 license_status/reason；schema 改为允许 approved/review/restricted 并要求 reason；新增单元测试验证 review 状态保留。
+- parse-sing、canonical build、disjoint audit、class audit 和 include audit workflows 的 Source ref 更新为上述新 commit；audit 脚本同步记录 license_status/reason。
+- 之前 Artifact 18389848552 / 18390450599 的 canonical source_snapshot 曾带有旧的 license_status=approved，因此必须标记为历史版本并重新生成；其规则内容/文件 hash 不代表当前许可证审批状态。
+- 重新生成 canonical artifact 后，需要刷新 24 disjoint、1,654 exact-set、354 partial 的 license evidence，再重新物化 proposals/residuals。所有公开导出继续关闭。

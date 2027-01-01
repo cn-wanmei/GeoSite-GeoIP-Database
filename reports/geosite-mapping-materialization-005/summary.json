@@ -32,7 +32,7 @@
       "compressed_sha256": "c61f2b65e926503293e1b62f98596a0859fe35bc5897b26eaa313815a81a50f6"
     }
   },
-  "status": "pending-review-only",
+  "status": "superseded",
   "approved_mapping_count": 0,
   "auto_merge_performed": false,
   "public_export_allowed": false,
@@ -41,5 +41,6 @@
     "partial common and both residual sides remain separate",
     "source snapshots and provenance are retained in each record",
     "no production canonical records are changed"
-  ]
+  ],
+  "superseded_reason": "The source manifest license_status for sing-geosite was corrected from approved to review; this materialization predates license metadata preservation in canonical snapshots."
 }

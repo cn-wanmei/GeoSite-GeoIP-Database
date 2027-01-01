@@ -1507,3 +1507,28 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 2. 仅用 v2fly（MIT）+ ipverse（CC0）生成内部生产 snapshot（public_export=false），保留 provenance 与许可证义务，失败保留上一版。
 3. mapping 批量批准必须先经用户批准策略与证据标准，代理不得自行批准；sing 数据保持 review 隔离。
 4. 合并一次性审计 workflow、Actions pin SHA、补 .gitignore、修正 docs 中 GEBSITE 拼写并同步引用；根目录 LICENSE 待用户决策。
+
+## 2027-01-01：阶段 1 PR-1 canonicalize 支持 v2fly-only 构建
+
+### 推进详情
+- 阶段 1 最小闭环仅使用 v2fly（MIT）+ ipverse（CC0）；sing-geosite 许可证状态为 review，不得进入闭环产物。
+- 修改 `tools/canonicalize_geosite_candidates.py`：`--sing` 改为可选参数，省略时只构建 v2fly canonical 记录；summary 新增 `input_families` 明确登记实际输入来源族，避免用空文件绕过必填参数导致 summary 误报 sing 参与。
+- 输入 JSONL 改为流式逐行读取，输出改为流式逐行写入，降低全量 canonical（约 122,085 条）构建的内存峰值；去重、provenance 合并、跨源不自动合并与 `public_export_allowed=false` 语义不变。
+- 新增 2 项测试：函数级 v2fly-only（无 sing 输入）与 CLI 级省略 `--sing`，断言 input_families、跨源候选组为 0、公开导出关闭、许可证状态保留 approved。
+
+### 当前进度
+- 阶段 0 基线完成，三仓库接管日志 PR #1 已合并；本 PR 为阶段 1 第一个代码 PR（Database PR-1）。
+- 全量对账与 snapshot 设计并行推进中；内部 snapshot 构建器与 manifest schema 为后续 PR。
+
+### 是否成功、失败与修复
+- 本次推进成功：本地全套测试通过（见下）。
+- 失败记录：无新增失败。设计审查发现的既有缺陷（canonicalize 强制要求 sing 输入、输出整串拼接内存峰值）已在本 PR 修复；Egern renderer 拍平 label 等缺陷在 Rules 后续 PR 修复。
+
+### 测试结果
+- 本地：`python -m unittest discover -s tests`，120 tests OK（原 118 + 新增 2），Python 3.12.3。
+- CI：以本 PR checks 为准；合并后在下一次记录回填核对。提交 SHA 以 PR head 为准。
+
+### 后续安排
+1. PR-2：内部 snapshot manifest schema + validator（public_export 恒 false、来源白名单）。
+2. PR-3：snapshot 构建编排器（staging、原子发布、失败保留上一版）并本地全量首跑对账。
+3. 全程不开启公开导出、不批量批准 pending mapping、sing 数据保持 review 隔离。

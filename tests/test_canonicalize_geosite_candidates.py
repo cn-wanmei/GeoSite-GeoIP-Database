@@ -1,7 +1,8 @@
 import json,sys,tempfile,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/"tools"))
-from canonicalize_geosite_candidates import canonicalize,convert
+from canonicalize_geosite_candidates import canonicalize,convert,main
+from unittest.mock import patch
 class CanonicalGeoSiteTests(unittest.TestCase):
  def setUp(self):self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name);self.v=self.root/"v.jsonl";self.s=self.root/"s.jsonl"
  def tearDown(self):self.tmp.cleanup()
@@ -51,4 +52,19 @@ class CanonicalGeoSiteTests(unittest.TestCase):
  def test_unsupported_matcher_fails_closed(self):
   x=self.vrec("google","a.com");x["rule_type"]="include";self.write([x],[])
   with self.assertRaisesRegex(ValueError,"unsupported rule type"):canonicalize(self.v,self.s)
+ def test_v2fly_only_without_sing_input(self):
+  self.write([self.vrec("google","a.com"),self.vrec("google","a.com")],[])
+  r,summary=canonicalize(self.v)
+  self.assertEqual(len(r),1)
+  self.assertEqual(summary["input_families"],["v2fly/domain-list-community"])
+  self.assertEqual(summary["cross_source_exact_candidate_group_count"],0)
+  self.assertFalse(summary["public_export_allowed"])
+  self.assertEqual(r[0]["source_snapshots"][0]["license_status"],"approved")
+ def test_cli_v2fly_only_without_sing_flag(self):
+  self.write([self.vrec("google","a.com")],[])
+  out=self.root/"out.jsonl";summ=self.root/"summary.json"
+  with patch.object(sys,"argv",["canonicalize","--v2fly",str(self.v),"--output",str(out),"--summary",str(summ)]):
+   self.assertEqual(main(),0)
+  self.assertEqual(len(out.read_text(encoding="utf-8").splitlines()),1)
+  self.assertEqual(json.loads(summ.read_text(encoding="utf-8"))["input_families"],["v2fly/domain-list-community"])
 if __name__=="__main__":unittest.main()

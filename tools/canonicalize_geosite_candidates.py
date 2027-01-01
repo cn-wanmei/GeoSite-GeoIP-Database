@@ -55,22 +55,26 @@ def convert(record,kind):
  return {"source_family":family,"target_label":source_label,"matcher_type":matcher,"matcher_value":value,
   "label_attribute":label_attribute,"rule_attributes":sorted(set(attrs)),"logical_context":logical,"invert":invert,
   "source_snapshot":snapshot,"provenance":provenance}
-def canonicalize(v2fly_jsonl:Path,sing_jsonl:Path):
+def canonicalize(v2fly_jsonl:Path,sing_jsonl:Path|None=None):
  groups={};cross=defaultdict(set);input_counts=defaultdict(int)
  def add(path,kind):
-  for no,line in enumerate(path.read_text(encoding="utf-8").splitlines(),1):
-   if not line.strip():continue
-   try:r=json.loads(line)
-   except json.JSONDecodeError as exc:raise ValueError(f"{path} line {no}: invalid JSON: {exc}") from exc
-   item=convert(r,kind);family=item["source_family"];input_counts[family]+=1
-   sig_obj={k:item[k] for k in ("source_family","target_label","matcher_type","matcher_value","label_attribute","rule_attributes","logical_context","invert")}
-   sig=json.dumps(sig_obj,ensure_ascii=False,sort_keys=True,separators=(",",":"))
-   cross_obj={k:item[k] for k in ("target_label","matcher_type","matcher_value","label_attribute","rule_attributes","logical_context","invert")}
-   cross_sig=json.dumps(cross_obj,ensure_ascii=False,sort_keys=True,separators=(",",":"));cross[cross_sig].add(family)
-   group=groups.setdefault(sig,{"signature":sig_obj,"snapshots":{},"provenance":{}})
-   ss=item["source_snapshot"];sk=json.dumps(ss,sort_keys=True,separators=(",",":"));group["snapshots"][sk]=ss
-   pv=item["provenance"];pk=json.dumps(pv,ensure_ascii=False,sort_keys=True,separators=(",",":"));group["provenance"][pk]=pv
- add(v2fly_jsonl,"v2fly");add(sing_jsonl,"sing")
+  with path.open(encoding="utf-8") as fh:
+   for no,line in enumerate(fh,1):
+    if not line.strip():continue
+    try:r=json.loads(line)
+    except json.JSONDecodeError as exc:raise ValueError(f"{path} line {no}: invalid JSON: {exc}") from exc
+    item=convert(r,kind);family=item["source_family"];input_counts[family]+=1
+    sig_obj={k:item[k] for k in ("source_family","target_label","matcher_type","matcher_value","label_attribute","rule_attributes","logical_context","invert")}
+    sig=json.dumps(sig_obj,ensure_ascii=False,sort_keys=True,separators=(",",":"))
+    cross_obj={k:item[k] for k in ("target_label","matcher_type","matcher_value","label_attribute","rule_attributes","logical_context","invert")}
+    cross_sig=json.dumps(cross_obj,ensure_ascii=False,sort_keys=True,separators=(",",":"));cross[cross_sig].add(family)
+    group=groups.setdefault(sig,{"signature":sig_obj,"snapshots":{},"provenance":{}})
+    ss=item["source_snapshot"];sk=json.dumps(ss,sort_keys=True,separators=(",",":"));group["snapshots"][sk]=ss
+    pv=item["provenance"];pk=json.dumps(pv,ensure_ascii=False,sort_keys=True,separators=(",",":"));group["provenance"][pk]=pv
+ input_families=["v2fly/domain-list-community"]
+ add(v2fly_jsonl,"v2fly")
+ if sing_jsonl is not None:
+  input_families.append("SagerNet/sing-geosite");add(sing_jsonl,"sing")
  output=[]
  for sig,g in sorted(groups.items()):
   canonical_id="geosite-canonical:"+hashlib.sha256(sig.encode("utf-8")).hexdigest()
@@ -86,16 +90,18 @@ def canonicalize(v2fly_jsonl:Path,sing_jsonl:Path):
   "source_snapshot_reference_count":sum(len(x["source_snapshots"]) for x in output),
   "provenance_reference_count":sum(len(x["provenance"]) for x in output),
   "cross_source_exact_candidate_group_count":len(cross_groups),
-  "cross_source_auto_merge_performed":False,"public_export_allowed":False,
+  "cross_source_auto_merge_performed":False,"public_export_allowed":False,"input_families":input_families,
   "normalization":{"v2fly_domain":"domain_suffix","v2fly_full":"domain","v2fly_keyword":"domain_keyword","v2fly_regexp":"domain_regex",
    "sing_domain":"domain","sing_domain_suffix":"domain_suffix","sing_domain_keyword":"domain_keyword","sing_domain_regex":"domain_regex"},
   "scope_note":"Exact deduplication only within source family, target label, matcher, value, attributes and logical semantics. Stable/unstable identical records merge with both snapshots retained. v2fly and sing families remain isolated; no cross-source auto merge or publication approval."}
  return output,summary
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument("--v2fly",type=Path,required=True);p.add_argument("--sing",type=Path,required=True);p.add_argument("--output",type=Path,required=True);p.add_argument("--summary",type=Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument("--v2fly",type=Path,required=True);p.add_argument("--sing",type=Path,default=None,help="Optional sing-geosite JSONL; omit for v2fly-only internal builds");p.add_argument("--output",type=Path,required=True);p.add_argument("--summary",type=Path,required=True);a=p.parse_args()
  try:records,summary=canonicalize(a.v2fly,a.sing)
  except (OSError,KeyError,TypeError,ValueError) as exc:print(f"ERROR: {exc}",file=sys.stderr);return 2
- a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text("".join(json.dumps(x,ensure_ascii=False,sort_keys=True)+"\n" for x in records),encoding="utf-8")
+ a.output.parent.mkdir(parents=True,exist_ok=True)
+ with a.output.open("w",encoding="utf-8") as fh:
+  for x in records:fh.write(json.dumps(x,ensure_ascii=False,sort_keys=True)+"\n")
  a.summary.parent.mkdir(parents=True,exist_ok=True);a.summary.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(f"OK: {summary['input_record_count']} inputs -> {summary['canonical_record_count']} canonical candidates; cross-source auto-merge disabled; export disabled");return 0
 if __name__=="__main__":raise SystemExit(main())

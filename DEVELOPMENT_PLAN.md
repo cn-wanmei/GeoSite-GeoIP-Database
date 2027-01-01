@@ -315,3 +315,14 @@
 - [x] 确认当前审查 Artifact 18380389283 的到期日为 2027-04-01。
 - [ ] 在到期前持久化正式审批所需 canonical IDs、逐文件 manifest refs、SHA256、source record IDs 和 builder commit；不得只保存临时 Artifact URL。
 - [ ] 如 Artifact 到期前未完成持久化，必须用固定 builder commit 和固定 Source commits 重建，并重新校验 canonical input SHA256 与 mapping registry SHA256。
+
+
+### 2027-01-01 逐项审查进度更新
+- [x] 从 Artifact 18380389283 重新提取并校验完整 canonical JSONL / review queue，ZIP SHA256 与 GitHub digest 一致。
+- [x] 完成 disjoint 第一项 `acfun@ads` 来源级技术证据核验，写入 `reports/geosite-mapping-review-evidence/acfun-ads.json`。
+- [x] 确认 v2fly 精确域名 matcher 与 sing 后缀 matcher 不等价；确认 v2fly ads+telemetry 多属性必须保留。
+- [x] 确认 sing 固定快照许可证仍缺证据，未以较新 commit 的 GPL-3.0 LICENSE 代替历史快照证据。
+- [ ] 继续完成剩余 109 项 disjoint 候选来源级审查。
+- [ ] 110 项全部完成后，才进入 521 项 partial-overlap 审查。
+
+当前进度：110 项中 1 项已完成来源级技术证据审查；最终批准 0；公开导出关闭。

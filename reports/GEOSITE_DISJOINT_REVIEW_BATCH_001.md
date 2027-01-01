@@ -225,3 +225,15 @@ v2fly 的 `full:` 在 canonical model 中为 `domain`；sing 的 SRS domain matc
 
 ### CI 状态补充：anthropic@telemetry
 - 本轮证据与文档提交后按最终 commit 查询 Actions push event；是否触发以 API 返回为准。未触发 workflow 不得描述为 CI 通过。
+
+
+## 18. 单项来源级审查：apple-music@cn（2027-01-01）
+
+- Mapping ID：`label-map-candidate:e5e10944b7bd03a47e31ede947789615bcd0e06545f35682e0f6f670cd6e1558`；固定队列第 10 项，属性变体到基础标签候选；v2fly 8 条、sing 8 条、exact overlap=0。
+- 从 Artifact 18380389283 的完整 review queue 定位候选，并从 251,107 条 canonical JSONL 中按目标标签及 `cn` 属性筛选完整记录；JSONL SHA256：`bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6`。核对 16 个 canonical IDs、source_record_ids、固定快照、文件路径、blob SHA、content SHA256、matcher、属性及 include_chain。
+- v2fly：`v2fly/domain-list-community` commit `a54b319844636541ebe75d7b0d35cf390cd631a6`，文件 `data/apple-music`，blob `b21186110c925d528d29422406579353165faf23`，SHA256 `1c0d05ca8bb82644c9da541cf30e57b16747da3d6e0b0f80d046729b6f725d15`。第 15–22 行是八条 `full:<domain> @cn` 规则，matcher_type 均为 `domain`，rule_attributes 为 `["cn"]`。固定 commit 的 LICENSE 可读，blob `1f086538ba3a1d26f46ec44cfda12c2a0c4753a6`，声明 MIT。
+- sing stable：`geosite-apple-music@cn.srs`，commit `5bc9041258ec02e28d4a92d26524bdb3cbb3097f`，blob `2b910d34b27ff1df6fb36a28505fe0e88cbddbe9`，SHA256 `21e69784e983ddddddd8bf74d1b2a461188fa949af9ee20cc262c5df4571214d`，SRS v1。
+- sing unstable：同路径，commit `8faf00604aab4e74f42767c5d8a221d75e1c47c6`，blob `7370b53abbe45a16b15d51cf4e8043ee17ca706c`，SHA256 `e1d46ce26051490b95fd4ebadd90c305d73d72bf1829f2647c89f4743854bbd3`，SRS v2。两份 SRS 均通过 GitHub Contents API base64 读取；manifest 中分别保留格式版本及内容 SHA256。
+- 八个 matcher value 在两侧逐一相同，但 v2fly 为 `domain` 精确域名匹配，sing 为 `domain_suffix` 后缀匹配，不能视为语义等价。v2fly 将 `cn` 记为逐条规则属性；sing 将其记为标签属性 `apple-music@cn`。候选仅覆盖八条 CN full-domain 记录，不涵盖 `apple-music` 基础标签的其他 domain_suffix 规则。
+- v2fly 固定 commit LICENSE 为 MIT；sing stable 与 unstable 两个固定 commit 的 LICENSE 均返回 404，许可证 unresolved。全部 include_chain 为空。
+- 单项机器可读证据：`reports/geosite-mapping-review-evidence/apple-music-cn.json`。处置：pending，不批准、不 override、不合并、不公开导出。

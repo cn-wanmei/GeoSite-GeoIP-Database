@@ -628,3 +628,13 @@
 - 重新校验 Source 原始文件：1568
 - 已逐条核对 include_record_id、原始行号、目标标签、属性筛选、链连续性、循环和 origin raw_line。
 - 本次只验证来源 lineage，不批准映射，不合并规则，不开放 public export。
+
+## 2027-01-01：include provenance 独立审计验收
+
+- [x] Run 53113897847 全部步骤成功，审计报告由 Actions 自动提交（commit 14426b9）。
+- [x] 142,726 materialized references、134,333 v2fly origin provenance、149,320 include edge references、1,834 unique edges 全量核验。
+- [x] 1,568 个 Source 文件重新计算哈希；原始行、include 链、matcher、attributes 与 Source 文件完整性均 verified。
+- [ ] Source immutable GeoSite manifest 的数据版本与 license-policy revision 拆分仍未完成。
+- [ ] sing-geosite 固定快照 license_status=review 的证据链重建仍未完成；旧 approved 物化结果继续作废。
+- [ ] GeoIP importer、标准化模型、质量报告、生产 snapshot 和 Rules 客户端分发尚未完成。
+- **门禁：** approved=0；override=0；production merge=0；public_export_allowed=false。

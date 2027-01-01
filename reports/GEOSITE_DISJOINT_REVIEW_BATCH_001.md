@@ -134,3 +134,7 @@ v2fly 的 `full:` 在 canonical model 中为 `domain`；sing 的 SRS domain matc
 - 额外交叉检查：该标签的 stable / unstable SRS 哈希分别与上一项 `alibaba@cn` 的对应 SRS 完全相同。这只能证明两标签当前编译字节相同，不能推导标签语义或策略等价。
 - sing 两个固定 commit 的 LICENSE 路径均返回 404，文件级许可证仍 unresolved。
 - 单项机器可读证据：`reports/geosite-mapping-review-evidence/alibabacloud-cn.json`。处置：pending，不批准、不 override、不合并、不公开导出。
+
+
+### CI 状态补充：alibabacloud@cn
+- 对本轮计划更新提交 `c689920ac4f4bbdac1c787d699d311754ee7dd1b` 查询 Actions push event，API 返回空 workflow_runs 数组；该提交未触发 push workflow，因此本轮没有新的 CI 通过或失败结果。

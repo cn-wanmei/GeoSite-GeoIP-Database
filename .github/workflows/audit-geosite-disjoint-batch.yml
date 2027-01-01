@@ -21,6 +21,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Sync latest main before generating audit files
+        run: git pull --rebase origin main
       - name: Checkout pinned Source archive
         uses: actions/checkout@v4
         with:
@@ -74,7 +76,6 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main
           git add reports/geosite-mapping-review-evidence reports/GEOSITE_DISJOINT_REVIEW_BATCH_002.md DEVELOPMENT_LOG.md DEVELOPMENT_PLAN.md
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "audit(geosite): review remaining disjoint mappings in parallel"

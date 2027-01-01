@@ -1,0 +1,82 @@
+name: Parallel source audit for corrected GeoSite disjoint queue
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/audit_geosite_disjoint_batch_v2.py"
+      - ".github/workflows/audit-geosite-disjoint-batch-v2.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: geosite-disjoint-audit-v2-main
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Rebase latest Database main
+        run: git pull --rebase origin main
+      - name: Checkout exact Source snapshot archive
+        uses: actions/checkout@v4
+        with:
+          repository: cn-wanmei/GeoSite-GeoIP-Source
+          ref: 01ee1ce13b483a5b9c0458e11b367379bab6fc39
+          path: source
+      - name: Download corrected canonical candidate artifact
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18389848552
+          repository: cn-wanmei/GeoSite-GeoIP-Database
+          run-id: 53110042532
+          github-token: ${{ github.token }}
+          path: /tmp/canonical-artifact-v2
+      - name: Compile batch auditor
+        run: python -m py_compile tools/audit_geosite_disjoint_batch_v2.py
+      - name: Audit all corrected disjoint candidates in one batch
+        run: |
+          python tools/audit_geosite_disjoint_batch_v2.py \
+            --artifact-dir /tmp/canonical-artifact-v2 \
+            --source-root source \
+            --artifact-id 18389848552 \
+            --workflow-run-id 53110042532
+      - name: Record corrected matcher audit in Chinese development documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f reports/GEOSITE_DISJOINT_REVIEW_BATCH_003.md
+          count=$(find reports/geosite-mapping-review-evidence-v2 -maxdepth 1 -name '*.json' | wc -l)
+          {
+            echo
+            echo "## 2027-01-01：修复 matcher 语义后的 disjoint 候选并行来源审查"
+            echo
+            echo "- 输入 canonical Artifact：18389848552 / Run 53110042532；canonical JSONL SHA256 由 queue summary 三方校验。"
+            echo "- 新 disjoint queue 候选：$count；本批一次性生成全部独立来源证据。"
+            echo "- 逐候选读取完整 canonical records；对去重 Source 原始文件重算大小、SHA256、Git blob SHA，并与 Source manifest/canonical snapshot 比对。"
+            echo "- 证据目录：reports/geosite-mapping-review-evidence-v2/；报告：reports/GEOSITE_DISJOINT_REVIEW_BATCH_003.md。"
+            echo "- 所有候选 pending；不批准 alias、不创建 override、不改生产 canonical database、不开放 public export。"
+            echo "- Actions Run：$GITHUB_RUN_ID。"
+          } >> DEVELOPMENT_LOG.md
+          {
+            echo
+            echo "## 修复 matcher 语义后的 disjoint 并行审查（2027-01-01）"
+            echo "- [x] 基于正确的 v2fly/sing-box matcher map 重新生成 canonical snapshot 和 review queue。"
+            echo "- [x] 对新 queue 的全部 disjoint 候选一次性批量核验，不再沿用旧 110 项队列。"
+            echo "- [x] 对候选涉及的唯一原始文件重新验证 SHA256、Git blob SHA、大小和固定 commit provenance。"
+            echo "- [ ] matcher / attribute / include / license 的正式决策仍需独立门禁；不自动批准。"
+            echo "- 本次审查 Run：$GITHUB_RUN_ID；报告见 GEOSITE_DISJOINT_REVIEW_BATCH_003.md。"
+          } >> DEVELOPMENT_PLAN.md
+      - name: Commit corrected batch evidence and development records
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/geosite-mapping-review-evidence-v2 reports/GEOSITE_DISJOINT_REVIEW_BATCH_003.md DEVELOPMENT_LOG.md DEVELOPMENT_PLAN.md
+          git commit -m "audit(geosite): review corrected disjoint candidates in parallel"
+          git pull --rebase origin main
+          git push origin HEAD:main

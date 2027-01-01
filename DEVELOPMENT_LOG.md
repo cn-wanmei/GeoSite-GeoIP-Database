@@ -1225,3 +1225,25 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 证据目录：reports/geosite-mapping-review-evidence-v2/；报告：reports/GEOSITE_DISJOINT_REVIEW_BATCH_003.md。
 - 所有候选 pending；不批准 alias、不创建 override、不改生产 canonical database、不开放 public export。
 - Actions Run：53110557940。
+
+
+## 2027-01-01：matcher 修复后的 canonical rebuild 与 24 项 disjoint 并行复核完成
+
+### Canonical rebuild
+- GitHub Actions Run `53110042532` success；Artifact ID `18389848552`。
+- canonical JSONL：251,107 条记录；SHA256 `8a000cb7919ea3d59db009a2a9a062ba0d134b84043988e9fa8905d35bd2bdd4`。
+- 正确的来源 matcher 归一化已写入 summary：v2fly domain -> domain_suffix、full -> domain；sing domain -> domain、domain_suffix -> domain_suffix。
+- 2,032 个映射候选重新分级：disjoint 24、exact-set 1,654、partial-overlap 354。旧版 110 项队列作废，不再作为当前决策依据。
+
+### Disjoint 24 项批量来源审查
+- Run `53110557940` success；Artifact `18389848552` / canonical build Run `53110042532`。
+- 24/24 项一次性生成证据至 `reports/geosite-mapping-review-evidence-v2/`；报告 `reports/GEOSITE_DISJOINT_REVIEW_BATCH_003.md`。
+- 审查 v2fly 1,545 条、sing 1,543 条 canonical records；重新校验 112 个唯一 Source 原始文件的大小、SHA256、Git blob SHA，并与固定 Source manifests 及 canonical snapshot 比对。
+- include provenance 429 条；同值重叠 616；typed matcher/value 重叠 616。注意：这些候选的 review_class=disjoint 是完整规则签名集合没有精确交集，不代表 matcher/value 字符串完全不重叠。
+- 全部 24 项继续 pending；批准 0、override 0、production merge 0、public export false。
+
+### 后续批量工作
+- 当前 review queue 仍有 exact-set 1,654 与 partial-overlap 354 共 2,008 项待完成技术/语义审查；应按批次/风险组并行处理，不恢复逐项人工单线程推进。
+- exact-set 仍需许可证、属性来源、provenance 和维护策略审核，不因规则集合相等而自动批准。
+- partial-overlap 必须拆分共同子集与残差，禁止整体 alias。
+- sing 固定数据 commit 不含 LICENSE 文件；独立 GPL-3.0-or-later LICENSE commit 的适用范围仍需作为单独授权政策记录，不能把后续 LICENSE 文件伪装成历史快照文件。

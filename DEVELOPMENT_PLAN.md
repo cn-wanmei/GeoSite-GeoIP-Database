@@ -638,3 +638,11 @@
 - [ ] sing-geosite 固定快照 license_status=review 的证据链重建仍未完成；旧 approved 物化结果继续作废。
 - [ ] GeoIP importer、标准化模型、质量报告、生产 snapshot 和 Rules 客户端分发尚未完成。
 - **门禁：** approved=0；override=0；production merge=0；public_export_allowed=false。
+
+## 2027-01-01：Source license-policy index 消费端
+
+- [x] 新增 Database 校验工具 `tools/validate_source_policy_index.py`，逐条校验当前 index 指针、manifest 路径、policy revision hash、许可证状态和公开分发开关。
+- [x] 新增 4 项回归测试：current review、stale approved mismatch、missing manifest、path traversal。
+- [x] Run 53118174545 的两个 manifest fixture 与 108 项单元测试已通过；等待 workflow 结束态确认。
+- [ ] 将 Source `license-policy-index.json` 下载/固定到 Database 构建输入，并在 importer 前强制运行校验器；尚未接入生产流水线。
+- [ ] Source publisher 生成的 current index 及新的 sing review manifest 尚待 CI 成功并回读。

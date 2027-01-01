@@ -28,10 +28,10 @@ jobs:
     timeout-minutes: 120
     steps:
       - name: Checkout Database
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Checkout pinned Source archive (sparse)
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: cn-wanmei/GeoSite-GeoIP-Source
           ref: ${{ github.event.inputs.source_ref || 'a2296df63c076bd406ef5a0d1442e60d25c00cec' }}
@@ -43,7 +43,7 @@ jobs:
           sparse-checkout-cone-mode: true
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
@@ -75,7 +75,7 @@ jobs:
           PY
 
       - name: Upload normalized records and source inventories
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ipverse-geoip-import-${{ github.run_id }}
           path: /tmp/geoip-import/

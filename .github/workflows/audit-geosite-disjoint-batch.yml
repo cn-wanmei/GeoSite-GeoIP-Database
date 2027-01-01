@@ -18,19 +18,19 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout Database repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - name: Sync latest main before generating audit files
         run: git pull --rebase origin main
       - name: Checkout pinned Source archive
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: cn-wanmei/GeoSite-GeoIP-Source
           ref: 3c1ebca4b766164ef19d8ee728f0768b011cdc29
           path: source
       - name: Download complete canonical candidate artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: 18380389283
           repository: cn-wanmei/GeoSite-GeoIP-Database

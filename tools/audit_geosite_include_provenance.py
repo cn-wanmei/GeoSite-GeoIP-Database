@@ -43,7 +43,7 @@ def main():
   if no<1 or no>len(lines):raise ValueError(f"line number out of range: {label}:{no}")
   return lines[no-1],sh,bh
  def check_origin(record,prov):
-  global origin_refs
+  nonlocal origin_refs
   commit_id,label,no=parse_record_id(prov["source_record_id"])
   if commit_id!=commit or label!=prov["origin_label"] or no!=prov["source_line"]:
    raise ValueError("origin record ID/label/line mismatch")
@@ -61,7 +61,7 @@ def main():
     raise ValueError(f"origin snapshot provenance mismatch: {label}:{no}")
   origin_refs+=1
  def check_chain(record,prov):
-  global edge_refs
+  nonlocal edge_refs
   chain=prov.get("include_chain") or []
   if not chain:return
   labels=[]

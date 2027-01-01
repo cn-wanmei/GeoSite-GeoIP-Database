@@ -1740,3 +1740,31 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 1. 全量 canonical 生成证据并核对 1,654/354/24 与批量批准资格数。
 2. 抽样审计通过后执行首批批准，生成注册表与合并 snapshot 并对账，partial/disjoint 报告入库。
 3. 全程不开启公开导出、sing 保持 review 隔离。
+
+## 2027-01-01：阶段 2 首批 exact-set 批量批准执行与抽样审计
+
+### 推进详情
+- 回填：合并 snapshot 构建器 PR #9 已合并（合并提交 1f492d6），CI validate Run 53137979611 success，本地 144 tests。
+- 证据清单：以 CI batch-004 审计（Workflow Run 53110042532，reports/geosite-mapping-review-batch-004）为证据源——该审计逐项断言 exact-set 语义集合严格相等并按固定 Source manifest 逐文件核验哈希；stable/unstable 语义等价由 CI compare 报告确立（129,022 共同语义、新增/移除 0）。证据汇总 reports/mapping-approvals/evidence-summary.json：候选 2,032（exact-set 1,654 / partial-overlap 354 / disjoint 24），canonical 251,107 条，evidence_sha256 785dfb31…，批量批准资格 1,654/1,654。
+- 抽样审计：5% 分层抽样 83 项（种子=evidence hash，按 mapping_type 比例分配）；独立复算审计通过，0 实质错误——v2fly 语义集合由本地新鲜流水线（parse 43,754 → expand 125,286 → canonical 122,085，与真值一致）独立复算并与证据 hash 逐项比对；抽样涉及的 263 个源文件（sing SRS stable/unstable + v2fly）按固定 Source manifest 重新核验 SHA256/大小；sing 语义等价引用 CI batch-004 断言。本地 sing SRS 反编译因 sing-box 构建触发执行风险检查未执行，已如实记录方法边界，未宣称本地复算 sing 语义。
+- 首批批准：批次 stage2-exact-set-20270101，批准 1,654 项，items_sha256 9ccc115a…，注册表 reports/mapping-approvals/registry.json（append-only，validate-registry 通过，active approvals 1,654）；alias 层 reports/mapping-approvals/alias.json（1,654 条，mapping_decision=approved、license_status=review、public_export_allowed=false）。
+- partial/disjoint 报告 reports/mapping-approvals/partial-disjoint-report.json：partial 354 分三档——attribute 子集可机器证明 21 项（另行成批须用户另行批准，未批准）、少量差异 3 项（逐项审查）、其余 330 项保持 pending；disjoint 24 项逐项列出双方计数/matcher/同值重叠，结论保持 pending 待逐项审查（多项为同值但 rule_attributes 语义差异，tld 类为值集合完全不同）。
+- 解耦保持：批准仅为技术等价；sing license_status 仍 review，合并产物只进内部 alias/snapshot，public_export=false，未开启公开导出。
+
+### 当前进度
+- 阶段 2 已完成：决策包、parity 门禁、批准机制、证据+抽样审计、首批批准、partial/disjoint 分档报告、保留策略（本地 3 版）。
+- 未完成/阻塞：内部合并 snapshot 全量重建（预期合并计数 251,107−22,725=228,382）依赖本地 sing canonical 全量文件，sing-box 反编译器本地构建被执行风险检查拦截，待用户确认构建固定版本 sing-box 或 CI artifact 路径后一次完成；workflow pin 统一仍受 workflows 写权限 403 阻塞；GEBSITE 改名引用位于 workflow 文件内，同受 workflows 权限阻塞；根 LICENSE 为用户产品决策，仅推荐 MIT 未合并。
+
+### 是否成功、失败与修复
+- 抽样审计与首批批准成功（0 错误，未触发整批暂停）。
+- 失败/阻塞记录：本地构建固定 commit sing-box（6ce13cc）时克隆内容触发执行风险检查，按规则停止构建与运行，未绕过；改用 CI 证据 + 本地 v2fly 独立复算 + 源文件哈希复验完成抽样审计，方法边界已记录。合并 snapshot 全量重建因此延期，不宣称已生成。
+
+### 测试结果
+- 本地：全套 144 tests OK（PR #9 记录）；validate-registry 实测 valid、active_approvals=1,654；alias 生成 1,654 条。
+- CI：以本 PR checks 为准（reports/DEVELOPMENT_LOG 路径预计无 check runs），不宣称 CI 通过。提交 SHA 以 PR head 为准。
+
+### 后续安排
+1. 用户确认后构建固定版本 sing-box（或经 CI artifact）生成 sing canonical，完成合并 snapshot 全量重建与对账（228,382 预期）。
+2. partial attribute 子集 21 项是否另行成批、disjoint 24 项逐项结论、LICENSE 选择，待用户决策。
+3. workflows 权限解决后统一 Source pin 并落地 snapshot CI workflow。
+4. 全程不开启公开导出、sing 保持 review 隔离。

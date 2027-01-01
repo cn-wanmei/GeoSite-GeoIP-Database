@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "policy_version": "stage2-mapping-approval/1",
+  "signature_version": "semantic-signature/1",
+  "canonical_input_sha256": "8a000cb7919ea3d59db009a2a9a062ba0d134b84043988e9fa8905d35bd2bdd4",
+  "canonical_record_count": 251107,
+  "source_snapshots": [
+    {
+      "source_id": "geosite.v2fly.domain-list-community",
+      "upstream_repository": "v2fly/domain-list-community",
+      "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "license": "MIT",
+      "license_status": "approved"
+    },
+    {
+      "source_id": "geosite.sagernet.sing-geosite-stable",
+      "upstream_repository": "SagerNet/sing-geosite",
+      "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+      "license": "GPL-3.0-or-later",
+      "license_status": "review"
+    },
+    {
+      "source_id": "geosite.sagernet.sing-geosite-unstable",
+      "upstream_repository": "SagerNet/sing-geosite",
+      "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+      "license": "GPL-3.0-or-later",
+      "license_status": "review"
+    }
+  ],
+  "candidate_count": 2032,
+  "review_class_counts": {
+    "disjoint": 24,
+    "exact-set": 1654,
+    "partial-overlap": 354
+  },
+  "evidence_source": "CI batch-004 audit run 53110042532 (reports/geosite-mapping-review-batch-004)",
+  "evidence_sha256": "785dfb31d9ca31b6aeebb4119a1276e4e391d85d19991f9c08d75f6f26d9b698",
+  "public_export_allowed": false,
+  "eligible_exact_count": 1654,
+  "sampling": {
+    "rate": 0.05,
+    "sample_count": 83,
+    "seed_evidence_sha256": "785dfb31d9ca31b6aeebb4119a1276e4e391d85d19991f9c08d75f6f26d9b698"
+  },
+  "sample_audit": {
+    "sample_count": 83,
+    "error_count": 0,
+    "errors": [],
+    "result": "pass",
+    "method": "v2fly semantic set independently recomputed from fresh local pipeline; sing SRS + v2fly source file hashes re-verified against pinned Source manifests; sing semantic equality from CI batch-004 audit run 53110042532",
+    "source_files_reverified": 263
+  }
+}

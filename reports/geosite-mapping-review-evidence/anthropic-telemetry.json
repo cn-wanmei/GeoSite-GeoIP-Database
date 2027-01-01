@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0.0",
+  "review_id": "geosite-disjoint-review:anthropic-telemetry",
+  "queue_position": 9,
+  "mapping_id": "label-map-candidate:725733d8ce3ca575231dba7b8ba51711d7f88343eb310b035969bcb6d28a60e7",
+  "mapping_type": "attribute-variant-to-base-label",
+  "review_class": "disjoint",
+  "priority": "high",
+  "source_labels": {
+    "v2fly": "anthropic",
+    "sing": "anthropic@telemetry",
+    "attribute": "telemetry"
+  },
+  "review_status": "pending",
+  "approved": false,
+  "public_export_allowed": false,
+  "candidate_counts": {
+    "v2fly": 2,
+    "sing": 2,
+    "exact_overlap": 0,
+    "v2fly_only": 2,
+    "sing_only": 2
+  },
+  "canonical_records": [
+    {
+      "canonical_id": "geosite-canonical:a3a679c9e934fb46ed139e8c5c454c3d2348f3ec25a1889459add3844f0900e1",
+      "target_label": "anthropic",
+      "source_family": "v2fly/domain-list-community",
+      "source_snapshot_id": "geosite.v2fly.domain-list-community",
+      "source_repository": "v2fly/domain-list-community",
+      "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "source_path": "data/anthropic",
+      "source_line": 24,
+      "raw_line": "full:http-intake.logs.us5.datadoghq.com @telemetry",
+      "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:anthropic:24",
+      "git_blob_sha": "a22014bbce13aa97e8b628ca9147f3fc37711449",
+      "content_sha256": "59ad6a25a6d9759995777fe98f2cf30675199fad00546a0ffe027b95ec0776f0",
+      "matcher_type": "domain",
+      "matcher_value": "http-intake.logs.us5.datadoghq.com",
+      "rule_attributes": [
+        "telemetry"
+      ],
+      "label_attribute": null,
+      "logical_context": [],
+      "invert": false,
+      "include_chain": []
+    },
+    {
+      "canonical_id": "geosite-canonical:77eac7890e454ca406e8457ab8aceedd0e7d8f4a38941c782c6443cf72d8e31e",
+      "target_label": "anthropic",
+      "source_family": "v2fly/domain-list-community",
+      "source_snapshot_id": "geosite.v2fly.domain-list-community",
+      "source_repository": "v2fly/domain-list-community",
+      "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "source_path": "data/anthropic",
+      "source_line": 25,
+      "raw_line": "full:o1158394.ingest.us.sentry.io @telemetry",
+      "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:anthropic:25",
+      "git_blob_sha": "a22014bbce13aa97e8b628ca9147f3fc37711449",
+      "content_sha256": "59ad6a25a6d9759995777fe98f2cf30675199fad00546a0ffe027b95ec0776f0",
+      "matcher_type": "domain",
+      "matcher_value": "o1158394.ingest.us.sentry.io",
+      "rule_attributes": [
+        "telemetry"
+      ],
+      "label_attribute": null,
+      "logical_context": [],
+      "invert": false,
+      "include_chain": []
+    },
+    {
+      "canonical_id": "geosite-canonical:92bb91f3e35e23fcbf9620040501b2e0f7508d9c83729d37d1fa3e97ed7f0985",
+      "target_label": "anthropic@telemetry",
+      "source_family": "SagerNet/sing-geosite",
+      "source_repository": "SagerNet/sing-geosite",
+      "source_record_ids": [
+        "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:anthropic@telemetry:0:domain:0",
+        "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:anthropic@telemetry:0:domain:0"
+      ],
+      "matcher_type": "domain_suffix",
+      "matcher_value": "http-intake.logs.us5.datadoghq.com",
+      "rule_attributes": [],
+      "label_attribute": "telemetry",
+      "logical_context": [],
+      "invert": false,
+      "include_chain": [],
+      "source_snapshots": [
+        {
+          "source_id": "geosite.sagernet.sing-geosite-stable",
+          "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+          "source_path": "geosite-anthropic@telemetry.srs",
+          "git_blob_sha": "c52fa3dd870d673a2981b80ce11264c30d5dc3f0",
+          "content_sha256": "b1efc0f23f0a42ac43c096c3a4a548f3dd667d27340f6525110b8d1d11552987",
+          "srs_version": 1,
+          "byte_length": 95
+        },
+        {
+          "source_id": "geosite.sagernet.sing-geosite-unstable",
+          "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+          "source_path": "geosite-anthropic@telemetry.srs",
+          "git_blob_sha": "b08a694f0a62523f65ede30baca482a82cc1b420",
+          "content_sha256": "f2d5bdd6802cea638d3521a1108b695b895f0eca5d04753fbabfea8c496d2eae",
+          "srs_version": 2,
+          "byte_length": 95
+        }
+      ]
+    },
+    {
+      "canonical_id": "geosite-canonical:cd0fd1a7784198a1a68e6a3ebf087fd718f6bdb42a9f6620d4714b85bbb7b589",
+      "target_label": "anthropic@telemetry",
+      "source_family": "SagerNet/sing-geosite",
+      "source_repository": "SagerNet/sing-geosite",
+      "source_record_ids": [
+        "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:anthropic@telemetry:0:domain:1",
+        "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:anthropic@telemetry:0:domain:1"
+      ],
+      "matcher_type": "domain_suffix",
+      "matcher_value": "o1158394.ingest.us.sentry.io",
+      "rule_attributes": [],
+      "label_attribute": "telemetry",
+      "logical_context": [],
+      "invert": false,
+      "include_chain": [],
+      "source_snapshots": [
+        {
+          "source_id": "geosite.sagernet.sing-geosite-stable",
+          "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+          "source_path": "geosite-anthropic@telemetry.srs",
+          "git_blob_sha": "c52fa3dd870d673a2981b80ce11264c30d5dc3f0",
+          "content_sha256": "b1efc0f23f0a42ac43c096c3a4a548f3dd667d27340f6525110b8d1d11552987",
+          "srs_version": 1,
+          "byte_length": 95
+        },
+        {
+          "source_id": "geosite.sagernet.sing-geosite-unstable",
+          "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+          "source_path": "geosite-anthropic@telemetry.srs",
+          "git_blob_sha": "b08a694f0a62523f65ede30baca482a82cc1b420",
+          "content_sha256": "f2d5bdd6802cea638d3521a1108b695b895f0eca5d04753fbabfea8c496d2eae",
+          "srs_version": 2,
+          "byte_length": 95
+        }
+      ]
+    }
+  ],
+  "source_file_findings": {
+    "v2fly": {
+      "retrieved": true,
+      "source_path": "data/anthropic",
+      "git_blob_sha": "a22014bbce13aa97e8b628ca9147f3fc37711449",
+      "content_sha256": "59ad6a25a6d9759995777fe98f2cf30675199fad00546a0ffe027b95ec0776f0",
+      "license": "MIT",
+      "license_blob_sha": "1f086538ba3a1d26f46ec44cfda12c2a0c4753a6",
+      "relevant_lines": [
+        24,
+        25
+      ]
+    },
+    "sing": {
+      "stable": {
+        "retrieved": true,
+        "srs_version": 1,
+        "byte_length": 95,
+        "content_sha256": "b1efc0f23f0a42ac43c096c3a4a548f3dd667d27340f6525110b8d1d11552987"
+      },
+      "unstable": {
+        "retrieved": true,
+        "srs_version": 2,
+        "byte_length": 95,
+        "content_sha256": "f2d5bdd6802cea638d3521a1108b695b895f0eca5d04753fbabfea8c496d2eae"
+      },
+      "stable_license_path_result": "404 Not Found at fixed commit",
+      "unstable_license_path_result": "404 Not Found at fixed commit",
+      "license_status": "unresolved"
+    }
+  },
+  "findings": [
+    "双方两个 matcher_value 字符串一致，但 v2fly matcher_type=domain（精确域名匹配），sing matcher_type=domain_suffix（后缀匹配），语义范围不同，不可直接等价。",
+    "v2fly data/anthropic 第 24、25 行分别以 full:... @telemetry 表达，canonical rule_attributes=[telemetry]；sing 以标签 anthropic@telemetry 的 label_attribute=telemetry 表达，需保留原始属性来源。",
+    "v2fly 与 sing 各有 2 条候选规则，exact overlap=0；两个 canonical IDs 各自独立，未做跨源合并。",
+    "sing stable 与 unstable 文件均为 95 bytes，SHA256 已按 GitHub base64 原始字节独立计算并与 canonical manifest 一致；格式头分别为 SRS v1 / v2。",
+    "v2fly 固定 commit LICENSE 可读且声明 MIT；sing 两个固定 commit 的 LICENSE 路径均返回 404，许可证证据 unresolved。不得用其他 commit 的许可证替代。"
+  ],
+  "disposition": "保持 pending；不批准、不创建 override、不合并至 canonical mapping、不允许公开导出。",
+  "evidence_integrity": {
+    "canonical_jsonl_sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
+    "review_queue_artifact_id": 18380389283,
+    "artifact_sha256": "e56de6e26540abff2ea341cc3e73c84e0d89744d28e49760f4d650eb6b029aa5"
+  }
+}

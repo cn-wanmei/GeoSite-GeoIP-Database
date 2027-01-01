@@ -1468,3 +1468,10 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 更新 record schema，新增 country-metadata dataset_kind 与三类 metadata semantics；ASN metadata 仍区分 as-ip 来源和 as.csv 注册来源。
 - 更新 Egern renderer：country metadata 本身没有匹配值，不输出空规则；继续从 prefix records 生成语义隔离的 CIDR set。
 - 新增测试覆盖 metadata + prefix 两层记录。新全量导入 Run 等待 parser/schema/test commits 完成后触发；本轮尚无全量导入成功结果。
+
+## 2027-01-01：canonical build sparse checkout 路径修复
+
+- Run 53120388894 的 Source checkout 和 license preflight 均成功，但 v2fly parser 失败：仍有两个 `--manifest` 参数指向旧 `/tmp/geosite-source/...` 路径，而 Source 已改为 checkout 到 `geosite-source/`。
+- 根因是第一次替换只修改了 `--data-root` 与 `--source-root`，遗漏 v2fly 与 include expander 的 manifest 路径。
+- 修复提交 `4a0be8d8017ae774370444b9c160b5554883c05a`：统一将 workflow 中所有 `/tmp/geosite-source/` 改为 `geosite-source/`。新 Run `53120577756` 已排队。
+- 当前 run 53120388894 的 sing parser、candidate builder 等步骤因 v2fly step 失败而被跳过；不能把它视为 candidate rebuild 成功。

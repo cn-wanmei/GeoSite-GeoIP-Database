@@ -20,7 +20,7 @@ permissions:
 
 concurrency:
   group: import-ipverse-geoip
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   import:

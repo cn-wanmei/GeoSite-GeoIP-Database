@@ -79,3 +79,9 @@ Ingestion 阶段必须同时读取 Source Catalog 与 file-level manifest；Pars
 - 数据不进 Git：snapshot 约 1.35GB 未压缩，只提交 manifest 副本 `reports/internal-snapshot-manifest.json` 供审计。首个全量 snapshot build_id `20270101-4e4359531611fc91`，计数零偏差（v2fly canonical 122,085；ipverse 规范化 1,701,814；1,828,696 = 1,701,814 + 126,882 为 as.json 未规范化口径差）。
 - Rules handoff：Rules 适配层以 manifest 为门禁消费 snapshot，生成 internal Egern 产物（3,433 个 YAML（geosite base 1,858、attribute 变体 607、rir-country 470、network-registration-country 496、asn 2），YAML 值合计 1,306,659；excluded asn-origin-prefix 528,156、country-metadata 491；无 geoip_set 文件；两次生成 3,436 个文件（含 INTERNAL_ONLY 与两份 manifest）逐文件 sha256 一致；独立复算（不复用 renderer 分组代码）与产物逐文件值集合精确匹配）；产物不公开、未 App 真机实测。
 - 遗留：CI workflow 构建 snapshot 并上传 artifact（设计 PR-4）因 GitHub App 缺 workflows 写权限（403）未完成。
+
+## Mapping 治理与内部合并 Snapshot（阶段 2 已落地，2027-01-02 状态）
+
+- mapping 候选 2,032 项经 semantic-signature/2 重新分类与分批批准：active 1,987（exact-set 1,465、attribute-subset 19、P1 430、P2 48、P3 25）、pending 45（P2 TLD 集 6、P3 37、P4 2）；分类经第二实现独立审计逐项一致，公开树只保留计数/哈希/摘要，逐项明细内部存储。
+- 内部合并 snapshot 190,553 条（canonical 251,107 − 去重 60,554），build_id `20270101-4f7d51d50c0cf45b`（version-correspondence/1），`public_export=false`，只存内部、不进 Git。批准不等于许可证放行：sing 侧 license_status=review、public_export_allowed=false 不变，合并产物不进入公开分发。
+- Rules 阶段 3/4 九客户端内部适配已完成（消费 approved 基础 snapshot）；公开导出保持关闭，开启须用户单独批准。

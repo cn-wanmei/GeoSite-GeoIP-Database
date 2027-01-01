@@ -29,3 +29,5 @@ GitHub Actions：\`.github/workflows/parse-v2fly-geosite.yml\`。工作流下载
 - 规则类型：domain 38,845、full 2,910、include 1,836、regexp 163。
 - Artifact 18337372167（1,088,671 bytes），SHA256：\`489f291e09b8a5b36b771cdb6f2151c219db71ba8c6070518e0c7c62cd6e8fce\`。
 - include 尚未展开；所有记录公开导出关闭。
+
+> 文档治理（2027-01-02）：本文件由 `docs/V2FLY_GEBSITE_PARSER.md` 更名而来（修正 GEBSITE 拼写），内容除本注记外不变；历史日志中的旧路径为当时记录。

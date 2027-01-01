@@ -1,0 +1,74 @@
+name: Independently audit materialized v2fly include provenance
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/audit_geosite_include_provenance.py"
+      - ".github/workflows/audit-geosite-include-provenance.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: geosite-include-provenance-main
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Checkout exact Source snapshot
+        uses: actions/checkout@v4
+        with:
+          repository: cn-wanmei/GeoSite-GeoIP-Source
+          ref: 01ee1ce13b483a5b9c0458e11b367379bab6fc39
+          path: source
+      - name: Download compressed materialization artifact
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18390450599
+          repository: cn-wanmei/GeoSite-GeoIP-Database
+          run-id: 53111008534
+          github-token: ${{ github.token }}
+          path: /tmp/materialization
+      - name: Compile include provenance auditor
+        run: python -m py_compile tools/audit_geosite_include_provenance.py
+      - name: Recheck every include edge against original Source files
+        run: |
+          python tools/audit_geosite_include_provenance.py \
+            --materialization-dir /tmp/materialization \
+            --source-root source \
+            --output-dir reports/geosite-include-provenance-audit-001
+      - name: Record include lineage audit in Chinese development documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('reports/geosite-include-provenance-audit-001/summary.json').read_text(encoding='utf-8'))
+          lines=['','## 2027-01-01：物化候选 include provenance 独立回查','',
+            f"- 固定 v2fly commit：{d['upstream_commit']}",
+            f"- 物化记录引用：{d['materialized_record_references_scanned']}",
+            f"- origin provenance：{d['v2fly_origin_provenance_references_verified']}",
+            f"- include edge 引用：{d['include_edge_references_verified']}",
+            f"- 去重 include edges：{d['unique_include_edges']}",
+            f"- 重新校验 Source 原始文件：{d['unique_source_files_rehashed']}",
+            "- 已逐条核对 include_record_id、原始行号、目标标签、属性筛选、链连续性、循环和 origin raw_line。",
+            "- 本次只验证来源 lineage，不批准映射，不合并规则，不开放 public export。",""]
+          block='\n'.join(lines)
+          for name in ('DEVELOPMENT_LOG.md','DEVELOPMENT_PLAN.md'):
+              p=Path(name);p.write_text(p.read_text(encoding='utf-8')+block,encoding='utf-8')
+          PY
+      - name: Commit include provenance audit report
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/geosite-include-provenance-audit-001 DEVELOPMENT_LOG.md DEVELOPMENT_PLAN.md
+          git commit -m "audit(geosite): verify materialized include provenance chains"
+          git pull --rebase origin main
+          git push origin HEAD:main

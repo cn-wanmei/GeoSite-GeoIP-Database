@@ -201,12 +201,19 @@ def main() -> int:
                 files_output.write(json.dumps(file_record, ensure_ascii=False, sort_keys=True) + chr(10))
                 file_count += 1
                 file_bytes += item["size_bytes"]
-                if product == "as-ip-blocks":
-                    metadata = (json.loads(data).get("metadata") or {})
-                    if not metadata.get("handle") or not metadata.get("description"):
-                        warning_file_count += 1
                 if product in {"as-ip-blocks", "country-ip-blocks", "geo-ip-blocks"}:
-                    records = parse_prefix_document(product, item["path"], data, commit, item)
+                    if item["path"].endswith(".json"):
+                        if product == "as-ip-blocks":
+                            metadata = (json.loads(data).get("metadata") or {})
+                            if not metadata.get("handle") or not metadata.get("description"):
+                                warning_file_count += 1
+                        records = parse_prefix_document(product, item["path"], data, commit, item)
+                    elif item["path"].endswith(".txt"):
+                        # Plaintext IPv4/IPv6 exports duplicate the structured JSON; inventory and hash them, but normalize JSON only.
+                        unparsed_files.append(item["path"])
+                        continue
+                    else:
+                        raise ValueError(f"{product}: unsupported file format {item['path']}")
                 elif item["path"] == "as.csv":
                     records = parse_as_metadata_csv(item["path"], data, commit, item)
                 else:
@@ -258,6 +265,7 @@ def main() -> int:
             "metadata_warning_count_verified": warning_file_count,
             "normalized_record_count": record_count,
             "unparsed_files": unparsed_files,
+            "raw_alternative_file_count": len(unparsed_files),
         })
         total_files += file_count
         total_records += record_count

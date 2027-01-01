@@ -1936,3 +1936,27 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 ### 后续安排
 1. 阶段 3：3.0 基础设施（共享门禁层、能力矩阵、Snapshot CI Workflows 403 处置）后 Mihomo/sing-box/Egern 适配；公开导出须真机抽查后用户单独批准。
 2. pending 548 项按 /2 口径逐项审查；全程 sing review 隔离、公开导出关闭。
+
+## 2027-01-01：pending 548 分类审查（small-diff 4 / other 420 / disjoint 124）
+
+### 推进详情
+- 底线不变：未批准任何新类别，548 项全部保持 pending；license_status=review、public_export_allowed=false、sing review 隔离；逐项明细只存内部存储（pending548-review/），公开树只新增摘要计数文件 reports/mapping-approvals/pending548-classification-summary.json（summary_only，明细以 SHA256 引用）。
+- 独立复算：从 canonical-full（251,107 条）重算 548 项 semantic-signature/2 双侧计数与 overlap，与 evidence-v2（e67c2628…）逐项一致 548/548，0 不一致；再做 matcher-only 与 domain_suffix 前导点归一化两层对照，残差属性方向全量核对（共享 matcher 上仅 equal 或 v2fly 残差超集，无 sing 超集、无不可比）。
+- 分类结论（计数）：P1 matcher 相等·残差属性 only 430 项（small-diff 3 / other 310 / disjoint 117，sing 规则合计 23,825）——机器可证 matcher 集完全相等，/2 差异仅 v2fly 残差属性超集；P2 前导点变体 54 项（1/47/6，4,133 条）——仅前导点归一化后相等，而前导点语义为仅子域、去点为本身+子域，形式不等价；P3 sing matcher 子集 62 项（other 61 / disjoint 1，65,167 条）——matcher 子集可证但 /2 语义子集不成立；P4 双向真实差异 2 项（other，19,527 条）——差异规模大，建议永久分开维护。
+- small-diff 4 与 disjoint 124 已逐项给出结论（内部报告），other 420 已按差异规模/attribute/可证明性分档（内部报告）；公开只记上述计数。
+- 待用户决策：P1 是否成批批准新类别 matcher-equal-residual（推荐，附抽样审计；试算 active 1,484→1,914、合并 snapshot 234,737→210,912，未执行）；P2 先定 canonical 前导点策略或 semantic-signature/3（推荐）还是接受语义增量成批；P3 是否只批小规模档（批准意味着标签语义被 v2fly 超集吸收，须明确接受）；P4 推荐不批准。
+
+### 当前进度
+- active 1,484 不变，pending 548 已完成分类审查、等待用户决策；公开导出仍关闭。
+- 推送排除 `.github/workflows/build-internal-snapshot.yml` 备件，避免 Workflows 权限 403 整批失败。
+
+### 是否成功、失败与修复
+- 本次审查成功：复算 0 不一致，分类计数勾稽 430+54+62+2=548。
+- 失败与修复：首轮复算 variant 项 v2fly 侧未按映射 attribute 过滤，189 项计数不一致；修正过滤口径后 548/548 一致（该 189 与降级项数巧合，已核对为口径问题非数据漂移）。
+
+### 测试结果
+- 本地复算脚本与摘要 JSON 校验通过；仓库测试与 CI 以本 PR checks 为准，无 check runs 时不宣称 CI 通过。提交 SHA 以 PR head 为准，合并后下一次记录回填。
+
+### 后续安排
+1. 用户对 P1/P2/P3/P4 决策后，按批准范围 append-only 新批 + 抽样审计 + 合并 snapshot 重建对账；未批准类别继续 pending。
+2. 公开导出继续关闭；sing review 隔离不变。

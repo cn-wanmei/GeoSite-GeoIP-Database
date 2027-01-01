@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "summary_only": true,
+  "r4_decision": "R4 user decision A (2027-01-01): public repository keeps counts, batch ids, hashes and conclusion summaries only; per-item mapping detail is held in internal storage outside the public tree and identified here by SHA256.",
+  "review_date": "2027-01-01",
+  "pending_total": 548,
+  "pending_tiers": {"partial_small_diff": 4, "partial_other": 420, "disjoint": 124},
+  "method": "independent recomputation from canonical-full (251107 records) under semantic-signature/2 matched evidence-v2 counts for 548/548 items; matcher-only and domain_suffix leading-dot-normalized comparisons; residual-attribute direction checked for all shared matchers",
+  "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
+  "classification_counts": {
+    "P1_matcher_equal_residual_attribute_only": {"count": 430, "tiers": {"small_diff": 3, "other": 310, "disjoint": 117}, "sing_rule_total": 23825, "decision": "pending_user_decision"},
+    "P2_leading_dot_variant": {"count": 54, "tiers": {"small_diff": 1, "other": 47, "disjoint": 6}, "sing_rule_total": 4133, "decision": "pending_user_decision"},
+    "P3_sing_matcher_subset": {"count": 62, "tiers": {"other": 61, "disjoint": 1}, "sing_rule_total": 65167, "decision": "pending_user_decision"},
+    "P4_bidirectional_real_diff": {"count": 2, "tiers": {"other": 2}, "sing_rule_total": 19527, "decision": "pending_recommend_separate"}
+  },
+  "conclusion": "no new approvals in this summary; all 548 items stay pending; P1 is machine-provable matcher-equal with v2fly residual-attribute superset only, P2 is not formally equivalent (leading-dot domain_suffix matches subdomains only), P3 is matcher-subset but not semantic-subset under /2, P4 has large bidirectional diffs",
+  "license_status": "review",
+  "public_export_allowed": false,
+  "internal_detail_files": [
+    {"filename": "pending548-review/classification.json", "sha256": "50d1cd8db89bce024c18f40c5f4dd1a12c18dcbfff51a3503397fcde7527a85f", "byte_size": 457685, "storage": "internal storage outside the public repository (identified by sha256 only; no detail in public tree)"},
+    {"filename": "pending548-review/report.md", "sha256": "1833ba3d786c56b8af7acf49b84ebb837f42c6fc4b85b25f6f28c45327d24f25", "byte_size": 27499, "storage": "internal storage outside the public repository (identified by sha256 only; no detail in public tree)"}
+  ]
+}

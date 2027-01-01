@@ -926,3 +926,24 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 
 ### CI 状态补充：alphabet@!cn
 - 对计划更新提交 `5f672b1348aa32e67056f687ae0dc19c2211a281` 查询 GitHub Actions push event，API 返回空 workflow_runs 数组；该提交未触发 push workflow，本轮没有新的 CI 通过或失败结果。
+
+
+## 2027-01-01：disjoint 候选逐项来源审查推进——alphabet@telemetry
+
+### 实际执行
+- 按 Artifact 18380389283 的原始 review queue 顺序确认第六项为 `alphabet@telemetry`，mapping ID `label-map-candidate:7feef1cc24346e0e05d49f2bd0bfeb8d0aa050c788a7cbc2e5bdae9814863acb`；双方各 5 条，exact overlap=0。
+- 从 canonical JSONL 核对全部 10 个 canonical IDs、source_record_ids、固定 commits、blob SHA、content SHA256 和规则属性。
+- 下载 v2fly `data/firebase` 并独立计算 SHA256，与 canonical manifest 一致；确认候选记录位于第 10、11、21、22、25 行。核对父链：`alphabet` 第 4 行 include `google`，`google` 第 6 行 include `firebase`。
+- 下载 sing stable / unstable `geosite-alphabet@telemetry.srs`，本地 SHA256 分别为 `acf101ad33f19c79694bfb396c5b624e9f0c0fda3de751f42605869d0dca9434` 和 `c246b855e4ccc48e945c97e6268f76334f27801a7cff9483790d9972bc294bcd`，与 manifest 一致；分别为 SRS v1 / v2。
+- v2fly 固定 commit LICENSE 为 MIT；sing stable / unstable 固定 commit 的 LICENSE 路径均返回 404。
+
+### 技术审查结论
+- 五个域名值相同，但 v2fly 使用 `domain`，sing 使用 `domain_suffix`，匹配范围不等价。
+- v2fly 五条规则中三条含 `cn+telemetry`，另两条只有 `telemetry`；sing 标签只表达 `telemetry`，这三条额外的 cn 规则属性不能被静默丢弃。
+- include 链为 `alphabet → google → firebase`，所有来源关系均在 JSON 证据中保留。
+- sing stable / unstable 文件哈希不同且格式版本不同；许可证 unresolved。
+- 机器可读证据写入 `reports/geosite-mapping-review-evidence/alphabet-telemetry.json`，批次报告新增第 14 节。
+
+### CI 与状态
+- 本轮只新增审查证据和文档，未修改生产代码；Actions 状态将在提交后查询。
+- 当前 110 项中 6 项完成来源级技术证据审查，104 项仍待审；批准数 0，公开导出关闭。GeoIP 全量采集独立未完成。

@@ -771,3 +771,42 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - Validate GeoSite label index：7 次，6 success / 1 failure。
 - 最新 Build Run 53088664433 与 Validate manifest Run 53088664322 均 success；99/99 tests。
 - 最新 Artifact 18380389283，2,032 条 mapping review queue，approved=0、public_export_allowed=false。
+
+
+## 2027-01-01：GeoSite disjoint 高优先级审查批次 001（自动化技术预审）
+
+### 一、固定证据与范围
+- 基于 Database Actions Run 53088664433（completed/success，99/99 tests）生成的 Artifact 18380389283 开展；Artifact SHA256：`e56de6e26540abff2ea341cc3e73c84e0d89744d28e49760f4d650eb6b029aa5`。
+- canonical input SHA256：`bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6`；mapping registry SHA256：`e21248bb62529ce388b8e469fff3d963d11ff9362f69fc7288c25fdec02ef714`。
+- 本批次 110 项：77 个 attribute-variant-to-base-label，33 个 same-name-base-label。
+- 从完整 canonical JSONL 中提取并核对全部 4,288 条记录：v2fly 2,145 条、sing 2,143 条；每个候选的实际记录数与 queue 中计数逐项一致；当前比较器精确签名交集为 0。
+- 固定快照：v2fly commit `a54b319844636541ebe75d7b0d35cf390cd631a6`；sing stable `5bc9041258ec02e28d4a92d26524bdb3cbb3097f`；sing unstable `8faf00604aab4e74f42767c5d8a221d75e1c47c6`。
+
+### 二、matcher 诊断发现（不构成批准）
+- 对比较签名临时忽略 matcher_type，仅用于诊断：110 项中 86 项出现匹配签名，共 592 条；其中属性变体 77 项均有匹配，共 324 条；同名基础标签 33 项中 9 项有匹配，共 268 条；另外 24 项同名标签仍无匹配。
+- 77 项属性变体全部呈现 v2fly `domain` 对 sing `domain_suffix`。这不是等价匹配：精确域名与域名后缀匹配范围不同，不能按相同字符串自动合并。
+- 属性比较仍须保留 v2fly 完整 `rule_attributes`；同一条规则可能同时含 ads / telemetry 等多个属性。
+- 高规则量差异样本：`tld-!cn` 双方各 817 条、exact overlap 0；`category-cn-expat` 为 394 / 392、exact overlap 0。
+
+### 三、首项 provenance 抽查
+- `acfun@ads`：v2fly 原文件 `data/acfun`，commit `a54b319844636541ebe75d7b0d35cf390cd631a6`，SHA256 `8830180640b2d91017d76651bd8f95adcbbbe36acfe87b0ca621290cb47405b5`，原始第 12 行为 `full:apilog-web.acfun.cn @ads @telemetry`。
+- sing stable：`geosite-acfun@ads.srs`，SHA256 `f8cbe5674d4b41dae8c392b7ff4ba2b1c4a920148fbe8c4351b1bec31338f24b`；sing unstable 同路径，SHA256 `43e9c25bcf64905bc15dfae9356376abba18c0f83439e7f51f68aa8798e64626`。
+- stable / unstable 双快照 provenance 均保留。上述仅为来源定位证据，不构成许可批准。
+
+### 四、发现的队列证据缺口与处理
+- review queue 的样本字段只保留最多 5 条差异样本及 source_snapshot_ids；不能仅凭 queue JSON 直接完成文件级许可审批。
+- 完整 canonical Artifact 中可按 canonical_id 追溯 source_path、content_sha256、git_blob_sha、upstream_commit、source_record_id、raw_line/source_line（若上游提供）和 stable/unstable provenance。
+- 正式 approval / override registry 必须要求关联双方 file-level manifest、逐文件 license evidence、canonical IDs、source record IDs、适用范围、reviewer、reviewed_at、decision、reason 和 evidence_refs；仓库根 LICENSE 不能代替逐文件许可核验。
+- 新增批次报告：`reports/GEOSITE_DISJOINT_REVIEW_BATCH_001.md`，提交 commit `47ce27b219af8672b8779ec2b38e900dc0de48c1`。
+
+### 五、CI、错误与当前状态
+- 本批次为 Artifact 读取、数据核验与文档新增，没有修改解析器、比较器或生产规则；提交 `47ce27b219af8672b8779ec2b38e900dc0de48c1` 未触发 push workflow（Actions API 返回空列表）。因此不把既有 Run 53088664433 以外的任何结果冒充本批次 CI。
+- 本轮未发现计数不一致；未批准任何 mapping；没有执行跨源合并或公开导出。
+- 110 项仍全部 pending，approved=0，public_export_allowed=false。自动化技术预审不等于用户/人工最终批准。
+
+### 六、后续安排
+1. 继续逐项补齐 110 项的标签定义、matcher、属性、规则差异、逐文件许可、维护状态和 provenance 证据。
+2. 对 77 项 domain/domain_suffix 差异研究客户端可表达的安全转换，不将其当作等价规则。
+3. 对 33 项同名标签继续检查 24 个无放宽签名匹配项及大规模差异项。
+4. 110 项闭环后再审 521 项 partial-overlap，最后审 1,401 项 exact-set；之后才建立正式 approval / override registry 和质量门禁。
+5. GeoIP 全量采集仍是独立未完成工作，不计入本轮 GeoSite 审查进度。

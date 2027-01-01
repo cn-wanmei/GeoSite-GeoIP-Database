@@ -189,3 +189,7 @@ v2fly 的 `full:` 在 canonical model 中为 `domain`；sing 的 SRS domain matc
 
 ### CI 状态补充：amd@cn
 - 本轮证据文件和文档提交完成后，按最终 commit SHA 查询 Actions push event；若 API 未返回 workflow run，则记录为未触发，不将其描述为 CI 通过。
+
+
+### CI 状态补充：amd@cn（最终核验）
+- 对本轮最终文档提交 `92e1c61ca375c70977c2bca38b16b16748ceda16` 查询 Actions push event，API 返回空 `workflow_runs` 数组；未触发 push workflow，没有本轮 CI 通过或失败结果。审查证据与相关文档已通过 GitHub Contents API 回读验证。

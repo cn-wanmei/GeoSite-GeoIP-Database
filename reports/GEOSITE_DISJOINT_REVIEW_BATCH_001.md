@@ -70,3 +70,10 @@ v2fly 的 `full:` 在 canonical model 中为 `domain`；sing 的 SRS domain matc
 3. 对 33 项同名基础标签重点检查 `tld-!cn`、`category-cn-expat` 和其余 24 项无放宽签名匹配的候选。
 4. 110 项审查证据闭环后，再进入 521 项 partial-overlap；之后才审核 1,401 项 exact-set。
 5. mapping approval / override registry、质量门禁、正式 Database snapshot 和 Rules handoff 均保持未完成状态。
+
+
+## 8. Artifact 保留期限与证据持久性
+
+- Artifact 18380389283 当前 expires：2027-04-01（GitHub Actions artifact 默认保留期，不是永久证据仓库）。
+- 在到期前，必须完成需要引用的批次证据持久化，或基于固定 Database builder commit `49f3f17f462483793ebfa51f5c8e6069ee46c920` 与上述 Source commits 重新构建并校验输入 SHA256。
+- 不得将临时 Artifact 链接作为永久 approval evidence。正式 registry 应保存必要的 canonical IDs、file-level manifest refs、SHA256、source record IDs 和构建版本；Artifact 仅作为阶段性构建证据。

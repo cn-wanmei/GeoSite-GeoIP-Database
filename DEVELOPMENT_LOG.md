@@ -1030,3 +1030,8 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - disjoint 来源级技术证据审查：9/110 完成，101/110 待审；批准数 0；公开导出关闭。
 - 下一项按固定队列顺序为 `apple-music@cn`。
 - GeoIP 全量采集仍独立未完成。本轮未声称 GeoIP 已接入或完成；下一阶段需先建立独立 GeoIP 上游清单、许可证核验、数据格式/版本与哈希 manifest，再实现采集和完整性 CI。
+
+
+### anthropic@telemetry 提交核验补充
+- 最终文档提交 `f142e7b77688c2e77f8c69da10eefceac38ab68d` 的 Actions push event 查询返回空 `workflow_runs`；本轮未触发 push workflow，没有新的 CI 通过/失败结果。
+- GitHub Contents API 回读验证：单项证据 blob `4fcec643d4e9f2a2a237b225429364fb78c4e881`、批次报告 blob `b32071bb24cc923d82818e4d2e8b87302c2cae8e`、计划 blob `052dec4c2dea8f9b42b15fae299cad7de737b766`、本日志 blob `f027c9892c6e98848d040d13519818752327610a`；四个文件均已回读并确认包含本项审查记录。

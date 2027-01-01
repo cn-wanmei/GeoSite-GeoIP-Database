@@ -434,3 +434,11 @@
 - [ ] 批次 C：将 77 项按 domain/domain_suffix/domain_regex 等 matcher 转换关系聚类并统一评估。
 - [ ] 批次 D：对 6 项无值重叠候选集中评估拒绝直接映射或独立保留。
 - 所有决策必须保留来源证据和许可证门禁；正式批准仍为 0，公开导出保持关闭。
+
+
+## 属性层复核补充（2027-01-01）
+- [x] 已对 17 项存在 typed matcher 重叠的候选核验属性字段。
+- [x] 确认 17 项 v2fly rule_attributes 均非空、sing label_attribute 均为空；13 项完整 matcher/value 一致仍未通过属性语义门禁。
+- [ ] 定义并验证 rule_attributes 与 sing label_attribute 的标准化映射；不得静默丢弃属性。
+- [ ] 完成 sing GPL-3.0-or-later 固定快照许可适用范围审查。
+- [ ] 全部 100 项仍 pending；approved 0；public export false。

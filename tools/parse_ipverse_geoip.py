@@ -187,6 +187,9 @@ def main() -> int:
         files_path = args.output_dir / f"{product}.source-files.jsonl"
         record_count = 0
         file_count = 0
+        file_bytes = 0
+        warning_file_count = 0
+        unparsed_files = []
         with records_path.open("w", encoding="utf-8", newline="\n") as records_output, files_path.open("w", encoding="utf-8", newline="\n") as files_output:
             for item in load_manifest(manifest_path):
                 source_file = args.source_root / "sources" / "geoip" / "ipverse" / product / commit / item["path"]
@@ -197,12 +200,18 @@ def main() -> int:
                     raise ValueError(f"{product}/{item['path']}: source file schema validation failed: {file_errors[0].message}")
                 files_output.write(json.dumps(file_record, ensure_ascii=False, sort_keys=True) + chr(10))
                 file_count += 1
+                file_bytes += item["size_bytes"]
+                if product == "as-ip-blocks":
+                    metadata = (json.loads(data).get("metadata") or {})
+                    if not metadata.get("handle") or not metadata.get("description"):
+                        warning_file_count += 1
                 if product in {"as-ip-blocks", "country-ip-blocks", "geo-ip-blocks"}:
                     records = parse_prefix_document(product, item["path"], data, commit, item)
                 elif item["path"] == "as.csv":
                     records = parse_as_metadata_csv(item["path"], data, commit, item)
                 else:
                     # as.json is fully hash-verified and inventoried; semantic normalization awaits CSV parity review.
+                    unparsed_files.append(item["path"])
                     continue
                 for record in records:
                     errors = list(validator.iter_errors(record))
@@ -210,6 +219,22 @@ def main() -> int:
                         raise ValueError(f"{product}/{item['path']}: record schema validation failed: {errors[0].message}")
                     records_output.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + chr(10))
                     record_count += 1
+        expected_files = summary["data_file_count"]
+        expected_manifest_records = summary["manifest_record_count"]
+        if file_count != expected_files or file_count != expected_manifest_records:
+            raise ValueError(f"{product}: file inventory count mismatch expected={expected_files}/{expected_manifest_records} actual={file_count}")
+        if file_bytes != summary["data_total_bytes"]:
+            raise ValueError(f"{product}: total byte count mismatch expected={summary['data_total_bytes']} actual={file_bytes}")
+        if warning_file_count != summary["metadata_warning_count"]:
+            raise ValueError(f"{product}: metadata warning count mismatch expected={summary['metadata_warning_count']} actual={warning_file_count}")
+        if product in {"as-ip-blocks", "country-ip-blocks", "geo-ip-blocks"} and record_count != summary["validation_record_count"]:
+            raise ValueError(f"{product}: normalized prefix count mismatch expected={summary['validation_record_count']} actual={record_count}")
+        if product == "as-metadata":
+            expected_csv_rows = summary["validation_record_count"] // 2
+            if summary["validation_record_count"] % 2 or record_count != expected_csv_rows:
+                raise ValueError(f"as-metadata: CSV normalized row count mismatch expected={expected_csv_rows} actual={record_count}")
+            if set(unparsed_files) != {"as.json"}:
+                raise ValueError(f"as-metadata: expected only as.json to remain raw, got {unparsed_files}")
         snapshots.append({
             "source_id": source_id,
             "product": product,
@@ -229,7 +254,10 @@ def main() -> int:
             "source_files_inventory": files_path.name,
             "normalized_records": records_path.name,
             "source_files_verified": file_count,
+            "source_file_bytes_verified": file_bytes,
+            "metadata_warning_count_verified": warning_file_count,
             "normalized_record_count": record_count,
+            "unparsed_files": unparsed_files,
         })
         total_files += file_count
         total_records += record_count

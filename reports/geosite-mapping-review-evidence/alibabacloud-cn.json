@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0.0",
+  "mapping_id": "label-map-candidate:e1569fbcea7652eb422c4d8ca091c4e33dc153e4764bf0c6005a6bff554e6c51",
+  "review_scope": "single high-priority disjoint mapping candidate",
+  "review_status": "pending",
+  "review_stage": "source-level technical evidence review",
+  "review_decision": null,
+  "approved": false,
+  "public_export_allowed": false,
+  "candidate": {
+    "mapping_type": "attribute-variant-to-base-label",
+    "sing_source_label": "alibabacloud@cn",
+    "v2fly_base_label": "alibabacloud",
+    "attribute": "cn",
+    "review_class": "disjoint",
+    "rule_counts": {
+      "v2fly": 4,
+      "sing": 4,
+      "exact_overlap": 0,
+      "v2fly_only": 4,
+      "sing_only": 4
+    }
+  },
+  "v2fly": {
+    "repository": "v2fly/domain-list-community",
+    "commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+    "source_file": {
+      "path": "data/alibabacloud",
+      "git_blob_sha": "e58462595980c15d4d5b23b35877701914a6bec1",
+      "content_sha256": "8e47f4b1c344c9b6836346a331d1f06129630e8eb2b5af8aa0c76443c7357b3d",
+      "rules": [
+        {
+          "line": 11,
+          "raw_rule": "full:account-cn.alibabacloud.com @cn",
+          "canonical_id": "geosite-canonical:99e91b5da009fc44d677996e444c343c45d03227951796c270e31573bc9418ce",
+          "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:alibabacloud:11"
+        },
+        {
+          "line": 12,
+          "raw_rule": "full:api.alibabacloud.com @cn",
+          "canonical_id": "geosite-canonical:9409379f65277bbd86c48d2f334124593d432c865335ee8c0ccfa28192630463",
+          "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:alibabacloud:12"
+        },
+        {
+          "line": 13,
+          "raw_rule": "full:cn.alibabacloud.com @cn",
+          "canonical_id": "geosite-canonical:bcb544f784151bb89b63a10b18264aea4086a3cd94d98c818124dd9491e4ba4e",
+          "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:alibabacloud:13"
+        },
+        {
+          "line": 14,
+          "raw_rule": "full:status.alibabacloud.com @cn",
+          "canonical_id": "geosite-canonical:7ffc6dafa6c15ecfddcf3d2f3fe8b82e88a5d3295533d7c6c8c08ba526a31c01",
+          "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:alibabacloud:14"
+        }
+      ]
+    },
+    "matcher": {
+      "type": "domain",
+      "values": [
+        "account-cn.alibabacloud.com",
+        "api.alibabacloud.com",
+        "cn.alibabacloud.com",
+        "status.alibabacloud.com"
+      ]
+    },
+    "rule_attributes": [
+      "cn"
+    ],
+    "license_evidence": {
+      "status": "repository-license-confirmed-at-pinned-commit",
+      "path": "LICENSE",
+      "license": "MIT",
+      "license_blob_sha": "1f086538ba3a1d26f46ec44cfda12c2a0c4753a6"
+    }
+  },
+  "sing_geosite": {
+    "repository": "SagerNet/sing-geosite",
+    "stable": {
+      "commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+      "path": "geosite-alibabacloud@cn.srs",
+      "git_blob_sha": "a195c77648653e6239d5039216b75124504babe9",
+      "content_sha256": "011454a999aac46e895da52d77f31ec638805fb1c076b70aed424132cb8e0968",
+      "size_bytes": 79
+    },
+    "unstable": {
+      "commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+      "path": "geosite-alibabacloud@cn.srs",
+      "git_blob_sha": "f22232779e86b4691c2ef821f5d2f8f6af01ee17",
+      "content_sha256": "4aad848bbd3fc303e0f5b64c3911802bd5fd4d5b5cb38981f358c4190ae2e284",
+      "size_bytes": 79
+    },
+    "source_record_ids": [
+      "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alibabacloud@cn:0:domain:0",
+      "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alibabacloud@cn:0:domain:0"
+    ],
+    "canonical_ids": [
+      "geosite-canonical:ee32846a3947ae4358c5063ad3cb10d2db2ff394fea1862cd40932555c18090e",
+      "geosite-canonical:9e54c9068f754c4700e5c326aac426f4e6959e76543c815df10e9402bdb43ae6",
+      "geosite-canonical:3ff5900c53d2ada8a3fe3671d267a849f1c04653668cb7302f35a2c1df62c2f0",
+      "geosite-canonical:a8191c78cb4c2d8cd721addef8f03a41322e6a0f2290bce81904bbc1e59c5bb9"
+    ],
+    "matcher": {
+      "type": "domain_suffix",
+      "values": [
+        "account-cn.alibabacloud.com",
+        "api.alibabacloud.com",
+        "cn.alibabacloud.com",
+        "status.alibabacloud.com"
+      ]
+    },
+    "label_attribute": "cn",
+    "rule_attributes": [],
+    "provenance": "Stable and unstable SRS files were fetched independently and their SHA256 values verified against the canonical manifest.",
+    "license_evidence": {
+      "status": "unresolved-at-pinned-snapshots",
+      "note": "LICENSE path returned 404 at both pinned commits; historical file-level license remains unproven."
+    }
+  },
+  "findings": [
+    {
+      "code": "MATCHER_SEMANTICS_DIFFER",
+      "severity": "blocking",
+      "detail": "All four domain values match textually, but v2fly uses exact domain matching and sing uses domain_suffix matching, which also includes subdomains."
+    },
+    {
+      "code": "ATTRIBUTE_REPRESENTATION_DIFFERS",
+      "severity": "review",
+      "detail": "v2fly carries @cn on each rule; sing represents cn in the label name alibabacloud@cn. Preserve both source representations."
+    },
+    {
+      "code": "CROSS_LABEL_IDENTICAL_PAYLOAD",
+      "severity": "informational",
+      "detail": "The stable and unstable SRS byte hashes are identical to the corresponding alibaba@cn artifacts reviewed immediately before this item. This establishes identical compiled bytes across these labels at each snapshot, not semantic or policy equivalence."
+    },
+    {
+      "code": "SING_LICENSE_AT_PINNED_COMMIT_UNRESOLVED",
+      "severity": "blocking",
+      "detail": "LICENSE is absent at both pinned commits; do not infer historical licensing from a later repository state."
+    }
+  ],
+  "disposition": "Keep pending. No mapping approval, override, merge, or public export.",
+  "evidence_checked_at": "2027-01-01",
+  "reviewer_type": "automated source-level technical review; human approval not performed"
+}

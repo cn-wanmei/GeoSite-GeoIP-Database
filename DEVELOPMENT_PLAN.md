@@ -448,3 +448,13 @@
 - Actions Run：53107841945
 - 自动分组报告：reports/GEOSITE_DISJOINT_DECISION_CLASSIFICATION_001.md
 - 仅分类 matcher/value、rule_attributes、label_attribute、include chain；不批准、不 override、不开放公开导出。
+
+
+## 全部 110 项自动分组后的当前状态（2027-01-01）
+- [x] 110/110 来源级技术证据完成并持久化。
+- [x] 110 项自动分组：13 项 matcher/value 一致但属性不一致；4 项部分 typed 重叠；78 项同值但 matcher 不同；15 项无值重叠；0 项 matcher/value 与属性集合均一致。
+- [x] 完全 typed matcher/value 重叠 570；同值重叠 1,190；matcher 组合统计见 reports/GEOSITE_DISJOINT_DECISION_CLASSIFICATION_001.md。
+- [ ] 先建立 domain 与 domain_suffix 的安全转换策略；不得将 exact-domain 自动扩展为 suffix。
+- [ ] 建立 rule_attributes 与 label_attribute 的显式映射/保留策略；不得静默丢弃属性。
+- [ ] 确认 sing GPL-3.0-or-later 许可对固定数据快照及下游衍生数据库的适用范围。
+- 正式批准仍为 0/110；110 项均 pending；override 0；公开导出关闭。

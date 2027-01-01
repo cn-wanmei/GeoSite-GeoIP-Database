@@ -951,3 +951,25 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 
 ### CI 状态补充：alphabet@telemetry
 - 对计划更新提交 `8d7b9a10f6c6f9a799aecbe1b586df341c4e217c` 查询 GitHub Actions push event，API 返回空 workflow_runs 数组；该提交未触发 push workflow，本轮没有新的 CI 通过或失败结果。
+
+
+## 2027-01-01：disjoint 候选逐项来源审查推进——amd@cn
+
+### 执行过程
+- 从固定 Artifact 18380389283 的 review queue 重新核实第七项为 `amd@cn`，mapping ID `label-map-candidate:4c7f6c74716d5968e0fc9076211255199e88bf4dcbee817c5119111879fb8757`；v2fly / sing 各 1 条，exact overlap=0。
+- 对完整 canonical JSONL 逐行流式检索双方 canonical IDs，并重新计算 JSONL SHA256：`bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6`，与 Artifact queue summary 一致。核对两个 canonical IDs、全部 source_record_ids、固定 commits、源路径、blob SHA、content SHA256、matcher、属性和 include_chain。
+- 从 GitHub 固定 commit 读取 v2fly `data/amd` 原始文本，确认第 7 行 `full:drivers.amd.com @cn`；本地重新计算 SHA256 与 canonical manifest 一致。固定 commit LICENSE 文件可读，内容声明 MIT。
+- 通过 GitHub Contents API base64 读取 sing stable / unstable 两份 SRS 原始字节，独立解码并计算 SHA256，与 canonical manifest 一致；stable 为 SRS v1，unstable 为 SRS v2。两份文件各 46 bytes。
+- 分别在两个 sing 固定 commit 查询 LICENSE，均返回 GitHub API 404；没有以当前仓库许可证或其他 commit 的 LICENSE 替代历史快照许可证据。
+
+### 技术审查结论
+- 双方 matcher_value 均为 `drivers.amd.com`，但 v2fly 为 `domain` 精确匹配，sing 为 `domain_suffix` 后缀匹配，语义不等价。
+- v2fly 规则属性 `cn` 与 sing 标签属性 `amd@cn` 的表达形式不同；canonical record 已完整保留。
+- stable / unstable 的 SRS 版本头不同，压缩载荷相同；不能据此覆盖 matcher 语义差异。
+- sing 固定快照许可证仍 unresolved。无 include 链。
+- 新增机器证据 `reports/geosite-mapping-review-evidence/amd-cn.json`，批次报告新增第 15 节。处置保持 pending，不批准、不 override、不合并、不公开导出。
+
+### 本轮状态
+- 本轮只增加来源审查证据和文档，没有修改生产代码、canonical 规则或分发产物。
+- 当前 110 项中 7 项完成来源级技术证据审查，103 项仍待审；批准数 0，公开导出关闭。GeoIP 全量采集仍独立未完成。
+- 最终提交后的 Actions push workflow 状态以 API 实际查询为准；未触发 workflow 不得描述为 CI 通过。

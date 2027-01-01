@@ -347,3 +347,11 @@
 - [ ] 继续完成剩余 106 项 disjoint 候选来源级审查。
 
 当前进度：110 项中 4 项完成来源级技术证据审查；最终批准 0；公开导出关闭。
+
+
+### 2027-01-01：逐项审查进度更新（alphabet@!cn）
+- [x] 完成第五项 disjoint 候选 `alphabet@!cn` 来源级技术证据审查；核验完整 7+7 canonical records、两级 include 链、否定属性 `!cn`、stable/unstable SRS 哈希及许可证状态。
+- [x] 新增 `reports/geosite-mapping-review-evidence/alphabet-not-cn.json`，批次报告新增第 13 节。
+- [ ] 继续完成剩余 105 项 disjoint 候选来源级审查。
+
+当前进度：110 项中 5 项完成来源级技术证据审查；最终批准 0；公开导出关闭。

@@ -1256,3 +1256,13 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - exact-set 仅表示当前语义签名集合相等，不代表许可证或跨来源 alias 已获批准。
 - partial-overlap 保留共同子集和两侧 residual，不批准整体 alias。
 - 两组均 pending；approved=0；override=0；production merge=0；public export=false。
+
+
+## 2027-01-01：2,032 项映射候选并行技术审计全部完成
+
+- disjoint：24/24；v2fly 1,545 / sing 1,543；typed matcher/value overlap 616；include refs 429；unique Source files 112。
+- exact-set：1,654/1,654；v2fly 22,725 / sing 22,725；完整 semantic overlap 22,725；residual 0/0；include refs 8,727；unique Source files 4,761。
+- partial-overlap：354/354；v2fly 108,013 / sing 104,754；semantic overlap 92,766；residual v2fly 15,247 / sing 11,988；include refs 82,154；unique Source files 2,228。
+- exact/partial 两个 matrix jobs 在 Run 53110765362 并行执行并成功；所有涉及的唯一 Source 文件均重新校验 SHA256、Git blob SHA、大小及固定 commit provenance。
+- 汇总报告：reports/GEOSITE_MAPPING_DECISION_MATRIX_003.md。
+- 2,032 项的来源级技术审计已全部完成，但所有 mapping 仍 pending；approved=0、override=0、production merge=0、public export=false。exact-set 仍需许可证/属性审批；partial-overlap 仍需物化共同子集和残差。

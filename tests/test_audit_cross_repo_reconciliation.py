@@ -2,7 +2,8 @@
 """Tests for the cross-repo reconciliation audit + public reverse-scan gate.
 
 Synthetic fixture: 2 candidates (1 exact-set approved, 1 disjoint pending),
-canonical 4 records, merged 3. No real mapping detail is used.
+canonical 4 records, merged 3. No real mapping detail is used. The fixture
+is deterministic and network-free so CI failures are reproducible locally.
 """
 from __future__ import annotations
 

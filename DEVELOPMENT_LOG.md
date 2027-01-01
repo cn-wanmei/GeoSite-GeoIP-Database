@@ -1987,3 +1987,4 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 1. 后续每次 snapshot/批准/产物变更后重跑本审计并更新 correspondence 摘要；公开导出若获用户批准，拟公开产物必须先过反向扫描门禁（授权只是必要条件）。
 2. Rules product-manifest 内嵌渲染器仓库提交、merged manifest 增加自身 build_id 与构建提交，消除对应缺口。
 3. pending 548 项逐项审查节奏待定；全程 sing review 隔离、公开导出关闭。
+- CI 首跑记录：validate Run 53159694849 failure（10 秒，annotations 仅 exit code 1，无步骤日志可查）；本地新增 11 项测试重复 20 次与不同 PYTHONHASHSEED 均通过，公开摘要扫描规则对新增摘要与 pending548 摘要复算均无违规。疑似外部下载步骤或偶发失败，推送本记录触发 CI 复跑确认；若复跑仍失败，再按失败步骤定位修复，不带病合并。

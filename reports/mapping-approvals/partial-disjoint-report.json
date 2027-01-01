@@ -12,7 +12,7 @@
     "attribute-subset": {
       "count": 19,
       "decision_counts": {
-        "pending": 19
+        "approved": 19
       }
     },
     "small-diff": {
@@ -32,13 +32,20 @@
   "disjoint_decision_counts": {
     "pending": 124
   },
-  "attribute_subset_approval": null,
+  "attribute_subset_approval": {
+    "batch_id": "stage2-attribute-subset-v2-20270101",
+    "approved_count": 19,
+    "active_approvals_total": 1484,
+    "license_status": "review",
+    "public_export_allowed": false,
+    "note": "attribute-subset 19 项已按用户 2027-01-01 确认成批批准（100% 复算）；/1 子集 2 项失效保持 pending；small-diff 4、other 420、disjoint 124 保持 pending"
+  },
   "conclusion": "partial small-diff/other and disjoint items stay pending per-item review; no new approvals in this summary",
   "public_export_allowed": false,
   "internal_detail_file": {
     "filename": "partial-disjoint-report.json",
-    "sha256": "b4049d3961a0d4269954ef288140aa5f69dd25569dd83548b4f7952d5fdd310e",
-    "byte_size": 237307,
+    "sha256": "143498c03c5ef00e11d4c5c61f889ef2ebb88fff8e4d9aece2e3c30943482bee",
+    "byte_size": 239033,
     "storage": "internal storage outside the public repository (identified by sha256 only; no detail in public tree)"
   }
 }

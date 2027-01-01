@@ -1907,3 +1907,32 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 1. 阶段 3：Mihomo / sing-box / Egern 适配与 Raw 分发准备，公开导出须真机抽查后用户单独批准。
 2. pending 567 项按 /2 口径逐项审查；子集 19 项与 LICENSE 待用户决策。
 3. workflow 权限解锁后统一 pin 并落地 CI snapshot workflow。
+
+## 2027-01-01：第 1 步——attribute 子集 19 项成批批准 + 根目录 MIT LICENSE
+
+### 推进详情
+- 回填：选项 A PR #11 已合并（合并提交 30fa46e），CI validate Run 53147070658 success，本地 169 tests。
+- 用户确认运行本地 stage2-exec 工作副本并执行第 1 步：子集 19 项成批批准 + 三仓库 MIT LICENSE。底线不变：公开导出关闭、sing review 隔离、逐项明细只存内部存储（公开树只计数/哈希/摘要）。
+- 执行前内部明细 MANIFEST 自动核验通过（逐文件 sha256/size 一致，MANIFEST 文件 SHA256 95e9f87d…），核验失败即停构建、不回退旧批准。
+- 子集 19 项全量复算（100%，非抽样）：v2fly-only canonical + sing SRS 反编译记录新鲜转换（不用 canonical-full）独立复算双侧语义集，19 项全部满足 sing 语义集为 v2fly 真子集（sing_only_count=0、overlap 哈希 == sing 哈希、双侧哈希与 evidence-v2 一致），0 错误。审计明细只存内部 audit-subset-v2.json，公开只留计数与 sample_keys_sha256。
+- append-only 新批 stage2-attribute-subset-v2-20270101 批准 19 项（items_sha256 fa247910…，绑定 evidence-v2 e67c2628… 与 canonical-full 89defd3d…），历史批次逐字未改。active_approvals 1,465 → 1,484；pending 567 → 548（partial small-diff 4 / other 420、disjoint 124；/1 子集 2 项失效项在 /2 下 sing 独有规则 5/7 条，子集证明不成立，保持 pending，未随批批准）。
+- 三字段解耦复核：19 项 alias mapping_decision=approved、license_status=review、public_export_allowed=false；批准 mapping 不等于许可证放行，更不等于允许公开分发。公开摘要四文件已按新计数重建，check-public-summaries 门禁通过，无逐项明细进入公开树。
+- 合并 snapshot 全量重建对账（内部 work/snapshots/merged-geosite-internal）：canonical 251,107 − dropped sing 16,370（较选项 A 增加 741，恰为 19 项 sing 规则数之和）= merged 234,737（v2fly 122,085 + sing 112,652），与预期 234,737 逐项一致；manifest license_status=review、public_export=false，merged-canonical.jsonl SHA256 867bb9db…，原子发布、失败保留上一版。
+- 内部明细独立备份与恢复演练（stage3-design §4.1）：更新后明细全量备份至独立位置 hidden_files/backups/internal-mapping-details-step1-20270101/（13 个文件，含 MANIFEST，备份前状态另存 internal-mapping-details/pre-subset19/）；从备份恢复至隔离目录 restore-drill-step1-20270101/，MANIFEST 哈希核验通过、与现行明细逐文件 sha256 一致，恢复后 validate-registry valid、active_approvals=1,484 与现行一致。更新后 MANIFEST 文件 SHA256 49c6f879…，内部 registry 文件 SHA256 297167b7…。
+- 根目录 MIT LICENSE：MIT 全文（Copyright (c) 2027 cn-wanmei）+ 范围附注——仅覆盖本仓库自有代码与文档；canonical 记录、合并/内部 snapshot、mapping 报告等上游衍生数据不被重新授权，仍遵循各自上游许可证与 attribution；license_status=review/restricted 数据不因本文件获得任何额外权利，本文件不授权任何数据公开分发。Source/Rules 同步添加。
+
+### 当前进度
+- 阶段 2 mapping 治理收口：active 1,484（exact-set 1,465 + attribute-subset 19），pending 548 逐项审查；合并 snapshot 234,737 内部可用，公开导出仍关闭。
+- 遗留：workflow pin 与 GEBSITE 改名受 workflows 写权限 403 阻塞；pending 548 项（含 189 降级、2 子集失效）逐项审查节奏待定；阶段 3 适配与真机抽查未启动。
+
+### 是否成功、失败与修复
+- 本次推进成功：全量复算 0 错误，snapshot 对账零偏差，备份恢复演练通过。
+- 失败与修复：摘要更新后 2 项测试仍断言旧计数 1,465，已更新为第 1 步状态（1,484、子集批次 19、attribute-subset 档 decision_counts approved 19、disjoint pending 124）并复跑全过；docs/GEOSITE_SEMANTIC_SIGNATURE.md 过期暂停句已同步更新。
+
+### 测试结果
+- 本地全套 169 tests OK（Python 3.12）；validate-registry 对内部明细 registry valid、active_approvals=1,484；check-public-summaries 对公开树 valid；恢复演练 validate-registry valid、active 一致。
+- CI：以本 PR checks 为准（摘要/测试/文档路径可能触发 validate），无 check runs 时不宣称 CI 通过。提交 SHA 以 PR head 为准，合并后下一次记录回填。
+
+### 后续安排
+1. 阶段 3：3.0 基础设施（共享门禁层、能力矩阵、Snapshot CI Workflows 403 处置）后 Mihomo/sing-box/Egern 适配；公开导出须真机抽查后用户单独批准。
+2. pending 548 项按 /2 口径逐项审查；全程 sing review 隔离、公开导出关闭。

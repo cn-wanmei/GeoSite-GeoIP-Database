@@ -1,5 +1,7 @@
 # GeoSite exact/partial 映射候选保真物化结果
 
+> **历史版本 / 已被许可证状态纠正取代：** 此物化产物的 sing-geosite source snapshots 曾记录 license_status=approved；Source 已更正为 review，必须等待新 canonical artifact 和重新物化。
+
 - canonical Artifact：18389848552 / Run 53110042532
 - canonical JSONL SHA256：8a000cb7919ea3d59db009a2a9a062ba0d134b84043988e9fa8905d35bd2bdd4；records：251107
 - exact-set proposals：1,654 candidates -> 22,725 source-paired proposal records。

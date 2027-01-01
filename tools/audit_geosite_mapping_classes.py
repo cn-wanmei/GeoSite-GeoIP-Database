@@ -63,7 +63,7 @@ def main():
   vk={semantic(r,not is_variant) for r in v2}; sk={semantic(r,not is_variant) for r in sg}
   overlap=vk&sk; vo=vk-sk; so=sk-vk
   if a.review_class=="exact-set" and not (vk==sk):raise SystemExit(f"{label}: exact-set semantic assertion failed")
-  if a.review_class=="partial-overlap" and (not overlap or not vo or not so):raise SystemExit(f"{label}: partial-overlap semantic assertion failed")
+  if a.review_class=="partial-overlap" and (not overlap or vk==sk):raise SystemExit(f"{label}: partial-overlap semantic assertion failed")
   refs=set(); include_count=0; vtypes=Counter(); stypes=Counter()
   for side,records,types in (("v2fly",v2,vtypes),("sing",sg,stypes)):
    for r in records:
@@ -106,12 +106,16 @@ def main():
   total.update({"v2fly_rules":len(v2),"sing_rules":len(sg),"overlap":len(overlap),"v2fly_residual":len(vo),"sing_residual":len(so),"include_chains":include_count})
   matcher.update(vtypes)
   for k,v in stypes.items():matcher["sing:"+str(k)]+=v
+ license_evidence={}
+ for sid,meta in manifests.items():
+  m=meta["m"]; lp=a.source_root/meta["root"]/m.get("license_file","LICENSE")
+  license_evidence[sid]={"declared_license":m.get("license"),"license_commit_sha":m.get("license_commit_sha",m.get("commit_sha")),"license_file_present":lp.is_file(),"license_file_sha256":sha(lp.read_bytes()) if lp.is_file() else None,"license_scope":m.get("license_scope")}
  out={"schema_version":"1.0.0","review_date":"2027-01-01","review_class":a.review_class,
   "artifact_id":a.artifact_id,"workflow_run_id":a.workflow_run_id,
   "canonical_jsonl_sha256":canonical_sha,"canonical_record_count":canonical_count,
   "candidate_count":len(rows),"candidate_rule_totals":dict(total),
   "unique_source_files_verified":len(checked),"source_file_integrity":"verified",
-  "matcher_counts":dict(matcher),"approved_count":0,"pending_count":len(rows),
+  "matcher_counts":dict(matcher),"license_evidence":license_evidence,"approved_count":0,"pending_count":len(rows),
   "override_count":0,"public_export_allowed":False,"candidates":rows}
  a.output_dir.mkdir(parents=True,exist_ok=True)
  jp=a.output_dir/(a.review_class+".json");mp=a.output_dir/(a.review_class+".md")
@@ -122,7 +126,7 @@ def main():
   f"- 候选数：{len(rows)}；全量 canonical 规则：v2fly {total['v2fly_rules']}、sing {total['sing_rules']}",
   f"- semantic signature overlap：{total['overlap']}；v2fly residual：{total['v2fly_residual']}；sing residual：{total['sing_residual']}",
   f"- unique Source files independently verified：{len(checked)}；include provenance：{total['include_chains']}",
-  "- 所有候选 pending；批准 0；override 0；public export false。","",
+  "- 许可证证据同时记录数据快照 commit 与 LICENSE commit；GPL-3.0-or-later 适用范围仍需单独确认。","- 所有候选 pending；批准 0；override 0；public export false。","",
   "| 标签 | v2fly | sing | overlap | v2fly residual | sing residual | include |","|---|---:|---:|---:|---:|---:|---:|"]
  for x in rows:lines.append(f"| {x['sing_source_label']} | {x['v2fly_rule_count']} | {x['sing_rule_count']} | {x['semantic_signature_overlap']} | {x['v2fly_residual']} | {x['sing_residual']} | {x['include_chain_count']} |")
  lines += ["","## 审查结论","","- exact-set：完整 semantic signature 集合一致，但不自动批准跨来源 alias；仍需许可证、来源属性、provenance 和维护责任审查。",

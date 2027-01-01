@@ -2,7 +2,7 @@
   "$id": "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Database/main/schemas/internal-snapshot-manifest.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "Manifest for the stage-1 internal snapshot. publication_target and public_export are const: opening public export requires a new schema version and a separate user decision, never a flag flip. Sources are restricted to the five approved v2fly (MIT) / ipverse (CC0-1.0) snapshots; the validator enforces the exact allowlist mapping.",
+  "description": "Manifest for the internal snapshot (schema 1.1.0 adds the felixonmars dnsmasq-china-list category china-list). publication_target and public_export are const: opening public export requires a new schema version and a separate user decision, never a flag flip. Sources are restricted to the six approved snapshots: v2fly (MIT), dnsmasq-china-list (WTFPL, approved for that source only, user decision 2027-01-02) and ipverse (CC0-1.0); the validator enforces the exact allowlist mapping, so WTFPL on any other source is rejected. china-list is its own category, never cn/geolocation-cn.",
   "properties": {
     "build_id": {
       "pattern": "^[0-9]{8}-[0-9a-f]{16}$",
@@ -11,6 +11,59 @@
     "counts": {
       "additionalProperties": false,
       "properties": {
+        "china_list": {
+          "additionalProperties": false,
+          "properties": {
+            "blank_lines": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "canonical_records": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "comment_lines": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "duplicate_records": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "parsed_records": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "single_label_domains": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "source_files": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "total_lines": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "unique_domains": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "source_files",
+            "total_lines",
+            "blank_lines",
+            "comment_lines",
+            "parsed_records",
+            "unique_domains",
+            "duplicate_records",
+            "canonical_records",
+            "single_label_domains"
+          ],
+          "type": "object"
+        },
         "ipverse": {
           "additionalProperties": false,
           "properties": {
@@ -148,6 +201,7 @@
       },
       "required": [
         "v2fly",
+        "china_list",
         "ipverse"
       ],
       "type": "object"
@@ -190,6 +244,7 @@
           "source_id": {
             "enum": [
               "geosite.v2fly.domain-list-community",
+              "geosite.felixonmars.dnsmasq-china-list",
               "geoip.ipverse.as-ip-blocks",
               "geoip.ipverse.as-metadata",
               "geoip.ipverse.country-ip-blocks",
@@ -306,6 +361,7 @@
           "source_id": {
             "enum": [
               "geosite.v2fly.domain-list-community",
+              "geosite.felixonmars.dnsmasq-china-list",
               "geoip.ipverse.as-ip-blocks",
               "geoip.ipverse.as-metadata",
               "geoip.ipverse.country-ip-blocks",
@@ -321,8 +377,8 @@
         ],
         "type": "object"
       },
-      "maxItems": 5,
-      "minItems": 5,
+      "maxItems": 6,
+      "minItems": 6,
       "type": "array"
     },
     "public_export": {
@@ -332,7 +388,7 @@
       "const": "internal"
     },
     "schema_version": {
-      "const": "1.0.0"
+      "const": "1.1.0"
     },
     "snapshot_kind": {
       "const": "internal-production"
@@ -373,6 +429,7 @@
           "license": {
             "enum": [
               "MIT",
+              "WTFPL",
               "CC0-1.0"
             ]
           },
@@ -400,6 +457,7 @@
           "source_id": {
             "enum": [
               "geosite.v2fly.domain-list-community",
+              "geosite.felixonmars.dnsmasq-china-list",
               "geoip.ipverse.as-ip-blocks",
               "geoip.ipverse.as-metadata",
               "geoip.ipverse.country-ip-blocks",
@@ -438,8 +496,8 @@
         ],
         "type": "object"
       },
-      "maxItems": 5,
-      "minItems": 5,
+      "maxItems": 6,
+      "minItems": 6,
       "type": "array"
     },
     "validation": {
@@ -481,6 +539,6 @@
     "generation",
     "validation"
   ],
-  "title": "Internal Production Snapshot Manifest (v2fly + ipverse, public export disabled)",
+  "title": "Internal Production Snapshot Manifest (v2fly + china-list + ipverse, public export disabled)",
   "type": "object"
 }

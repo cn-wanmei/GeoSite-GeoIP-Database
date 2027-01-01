@@ -1322,3 +1322,37 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 证据目录：reports/geosite-mapping-review-evidence-v3/；报告：reports/GEOSITE_DISJOINT_REVIEW_BATCH_004.md。
 - 所有候选 pending；不批准 alias、不创建 override、不改生产 canonical database、不开放 public export。
 - Actions Run：53113167321。
+
+## 2027-01-01：从中断处恢复——并行审计后处理、独立 include lineage 回查修复
+
+### 1. 执行前真实状态
+- 回读 main 的 README、DEVELOPMENT_PLAN、DEVELOPMENT_LOG、Source 当前固定快照和最新 Actions runs。
+- 确认 matcher 修复后的新队列已取代旧 110 项队列：disjoint 24、exact-set 1,654、partial-overlap 354；三类合计 2,032 项技术审计均已有并行 CI 结果。
+- 确认 Source sing-geosite stable/unstable manifest 的 license_status 已更正为 review；旧的 approved 状态 canonical artifact 不能继续作为有效许可证据。
+- 确认 Source 已在 main 完成 ipverse 四产品全量归档：294,806 个数据文件、172,032,760 bytes；Database 尚未实现 GeoIP 正式导入。
+
+### 2. 本轮 Database CI 失败根因与修复
+- Run 53113227317：include provenance auditor 找不到 exact-set-proposals.jsonl.gz。根因是 actions/download-artifact 将内容放入 geosite-mapping-materialization-005 子目录，而 workflow 将 artifact 根目录直接传给脚本。
+- 修复提交 168a73b899f76ad2ab98f70aeb29423e03b411cf：将 --materialization-dir 改为 /tmp/materialization/geosite-mapping-materialization-005。
+- Run 53113398971：路径修复后成功下载 artifact、编译脚本，但执行时触发 NameError: name 'origin_refs' is not defined。根因是 main() 内部计数器在嵌套函数中错误声明为 module global。
+- 修复提交 50d55f8caa0ac46e93c914934caf2f4feba3369f：将 origin_refs 与 edge_refs 的作用域声明改为 nonlocal，使用 main() 局部计数器。
+- 修复后 Run 53113553495 已启动；Source checkout 因固定快照包含约 300,609 个 Git tree entries，当前检查时仍在 checkout exact Source snapshot，尚无成功/失败结论。
+- 同一修复提交触发 Validate Database manifest Run 53113553452，已 completed/success；等待 include provenance 独立审计完成。
+
+### 3. Source publisher 尚存的独立阻断
+- Source Run 53111683710 的 publish workflow 在 immutable manifest 检查处失败：固定数据 commit 对应的旧 JSONL 与新 license review 元数据不同，publisher 按不可变保护拒绝覆盖。
+- 该失败不是文件内容 hash 或上游 commit 不匹配，而是数据快照不可变身份与可变许可证审查状态被放在同一版本文件中。
+- 不删除 immutable guard，不覆盖旧 manifest。下一步需要设计 license-policy revision 独立版本化（例如 manifest policy revision / sidecar），并同步 Database 读取逻辑，确保旧 approved 记录不会被下游误读。
+
+### 4. 文档同步
+- Database README 已更新：记录 2,032 项并行技术审计完成、24/1,654/354 新队列分类、exact/partial 规则数量、所有 mapping pending、sing 许可证 review、include lineage CI 修复状态。
+- README 同时同步 Source ipverse 四产品已完成归档，但 Database GeoIP importer 尚未实现的边界。
+- 不将 README 文档更新误写成生产 snapshot、mapping approval 或公开导出完成。
+
+### 5. 当前门禁与下一步
+- mapping approved=0；override=0；production merge=0；public export=false。
+- 继续等待 Run 53113553495；若仍失败，读取完整 job log 并继续修复，直到 include origin / include edge / chain continuity / matcher / attributes 的独立回查真正通过。
+- 修复 Source immutable manifest 的许可证政策版本化，刷新 Source file-level manifest，并重建当前 review-status canonical artifact。
+- 之后并行刷新 24 disjoint、1,654 exact-set、354 partial 的 license evidence 与 proposals/residuals；不按单项逐条串行。
+- 启动 Database GeoIP importer 与 schema 设计，消费 Source 已归档的四个 ipverse CC0 产品；GeoIP 与 GeoSite 独立处理。
+- 完成 license / attribute / include closure 决策前，不批准跨源 alias、不构建正式 canonical production snapshot、不开放 Rules Raw 发布。

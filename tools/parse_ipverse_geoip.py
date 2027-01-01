@@ -181,6 +181,54 @@ def parse_as_metadata_csv(source_path: str, data: bytes, commit: str, item: dict
         })
     return result
 
+def check_as_metadata_parity(csv_data: bytes, json_data: bytes) -> dict[str, int]:
+    """Fail-closed parity gate between as.csv (normalized) and as.json (raw).
+
+    Row count, ASN sequence (hence set and order), handle and description must
+    match exactly. The only allowed difference is unknown-country encoding:
+    CSV ``XX`` corresponds to JSON ``countryCode: null`` (2027-01-01 parity
+    review: 126,882 rows each, 305 such items, zero other differences).
+    """
+    reader = csv.DictReader(io.StringIO(csv_data.decode("utf-8-sig"), newline=""))
+    required = {"asn", "handle", "description", "country-code"}
+    if not reader.fieldnames or not required.issubset(set(reader.fieldnames)):
+        raise ValueError("as.csv missing required columns for parity check")
+    csv_rows = []
+    for line_number, row in enumerate(reader, 2):
+        try:
+            asn = int(row["asn"])
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"as.csv:{line_number}: invalid ASN for parity check") from exc
+        csv_rows.append((asn, row.get("handle") or None, row.get("description") or None, row.get("country-code") or None))
+    try:
+        doc = json.loads(json_data)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"as.json: invalid JSON for parity check: {exc}") from exc
+    if not isinstance(doc, list):
+        raise ValueError("as.json: top level must be an array for parity check")
+    json_rows = []
+    for index, entry in enumerate(doc):
+        if not isinstance(entry, dict) or not isinstance(entry.get("asn"), int) or not isinstance(entry.get("metadata"), dict):
+            raise ValueError(f"as.json[{index}]: missing asn/metadata for parity check")
+        metadata = entry["metadata"]
+        json_rows.append((entry["asn"], metadata.get("handle") or None, metadata.get("description") or None, metadata.get("countryCode")))
+    if len(csv_rows) != len(json_rows):
+        raise ValueError(f"as-metadata parity: row count mismatch csv={len(csv_rows)} json={len(json_rows)}")
+    unknown_country = 0
+    for (csv_asn, csv_handle, csv_desc, csv_country), (json_asn, json_handle, json_desc, json_country) in zip(csv_rows, json_rows):
+        if csv_asn != json_asn:
+            raise ValueError(f"as-metadata parity: ASN sequence mismatch csv={csv_asn} json={json_asn}")
+        if csv_handle != json_handle or csv_desc != json_desc:
+            raise ValueError(f"as-metadata parity: handle/description mismatch for AS{csv_asn}")
+        if csv_country == "XX" and json_country is None:
+            unknown_country += 1
+        elif csv_country != json_country:
+            raise ValueError(f"as-metadata parity: country mismatch for AS{csv_asn} csv={csv_country!r} json={json_country!r}")
+    asns = [row[0] for row in csv_rows]
+    if len(set(asns)) != len(asns):
+        raise ValueError("as-metadata parity: duplicate ASN in as.csv/as.json")
+    return {"row_count": len(csv_rows), "unknown_country_count": unknown_country}
+
 def load_manifest(path: Path) -> Iterable[dict[str, Any]]:
     with path.open(encoding="utf-8") as stream:
         for number, line in enumerate(stream, 1):
@@ -223,6 +271,9 @@ def main() -> int:
         file_bytes = 0
         warning_file_count = 0
         unparsed_files = []
+        as_csv_data = None
+        as_json_data = None
+        parity = None
         with records_path.open("w", encoding="utf-8", newline="\n") as records_output, files_path.open("w", encoding="utf-8", newline="\n") as files_output:
             for item in load_manifest(manifest_path):
                 source_file = args.source_root / "sources" / "geoip" / "ipverse" / product / commit / item["path"]
@@ -248,11 +299,16 @@ def main() -> int:
                     else:
                         raise ValueError(f"{product}: unsupported file format {item['path']}")
                 elif item["path"] == "as.csv":
+                    as_csv_data = data
                     records = parse_as_metadata_csv(item["path"], data, commit, item)
-                else:
-                    # as.json is fully hash-verified and inventoried; semantic normalization awaits CSV parity review.
+                elif item["path"] == "as.json":
+                    # as.json is hash-verified, inventoried and parity-checked
+                    # against as.csv below; only as.csv is normalized.
+                    as_json_data = data
                     unparsed_files.append(item["path"])
                     continue
+                else:
+                    raise ValueError(f"{product}: unsupported file format {item['path']}")
                 for record in records:
                     errors = list(validator.iter_errors(record))
                     if errors:
@@ -275,6 +331,11 @@ def main() -> int:
                 raise ValueError(f"as-metadata: CSV normalized row count mismatch expected={expected_csv_rows} actual={record_count}")
             if set(unparsed_files) != {"as.json"}:
                 raise ValueError(f"as-metadata: expected only as.json to remain raw, got {unparsed_files}")
+            if as_csv_data is None or as_json_data is None:
+                raise ValueError("as-metadata: as.csv/as.json missing for parity check")
+            parity = check_as_metadata_parity(as_csv_data, as_json_data)
+            if parity["row_count"] != record_count:
+                raise ValueError(f"as-metadata parity: row count {parity['row_count']} != normalized records {record_count}")
         snapshots.append({
             "source_id": source_id,
             "product": product,
@@ -299,6 +360,7 @@ def main() -> int:
             "normalized_record_count": record_count,
             "unparsed_files": unparsed_files,
             "raw_alternative_file_count": len(unparsed_files),
+            "as_metadata_parity": parity,
         })
         total_files += file_count
         total_records += record_count

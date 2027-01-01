@@ -1,0 +1,1290 @@
+{
+  "schema_version": "1.0.0",
+  "review_type": "geosite-disjoint-parallel-source-review",
+  "review_date": "2027-01-01",
+  "artifact": {
+    "artifact_id": 18390642608,
+    "workflow_run_id": 53112571019
+  },
+  "canonical_jsonl": {
+    "sha256": "89defd3d9ab847f419b9519f3142fbd89b7866de0c847006510c484cc1967d48",
+    "record_count": 251107
+  },
+  "mapping_id": "label-map-candidate:b75b0e34b1e1c5e76db3d62b3f5de04032e1c9e7032239dcee1e77d9f5c832bf",
+  "queue_position": 2,
+  "candidate": {
+    "sing_source_label": "alibabacloud",
+    "v2fly_base_label": "alibabacloud",
+    "attribute": null,
+    "mapping_type": "same-name-base-label",
+    "review_class": "disjoint",
+    "priority": "high"
+  },
+  "candidate_counts": {
+    "v2fly": 13,
+    "sing": 13,
+    "exact_overlap": 0,
+    "v2fly_only": 13,
+    "sing_only": 13
+  },
+  "matcher_comparison": {
+    "v2fly_matcher_counts": {
+      "domain": 4,
+      "domain_suffix": 9
+    },
+    "sing_matcher_counts": {
+      "domain": 4,
+      "domain_suffix": 9
+    },
+    "typed_matcher_overlap": 13,
+    "same_value_overlap_ignoring_matcher_type": 13,
+    "v2fly_rule_attributes": [
+      "!cn",
+      "cn"
+    ],
+    "sing_label_attributes": []
+  },
+  "provenance": {
+    "include_chain_count": 0,
+    "include_chains": [],
+    "unique_source_file_count": 3
+  },
+  "source_license_evidence": {
+    "geosite.v2fly.domain-list-community": {
+      "declared_license": "MIT",
+      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "license_file_present": true,
+      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
+      "license_scope": "repository",
+      "license_status": "review",
+      "license_review_reason": ""
+    },
+    "geosite.sagernet.sing-geosite-stable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository",
+      "license_status": "review",
+      "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability."
+    },
+    "geosite.sagernet.sing-geosite-unstable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository",
+      "license_status": "review",
+      "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability."
+    }
+  },
+  "source_file_integrity": "verified_against_pinned_Source_manifests",
+  "source_file_refs": [
+    {
+      "source_id": "geosite.sagernet.sing-geosite-stable",
+      "source_path": "geosite-alibabacloud.srs"
+    },
+    {
+      "source_id": "geosite.sagernet.sing-geosite-unstable",
+      "source_path": "geosite-alibabacloud.srs"
+    },
+    {
+      "source_id": "geosite.v2fly.domain-list-community",
+      "source_path": "data/alibabacloud"
+    }
+  ],
+  "rules": {
+    "v2fly": [
+      {
+        "canonical_id": "geosite-canonical:99e91b5da009fc44d677996e444c343c45d03227951796c270e31573bc9418ce",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain",
+        "matcher_value": "account-cn.alibabacloud.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": "full:account-cn.alibabacloud.com @cn",
+            "source_line": 11,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:alibabacloud:11"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "8e47f4b1c344c9b6836346a331d1f06129630e8eb2b5af8aa0c76443c7357b3d",
+            "git_blob_sha": "e58462595980c15d4d5b23b35877701914a6bec1",
+            "license": "MIT",
+            "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE",
+            "license_scope": "repository",
+            "license_status": "approved",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/alibabacloud",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:9409379f65277bbd86c48d2f334124593d432c865335ee8c0ccfa28192630463",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain",
+        "matcher_value": "api.alibabacloud.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": "full:api.alibabacloud.com @cn",
+            "source_line": 12,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:alibabacloud:12"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "8e47f4b1c344c9b6836346a331d1f06129630e8eb2b5af8aa0c76443c7357b3d",
+            "git_blob_sha": "e58462595980c15d4d5b23b35877701914a6bec1",
+            "license": "MIT",
+            "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE",
+            "license_scope": "repository",
+            "license_status": "approved",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/alibabacloud",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:bcb544f784151bb89b63a10b18264aea4086a3cd94d98c818124dd9491e4ba4e",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain",
+        "matcher_value": "cn.alibabacloud.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": "full:cn.alibabacloud.com @cn",
+            "source_line": 13,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:alibabacloud:13"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "8e47f4b1c344c9b6836346a331d1f06129630e8eb2b5af8aa0c76443c7357b3d",
+            "git_blob_sha": "e58462595980c15d4d5b23b35877701914a6bec1",
+            "license": "MIT",
+            "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE",
+            "license_scope": "repository",
+            "license_status": "approved",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/alibabacloud",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:7ffc6dafa6c15ecfddcf3d2f3fe8b82e88a5d3295533d7c6c8c08ba526a31c01",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain",
+        "matcher_value": "status.alibabacloud.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": "full:status.alibabacloud.com @cn",
+            "source_line": 14,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:alibabacloud:14"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "8e47f4b1c344c9b6836346a331d1f06129630e8eb2b5af8aa0c76443c7357b3d",
+            "git_blob_sha": "e58462595980c15d4d5b23b35877701914a6bec1",
+            "license": "MIT",
+            "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE",
+            "license_scope": "repository",
+            "license_status": "approved",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/alibabacloud",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:fce36132271c64843483fe08be429d03e9c46dea828b35379f3dae80398f4fca",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "alibabacloud.co.in",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": "alibabacloud.co.in @!cn",
+            "source_line": 1,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:alibabacloud:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "8e47f4b1c344c9b6836346a331d1f06129630e8eb2b5af8aa0c76443c7357b3d",
+            "git_blob_sha": "e58462595980c15d4d5b23b35877701914a6bec1",
+            "license": "MIT",
+            "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE",
+            "license_scope": "repository",
+            "license_status": "approved",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/alibabacloud",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:88ef759d649872ea9264c2671194aac8f72c6f9f42f4e2b1d0bb3dcd50ebc40a",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "alibabacloud.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": "alibabacloud.com @!cn",
+            "source_line": 2,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:alibabacloud:2"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "8e47f4b1c344c9b6836346a331d1f06129630e8eb2b5af8aa0c76443c7357b3d",
+            "git_blob_sha": "e58462595980c15d4d5b23b35877701914a6bec1",
+            "license": "MIT",
+            "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE",
+            "license_scope": "repository",
+            "license_status": "approved",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/alibabacloud",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:e1d6480abab31d4f7321632ffd565d795e3518fc52755824359253537752d878",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "alibabacloud.com.au",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": "alibabacloud.com.au @!cn",
+            "source_line": 3,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:alibabacloud:3"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "8e47f4b1c344c9b6836346a331d1f06129630e8eb2b5af8aa0c76443c7357b3d",
+            "git_blob_sha": "e58462595980c15d4d5b23b35877701914a6bec1",
+            "license": "MIT",
+            "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE",
+            "license_scope": "repository",
+            "license_status": "approved",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/alibabacloud",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:c8410d0f14a9c1817cf073061346b337824b7595c2eecb6ffb964f97b657c1ec",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "alibabacloud.com.hk",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": "alibabacloud.com.hk @!cn",
+            "source_line": 4,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:alibabacloud:4"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "8e47f4b1c344c9b6836346a331d1f06129630e8eb2b5af8aa0c76443c7357b3d",
+            "git_blob_sha": "e58462595980c15d4d5b23b35877701914a6bec1",
+            "license": "MIT",
+            "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE",
+            "license_scope": "repository",
+            "license_status": "approved",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/alibabacloud",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:7ec739332a20e1b58701a7c153f8976fde5a45feba78f76fc063d65cc6e15ba4",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "alibabacloud.com.my",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": "alibabacloud.com.my @!cn",
+            "source_line": 5,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:alibabacloud:5"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "8e47f4b1c344c9b6836346a331d1f06129630e8eb2b5af8aa0c76443c7357b3d",
+            "git_blob_sha": "e58462595980c15d4d5b23b35877701914a6bec1",
+            "license": "MIT",
+            "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE",
+            "license_scope": "repository",
+            "license_status": "approved",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/alibabacloud",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:c9bf703b0b29cbb8832ec5439ae77e3a207e36d800d1ca15d4949385281293cb",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "alibabacloud.com.sg",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": "alibabacloud.com.sg @!cn",
+            "source_line": 6,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:alibabacloud:6"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "8e47f4b1c344c9b6836346a331d1f06129630e8eb2b5af8aa0c76443c7357b3d",
+            "git_blob_sha": "e58462595980c15d4d5b23b35877701914a6bec1",
+            "license": "MIT",
+            "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE",
+            "license_scope": "repository",
+            "license_status": "approved",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/alibabacloud",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:703726670d14a71a7dd61e3a5783e462bbc40a1621a8431b081acdce907c2796",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "alibabacloud.com.tw",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": "alibabacloud.com.tw @!cn",
+            "source_line": 7,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:alibabacloud:7"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "8e47f4b1c344c9b6836346a331d1f06129630e8eb2b5af8aa0c76443c7357b3d",
+            "git_blob_sha": "e58462595980c15d4d5b23b35877701914a6bec1",
+            "license": "MIT",
+            "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE",
+            "license_scope": "repository",
+            "license_status": "approved",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/alibabacloud",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:82fd76bafd994c00cf1d7915f42d26b6ae264bf2d7850fc8590a5e03e948586a",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "alibabacloudsso.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": "alibabacloudsso.com @!cn",
+            "source_line": 8,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:alibabacloud:8"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "8e47f4b1c344c9b6836346a331d1f06129630e8eb2b5af8aa0c76443c7357b3d",
+            "git_blob_sha": "e58462595980c15d4d5b23b35877701914a6bec1",
+            "license": "MIT",
+            "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE",
+            "license_scope": "repository",
+            "license_status": "approved",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/alibabacloud",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:3c535175c299268bbbdd57ec7170a8fb163601a6e7bc71fa9f8737f20ffbcb28",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "alicloud.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "!cn"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": "alicloud.com @!cn",
+            "source_line": 9,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:alibabacloud:9"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "8e47f4b1c344c9b6836346a331d1f06129630e8eb2b5af8aa0c76443c7357b3d",
+            "git_blob_sha": "e58462595980c15d4d5b23b35877701914a6bec1",
+            "license": "MIT",
+            "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE",
+            "license_scope": "repository",
+            "license_status": "approved",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/alibabacloud",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      }
+    ],
+    "sing": [
+      {
+        "canonical_id": "geosite-canonical:73f72461ffef199d3922dc0ed2fa003dbbc9dee669c7a3040444a8c252251e6d",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain",
+        "matcher_value": "account-cn.alibabacloud.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alibabacloud:0:domain:0"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alibabacloud:0:domain:0"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "322939f14057432e4cc7c56cf8eee6b62b4e064305960792d22b922f6388507c",
+            "git_blob_sha": "cc798593da91710cf157497a31161bb735933693",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e6422e77761ed1685db7229e88c6e98551f2a419fbfbbbef6b4240a66090f085",
+            "git_blob_sha": "7f156f1aab1f3a49b48bc07e7af83adf8627a858",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:871f7c8ad394f907dcce17437eeb4f6ff773007edcff79d277ef34c5d5f5dd71",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain",
+        "matcher_value": "api.alibabacloud.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alibabacloud:0:domain:1"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alibabacloud:0:domain:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "322939f14057432e4cc7c56cf8eee6b62b4e064305960792d22b922f6388507c",
+            "git_blob_sha": "cc798593da91710cf157497a31161bb735933693",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e6422e77761ed1685db7229e88c6e98551f2a419fbfbbbef6b4240a66090f085",
+            "git_blob_sha": "7f156f1aab1f3a49b48bc07e7af83adf8627a858",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:8ebb60649a6c30e92e5c084a3af9791f91c20879b086b9153bb3b6d34e7eceb0",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain",
+        "matcher_value": "cn.alibabacloud.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alibabacloud:0:domain:2"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alibabacloud:0:domain:2"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "322939f14057432e4cc7c56cf8eee6b62b4e064305960792d22b922f6388507c",
+            "git_blob_sha": "cc798593da91710cf157497a31161bb735933693",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e6422e77761ed1685db7229e88c6e98551f2a419fbfbbbef6b4240a66090f085",
+            "git_blob_sha": "7f156f1aab1f3a49b48bc07e7af83adf8627a858",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:826a5a49890519e28cf452459bb12d37b8e1dfbcc21f43e17e3a030b5343ad8c",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain",
+        "matcher_value": "status.alibabacloud.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alibabacloud:0:domain:3"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alibabacloud:0:domain:3"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "322939f14057432e4cc7c56cf8eee6b62b4e064305960792d22b922f6388507c",
+            "git_blob_sha": "cc798593da91710cf157497a31161bb735933693",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e6422e77761ed1685db7229e88c6e98551f2a419fbfbbbef6b4240a66090f085",
+            "git_blob_sha": "7f156f1aab1f3a49b48bc07e7af83adf8627a858",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:e612dd76199db501debaa8fd206cd43edc58d73f5a6c976d8085f954df9deb36",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "alibabacloud.co.in",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alibabacloud:0:domain_suffix:0"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alibabacloud:0:domain_suffix:0"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "322939f14057432e4cc7c56cf8eee6b62b4e064305960792d22b922f6388507c",
+            "git_blob_sha": "cc798593da91710cf157497a31161bb735933693",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e6422e77761ed1685db7229e88c6e98551f2a419fbfbbbef6b4240a66090f085",
+            "git_blob_sha": "7f156f1aab1f3a49b48bc07e7af83adf8627a858",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:4cfe47751f41d8e1ff7fdf0533da7de0f3ebc0e1d226d4977e7d1e162c36a713",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "alibabacloud.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alibabacloud:0:domain_suffix:1"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alibabacloud:0:domain_suffix:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "322939f14057432e4cc7c56cf8eee6b62b4e064305960792d22b922f6388507c",
+            "git_blob_sha": "cc798593da91710cf157497a31161bb735933693",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e6422e77761ed1685db7229e88c6e98551f2a419fbfbbbef6b4240a66090f085",
+            "git_blob_sha": "7f156f1aab1f3a49b48bc07e7af83adf8627a858",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:512c657b0bd4555b71d5d452cfe26fb1ef159ea0c972293c781b2521641bd29c",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "alibabacloud.com.au",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alibabacloud:0:domain_suffix:2"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alibabacloud:0:domain_suffix:2"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "322939f14057432e4cc7c56cf8eee6b62b4e064305960792d22b922f6388507c",
+            "git_blob_sha": "cc798593da91710cf157497a31161bb735933693",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e6422e77761ed1685db7229e88c6e98551f2a419fbfbbbef6b4240a66090f085",
+            "git_blob_sha": "7f156f1aab1f3a49b48bc07e7af83adf8627a858",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:6f73d2bcea6362380186d3b8b92debaa909a0528fee4c63b6a61b7062e2ffd3e",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "alibabacloud.com.hk",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alibabacloud:0:domain_suffix:3"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alibabacloud:0:domain_suffix:3"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "322939f14057432e4cc7c56cf8eee6b62b4e064305960792d22b922f6388507c",
+            "git_blob_sha": "cc798593da91710cf157497a31161bb735933693",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e6422e77761ed1685db7229e88c6e98551f2a419fbfbbbef6b4240a66090f085",
+            "git_blob_sha": "7f156f1aab1f3a49b48bc07e7af83adf8627a858",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:029a9c05dc875c1d3f28b43d972ced22fcaee6f657f626f4dd6f6feb7a6a25ed",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "alibabacloud.com.my",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alibabacloud:0:domain_suffix:4"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alibabacloud:0:domain_suffix:4"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "322939f14057432e4cc7c56cf8eee6b62b4e064305960792d22b922f6388507c",
+            "git_blob_sha": "cc798593da91710cf157497a31161bb735933693",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e6422e77761ed1685db7229e88c6e98551f2a419fbfbbbef6b4240a66090f085",
+            "git_blob_sha": "7f156f1aab1f3a49b48bc07e7af83adf8627a858",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:334943a9ff3dd6b90f8c9319d787590bcdddda68a755e393452a83d85a8cb69c",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "alibabacloud.com.sg",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alibabacloud:0:domain_suffix:5"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alibabacloud:0:domain_suffix:5"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "322939f14057432e4cc7c56cf8eee6b62b4e064305960792d22b922f6388507c",
+            "git_blob_sha": "cc798593da91710cf157497a31161bb735933693",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e6422e77761ed1685db7229e88c6e98551f2a419fbfbbbef6b4240a66090f085",
+            "git_blob_sha": "7f156f1aab1f3a49b48bc07e7af83adf8627a858",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:703647d3805d7150e67eaca5a2689f028508e882a60d22dcba0e5ca3bde41185",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "alibabacloud.com.tw",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alibabacloud:0:domain_suffix:6"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alibabacloud:0:domain_suffix:6"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "322939f14057432e4cc7c56cf8eee6b62b4e064305960792d22b922f6388507c",
+            "git_blob_sha": "cc798593da91710cf157497a31161bb735933693",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e6422e77761ed1685db7229e88c6e98551f2a419fbfbbbef6b4240a66090f085",
+            "git_blob_sha": "7f156f1aab1f3a49b48bc07e7af83adf8627a858",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:1c3ce0bc684c7f521da99f271da385b747ba5171168e50e54dc9c4f803a45c7d",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "alibabacloudsso.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alibabacloud:0:domain_suffix:7"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alibabacloud:0:domain_suffix:7"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "322939f14057432e4cc7c56cf8eee6b62b4e064305960792d22b922f6388507c",
+            "git_blob_sha": "cc798593da91710cf157497a31161bb735933693",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e6422e77761ed1685db7229e88c6e98551f2a419fbfbbbef6b4240a66090f085",
+            "git_blob_sha": "7f156f1aab1f3a49b48bc07e7af83adf8627a858",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:29f2bdfb2cabfa57cbe0b09b8e5e4fb431d05f8b7174b98b5acf35136fcacd5c",
+        "target_label": "alibabacloud",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "alicloud.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alibabacloud:0:domain_suffix:8"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "alibabacloud",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alibabacloud:0:domain_suffix:8"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "322939f14057432e4cc7c56cf8eee6b62b4e064305960792d22b922f6388507c",
+            "git_blob_sha": "cc798593da91710cf157497a31161bb735933693",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "e6422e77761ed1685db7229e88c6e98551f2a419fbfbbbef6b4240a66090f085",
+            "git_blob_sha": "7f156f1aab1f3a49b48bc07e7af83adf8627a858",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-alibabacloud.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      }
+    ]
+  },
+  "review_status": "pending",
+  "approved": false,
+  "review_decision": null,
+  "public_export_allowed": false,
+  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+}

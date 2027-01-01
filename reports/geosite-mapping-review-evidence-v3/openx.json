@@ -1,0 +1,559 @@
+{
+  "schema_version": "1.0.0",
+  "review_type": "geosite-disjoint-parallel-source-review",
+  "review_date": "2027-01-01",
+  "artifact": {
+    "artifact_id": 18390642608,
+    "workflow_run_id": 53112571019
+  },
+  "canonical_jsonl": {
+    "sha256": "89defd3d9ab847f419b9519f3142fbd89b7866de0c847006510c484cc1967d48",
+    "record_count": 251107
+  },
+  "mapping_id": "label-map-candidate:685b7fb7945342bf993de63ff3ecc5f9792e716b6d6951bd826ac74b87b549be",
+  "queue_position": 15,
+  "candidate": {
+    "sing_source_label": "openx",
+    "v2fly_base_label": "openx",
+    "attribute": null,
+    "mapping_type": "same-name-base-label",
+    "review_class": "disjoint",
+    "priority": "high"
+  },
+  "candidate_counts": {
+    "v2fly": 5,
+    "sing": 5,
+    "exact_overlap": 0,
+    "v2fly_only": 5,
+    "sing_only": 5
+  },
+  "matcher_comparison": {
+    "v2fly_matcher_counts": {
+      "domain_suffix": 5
+    },
+    "sing_matcher_counts": {
+      "domain_suffix": 5
+    },
+    "typed_matcher_overlap": 5,
+    "same_value_overlap_ignoring_matcher_type": 5,
+    "v2fly_rule_attributes": [
+      "ads"
+    ],
+    "sing_label_attributes": []
+  },
+  "provenance": {
+    "include_chain_count": 0,
+    "include_chains": [],
+    "unique_source_file_count": 3
+  },
+  "source_license_evidence": {
+    "geosite.v2fly.domain-list-community": {
+      "declared_license": "MIT",
+      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "license_file_present": true,
+      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
+      "license_scope": "repository",
+      "license_status": "review",
+      "license_review_reason": ""
+    },
+    "geosite.sagernet.sing-geosite-stable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository",
+      "license_status": "review",
+      "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability."
+    },
+    "geosite.sagernet.sing-geosite-unstable": {
+      "declared_license": "GPL-3.0-or-later",
+      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+      "license_file_present": true,
+      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "license_scope": "repository",
+      "license_status": "review",
+      "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability."
+    }
+  },
+  "source_file_integrity": "verified_against_pinned_Source_manifests",
+  "source_file_refs": [
+    {
+      "source_id": "geosite.sagernet.sing-geosite-stable",
+      "source_path": "geosite-openx.srs"
+    },
+    {
+      "source_id": "geosite.sagernet.sing-geosite-unstable",
+      "source_path": "geosite-openx.srs"
+    },
+    {
+      "source_id": "geosite.v2fly.domain-list-community",
+      "source_path": "data/openx"
+    }
+  ],
+  "rules": {
+    "v2fly": [
+      {
+        "canonical_id": "geosite-canonical:44d652700889f00ed3fe11c5643ebb8678d85c6fe2d74dcb909b1a035e1b00f7",
+        "target_label": "openx",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "openx.net",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openx",
+            "raw_line": "openx.net @ads",
+            "source_line": 1,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openx:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c23fbd86e21fef4e03148f8fb63285811ccb89dc18b38442fa3f126ef36b2343",
+            "git_blob_sha": "47aea919ea3e4b947912cdd3f0bc5c404e40d3cb",
+            "license": "MIT",
+            "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE",
+            "license_scope": "repository",
+            "license_status": "approved",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/openx",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:c07bcda5883d2f53d4b3cf29418d5485c6841b6209a4e1c805ed356d2fe026db",
+        "target_label": "openx",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "openxadexchange.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openx",
+            "raw_line": "openxadexchange.com @ads",
+            "source_line": 2,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openx:2"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c23fbd86e21fef4e03148f8fb63285811ccb89dc18b38442fa3f126ef36b2343",
+            "git_blob_sha": "47aea919ea3e4b947912cdd3f0bc5c404e40d3cb",
+            "license": "MIT",
+            "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE",
+            "license_scope": "repository",
+            "license_status": "approved",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/openx",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:09833bbaf1f8ff60e8da211183b8f898714cc927fbfd9a3fcb1227f8dd096cb4",
+        "target_label": "openx",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "openxcdn.net",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openx",
+            "raw_line": "openxcdn.net @ads",
+            "source_line": 3,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openx:3"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c23fbd86e21fef4e03148f8fb63285811ccb89dc18b38442fa3f126ef36b2343",
+            "git_blob_sha": "47aea919ea3e4b947912cdd3f0bc5c404e40d3cb",
+            "license": "MIT",
+            "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE",
+            "license_scope": "repository",
+            "license_status": "approved",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/openx",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:e0a18b420942c4ca88102822b849dbae746141e1ac0083e0fc73cbe7d22c0b5c",
+        "target_label": "openx",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "openxenterprise.com",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openx",
+            "raw_line": "openxenterprise.com @ads",
+            "source_line": 4,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openx:4"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c23fbd86e21fef4e03148f8fb63285811ccb89dc18b38442fa3f126ef36b2343",
+            "git_blob_sha": "47aea919ea3e4b947912cdd3f0bc5c404e40d3cb",
+            "license": "MIT",
+            "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE",
+            "license_scope": "repository",
+            "license_status": "approved",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/openx",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:3efa596c7c4ebfec1f4cbcf4e435817e2b1c7fe51c970636fc55d8478732a18f",
+        "target_label": "openx",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "openxmarket.asia",
+        "label_attribute": null,
+        "rule_attributes": [
+          "ads"
+        ],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openx",
+            "raw_line": "openxmarket.asia @ads",
+            "source_line": 5,
+            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openx:5"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "c23fbd86e21fef4e03148f8fb63285811ccb89dc18b38442fa3f126ef36b2343",
+            "git_blob_sha": "47aea919ea3e4b947912cdd3f0bc5c404e40d3cb",
+            "license": "MIT",
+            "license_evidence_url": "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE",
+            "license_scope": "repository",
+            "license_status": "approved",
+            "source_id": "geosite.v2fly.domain-list-community",
+            "source_path": "data/openx",
+            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+            "upstream_repository": "v2fly/domain-list-community"
+          }
+        ]
+      }
+    ],
+    "sing": [
+      {
+        "canonical_id": "geosite-canonical:be0d432203010c06a5a71ac5c83f591b73dbe3e71a694ad35e9ca4975863625e",
+        "target_label": "openx",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "openx.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openx",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:openx:0:domain_suffix:0"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "openx",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:openx:0:domain_suffix:0"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "5eaa2d5311f0a83c33547bf6bd6be1956e7549382da0f664f380191acbf86c49",
+            "git_blob_sha": "6df0c70706194818bed6a8600b209b8df7a5fb74",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-openx.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "9a18c4568d635a793a8bff1c185e8bd094e9f46c7607381706e57740c6a69da4",
+            "git_blob_sha": "dce93faf60ec3405fd327d4f02d62386b2394a69",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-openx.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:82cdd42aa000e2baefa1e50912cc7fa3171c1bf7b325afba14818c9d58250674",
+        "target_label": "openx",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "openxadexchange.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openx",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:openx:0:domain_suffix:1"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "openx",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:openx:0:domain_suffix:1"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "5eaa2d5311f0a83c33547bf6bd6be1956e7549382da0f664f380191acbf86c49",
+            "git_blob_sha": "6df0c70706194818bed6a8600b209b8df7a5fb74",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-openx.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "9a18c4568d635a793a8bff1c185e8bd094e9f46c7607381706e57740c6a69da4",
+            "git_blob_sha": "dce93faf60ec3405fd327d4f02d62386b2394a69",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-openx.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:15739cda2a98be6eb0a996f892e44a492b406e2189adfa1a3c8b14a0e85bd1b8",
+        "target_label": "openx",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "openxcdn.net",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openx",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:openx:0:domain_suffix:2"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "openx",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:openx:0:domain_suffix:2"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "5eaa2d5311f0a83c33547bf6bd6be1956e7549382da0f664f380191acbf86c49",
+            "git_blob_sha": "6df0c70706194818bed6a8600b209b8df7a5fb74",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-openx.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "9a18c4568d635a793a8bff1c185e8bd094e9f46c7607381706e57740c6a69da4",
+            "git_blob_sha": "dce93faf60ec3405fd327d4f02d62386b2394a69",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-openx.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:b91de2d64021021354748606e8bc04c4b1c7760365c71289b8263b90eae9d8b3",
+        "target_label": "openx",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "openxenterprise.com",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openx",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:openx:0:domain_suffix:3"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "openx",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:openx:0:domain_suffix:3"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "5eaa2d5311f0a83c33547bf6bd6be1956e7549382da0f664f380191acbf86c49",
+            "git_blob_sha": "6df0c70706194818bed6a8600b209b8df7a5fb74",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-openx.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "9a18c4568d635a793a8bff1c185e8bd094e9f46c7607381706e57740c6a69da4",
+            "git_blob_sha": "dce93faf60ec3405fd327d4f02d62386b2394a69",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-openx.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      },
+      {
+        "canonical_id": "geosite-canonical:304f17835cb03049ececea56564f157f04457ba257b1a0ccae5ba0d8b8b12dd2",
+        "target_label": "openx",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "openxmarket.asia",
+        "label_attribute": null,
+        "rule_attributes": [],
+        "logical_context": [],
+        "invert": false,
+        "provenance": [
+          {
+            "include_chain": [],
+            "origin_label": "openx",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:openx:0:domain_suffix:4"
+          },
+          {
+            "include_chain": [],
+            "origin_label": "openx",
+            "raw_line": null,
+            "source_line": null,
+            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:openx:0:domain_suffix:4"
+          }
+        ],
+        "source_snapshots": [
+          {
+            "content_sha256": "5eaa2d5311f0a83c33547bf6bd6be1956e7549382da0f664f380191acbf86c49",
+            "git_blob_sha": "6df0c70706194818bed6a8600b209b8df7a5fb74",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-unstable",
+            "source_path": "geosite-openx.srs",
+            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+            "upstream_repository": "SagerNet/sing-geosite"
+          },
+          {
+            "content_sha256": "9a18c4568d635a793a8bff1c185e8bd094e9f46c7607381706e57740c6a69da4",
+            "git_blob_sha": "dce93faf60ec3405fd327d4f02d62386b2394a69",
+            "license": "GPL-3.0-or-later",
+            "license_commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
+            "license_evidence_url": "https://github.com/SagerNet/sing-geosite/blob/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+            "license_review_reason": "Repository main LICENSE at commit dd64ae0ebf2ee69166c0510042b3e96c085f27df declares GPL-3.0-or-later and is copied as separate license evidence. The pinned rule-set snapshot commit 5bc9041258ec02e28d4a92d26524bdb3cbb3097f and rule-set-unstable snapshot commit 8faf00604aab4e74f42767c5d8a221d75e1c47c6 are root commits with no parents and contain no LICENSE file. The user accepted distribution under upstream open-source licenses generally, but did not explicitly confirm applying this repository-level GPL license to these two orphan branch snapshots. Keep license_status=review until applicability is established; copying the separate LICENSE is provenance, not proof of retroactive applicability.",
+            "license_scope": "repository",
+            "license_status": "review",
+            "source_id": "geosite.sagernet.sing-geosite-stable",
+            "source_path": "geosite-openx.srs",
+            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+            "upstream_repository": "SagerNet/sing-geosite"
+          }
+        ]
+      }
+    ]
+  },
+  "review_status": "pending",
+  "approved": false,
+  "review_decision": null,
+  "public_export_allowed": false,
+  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+}

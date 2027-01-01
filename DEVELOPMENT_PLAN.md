@@ -610,3 +610,10 @@
 - 全部记录保留 canonical IDs、matcher、属性、logical context、invert、source snapshots 与 provenance。
 - 物化内容仅作为 90 天 Actions Artifact；仓库只提交 manifest/summary，不把中间产物写入生产数据库。
 - approved=0；auto merge=false；production merge=0；public export=false。
+
+## 修复 matcher 语义后的 disjoint 并行审查（2027-01-01）
+- [x] 基于正确的 v2fly/sing-box matcher map 重新生成 canonical snapshot 和 review queue。
+- [x] 对新 queue 的全部 disjoint 候选一次性批量核验，不再沿用旧 110 项队列。
+- [x] 对候选涉及的唯一原始文件重新验证 SHA256、Git blob SHA、大小和固定 commit provenance。
+- [ ] matcher / attribute / include / license 的正式决策仍需独立门禁；不自动批准。
+- 本次审查 Run：53113167321；报告见 GEOSITE_DISJOINT_REVIEW_BATCH_004.md。

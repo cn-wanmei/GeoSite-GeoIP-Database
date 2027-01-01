@@ -1313,3 +1313,12 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 全部记录保留 canonical IDs、matcher、属性、logical context、invert、source snapshots 与 provenance。
 - 物化内容仅作为 90 天 Actions Artifact；仓库只提交 manifest/summary，不把中间产物写入生产数据库。
 - approved=0；auto merge=false；production merge=0；public export=false。
+
+## 2027-01-01：修复 matcher 语义后的 disjoint 候选并行来源审查
+
+- 输入 canonical Artifact：18390642608 / Run 53112571019；canonical JSONL SHA256 由 queue summary 三方校验。
+- 新 disjoint queue 候选：24；本批一次性生成全部独立来源证据。
+- 逐候选读取完整 canonical records；对去重 Source 原始文件重算大小、SHA256、Git blob SHA，并与 Source manifest/canonical snapshot 比对。
+- 证据目录：reports/geosite-mapping-review-evidence-v3/；报告：reports/GEOSITE_DISJOINT_REVIEW_BATCH_004.md。
+- 所有候选 pending；不批准 alias、不创建 override、不改生产 canonical database、不开放 public export。
+- Actions Run：53113167321。

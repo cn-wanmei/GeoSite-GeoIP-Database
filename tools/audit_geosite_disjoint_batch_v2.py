@@ -34,8 +34,8 @@ def main():
  p=argparse.ArgumentParser()
  p.add_argument("--artifact-dir",type=Path,required=True); p.add_argument("--source-root",type=Path,required=True)
  p.add_argument("--artifact-id",type=int,required=True); p.add_argument("--workflow-run-id",type=int,required=True)
- p.add_argument("--evidence-dir",type=Path,default=Path("reports/geosite-mapping-review-evidence-v2"))
- p.add_argument("--report",type=Path,default=Path("reports/GEOSITE_DISJOINT_REVIEW_BATCH_003.md"))
+ p.add_argument("--evidence-dir",type=Path,default=Path("reports/geosite-mapping-review-evidence-v3"))
+ p.add_argument("--report",type=Path,default=Path("reports/GEOSITE_DISJOINT_REVIEW_BATCH_004.md"))
  a=p.parse_args()
  q,j,canonical_sha,canonical_count=inputs(a.artifact_dir)
  items=[x for x in q["items"] if x.get("review_class")=="disjoint"]

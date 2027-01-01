@@ -526,9 +526,9 @@
 - [x] 修正 sing-box domain exact / domain_suffix 语义，canonical JSONL SHA256 为 8a000cb7919ea3d59db009a2a9a062ba0d134b84043988e9fa8905d35bd2bdd4。
 - [x] 重新生成 2,032 项 review queue：disjoint 24、exact-set 1,654、partial-overlap 354。
 - [x] disjoint 24/24 批量来源审查完成（Run 53110557940），112 个唯一 Source 文件哈希复核通过，include provenance 429 条。
-- [ ] partial-overlap 354 项批量审查与残差拆分。
-- [ ] exact-set 1,654 项批量审核许可证、属性、provenance 与维护策略。
-- [ ] 属性标准化、include 传递闭包和跨来源可逆映射规范。
+- [x] partial-overlap 354 项完整规则语义/来源哈希批量审计（Run 53110765362）；[ ] 共同子集与 residual 物化输出。
+- [x] exact-set 1,654 项完整规则语义/来源哈希批量审计（Run 53110765362）；[ ] 许可证、属性、provenance 与维护策略审批。
+- [x] matcher 来源语义规范已建立；[ ] 属性标准化、include 传递闭包和跨来源可逆映射规范。
 - [ ] sing GPL-3.0-or-later 对固定历史快照的适用范围最终确认。
 - **统一门禁：** 2,032 项均未批准；override 0；production merge 0；public export false。旧 110 项队列已被 matcher 修复后的新队列取代。
 
@@ -540,3 +540,16 @@
 - exact-set 仅表示当前语义签名集合相等，不代表许可证或跨来源 alias 已获批准。
 - partial-overlap 保留共同子集和两侧 residual，不批准整体 alias。
 - 两组均 pending；approved=0；override=0；production merge=0；public export=false。
+
+
+## 2,032 项映射候选统一审计矩阵（2027-01-01）
+
+- [x] disjoint 24/24 来源级完整审计，112 个唯一来源文件复核。
+- [x] exact-set 1,654/1,654 全量 canonical 语义集合审计，4,761 个唯一来源文件复核。
+- [x] partial-overlap 354/354 全量 canonical 语义集合审计，2,228 个唯一来源文件复核。
+- [x] 三类合计 2,032/2,032 技术审计完成；汇总报告 reports/GEOSITE_MAPPING_DECISION_MATRIX_003.md。
+- [ ] partial-overlap 共同子集与两侧 residual 生成可审查、可回滚的物化方案。
+- [ ] exact-set 建立可逆 mapping proposal，仍需独立属性与许可证批准。
+- [ ] include provenance 传递闭包、属性传播及循环检测。
+- [ ] sing GPL-3.0-or-later 对固定历史数据快照的法律适用范围确认。
+- **发布门禁保持关闭：** approved=0；override=0；production merge=0；public export=false。

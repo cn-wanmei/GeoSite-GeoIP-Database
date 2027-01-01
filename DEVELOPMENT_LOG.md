@@ -1216,3 +1216,12 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 修复后完整 canonical rebuild Run 以 GitHub Actions 最新记录为准；本日志提交时仍需等待新 build 成功与新 artifact。
 - Source 级原始文件 manifest 和 canonical evidence 仍保持不可变；但旧 Artifact 18380389283 的 matcher 语义来自旧转换逻辑，必须重新生成 canonical JSONL、label mapping queue 和 disjoint review queue。
 - 旧的 110 项决策报告标记为历史结果，不据此批准任何候选。下一步：等待 canonical rebuild 成功，读取新 artifact/queue，再对新 disjoint 候选并行重审。
+
+## 2027-01-01：修复 matcher 语义后的 disjoint 候选并行来源审查
+
+- 输入 canonical Artifact：18389848552 / Run 53110042532；canonical JSONL SHA256 由 queue summary 三方校验。
+- 新 disjoint queue 候选：24；本批一次性生成全部独立来源证据。
+- 逐候选读取完整 canonical records；对去重 Source 原始文件重算大小、SHA256、Git blob SHA，并与 Source manifest/canonical snapshot 比对。
+- 证据目录：reports/geosite-mapping-review-evidence-v2/；报告：reports/GEOSITE_DISJOINT_REVIEW_BATCH_003.md。
+- 所有候选 pending；不批准 alias、不创建 override、不改生产 canonical database、不开放 public export。
+- Actions Run：53110557940。

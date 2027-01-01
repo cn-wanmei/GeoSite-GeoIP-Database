@@ -511,3 +511,10 @@
 - [ ] 重新生成 immutable canonical artifact、mapping candidates 与 review queue。
 - [ ] 用新 artifact 重新并行生成 disjoint source evidence；旧 110 项 triage 仅保留历史记录，不再作为批准依据。
 - 映射批准 0；override 0；production merge 0；public export false。
+
+## 修复 matcher 语义后的 disjoint 并行审查（2027-01-01）
+- [x] 基于正确的 v2fly/sing-box matcher map 重新生成 canonical snapshot 和 review queue。
+- [x] 对新 queue 的全部 disjoint 候选一次性批量核验，不再沿用旧 110 项队列。
+- [x] 对候选涉及的唯一原始文件重新验证 SHA256、Git blob SHA、大小和固定 commit provenance。
+- [ ] matcher / attribute / include / license 的正式决策仍需独立门禁；不自动批准。
+- 本次审查 Run：53110557940；报告见 GEOSITE_DISJOINT_REVIEW_BATCH_003.md。

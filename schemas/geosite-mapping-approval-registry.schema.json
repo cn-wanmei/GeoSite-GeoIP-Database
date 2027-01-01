@@ -2,7 +2,7 @@
   "$id": "geosite-mapping-approval-registry.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "Batch approval records for technical mapping equivalence only. Approval never changes license_status and never enables public export. signature_version distinguishes semantic-signature/1 (legacy approved batches) from /2 (new evidence, label_attribute included). Approve batches must bind evidence/canonical hashes, source snapshots and sampling audit; sampling.audit_* fields record the R2 audit binding for batches approved after 2027-01-01 review remediation (absent in legacy batches). Matcher classes: matcher-equal-residual (P1, matcher-only sets equal, residual direction only equal/v2fly-superset, 100% verification + stratified sample >=46) and matcher-subset-small (P3-small, leading-dot-normalized sing matcher strict subset <=20 and <=5%, 100% audit) bind classification_sha256 and per-item proof fields (matcher counts/hashes, norm only counts, residual direction counts, source snapshot hash, proof_sha256).",
+  "description": "Batch approval records for technical mapping equivalence only. Approval never changes license_status and never enables public export. signature_version distinguishes semantic-signature/1 (legacy approved batches) from /2 (new evidence, label_attribute included). Approve batches must bind evidence/canonical hashes, source snapshots and sampling audit; sampling.audit_* fields record the R2 audit binding for batches approved after 2027-01-01 review remediation (absent in legacy batches). Matcher classes: matcher-equal-residual (P1, matcher-only sets equal, residual direction only equal/v2fly-superset, 100% verification + stratified sample >=46) and matcher-subset-small (P3-small, leading-dot-normalized sing matcher strict subset <=20 and <=5%, 100% audit) bind classification_sha256 and per-item proof fields (matcher counts/hashes, norm only counts, residual direction counts, source snapshot hash, proof_sha256). 2027-01-02: leading-dot-single-label (P2 approvable tier, canonical-leading-dot/1) and tightened matcher-subset-small (overlap proof uncovered=0) additionally bind expansion proof fields.",
   "properties": {
     "batches": {
       "items": {
@@ -81,7 +81,8 @@
                 "approval_class": {
                   "enum": [
                     "matcher-equal-residual",
-                    "matcher-subset-small"
+                    "matcher-subset-small",
+                    "leading-dot-single-label"
                   ]
                 }
               },
@@ -120,6 +121,38 @@
                 "classification_sha256"
               ]
             }
+          },
+          {
+            "if": {
+              "properties": {
+                "approval_class": {
+                  "enum": [
+                    "matcher-subset-small",
+                    "leading-dot-single-label"
+                  ]
+                }
+              },
+              "required": [
+                "approval_class"
+              ]
+            },
+            "then": {
+              "properties": {
+                "items": {
+                  "items": {
+                    "required": [
+                      "leading_dot_count",
+                      "leading_dot_single_label_count",
+                      "leading_dot_roots_sha256",
+                      "bare_root_delta_count",
+                      "bare_root_covered_count",
+                      "covered_v2fly_only_count",
+                      "uncovered_v2fly_only_count"
+                    ]
+                  }
+                }
+              }
+            }
           }
         ],
         "properties": {
@@ -128,7 +161,8 @@
               "exact-set",
               "attribute-subset",
               "matcher-equal-residual",
-              "matcher-subset-small"
+              "matcher-subset-small",
+              "leading-dot-single-label"
             ]
           },
           "approved_at": {
@@ -178,7 +212,8 @@
                 "classification": {
                   "enum": [
                     "P1",
-                    "P3"
+                    "P3",
+                    "P2"
                   ]
                 },
                 "leading_dot_normalized": {
@@ -269,6 +304,34 @@
                   "type": "integer"
                 },
                 "v2fly_semantic_sha256": {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "leading_dot_count": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "leading_dot_single_label_count": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "bare_root_delta_count": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "bare_root_covered_count": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "covered_v2fly_only_count": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "uncovered_v2fly_only_count": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "leading_dot_roots_sha256": {
                   "pattern": "^[0-9a-f]{64}$",
                   "type": "string"
                 }

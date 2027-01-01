@@ -40,9 +40,18 @@ records (never trusted from registry/evidence claims alone):
                          of domain_suffix values, is a true subset of the
                          normalized v2fly matcher set with
                          1 <= norm_v2fly_only <= 20 and norm_v2fly_only
-                         <= 5% of the normalized v2fly matcher count, and
-                         the same residual-domination direction holds under
-                         normalized matcher matching.
+                         <= 5% of the normalized v2fly matcher count, every
+                         v2fly-only matcher is already host-covered by the
+                         sing set (overlap proof, uncovered=0; tightened
+                         2027-01-02), and the same residual-domination
+                         direction holds under normalized matcher matching;
+  leading-dot-single-label (P2, canonical-leading-dot/1) normalized matcher
+                         sets equal, 1..8 leading-dot domain_suffix rules,
+                         all roots single-label, leading-dot rules a
+                         minority (<50%) of the label, residual domination
+                         under normalized matching; only host delta is the
+                         bare single-label root(s). All-leading-dot TLD-set
+                         labels never qualify.
 Any other approval_class, a batch/item approval_class disagreement, or an
 approved item whose class proof does not recompute (including disjoint
 items with no proven class) fails the audit. Legacy batches without an
@@ -123,7 +132,9 @@ def digest_set(values: set[str]) -> str:
 APPROVAL_CLASSES = (
     "exact-set", "attribute-subset",
     "matcher-equal-residual", "matcher-subset-small",
+    "leading-dot-single-label",
 )
+LEADING_DOT_MAX = 8
 # matcher-subset-small bounds (user-approved small tier): the normalized
 # v2fly-only matcher count must be at most 20 and at most 5% of the
 # normalized v2fly matcher set.
@@ -178,6 +189,75 @@ def residual_direction_ok(v2_records: list[dict], sing_records: list[dict],
     return True
 
 
+def _host_matches(host, matcher_type, value) -> bool:
+    if not isinstance(value, str):
+        return False
+    if matcher_type == "domain":
+        return host == value
+    if matcher_type == "domain_suffix":
+        return host.endswith(value) if value.startswith(".") else (
+            host == value or host.endswith("." + value))
+    if matcher_type == "domain_keyword":
+        return value in host
+    if matcher_type == "domain_regex":
+        try:
+            return re.search(value, host) is not None
+        except re.error:
+            return False
+    return False
+
+def _matcher_covered(matcher, sing_matchers) -> bool:
+    matcher_type, value = matcher
+    if matcher in sing_matchers:
+        return True
+    if matcher_type == "domain" and isinstance(value, str):
+        parts = value.split(".")
+        parents = [".".join(parts[i:]) for i in range(len(parts))]
+        if ("domain", value) in sing_matchers:
+            return True
+        if any(("domain_suffix", parent) in sing_matchers
+               for parent in parents):
+            return True
+        if any(("domain_suffix", "." + parent) in sing_matchers
+               for parent in parents[1:]):
+            return True
+        return any(_host_matches(value, t, v) for t, v in sing_matchers
+                   if t in ("domain_keyword", "domain_regex"))
+    if matcher_type == "domain_suffix" and isinstance(value, str):
+        root = value[1:] if value.startswith(".") else value
+        parts = root.split(".")
+        parents = [".".join(parts[i:]) for i in range(len(parts))]
+        if any(("domain_suffix", parent) in sing_matchers
+               for parent in parents):
+            return True
+        if value.startswith(".") and any(
+                ("domain_suffix", "." + parent) in sing_matchers
+                for parent in parents):
+            return True
+        if any(("domain_suffix", "." + parent) in sing_matchers
+               for parent in parents[1:]):
+            return True
+        return (("domain_suffix", "." + root) in sing_matchers
+                and (("domain", root) in sing_matchers
+                     or ("domain_suffix", root) in sing_matchers
+                     or any(_host_matches(root, t, v)
+                            for t, v in sing_matchers
+                            if t in ("domain_keyword", "domain_regex"))))
+    if matcher_type == "domain_keyword" and isinstance(value, str):
+        return any(t == "domain_keyword" and isinstance(v, str) and v in value
+                   for t, v in sing_matchers)
+    return False
+
+def _uncovered_v2fly_only(v2_records, sing_records) -> int:
+    sing_matchers = {matcher_key(r) for r in sing_records}
+    sing_norm = {matcher_key(r, normalized=True) for r in sing_records}
+    originals = {}
+    for r in v2_records:
+        if matcher_key(r, normalized=True) not in sing_norm:
+            originals[matcher_key(r, normalized=True)] = matcher_key(r)
+    return sum(1 for m in originals.values()
+               if not _matcher_covered(m, sing_matchers))
+
 def approval_proof(approval_class: str | None, evidence_item: dict,
                    v2_semantics: set[str], sing_semantics: set[str],
                    v2_records: list[dict], sing_records: list[dict]) -> bool:
@@ -209,6 +289,22 @@ def approval_proof(approval_class: str | None, evidence_item: dict,
                 and 1 <= norm_v2fly_only <= MATCHER_SUBSET_SMALL_MAX_ONLY
                 and norm_v2fly_only * 100
                 <= MATCHER_SUBSET_SMALL_MAX_ONLY_PERCENT * len(v2_matchers)
+                and _uncovered_v2fly_only(v2_records, sing_records) == 0
+                and residual_direction_ok(v2_records, sing_records, attr,
+                                          normalized=True))
+    if approval_class == "leading-dot-single-label":
+        v2_matchers = {matcher_key(r, normalized=True) for r in v2_records}
+        sing_matchers = {matcher_key(r, normalized=True)
+                         for r in sing_records}
+        roots = {v[1:] for t, v in (matcher_key(r) for r in sing_records)
+                 if t == "domain_suffix" and isinstance(v, str)
+                 and v.startswith(".")}
+        return (bool(sing_matchers)
+                and v2_matchers == sing_matchers
+                and v2_semantics != sing_semantics
+                and 1 <= len(roots) <= LEADING_DOT_MAX
+                and all("." not in r for r in roots)
+                and len(roots) * 2 < len(sing_matchers)
                 and residual_direction_ok(v2_records, sing_records, attr,
                                           normalized=True))
     return False

@@ -49,7 +49,8 @@ matcher 类别）从 canonical-full 记录独立复算机器证明：
 | `exact-set` | semantic-signature/2 双侧语义集相等且非空 |
 | `attribute-subset` | sing 语义集为 v2fly 语义集的真子集 |
 | `matcher-equal-residual`（P1） | 原始 typed matcher 集完全相等（仅前导点归一化后相等不算，P2 形状由此被拒），且每条 sing 记录都被同 matcher、相同 logical_context/invert 的 v2fly 记录残差支配（v2fly 残差属性为 sing 残差的超集；sing 超集或不可比方向失败），且语义集尚未相等 |
-| `matcher-subset-small`（P3 小规模档，本批暂缓未批准） | sing matcher 集经 domain_suffix 前导点归一化后为归一化 v2fly matcher 集的真子集，`1 <= norm_v2fly_only <= 20` 且 `norm_v2fly_only <= 归一化 v2fly matcher 数的 5%`，且归一化 matcher 匹配下残差支配方向同上 |
+| `matcher-subset-small`（P3 小规模档，2027-01-02 收紧后批准 25 项） | sing matcher 集经 domain_suffix 前导点归一化后为归一化 v2fly matcher 集的真子集，`1 <= norm_v2fly_only <= 20` 且 `norm_v2fly_only <= 归一化 v2fly matcher 数的 5%`，且每条 v2fly-only matcher 已被 sing 主机集覆盖（overlap 证明 uncovered=0），且归一化 matcher 匹配下残差支配方向同上 |
+| `leading-dot-single-label`（P2，2027-01-02 批准 48 项） | 归一化 matcher 集相等，前导点规则 1–8 条、根全单标签、前导点规则占标签 <50%，归一化匹配下残差支配；全前导点 TLD 集标签不合规 |
 
 未知 approval_class、声明不一致、或证明复算不成立的批准项（包括无已证
 类别的 disjoint 项）一律使审计失败（fail-closed）。报告

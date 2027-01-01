@@ -7,11 +7,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from mapping_approval import (audit_matcher_equal_residual,
+from mapping_approval import (audit_leading_dot_single_label,
+                              audit_matcher_equal_residual,
                               audit_matcher_subset_small, build_alias_layer,
-                              build_evidence, build_matcher_equal_residual_batch,
+                              build_evidence,
+                              build_leading_dot_single_label_batch,
+                              build_matcher_equal_residual_batch,
                               build_matcher_subset_small_batch,
                               compute_evidence_sha256,
+                              eligible_leading_dot_single_label,
                               eligible_matcher_equal_residual,
                               eligible_matcher_subset_small, mapping_key,
                               stratified_matcher_sample, validate_registry)
@@ -51,9 +55,21 @@ def fixture_records():
         rec(V2, "beta", "y.example", attrs=["ads"], snapshots=V2_SNAP),
         rec(SING, "beta@ads", "x.example", label_attr="ads", snapshots=SING_SNAPS),
         rec(SING, "beta@ads", "y.example", label_attr="ads", snapshots=SING_SNAPS),
-        # P2 leading-dot only: matcher equal only after normalization
+        # P2 leading-dot but multi-label root: never approvable
         rec(V2, "dotty", "example.com", attrs=["cn"], snapshots=V2_SNAP),
         rec(SING, "dotty", ".example.com", snapshots=SING_SNAPS),
+        # P2 approvable: one single-label leading-dot root, minority of label
+        rec(V2, "brand", "brand", attrs=["cn"], snapshots=V2_SNAP),
+        rec(V2, "brand", "a.brand.example", attrs=["cn"], snapshots=V2_SNAP),
+        rec(V2, "brand", "b.brand.example", attrs=["cn"], snapshots=V2_SNAP),
+        rec(SING, "brand", ".brand", snapshots=SING_SNAPS),
+        rec(SING, "brand", "a.brand.example", snapshots=SING_SNAPS),
+        rec(SING, "brand", "b.brand.example", snapshots=SING_SNAPS),
+        # P2 all-leading-dot TLD set: not approvable
+        rec(V2, "tldset", "aa", attrs=["cn"], snapshots=V2_SNAP),
+        rec(V2, "tldset", "bb", attrs=["cn"], snapshots=V2_SNAP),
+        rec(SING, "tldset", ".aa", snapshots=SING_SNAPS),
+        rec(SING, "tldset", ".bb", snapshots=SING_SNAPS),
         # sing residual superset: never eligible
         rec(V2, "bad", "m.example", snapshots=V2_SNAP),
         rec(SING, "bad", "m.example", attrs=["cn"], snapshots=SING_SNAPS),
@@ -64,13 +80,21 @@ def fixture_records():
         rec(V2, "eps", "eps.example", attrs=["cn"], snapshots=V2_SNAP),
         rec(SING, "eps", "eps.example", snapshots=SING_SNAPS[:1]),
     ]
-    # P3-small: normalized sing subset, 2 v2fly-only of 40 (<=20, <=5%),
-    # one leading-dot sing value, residual superset everywhere
-    for i in range(40):
+    # P3-small covered: normalized sing subset, 2 v2fly-only of 40
+    # (<=20, <=5%) already host-covered by sing ".example" parent suffix
+    records.append(rec(V2, "sub", "example", attrs=["cn"], snapshots=V2_SNAP))
+    for i in range(39):
         records.append(rec(V2, "sub", f"v{i}.example", attrs=["cn"], snapshots=V2_SNAP))
-    for i in range(38):
-        value = ".v0.example" if i == 0 else f"v{i}.example"
-        records.append(rec(SING, "sub", value, snapshots=SING_SNAPS))
+    records.append(rec(SING, "sub", ".example", snapshots=SING_SNAPS))
+    for i in range(37):
+        records.append(rec(SING, "sub", f"v{i}.example", snapshots=SING_SNAPS))
+    # P3-small expanding: 1 v2fly-only of 40 but not host-covered
+    for i in range(40):
+        records.append(rec(V2, "expand", f"e{i}.example", attrs=["cn"],
+                           snapshots=V2_SNAP))
+    for i in range(39):
+        records.append(rec(SING, "expand", f"e{i}.example",
+                           snapshots=SING_SNAPS))
     # P3 but too large a share: 20 v2fly-only of 30 (>5%)
     for i in range(30):
         records.append(rec(V2, "bigsub", f"w{i}.example", attrs=["cn"], snapshots=V2_SNAP))
@@ -94,7 +118,9 @@ def classification_for(evidence, specs):
     """specs: (sing_label, classification, tier, norm_v2fly_only, residual_dirs)"""
     by_label = {x["sing_source_label"]: x for x in evidence["items"]}
     items = []
-    for label, cls, tier, norm_only, residual_dirs in specs:
+    for spec in specs:
+        label, cls, tier, norm_only, residual_dirs = spec[:5]
+        extras = spec[5] if len(spec) > 5 else {}
         item = by_label[label]
         items.append({
             "tier": tier, "sing_source_label": label,
@@ -107,7 +133,10 @@ def classification_for(evidence, specs):
             "v2fly_only_count": item["v2fly_only_count"],
             "sing_only_count": item["sing_only_count"],
             "norm_v2fly_only": norm_only, "norm_sing_only": 0,
-            "leading_dot_sing_rules": 0, "residual_dirs": residual_dirs,
+            "leading_dot_sing_rules": extras.get("leading_dot_sing_rules", 0),
+            "uncovered_v2fly_only_count":
+                extras.get("uncovered_v2fly_only_count", 0),
+            "residual_dirs": residual_dirs,
             "decision": "pending", "license_status": "review",
             "public_export_allowed": False})
     return {"schema_version": "1.0.0", "evidence_sha256": evidence["evidence_sha256"],
@@ -118,10 +147,18 @@ def main_classification(evidence):
     return classification_for(evidence, [
         ("alpha", "P1", "other", 0, {"v2fly_residual_superset": 2}),
         ("beta@ads", "P1", "disjoint", 0, {"equal": 1, "v2fly_residual_superset": 1}),
-        ("dotty", "P2", "disjoint", 0, {"v2fly_residual_superset": 1}),
+        ("dotty", "P2", "disjoint", 0, {"v2fly_residual_superset": 1},
+         {"leading_dot_sing_rules": 1}),
+        ("brand", "P2", "other", 0, {"v2fly_residual_superset": 3},
+         {"leading_dot_sing_rules": 1}),
+        ("tldset", "P2", "disjoint", 0, {"v2fly_residual_superset": 2},
+         {"leading_dot_sing_rules": 2}),
         ("bad", "P4", "other", 0, {"sing_residual_superset": 1}),
         ("sub", "P3", "other", 2, {"v2fly_residual_superset": 38}),
-        ("bigsub", "P3", "other", 20, {"v2fly_residual_superset": 10}),
+        ("expand", "P3", "other", 1, {"v2fly_residual_superset": 39},
+         {"uncovered_v2fly_only_count": 1}),
+        ("bigsub", "P3", "other", 20, {"v2fly_residual_superset": 10},
+         {"uncovered_v2fly_only_count": 20}),
     ])
 
 def registry_for(batch):
@@ -159,11 +196,21 @@ class MatcherClassTests(unittest.TestCase):
         self.assertEqual((proof["sing_matcher_count"], proof["v2fly_matcher_count"],
                           proof["matcher_v2fly_only_count"],
                           proof["matcher_sing_only_count"]), (38, 40, 2, 0))
-        # dotty (P2), bad (sing superset), bigsub (>5%), exact, subset
-        # (attribute-subset class) and eps (stable/unstable) are all excluded
-        eligible_labels = {x["sing_source_label"] for x in p1 + p3}
+        self.assertEqual(proof["uncovered_v2fly_only_count"], 0)
+        self.assertEqual(proof["covered_v2fly_only_count"], 2)
+        self.assertEqual(proof["bare_root_delta_count"], 1)
+        p2 = eligible_leading_dot_single_label(self.evidence, self.records,
+                                               self.classification)
+        self.assertEqual([x["sing_source_label"] for x in p2], ["brand"])
+        self.assertEqual(p2[0]["proof"]["leading_dot_count"], 1)
+        self.assertEqual(p2[0]["proof"]["bare_root_delta_count"], 1)
+        # dotty (multi-label root), tldset (all-leading-dot), bad (sing
+        # superset), expand (small but expanding), bigsub (>5%), exact,
+        # subset (attribute-subset) and eps (stable/unstable) excluded
+        eligible_labels = {x["sing_source_label"] for x in p1 + p2 + p3}
         self.assertTrue(eligible_labels.isdisjoint(
-            {"dotty", "bad", "bigsub", "exact", "subset", "eps"}))
+            {"dotty", "tldset", "bad", "expand", "bigsub", "exact",
+             "subset", "eps"}))
 
     def test_classification_mismatch_fails_closed(self):
         # missing P1 entry
@@ -274,6 +321,34 @@ class MatcherClassTests(unittest.TestCase):
             build_matcher_subset_small_batch(
                 self.evidence, self.records, self.classification,
                 {**audit, "full_verified_count": 0}, "p3-2", "user", "2027-01-01")
+
+    def test_p2_batch_alias_and_tamper(self):
+        p2 = eligible_leading_dot_single_label(self.evidence, self.records,
+                                               self.classification)
+        sample = stratified_matcher_sample(
+            p2, self.classification, self.evidence["evidence_sha256"],
+            minimum=12)
+        audit = audit_leading_dot_single_label(
+            self.evidence, p2, sample, self.v2_records, self.sing_records,
+            self.classification)
+        self.assertEqual(audit["result"], "pass")
+        batch = build_leading_dot_single_label_batch(
+            self.evidence, self.records, self.classification, sample, audit,
+            "p2-1", "user", "2027-01-02")
+        self.assertEqual(batch["approval_class"], "leading-dot-single-label")
+        registry = registry_for(batch)
+        self.assertEqual(validate_registry(registry), [])
+        layer = build_alias_layer(self.evidence, registry,
+                                  records=self.records,
+                                  classification=self.classification)
+        alias = layer["aliases"][0]
+        self.assertEqual((alias["mapping_decision"], alias["license_status"],
+                          alias["public_export_allowed"]),
+                         ("approved", "review", False))
+        self.assertEqual(alias["bare_root_delta_count"], 1)
+        tampered = json.loads(json.dumps(registry))
+        tampered["batches"][0]["items"][0]["uncovered_v2fly_only_count"] = 1
+        self.assertTrue(validate_registry(tampered))
 
     def test_sampler_stratified_46_coverage(self):
         items, cls_items = [], []

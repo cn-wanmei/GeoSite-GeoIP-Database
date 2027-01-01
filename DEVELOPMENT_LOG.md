@@ -2012,3 +2012,30 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 ### 后续安排
 1. P2 canonical 前导点策略与三客户端行为测试；P3 阈值与候选名单重新分档后再决策。
 2. PR#14 补强剩余：分类独立审计、build_id 统一。
+
+## 2027-01-02：P2 前导点策略定版 + P3 重新分档，批准 48+25 项
+
+### 推进详情
+- 回填：P1 批准 PR #15 已合并（合并提交 57fe558，CI validate Run 53162913688 success）；Rules 安全修复 PR #8 已合并 b70f160。active 1,914、pending 118（P2 54/P3 62/P4 2）。
+- 先检阅三客户端最新官方文档并记录版本/链接（docs/P2_P3_LEADING_DOT_AND_SUBSET_POLICY.md）：Mihomo v1.19.36（wiki.metacubex.one 通配语法/路由规则/rule-providers 内容页）、sing-box v1.14.13 稳定（sing-box.sagernet.org headless-rule/route rule，另 v1.15.0-beta.8 预览）、Egern 2.22.0（egernapp.com rules/DNS 页）。结论：`.x` 仅子域、`x`/`+.x` 本身+子域；Egern `domain_suffix: cn` 本身+子域且未记载前导点语义。
+- 根域/子域真实解析实测：Mihomo v1.19.36 domain behavior `.baidu` 不匹配裸 `baidu`、匹配 `www.baidu`/`a.b.baidu`，`+.fox` 本身+子域，裸值精确；sing-box v1.14.13 `domain_suffix: [".baidu","fox"]` 同结论且 `.srs` 往返保留前导点原值。Egern 无桌面内核未真机，维持 research 不标 tested。
+- canonical-leading-dot/1 定版：canonical 保留原始 matcher，前导点归一化只作比较证明，裸根增量以计数+根列表哈希绑定批次；渲染侧能表达仅子域者必须保留前导点，只能本身+子域者须如实标注不等价。
+- P2 54 项分档：可批 48 项（前导点规则 1–8 条、根全单标签、占标签 <50%；前导点合计 64 条，裸根增量 56 个、另 8 个已被同标签 matcher 覆盖）；不可批 6 项全前导点 TLD 集（927 条）保持 pending。
+- P3 62 项重新分档：阈值 ≤20 条且 ≤5% 之外收紧 overlap 证明（uncovered_v2fly_only=0 才可批）；可批 25 项（v2fly-only 92 条全部已被 sing 覆盖、不扩大匹配，裸根增量 27 个），小规模扩大 11 项与大规模 26 项保持 pending。
+- append-only 两批：`stage2-leading-dot-single-label-v2-20270102` 48 项（items_sha256 e65695db…，48/48 全量验证+抽样 12，0 错误）与 `stage2-matcher-subset-small-v2-20270102` 25 项（items_sha256 f0f8953f…，25/25 全量验证，0 错误）。active 1,914→1,987，pending 118→45（P2 6/P3 37/P4 2）；三字段解耦，明细内部、公开只摘要。
+- 合并 snapshot 重建 190,553（251,107−60,554，v2fly 122,085+sing 68,468，保留 sing 标签恰为 pending 45，public_export=false）；跨仓勾稽审计适配新类别后 39 项检查全过，correspondence/audit 摘要已更新；内部备份+恢复演练通过（active=1,987）。
+
+### 当前进度
+- active 1,987、pending 45；公开导出仍关闭，sing review 隔离。
+- 遗留：P2 全前导点 TLD 集 6 项与 P3 扩大/大规模 37 项、P4 2 项的后续决策；Snapshot CI 403；真机抽查；Rules 渲染侧前导点保留适配。
+
+### 是否成功、失败与修复
+- 成功。失败记录：覆盖证明首版漏判「后缀根被前导点父后缀覆盖」，2 项误判扩大，修正后全量复算改判不扩大并以修正口径批准；alias 复验首跑因 classification 版本演进（P1 绑定旧版哈希）失败，改为按批次绑定哈希逐版复验后通过；覆盖证明对大标签过慢，优化为后缀父级集合查找。
+- 推送排除 `.github/workflows/build-internal-snapshot.yml` 备件，避免 Workflows 权限 403。
+
+### 测试结果
+- 本地全量测试与 CI 以本 PR checks 为准，无 check runs 时不宣称 CI 通过；勾稽审计 39 项 pass。提交 SHA 以 PR head 为准，合并后下一次记录回填。
+
+### 后续安排
+1. pending 45 项逐项/分档决策（全前导点 TLD 集是否永久分开、P3 扩大档是否接受语义增量）。
+2. Rules 侧按 canonical-leading-dot/1 适配前导点保留与能力矩阵标注；公开导出仍须真机抽查后单独批准。

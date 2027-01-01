@@ -100,12 +100,58 @@
     "license_status": "review",
     "public_export_allowed": false
   },
+  "p2_leading_dot_single_label_batch": {
+    "batch_id": "stage2-leading-dot-single-label-v2-20270102",
+    "approval_class": "leading-dot-single-label",
+    "approved_count": 48,
+    "items_sha256": "e65695dbf7ef316afbe22bfbf1aa30371c74a168cfb46d2efadbc49a202fc66e",
+    "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
+    "audit": {
+      "full_verified_count": 48,
+      "sample_count": 12,
+      "error_count": 0,
+      "result": "pass",
+      "sample_keys_sha256": "f2123302bd09d6044f4c7e69ab408a2cbcba4153cdcfc5cffefeb2285f70b433"
+    },
+    "leading_dot_count": 64,
+    "bare_root_delta_count": 56,
+    "bare_root_covered_count": 8,
+    "mapping_decision": "approved",
+    "license_status": "review",
+    "public_export_allowed": false
+  },
+  "p3_matcher_subset_small_batch": {
+    "batch_id": "stage2-matcher-subset-small-v2-20270102",
+    "approval_class": "matcher-subset-small",
+    "approved_count": 25,
+    "active_approvals_total": 1987,
+    "items_sha256": "f0f8953fdf0d64b73af93a6e1d194cd66708ad9b09e1b019208cfec79bb86c61",
+    "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
+    "audit": {
+      "full_verified_count": 25,
+      "sample_count": 25,
+      "error_count": 0,
+      "result": "pass",
+      "sample_keys_sha256": "d371dbed01ae5d86d64fb7df5df78d0f7c95e50e91446793058b3bff07e7f410"
+    },
+    "covered_v2fly_only_count": 92,
+    "uncovered_v2fly_only_count": 0,
+    "bare_root_delta_count": 27,
+    "remaining_pending": {
+      "P2": 6,
+      "P3": 37,
+      "P4": 2
+    },
+    "mapping_decision": "approved",
+    "license_status": "review",
+    "public_export_allowed": false
+  },
   "summary_only": true,
   "r4_decision": "R4 user decision A (2027-01-01): public repository keeps counts, batch ids, hashes and conclusion summaries only; per-item mapping detail is held in internal storage outside the public tree and identified here by SHA256. Detail published before this decision remains in Git history/forks/clones and cannot be erased by summarizing the current tree. public_export_allowed=false is a data field, not access control.",
   "internal_detail_file": {
     "filename": "evidence-summary.json",
-    "sha256": "1ebef25ff433ed8a37a11d7cc8100597acaa6a604c584e3d06175c61bd681dfe",
-    "byte_size": 4017,
+    "sha256": "acae2e4436fec7e7c090cb029c8b64a95893163901859645a8347e3f840c7fe3",
+    "byte_size": 5704,
     "storage": "internal storage outside the public repository (identified by sha256 only; no detail in public tree)"
   }
 }

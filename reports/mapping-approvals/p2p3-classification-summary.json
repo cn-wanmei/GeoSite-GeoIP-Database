@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "summary_only": true,
+  "date": "2027-01-02",
+  "policy": "canonical-leading-dot/1 + tightened matcher-subset-small overlap proof",
+  "p2": {
+    "total": 54,
+    "approvable_leading_dot_single_label": 48,
+    "not_approvable_all_leading_dot_tld_set": 6,
+    "leading_dot_rules_total": 991,
+    "approved_bare_root_delta_count": 56,
+    "approved_bare_root_covered_count": 8
+  },
+  "p3": {
+    "total": 62,
+    "approvable_small_covered": 25,
+    "not_approvable_small_expanding": 11,
+    "not_approvable_large": 26,
+    "threshold": "normalized v2fly-only matchers 1..20 and <=5% of v2fly_rule_count, plus uncovered_v2fly_only_count == 0",
+    "approved_covered_v2fly_only_count": 92,
+    "approved_uncovered_v2fly_only_count": 0,
+    "approved_bare_root_delta_count": 27
+  },
+  "active_approvals_total": 1987,
+  "remaining_pending": 45,
+  "pending_breakdown": {"P2": 6, "P3": 37, "P4": 2},
+  "merged_record_count": 190553,
+  "conclusion": "P2 approvable tier and P3 small covered tier approved append-only; remaining items stay pending; per-item detail held in internal storage only",
+  "license_status": "review",
+  "public_export_allowed": false
+}

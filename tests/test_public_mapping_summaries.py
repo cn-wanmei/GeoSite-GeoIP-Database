@@ -35,20 +35,22 @@ class CurrentPublicTreeTests(unittest.TestCase):
         # Option A (2027-01-01): /1 batches revoked append-only, 1,465
         # re-approved under semantic-signature/2; step 1 then approved the
         # attribute-subset 19 under /2 (2 invalidated /1 items stay pending).
-        self.assertEqual(alias["alias_count"], 1914)
+        self.assertEqual(alias["alias_count"], 1987)
         self.assertEqual({b["batch_id"]: b["alias_count"]
                           for b in alias["batches"]},
                          {"stage2-exact-set-v2-20270101": 1465,
                           "stage2-attribute-subset-v2-20270101": 19,
-                          "stage2-matcher-equal-residual-v2-20270101": 430})
+                          "stage2-matcher-equal-residual-v2-20270101": 430,
+                          "stage2-leading-dot-single-label-v2-20270102": 48,
+                          "stage2-matcher-subset-small-v2-20270102": 25})
         self.assertTrue(all(len(b["aliases_sha256"]) == 64
                             for b in alias["batches"]))
         registry = load("registry.json")
         self.assertTrue(registry["summary_only"])
-        self.assertEqual(registry["active_approval_count"], 1914)
+        self.assertEqual(registry["active_approval_count"], 1987)
         # append-only history: 1,654 + 21 revoked /1 items + 1,465 + 19 /2 items
         self.assertEqual(sum(b.get("item_count", 0) for b in registry["batches"]),
-                         1654 + 21 + 1465 + 19 + 430)
+                         1654 + 21 + 1465 + 19 + 430 + 48 + 25)
         self.assertEqual(
             {b["revokes_batch_id"] for b in registry["batches"]
              if b["decision"] == "revoke"},

@@ -51,7 +51,7 @@ Review remediation 2027-01-01 (ChatGPT independent review R1/R2/R3/R5):
   in Git history/forks and cannot be erased by this change.
 """
 from __future__ import annotations
-import argparse, hashlib, json, math, sys
+import argparse, hashlib, json, math, re, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -400,12 +400,38 @@ def build_attribute_subset_batch(evidence: dict, audit: dict, batch_id: str, app
 # license_status (review) or public_export_allowed (false).
 MATCHER_EQUAL_RESIDUAL = "matcher-equal-residual"
 MATCHER_SUBSET_SMALL = "matcher-subset-small"
-MATCHER_APPROVAL_CLASSES = (MATCHER_EQUAL_RESIDUAL, MATCHER_SUBSET_SMALL)
-_CLASSIFICATION_OF = {MATCHER_EQUAL_RESIDUAL: "P1", MATCHER_SUBSET_SMALL: "P3"}
+LEADING_DOT_SINGLE_LABEL = "leading-dot-single-label"
+MATCHER_APPROVAL_CLASSES = (MATCHER_EQUAL_RESIDUAL, MATCHER_SUBSET_SMALL,
+                            LEADING_DOT_SINGLE_LABEL)
+_CLASSIFICATION_OF = {MATCHER_EQUAL_RESIDUAL: "P1", MATCHER_SUBSET_SMALL: "P3",
+                      LEADING_DOT_SINGLE_LABEL: "P2"}
+# canonical-leading-dot/1 (2027-01-02): canonical records always retain the
+# original matcher_value (sing ".tld" is never rewritten to "tld" in
+# canonical data); leading-dot normalization is a comparison proof only.
+# P2 approvable tier: normalized matcher sets equal, 1..8 leading-dot
+# domain_suffix rules, every leading-dot root is a single label, and the
+# leading-dot rules are a minority (<50%) of the label -- the only host-set
+# delta versus the v2fly side is the enumerated bare single-label root(s)
+# (recorded by count/hash in the proof; root already covered by another
+# sing matcher counts as covered, not delta). All-leading-dot TLD-set
+# labels (dot rules == whole label) are NOT approvable under this class.
+# P3-small is tightened the same day: besides <=20 / <=5%, every
+# v2fly-only normalized matcher must already be host-covered by the sing
+# set (overlap proof), so approval adds no new host except possibly the
+# same enumerated bare single-label root(s). Expanding small items and
+# large items stay pending.
 V2_ID = "geosite.v2fly.domain-list-community"
 P3_SMALL_MAX_V2FLY_ONLY = 20
+P2_MAX_LEADING_DOT = 8
 P1_SAMPLE_MINIMUM = 46
+P2_SAMPLE_MINIMUM = 12
+_SAMPLE_MINIMUM = {MATCHER_EQUAL_RESIDUAL: P1_SAMPLE_MINIMUM,
+                   LEADING_DOT_SINGLE_LABEL: P2_SAMPLE_MINIMUM}
 SPECIAL_ATTRIBUTES = ("ads", "telemetry", "cn", "!cn")
+_EXPANSION_FIELDS = ("leading_dot_count", "leading_dot_single_label_count",
+                     "leading_dot_roots_sha256", "bare_root_delta_count",
+                     "bare_root_covered_count", "covered_v2fly_only_count",
+                     "uncovered_v2fly_only_count")
 _PROOF_FIELDS = ("classification", "leading_dot_normalized",
                  "v2fly_matcher_count", "sing_matcher_count",
                  "v2fly_matcher_sha256", "sing_matcher_sha256",
@@ -413,6 +439,12 @@ _PROOF_FIELDS = ("classification", "leading_dot_normalized",
                  "residual_equal_count", "residual_v2fly_superset_count",
                  "residual_other_count", "source_snapshot_count",
                  "source_snapshot_sha256")
+# P1 batches approved 2027-01-01 bind proof_sha256 over _PROOF_FIELDS only;
+# the two 2027-01-02 classes additionally bind the expansion proof fields.
+_PROOF_FIELDS_BY_CLASS = {
+    MATCHER_EQUAL_RESIDUAL: _PROOF_FIELDS,
+    MATCHER_SUBSET_SMALL: _PROOF_FIELDS + _EXPANSION_FIELDS,
+    LEADING_DOT_SINGLE_LABEL: _PROOF_FIELDS + _EXPANSION_FIELDS}
 
 def matcher_key(record: dict, normalize_leading_dot: bool = False) -> str:
     """Matcher-only identity: type/value/logical_context/invert, no attributes.
@@ -521,6 +553,112 @@ def _snapshot_pins_ok(evidence: dict, v2_records, sing_records) -> bool:
             return False
     return True
 
+def _host_matches(host: str, matcher_type, value) -> bool:
+    """Host-set membership for one matcher (conservative, documented
+    semantics: domain exact; domain_suffix ".x" subdomains only, "x"
+    itself+subdomains; domain_keyword substring; domain_regex search)."""
+    if not isinstance(value, str):
+        return False
+    if matcher_type == "domain":
+        return host == value
+    if matcher_type == "domain_suffix":
+        return host.endswith(value) if value.startswith(".") else (
+            host == value or host.endswith("." + value))
+    if matcher_type == "domain_keyword":
+        return value in host
+    if matcher_type == "domain_regex":
+        try:
+            return re.search(value, host) is not None
+        except re.error:
+            return False
+    return False
+
+def _matcher_host_covered(matcher_type, value, sing_matchers) -> bool:
+    """True only if the v2fly matcher's whole host set is provably inside
+    the sing host set (suffix/domain/keyword containment; regex only when
+    identical). Anything unprovable counts as uncovered (fail-closed)."""
+    if (matcher_type, value) in sing_matchers:
+        return True
+    if matcher_type == "domain" and isinstance(value, str):
+        parts = value.split(".")
+        parents = [".".join(parts[i:]) for i in range(len(parts))]
+        if ("domain", value) in sing_matchers:
+            return True
+        if any(("domain_suffix", parent) in sing_matchers
+               for parent in parents):
+            return True
+        if any(("domain_suffix", "." + parent) in sing_matchers
+               for parent in parents[1:]):
+            return True
+        return any(_host_matches(value, t, v) for t, v in sing_matchers
+                   if t in ("domain_keyword", "domain_regex"))
+    if matcher_type == "domain_suffix" and isinstance(value, str):
+        root = value[1:] if value.startswith(".") else value
+        parts = root.split(".")
+        parents = [".".join(parts[i:]) for i in range(len(parts))]
+        if any(("domain_suffix", parent) in sing_matchers
+               for parent in parents):
+            return True
+        if value.startswith(".") and any(
+                ("domain_suffix", "." + parent) in sing_matchers
+                for parent in parents):
+            return True
+        if any(("domain_suffix", "." + parent) in sing_matchers
+               for parent in parents[1:]):
+            return True
+        # root itself covered exactly + subdomains covered by ".root"
+        if (("domain_suffix", "." + root) in sing_matchers
+                and (("domain", root) in sing_matchers
+                     or ("domain_suffix", root) in sing_matchers
+                     or any(_host_matches(root, t, v)
+                            for t, v in sing_matchers
+                            if t in ("domain_keyword", "domain_regex")))):
+            return True
+        return False
+    if matcher_type == "domain_keyword" and isinstance(value, str):
+        return any(t == "domain_keyword" and isinstance(v, str) and v in value
+                   for t, v in sing_matchers)
+    return False
+
+def _expansion_proof(v2_records, sing_records) -> dict:
+    """Overlap/expansion proof: leading-dot roots and v2fly-only coverage.
+
+    Computed on normalized matcher identity; original matcher values are
+    retained everywhere else (canonical-leading-dot/1)."""
+    sing_matchers = {(r.get("matcher_type"), r.get("matcher_value"))
+                     for r in sing_records}
+    v2_matchers = {(r.get("matcher_type"), r.get("matcher_value"))
+                   for r in v2_records}
+    def normalized(matchers):
+        return {(t, v[1:] if t == "domain_suffix" and isinstance(v, str)
+                 and v.startswith(".") else v) for t, v in matchers}
+    roots = sorted({v[1:] for t, v in sing_matchers
+                    if t == "domain_suffix" and isinstance(v, str)
+                    and v.startswith(".")})
+    covered_roots = [r for r in roots
+                     if ("domain", r) in sing_matchers
+                     or ("domain_suffix", r) in sing_matchers
+                     or any(_host_matches(r, t, v) for t, v in sing_matchers
+                            if t in ("domain_keyword", "domain_regex"))]
+    v2_only = normalized(v2_matchers) - normalized(sing_matchers)
+    # original v2fly matcher for each normalized v2fly-only identity
+    originals = {}
+    for t, v in v2_matchers:
+        key = (t, v[1:] if t == "domain_suffix" and isinstance(v, str)
+               and v.startswith(".") else v)
+        if key in v2_only:
+            originals[key] = (t, v)
+    uncovered = [m for m in originals.values()
+                 if not _matcher_host_covered(m[0], m[1], sing_matchers)]
+    return {
+        "leading_dot_count": len(roots),
+        "leading_dot_single_label_count": sum(1 for r in roots if "." not in r),
+        "leading_dot_roots_sha256": sha256_text(canon(roots)),
+        "bare_root_delta_count": len(roots) - len(covered_roots),
+        "bare_root_covered_count": len(covered_roots),
+        "covered_v2fly_only_count": len(v2_only) - len(uncovered),
+        "uncovered_v2fly_only_count": len(uncovered)}
+
 def matcher_proof(item: dict, v2_records, sing_records, approval_class: str) -> dict:
     """Recompute the matcher/residual proof for one mapping from records.
 
@@ -531,7 +669,7 @@ def matcher_proof(item: dict, v2_records, sing_records, approval_class: str) -> 
     """
     if approval_class not in MATCHER_APPROVAL_CLASSES:
         raise ValueError(f"unknown matcher approval_class: {approval_class!r}")
-    normalize = approval_class == MATCHER_SUBSET_SMALL
+    normalize = approval_class != MATCHER_EQUAL_RESIDUAL
     mapping_attribute = (item["attribute"]
                          if item["mapping_type"] == "attribute-variant-to-base-label"
                          else None)
@@ -550,6 +688,7 @@ def matcher_proof(item: dict, v2_records, sing_records, approval_class: str) -> 
             residual["v2fly_residual_superset"] += 1
         else:
             residual["other"] += 1
+    expansion = _expansion_proof(v2_records, sing_records)
     snap_count, snap_sha = _source_snapshot_digest(list(v2_records) + list(sing_records))
     proof = {
         "classification": _CLASSIFICATION_OF[approval_class],
@@ -564,8 +703,9 @@ def matcher_proof(item: dict, v2_records, sing_records, approval_class: str) -> 
         "residual_v2fly_superset_count": residual["v2fly_residual_superset"],
         "residual_other_count": residual["other"],
         "source_snapshot_count": snap_count,
-        "source_snapshot_sha256": snap_sha}
-    proof["proof_sha256"] = sha256_text(canon(proof))
+        "source_snapshot_sha256": snap_sha, **expansion}
+    proof["proof_sha256"] = sha256_text(canon(
+        {f: proof[f] for f in _PROOF_FIELDS_BY_CLASS[approval_class]}))
     return proof
 
 def _proof_ok(item: dict, proof: dict, approval_class: str) -> bool:
@@ -576,11 +716,27 @@ def _proof_ok(item: dict, proof: dict, approval_class: str) -> bool:
                 and proof["matcher_v2fly_only_count"] == 0
                 and proof["matcher_sing_only_count"] == 0
                 and proof["v2fly_matcher_sha256"] == proof["sing_matcher_sha256"])
+    if approval_class == LEADING_DOT_SINGLE_LABEL:
+        return (proof["v2fly_matcher_count"] == proof["sing_matcher_count"] > 0
+                and proof["matcher_v2fly_only_count"] == 0
+                and proof["matcher_sing_only_count"] == 0
+                and proof["v2fly_matcher_sha256"] == proof["sing_matcher_sha256"]
+                and 1 <= proof["leading_dot_count"] <= P2_MAX_LEADING_DOT
+                and proof["leading_dot_single_label_count"]
+                    == proof["leading_dot_count"]
+                and proof["leading_dot_count"] * 2 < proof["sing_matcher_count"]
+                and proof["uncovered_v2fly_only_count"] == 0
+                and proof["bare_root_delta_count"]
+                    + proof["bare_root_covered_count"]
+                    == proof["leading_dot_count"])
     only = proof["matcher_v2fly_only_count"]
     return (0 < proof["sing_matcher_count"] < proof["v2fly_matcher_count"]
             and proof["matcher_sing_only_count"] == 0
             and 1 <= only <= P3_SMALL_MAX_V2FLY_ONLY
-            and only * 20 <= item["v2fly_rule_count"])  # only <= 5% of v2fly
+            and only * 20 <= item["v2fly_rule_count"]  # only <= 5% of v2fly
+            and proof["uncovered_v2fly_only_count"] == 0
+            and proof["leading_dot_single_label_count"]
+                == proof["leading_dot_count"])
 
 def _matcher_eligible(evidence: dict, records, approval_class: str) -> list:
     """Recompute eligibility from canonical records (no classification input).
@@ -639,7 +795,15 @@ def _classification_expected(classification: dict, approval_class: str) -> dict:
             only = entry.get("norm_v2fly_only")
             if not (isinstance(only, int) and 1 <= only <= P3_SMALL_MAX_V2FLY_ONLY
                     and isinstance(entry.get("v2fly_rule_count"), int)
-                    and only * 20 <= entry["v2fly_rule_count"]):
+                    and only * 20 <= entry["v2fly_rule_count"]
+                    and entry.get("uncovered_v2fly_only_count") == 0):
+                continue
+        if approval_class == LEADING_DOT_SINGLE_LABEL:
+            dots = entry.get("leading_dot_sing_rules")
+            if not (isinstance(dots, int) and 1 <= dots <= P2_MAX_LEADING_DOT
+                    and isinstance(entry.get("sing_rule_count"), int)
+                    and dots * 2 < entry["sing_rule_count"]
+                    and entry.get("uncovered_v2fly_only_count") == 0):
                 continue
         if entry.get("decision") != "pending":
             raise ValueError(f"classification item is not pending: {key}")
@@ -700,6 +864,12 @@ def eligible_matcher_subset_small(evidence: dict, records, classification: dict)
     """P3-small items with proof; raises unless recomputation == classification."""
     return _eligible_matcher(evidence, records, classification, MATCHER_SUBSET_SMALL)
 
+def eligible_leading_dot_single_label(evidence: dict, records,
+                                      classification: dict) -> list:
+    """P2 approvable-tier items; raises unless recomputation == classification."""
+    return _eligible_matcher(evidence, records, classification,
+                             LEADING_DOT_SINGLE_LABEL)
+
 def stratified_matcher_sample(items: list, classification: dict, seed: str,
                               minimum: int = P1_SAMPLE_MINIMUM,
                               rate: float = 0.05) -> list:
@@ -755,17 +925,18 @@ def stratified_matcher_sample(items: list, classification: dict, seed: str,
         take(item)
     return sorted(chosen, key=mapping_key)
 
-def _verify_matcher_sample(items: list, sample: list, classification: dict) -> None:
-    """P1 sample gate: subset, >=46 (or all), small-diff + special attrs."""
+def _verify_matcher_sample(items: list, sample: list, classification: dict,
+                           approval_class: str = MATCHER_EQUAL_RESIDUAL) -> None:
+    """Sample gate: subset, class minimum (or all), small-diff + special attrs."""
     item_keys = {mapping_key(x) for x in items}
     sample_keys = [mapping_key(x) for x in sample]
     if not sample or len(set(sample_keys)) != len(sample_keys) \
             or not set(sample_keys) <= item_keys:
         raise ValueError("audit sample is not a duplicate-free subset of the "
                          "eligible items; whole batch paused (fail-closed)")
-    minimum = min(P1_SAMPLE_MINIMUM, len(items))
+    minimum = min(_SAMPLE_MINIMUM[approval_class], len(items))
     if len(sample) < minimum:
-        raise ValueError(f"P1 stratified sample must contain at least {minimum} "
+        raise ValueError(f"stratified sample must contain at least {minimum} "
                          f"items, got {len(sample)}; whole batch paused (fail-closed)")
     tiers = {}
     for entry in classification.get("items", []):
@@ -819,9 +990,9 @@ def _audit_matcher(evidence: dict, items: list, sample: list, v2fly_records,
     if {mapping_key(x) for x in items} != set(expected):
         errors.append({"error": f"eligible set does not match classification "
                                 f"{_CLASSIFICATION_OF[approval_class]} set"})
-    if approval_class == MATCHER_EQUAL_RESIDUAL:
+    if approval_class in _SAMPLE_MINIMUM:
         try:
-            _verify_matcher_sample(items, sample, classification)
+            _verify_matcher_sample(items, sample, classification, approval_class)
         except ValueError as exc:
             errors.append({"error": str(exc)})
     elif [mapping_key(x) for x in sample] != [mapping_key(x) for x in items]:
@@ -897,6 +1068,13 @@ def audit_matcher_subset_small(evidence: dict, items: list, v2fly_records,
     return _audit_matcher(evidence, items, items, v2fly_records, sing_records,
                           classification, MATCHER_SUBSET_SMALL)
 
+def audit_leading_dot_single_label(evidence: dict, items: list, sample: list,
+                                   v2fly_records, sing_records,
+                                   classification: dict) -> dict:
+    """P2 audit: 100% verification + stratified sample >=12."""
+    return _audit_matcher(evidence, items, sample, v2fly_records, sing_records,
+                          classification, LEADING_DOT_SINGLE_LABEL)
+
 def _build_matcher_batch(evidence: dict, records, classification: dict,
                          sample: list, audit: dict, batch_id: str,
                          approved_by: str, approved_at: str,
@@ -906,8 +1084,8 @@ def _build_matcher_batch(evidence: dict, records, classification: dict,
     eligible = _eligible_matcher(evidence, records, classification, approval_class)
     if not eligible:
         raise ValueError(f"no eligible {approval_class} items")
-    if approval_class == MATCHER_EQUAL_RESIDUAL:
-        _verify_matcher_sample(eligible, sample, classification)
+    if approval_class in _SAMPLE_MINIMUM:
+        _verify_matcher_sample(eligible, sample, classification, approval_class)
     else:
         sample = eligible
     _verify_audit_binding(evidence, sample, audit, approval_class)
@@ -935,7 +1113,8 @@ def _build_matcher_batch(evidence: dict, records, classification: dict,
         "sing_semantic_sha256": x["sing_semantic_sha256"],
         "v2fly_rule_count": x["v2fly_rule_count"],
         "v2fly_semantic_sha256": x["v2fly_semantic_sha256"],
-        **{field: x["proof"][field] for field in _PROOF_FIELDS},
+        **{field: x["proof"][field]
+           for field in _PROOF_FIELDS_BY_CLASS[approval_class]},
         "proof_sha256": x["proof"]["proof_sha256"]}
         for x in eligible]
     return {
@@ -987,12 +1166,32 @@ def build_matcher_subset_small_batch(evidence: dict, records,
     return _build_matcher_batch(
         evidence, records, classification, [], audit, batch_id,
         approved_by, approved_at, MATCHER_SUBSET_SMALL,
-        "P3-small matcher-subset-small: sing matcher set a strict subset of "
-        "v2fly under domain_suffix leading-dot normalization, v2fly-only "
-        "matchers <=20 and <=5% of v2fly_rule_count, residual direction only "
-        "equal/v2fly-superset; eligibility recomputed from canonical records "
-        "matches classification P3-small item for item; 100% audit; label "
-        "semantics widen to the v2fly superset")
+        "P3-small matcher-subset-small (tightened 2027-01-02): sing matcher "
+        "set a strict subset of v2fly under domain_suffix leading-dot "
+        "normalization, v2fly-only matchers <=20 and <=5% of "
+        "v2fly_rule_count AND every v2fly-only matcher already host-covered "
+        "by the sing set (overlap proof, uncovered=0), residual direction "
+        "only equal/v2fly-superset; the only possible host delta is the "
+        "enumerated bare single-label root(s) of leading-dot rules; "
+        "eligibility recomputed from canonical records matches "
+        "classification item for item; 100% audit")
+
+def build_leading_dot_single_label_batch(evidence: dict, records,
+                                         classification: dict, sample: list,
+                                         audit: dict, batch_id: str,
+                                         approved_by: str,
+                                         approved_at: str) -> dict:
+    """Append-only P2 approvable-tier batch (canonical-leading-dot/1)."""
+    return _build_matcher_batch(
+        evidence, records, classification, sample, audit, batch_id,
+        approved_by, approved_at, LEADING_DOT_SINGLE_LABEL,
+        "P2 leading-dot-single-label (canonical-leading-dot/1): canonical "
+        "retains original matcher values; normalized matcher sets equal, "
+        "1..8 leading-dot domain_suffix rules, all roots single-label, "
+        "leading-dot rules a minority of the label, residual direction only "
+        "equal/v2fly-superset; only host delta is the enumerated bare "
+        "single-label root(s); all-leading-dot TLD-set labels excluded; "
+        "100% machine verification plus stratified sample >=12")
 
 def stratified_sample(items: list, rate: float, seed: str, minimum: int = 50) -> list:
     """Deterministic stratified sample by mapping_type, proportional allocation."""
@@ -1183,7 +1382,7 @@ def validate_registry(registry: dict) -> list:
                         errors.append(f"{bid}: {cls} {msg}: {key}")
                     if item.get("classification") != _CLASSIFICATION_OF[cls]:
                         bad("item classification mismatch")
-                    if item.get("leading_dot_normalized") is not (cls == MATCHER_SUBSET_SMALL):
+                    if item.get("leading_dot_normalized") is not (cls != MATCHER_EQUAL_RESIDUAL):
                         bad("leading_dot_normalized mismatch")
                     counts = [item.get(f) for f in (
                         "v2fly_matcher_count", "sing_matcher_count",
@@ -1207,7 +1406,8 @@ def validate_registry(registry: dict) -> list:
                         bad("residual direction counts must sum to sing_matcher_count")
                     if item["source_snapshot_count"] < 1:
                         bad("source_snapshot_count must be >= 1")
-                    proof = {f: item.get(f) for f in _PROOF_FIELDS}
+                    proof = {f: item.get(f)
+                             for f in _PROOF_FIELDS_BY_CLASS[cls]}
                     if item.get("proof_sha256") != sha256_text(canon(proof)):
                         bad("proof_sha256 mismatch")
                     if cls == MATCHER_EQUAL_RESIDUAL:
@@ -1217,6 +1417,23 @@ def validate_registry(registry: dict) -> list:
                                 and item.get("v2fly_matcher_sha256")
                                 == item.get("sing_matcher_sha256")):
                             bad("matcher sets must be exactly equal")
+                    elif cls == LEADING_DOT_SINGLE_LABEL:
+                        if not (item["v2fly_matcher_count"] == item["sing_matcher_count"] > 0
+                                and item["matcher_v2fly_only_count"] == 0
+                                and item["matcher_sing_only_count"] == 0
+                                and item.get("v2fly_matcher_sha256")
+                                == item.get("sing_matcher_sha256")
+                                and isinstance(item.get("leading_dot_count"), int)
+                                and 1 <= item["leading_dot_count"] <= P2_MAX_LEADING_DOT
+                                and item.get("leading_dot_single_label_count")
+                                    == item["leading_dot_count"]
+                                and item["leading_dot_count"] * 2
+                                    < item["sing_matcher_count"]
+                                and item.get("uncovered_v2fly_only_count") == 0
+                                and item.get("bare_root_delta_count", -1)
+                                    + item.get("bare_root_covered_count", -1)
+                                    == item["leading_dot_count"]):
+                            bad("leading-dot single-label tier proof invalid")
                     else:
                         only = item["matcher_v2fly_only_count"]
                         if not (0 < item["sing_matcher_count"] < item["v2fly_matcher_count"]
@@ -1224,6 +1441,9 @@ def validate_registry(registry: dict) -> list:
                                 and item["v2fly_matcher_count"] - item["sing_matcher_count"] == only
                                 and 1 <= only <= P3_SMALL_MAX_V2FLY_ONLY
                                 and only * 20 <= item["v2fly_rule_count"]
+                                and item.get("uncovered_v2fly_only_count") == 0
+                                and item.get("leading_dot_single_label_count")
+                                    == item.get("leading_dot_count")
                                 and item.get("v2fly_matcher_sha256")
                                 != item.get("sing_matcher_sha256")):
                             bad("normalized sing matcher set must be a small strict subset")
@@ -1267,10 +1487,10 @@ def validate_registry(registry: dict) -> list:
                                   "batch classification_sha256")
                 if not set(sample_keys) <= set(keys):
                     errors.append(f"{bid}: sample mapping keys must be a subset of items")
-                if cls == MATCHER_EQUAL_RESIDUAL:
-                    if len(sample_keys) < min(P1_SAMPLE_MINIMUM, len(items)):
-                        errors.append(f"{bid}: P1 stratified sample must contain at "
-                                      f"least {min(P1_SAMPLE_MINIMUM, len(items))} items")
+                if cls in _SAMPLE_MINIMUM:
+                    if len(sample_keys) < min(_SAMPLE_MINIMUM[cls], len(items)):
+                        errors.append(f"{bid}: stratified sample must contain at "
+                                      f"least {min(_SAMPLE_MINIMUM[cls], len(items))} items")
                 elif len(sample_keys) != len(items) or sampling.get("rate") != 1.0:
                     errors.append(f"{bid}: matcher-subset-small requires a 100% audit sample")
         elif batch.get("decision") == "revoke":
@@ -1367,13 +1587,20 @@ def build_alias_layer(evidence: dict, registry: dict, records=None,
         raise ValueError("invalid approval registry: " + "; ".join(errors))
     by_key = {mapping_key(x): x for x in evidence["items"]}
     matcher_index = _index_records(records) if records is not None else None
+    # classification may be one dict or a list of classification versions;
+    # each matcher batch is revalidated against the exact classification
+    # hash it bound at approval time (append-only classification evolution).
     classification_keys = {}
     if classification is not None:
-        if classification.get("evidence_sha256") != evidence["evidence_sha256"]:
-            raise ValueError("classification is not bound to current evidence; "
-                             "approval invalidated pending re-review")
-        for cls in MATCHER_APPROVAL_CLASSES:
-            classification_keys[cls] = set(_classification_expected(classification, cls))
+        versions = classification if isinstance(classification, list) \
+            else [classification]
+        for version in versions:
+            if version.get("evidence_sha256") != evidence["evidence_sha256"]:
+                raise ValueError("classification is not bound to current evidence; "
+                                 "approval invalidated pending re-review")
+            classification_keys[classification_sha256(version)] = {
+                cls: set(_classification_expected(version, cls))
+                for cls in MATCHER_APPROVAL_CLASSES}
     aliases = []
     verified_batches = set()
     for key, approved in sorted(active_approvals(registry).items()):
@@ -1397,15 +1624,17 @@ def build_alias_layer(evidence: dict, registry: dict, records=None,
                     or current["v2fly_rule_count"] != approved.get("v2fly_rule_count")):
                 raise ValueError(f"approved mapping evidence drifted, approval invalidated pending re-review: {key}")
             if classification is not None and (
-                    classification_sha256(classification)
-                    != approved.get("batch_classification_sha256")
-                    or key not in classification_keys[cls]):
+                    approved.get("batch_classification_sha256")
+                    not in classification_keys
+                    or key not in classification_keys[
+                        approved["batch_classification_sha256"]][cls]):
                 raise ValueError(f"approved mapping classification drifted, approval invalidated pending re-review: {key}")
             if matcher_index is not None:
                 v2_records, sing_records = _select_records(current, *matcher_index)
                 proof = matcher_proof(current, v2_records, sing_records, cls)
                 if not _proof_ok(current, proof, cls) or any(
-                        proof[f] != approved.get(f) for f in _PROOF_FIELDS) \
+                        proof[f] != approved.get(f)
+                        for f in _PROOF_FIELDS_BY_CLASS[cls]) \
                         or proof["proof_sha256"] != approved.get("proof_sha256"):
                     raise ValueError(f"approved mapping matcher proof drifted, approval invalidated pending re-review: {key}")
         elif approved.get("approval_class") == "attribute-subset":
@@ -1444,7 +1673,8 @@ def build_alias_layer(evidence: dict, registry: dict, records=None,
                           "sing_semantic_sha256": approved["sing_semantic_sha256"],
                           "v2fly_rule_count": approved["v2fly_rule_count"],
                           "v2fly_semantic_sha256": approved["v2fly_semantic_sha256"],
-                          **{f: approved[f] for f in _PROOF_FIELDS
+                          **{f: approved[f]
+                             for f in _PROOF_FIELDS_BY_CLASS[cls]
                              if f != "classification"},
                           "proof_sha256": approved["proof_sha256"]})
         aliases.append(alias)
@@ -1730,7 +1960,10 @@ def main() -> int:
     aps.add_argument("--approved-by", required=True); aps.add_argument("--approved-at", required=True)
     for name in ("sample-matcher-equal-residual", "audit-matcher-equal-residual",
                  "approve-matcher-equal-residual", "audit-matcher-subset-small",
-                 "approve-matcher-subset-small"):
+                 "approve-matcher-subset-small",
+                 "sample-leading-dot-single-label",
+                 "audit-leading-dot-single-label",
+                 "approve-leading-dot-single-label"):
         mp = sub.add_parser(name)
         mp.add_argument("--evidence", type=Path, required=True)
         mp.add_argument("--canonical", type=Path, required=True)
@@ -1738,9 +1971,9 @@ def main() -> int:
         if name.startswith("audit-"):
             mp.add_argument("--v2fly-canonical", type=Path, required=True)
             mp.add_argument("--sing-canonical", type=Path, required=True)
-        if name in ("sample-matcher-equal-residual", "audit-matcher-equal-residual"):
+        if name.startswith("sample-") or name.startswith("audit-"):
             mp.add_argument("--output", type=Path, required=True)
-        if name == "audit-matcher-equal-residual":
+        if name.startswith("audit-") and not name.endswith("matcher-subset-small"):
             mp.add_argument("--sample", type=Path, required=True)
         if name.startswith("approve-"):
             mp.add_argument("--audit", type=Path, required=True)
@@ -1748,7 +1981,7 @@ def main() -> int:
             mp.add_argument("--batch-id", required=True)
             mp.add_argument("--approved-by", required=True)
             mp.add_argument("--approved-at", required=True)
-        if name == "approve-matcher-equal-residual":
+        if name.startswith("approve-") and not name.endswith("matcher-subset-small"):
             mp.add_argument("--sample", type=Path, required=True)
     v = sub.add_parser("validate-registry"); v.add_argument("--registry", type=Path, required=True)
     rp = sub.add_parser("report-partial-disjoint"); rp.add_argument("--evidence", type=Path, required=True)
@@ -1844,21 +2077,33 @@ def main() -> int:
             a.registry.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             print(json.dumps({"batch_id": batch["batch_id"], "approved": batch["item_count"],
                               "active_approvals": len(active_approvals(registry))}, ensure_ascii=False))
-        elif a.command in ("sample-matcher-equal-residual",
-                           "audit-matcher-equal-residual",
-                           "approve-matcher-equal-residual",
-                           "audit-matcher-subset-small",
-                           "approve-matcher-subset-small"):
+        elif a.command.startswith(("sample-", "audit-", "approve-")) and \
+                a.command.rsplit("-", 2)[-2:] and a.command in (
+                    "sample-matcher-equal-residual",
+                    "audit-matcher-equal-residual",
+                    "approve-matcher-equal-residual",
+                    "audit-matcher-subset-small",
+                    "approve-matcher-subset-small",
+                    "sample-leading-dot-single-label",
+                    "audit-leading-dot-single-label",
+                    "approve-leading-dot-single-label"):
             evidence = json.loads(a.evidence.read_text(encoding="utf-8"))
             records, _ = load_canonical(a.canonical)
             classification = json.loads(a.classification.read_text(encoding="utf-8"))
             if a.command.endswith("matcher-equal-residual"):
                 eligible = eligible_matcher_equal_residual(evidence, records, classification)
+            elif a.command.endswith("leading-dot-single-label"):
+                eligible = eligible_leading_dot_single_label(
+                    evidence, records, classification)
             else:
                 eligible = eligible_matcher_subset_small(evidence, records, classification)
-            if a.command == "sample-matcher-equal-residual":
-                sample = stratified_matcher_sample(eligible, classification,
-                                                   evidence["evidence_sha256"])
+            if a.command.startswith("sample-"):
+                minimum = (P2_SAMPLE_MINIMUM
+                           if a.command.endswith("leading-dot-single-label")
+                           else P1_SAMPLE_MINIMUM)
+                sample = stratified_matcher_sample(
+                    eligible, classification, evidence["evidence_sha256"],
+                    minimum=minimum)
                 a.output.parent.mkdir(parents=True, exist_ok=True)
                 a.output.write_text(json.dumps(
                     {"sample_count": len(sample), "eligible_count": len(eligible),
@@ -1872,14 +2117,17 @@ def main() -> int:
             elif a.command.startswith("audit-"):
                 v2_records, _ = load_canonical(a.v2fly_canonical)
                 sing_records, _ = load_canonical(a.sing_canonical)
-                if a.command == "audit-matcher-equal-residual":
+                if not a.command.endswith("matcher-subset-small"):
                     sample_keys = [mapping_key(x) for x in
                                    json.loads(a.sample.read_text(encoding="utf-8"))["items"]]
                     by_key = {mapping_key(x): x for x in eligible}
                     if any(k not in by_key for k in sample_keys):
                         raise ValueError("sample contains non-eligible mapping keys")
                     sample = [by_key[k] for k in sample_keys]
-                    result = audit_matcher_equal_residual(
+                    audit_fn = (audit_leading_dot_single_label
+                                if a.command.endswith("leading-dot-single-label")
+                                else audit_matcher_equal_residual)
+                    result = audit_fn(
                         evidence, eligible, sample, v2_records, sing_records, classification)
                 else:
                     result = audit_matcher_subset_small(
@@ -1894,14 +2142,17 @@ def main() -> int:
                 return 0 if result["result"] == "pass" else 3
             else:
                 audit = json.loads(a.audit.read_text(encoding="utf-8"))
-                if a.command == "approve-matcher-equal-residual":
+                if not a.command.endswith("matcher-subset-small"):
                     sample_keys = [mapping_key(x) for x in
                                    json.loads(a.sample.read_text(encoding="utf-8"))["items"]]
                     by_key = {mapping_key(x): x for x in eligible}
                     if any(k not in by_key for k in sample_keys):
                         raise ValueError("sample contains non-eligible mapping keys")
                     sample = [by_key[k] for k in sample_keys]
-                    batch = build_matcher_equal_residual_batch(
+                    build_fn = (build_leading_dot_single_label_batch
+                                if a.command.endswith("leading-dot-single-label")
+                                else build_matcher_equal_residual_batch)
+                    batch = build_fn(
                         evidence, records, classification, sample, audit,
                         a.batch_id, a.approved_by, a.approved_at)
                 else:

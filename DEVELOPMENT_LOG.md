@@ -1136,3 +1136,9 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 13 项完整 matcher/value 候选虽然表达式集合一致，但属性层不一致；4 项部分候选还存在 domain 与 domain_suffix 的 matcher 残差，category-cn-expat 包含 394 条 include provenance 引用。
 - 更新 `reports/GEOSITE_DISJOINT_DECISION_TRIAGE_001.md`（提交 `2c13744a53bb223c4d3ff4382ccbc8a0f0cf1fcf`），新增 17 项属性核验表。当前没有任何候选因此获批。
 - 该发现强化了禁止直接 alias 的门禁：必须先明确 rule_attributes 与 label_attribute 的映射/保留策略，并解决 sing GPL-3.0-or-later 许可适用范围。
+
+## 2027-01-01：110 项 disjoint 证据自动分组
+
+- Actions Run：53107841945
+- 自动分组报告：reports/GEOSITE_DISJOINT_DECISION_CLASSIFICATION_001.md
+- 仅分类 matcher/value、rule_attributes、label_attribute、include chain；不批准、不 override、不开放公开导出。

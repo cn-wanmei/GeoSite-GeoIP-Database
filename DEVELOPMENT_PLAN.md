@@ -442,3 +442,9 @@
 - [ ] 定义并验证 rule_attributes 与 sing label_attribute 的标准化映射；不得静默丢弃属性。
 - [ ] 完成 sing GPL-3.0-or-later 固定快照许可适用范围审查。
 - [ ] 全部 100 项仍 pending；approved 0；public export false。
+
+## 2027-01-01：110 项 disjoint 证据自动分组
+
+- Actions Run：53107841945
+- 自动分组报告：reports/GEOSITE_DISJOINT_DECISION_CLASSIFICATION_001.md
+- 仅分类 matcher/value、rule_attributes、label_attribute、include chain；不批准、不 override、不开放公开导出。

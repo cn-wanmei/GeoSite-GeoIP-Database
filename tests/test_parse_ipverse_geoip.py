@@ -48,8 +48,12 @@ class IpverseGeoIPParserTests(unittest.TestCase):
   self.assertEqual(rows[0]["semantics"],"asn-registration-metadata")
 
  def test_verifies_file_hashes(self):
+  import tempfile
   data=b"{}"
-  with self.assertRaisesRegex(ValueError,"SHA256 mismatch"):
-   verify_file(Path(__file__),{"size_bytes":len(data),"sha256":"0"*64,"git_blob_sha":"0"*40})
+  with tempfile.TemporaryDirectory() as tmp:
+   path=Path(tmp)/"sample.json"
+   path.write_bytes(data)
+   with self.assertRaisesRegex(ValueError,"SHA256 mismatch"):
+    verify_file(path,{"size_bytes":len(data),"sha256":"0"*64,"git_blob_sha":"0"*40})
 
 if __name__=="__main__": unittest.main()

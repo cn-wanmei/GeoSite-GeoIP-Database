@@ -850,3 +850,26 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - v2fly 仍定位到 `data/acfun` 第 12 行，同一原始规则同时包含 ads / telemetry；sing 两个固定版本的 `geosite-acfun@telemetry.srs` 已分别下载并核验 content SHA256 与 canonical manifest 一致。
 - 新发现：acfun ads 与 telemetry 的 SRS 文件在 stable 快照内容哈希相同，在 unstable 快照内容哈希也相同。此事实只说明当前编译 payload 相同，不能推导标签语义、属性策略或许可等价。
 - matcher 与许可证阻断项仍存在；该项继续 pending。当前 110 项中已有 2 项完成来源级技术证据审查，批准仍为 0。
+
+
+## 2027-01-01：disjoint 候选逐项来源审查推进——alibaba@cn
+
+### 实际执行
+- 从已校验 Artifact 18380389283 的 review queue 按原始顺序确认第三项为 `alibaba@cn`，mapping ID 为 `label-map-candidate:07cc2dfec423fa3d0b23a15a2ee62560c77d8ca2b8a1a2a6f2f4353fe31ea14d`；双方规则计数均为 4，精确签名交集为 0。
+- 从完整 canonical JSONL 提取并核对双方 8 个 canonical IDs、source_record_ids、source paths、固定 commits、Git blob SHA 和 content SHA256。
+- 读取 v2fly `data/alibaba` 与 `data/alibabacloud`：确认父标签第 13 行通过 `include:alibabacloud` 引入子标签，四条候选规则实际位于子文件第 11–14 行。
+- v2fly 子文件 SHA256 `8e47f4b1c344c9b6836346a331d1f06129630e8eb2b5af8aa0c76443c7357b3d` 与 canonical manifest 一致；父文件 blob SHA `89445d3753ca64a3ec6ec0b9892a9f84e53413ce`。
+- sing stable / unstable 两份 `geosite-alibaba@cn.srs` 原始文件均通过 GitHub API 下载；本地独立计算 SHA256 与 canonical manifest 一致，stable 为 `011454a999aac46e895da52d77f31ec638805fb1c076b70aed424132cb8e0968`，unstable 为 `4aad848bbd3fc303e0f5b64c3911802bd5fd4d5b5cb38981f358c4190ae2e284`。
+- 在 v2fly 固定 commit 读取 LICENSE 并确认 MIT；sing 两个固定 commit 的 LICENSE 路径均返回 404，仍标记 unresolved。
+
+### 技术审查结论
+- 双方四个域名字符串完全相同，但 v2fly 使用 `domain` 精确匹配，sing 使用 `domain_suffix` 后缀匹配；匹配范围不同，不能认定等价。
+- v2fly 通过 include 链从 `alibaba` 引入 `alibabacloud`；必须同时保留父 include edge 和子文件 provenance，不能把子文件来源误写为父文件直接声明。
+- v2fly 规则使用 `@cn` 属性，sing 以标签名 `alibaba@cn` 表达 cn；应保留两种原始表示。
+- sing stable / unstable SRS 文件哈希不同，继续分别保留；sing 固定快照许可证未解决。
+- 机器可读证据：`reports/geosite-mapping-review-evidence/alibaba-cn.json`；批次报告新增第 11 节。
+
+### CI 与状态
+- 本轮仅新增来源审查证据和文档，未修改生产解析器或映射逻辑；本轮提交后是否触发 workflow 以 Actions API 实际结果为准，不以历史 CI 代替。
+- 当前 110 项中 3 项完成来源级技术证据审查，107 项仍待审；批准数 0，公开导出关闭。
+- GeoIP 全量采集仍独立未完成。

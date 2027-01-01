@@ -339,3 +339,11 @@
 - [ ] 继续完成剩余 107 项 disjoint 候选来源级审查。
 
 当前进度：110 项中 3 项完成来源级技术证据审查；最终批准 0；公开导出关闭。
+
+
+### 2027-01-01：逐项审查进度更新（alibabacloud@cn）
+- [x] 完成第四项 disjoint 候选 `alibabacloud@cn` 来源级技术证据审查；核验 v2fly 文件、四条原始规则、sing stable/unstable SRS 哈希、matcher、属性表示和许可证状态。
+- [x] 新增 `reports/geosite-mapping-review-evidence/alibabacloud-cn.json`，批次报告新增第 12 节。
+- [ ] 继续完成剩余 106 项 disjoint 候选来源级审查。
+
+当前进度：110 项中 4 项完成来源级技术证据审查；最终批准 0；公开导出关闭。

@@ -1,1 +1,322 @@
-{"$id":"geosite-mapping-approval-registry.schema.json","$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"description":"Batch approval records for technical mapping equivalence only. Approval never changes license_status and never enables public export.","properties":{"batches":{"items":{"additionalProperties":false,"properties":{"approved_at":{"minLength":1,"type":"string"},"approved_by":{"minLength":1,"type":"string"},"batch_id":{"minLength":1,"type":"string"},"canonical_input_sha256":{"pattern":"^[0-9a-f]{64}$","type":"string"},"decision":{"enum":["approve","revoke"]},"evidence_sha256":{"pattern":"^[0-9a-f]{64}$","type":"string"},"item_count":{"minimum":0,"type":"integer"},"items":{"items":{"additionalProperties":false,"properties":{"attribute":{"type":["string","null"]},"mapping_type":{"enum":["same-name-base-label","attribute-variant-to-base-label"]},"rule_count":{"minimum":1,"type":"integer"},"semantic_sha256":{"pattern":"^[0-9a-f]{64}$","type":"string"},"sing_source_label":{"minLength":1,"type":"string"},"v2fly_base_label":{"minLength":1,"type":"string"}},"required":["mapping_type","sing_source_label","v2fly_base_label","attribute","rule_count","semantic_sha256"],"type":"object"},"type":"array"},"items_sha256":{"pattern":"^[0-9a-f]{64}$","type":"string"},"license_status_at_approval":{"const":"review"},"policy_version":{"minLength":1,"type":"string"},"public_export_allowed":{"const":false},"reason":{"type":"string"},"revokes_batch_id":{"type":"string"},"sampling":{"additionalProperties":false,"properties":{"audit_error_count":{"minimum":0,"type":"integer"},"audit_result":{"enum":["pass","fail"]},"rate":{"exclusiveMinimum":0,"maximum":1,"type":"number"},"sample_count":{"minimum":0,"type":"integer"},"sample_keys_sha256":{"pattern":"^[0-9a-f]{64}$","type":"string"},"sample_mapping_keys":{"items":{"type":"string"},"type":"array"}},"required":["rate","sample_count","sample_keys_sha256","sample_mapping_keys","audit_result","audit_error_count"],"type":"object"},"signature_version":{"type":"string"},"source_snapshots":{"type":"array"}},"required":["batch_id","decision","policy_version","approved_by","approved_at","public_export_allowed"],"type":"object"},"type":"array"},"policy_version":{"minLength":1,"type":"string"},"public_export_allowed":{"const":false},"schema_version":{"const":"1.0.0"}},"required":["schema_version","policy_version","batches","public_export_allowed"],"title":"GeoSite mapping approval registry (append-only)","type":"object"}
+{
+  "$id": "geosite-mapping-approval-registry.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Batch approval records for technical mapping equivalence only. Approval never changes license_status and never enables public export. signature_version distinguishes semantic-signature/1 (legacy approved batches) from /2 (new evidence, label_attribute included). Approve batches must bind evidence/canonical hashes, source snapshots and sampling audit; sampling.audit_* fields record the R2 audit binding for batches approved after 2027-01-01 review remediation (absent in legacy batches).",
+  "properties": {
+    "batches": {
+      "items": {
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "decision": {
+                  "const": "approve"
+                }
+              },
+              "required": [
+                "decision"
+              ]
+            },
+            "then": {
+              "required": [
+                "signature_version",
+                "evidence_sha256",
+                "canonical_input_sha256",
+                "source_snapshots",
+                "item_count",
+                "items_sha256",
+                "items",
+                "sampling",
+                "license_status_at_approval"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "decision": {
+                  "const": "revoke"
+                }
+              },
+              "required": [
+                "decision"
+              ]
+            },
+            "then": {
+              "required": [
+                "revokes_batch_id"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "approval_class": {
+                  "const": "attribute-subset"
+                }
+              },
+              "required": [
+                "approval_class"
+              ]
+            },
+            "then": {
+              "properties": {
+                "items": {
+                  "items": {
+                    "required": [
+                      "v2fly_rule_count",
+                      "v2fly_semantic_sha256",
+                      "sing_only_count"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "properties": {
+          "approval_class": {
+            "enum": [
+              "exact-set",
+              "attribute-subset"
+            ]
+          },
+          "approved_at": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "approved_by": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "batch_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "canonical_input_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "approve",
+              "revoke"
+            ]
+          },
+          "evidence_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "item_count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "attribute": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "mapping_type": {
+                  "enum": [
+                    "same-name-base-label",
+                    "attribute-variant-to-base-label"
+                  ]
+                },
+                "rule_count": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "semantic_sha256": {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "sing_only_count": {
+                  "const": 0
+                },
+                "sing_semantic_sha256": {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "sing_source_label": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "v2fly_base_label": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "v2fly_rule_count": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "v2fly_semantic_sha256": {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "mapping_type",
+                "sing_source_label",
+                "v2fly_base_label",
+                "attribute",
+                "rule_count",
+                "semantic_sha256"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "items_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "license_status_at_approval": {
+            "const": "review"
+          },
+          "policy_version": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "public_export_allowed": {
+            "const": false
+          },
+          "reason": {
+            "type": "string"
+          },
+          "revokes_batch_id": {
+            "type": "string"
+          },
+          "sampling": {
+            "additionalProperties": false,
+            "properties": {
+              "audit_error_count": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "audit_evidence_sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "audit_result": {
+                "enum": [
+                  "pass",
+                  "fail"
+                ]
+              },
+              "audit_sample_keys_sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "rate": {
+                "exclusiveMinimum": 0,
+                "maximum": 1,
+                "type": "number"
+              },
+              "sample_count": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "sample_keys_sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "sample_mapping_keys": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "rate",
+              "sample_count",
+              "sample_keys_sha256",
+              "sample_mapping_keys",
+              "audit_result",
+              "audit_error_count"
+            ],
+            "type": "object"
+          },
+          "signature_version": {
+            "enum": [
+              "semantic-signature/1",
+              "semantic-signature/2"
+            ]
+          },
+          "source_snapshots": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "license": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "license_status": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "source_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "upstream_commit": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "upstream_repository": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source_id",
+                "upstream_repository",
+                "upstream_commit",
+                "license",
+                "license_status"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "batch_id",
+          "decision",
+          "policy_version",
+          "approved_by",
+          "approved_at",
+          "public_export_allowed"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "policy_version": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "public_export_allowed": {
+      "const": false
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    }
+  },
+  "required": [
+    "schema_version",
+    "policy_version",
+    "batches",
+    "public_export_allowed"
+  ],
+  "title": "GeoSite mapping approval registry (append-only)",
+  "type": "object"
+}

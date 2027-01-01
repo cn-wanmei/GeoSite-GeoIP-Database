@@ -1,17 +1,10 @@
 {
   "schema_version": "1.0.0",
   "policy_version": "stage2-mapping-approval/1",
-  "signature_version": "semantic-signature/1",
-  "canonical_input_sha256": "8a000cb7919ea3d59db009a2a9a062ba0d134b84043988e9fa8905d35bd2bdd4",
+  "signature_version": "semantic-signature/2",
+  "canonical_input_sha256": "89defd3d9ab847f419b9519f3142fbd89b7866de0c847006510c484cc1967d48",
   "canonical_record_count": 251107,
   "source_snapshots": [
-    {
-      "source_id": "geosite.v2fly.domain-list-community",
-      "upstream_repository": "v2fly/domain-list-community",
-      "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-      "license": "MIT",
-      "license_status": "approved"
-    },
     {
       "source_id": "geosite.sagernet.sing-geosite-stable",
       "upstream_repository": "SagerNet/sing-geosite",
@@ -25,29 +18,46 @@
       "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
       "license": "GPL-3.0-or-later",
       "license_status": "review"
+    },
+    {
+      "source_id": "geosite.v2fly.domain-list-community",
+      "upstream_repository": "v2fly/domain-list-community",
+      "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "license": "MIT",
+      "license_status": "approved"
     }
   ],
   "candidate_count": 2032,
   "review_class_counts": {
-    "disjoint": 24,
-    "exact-set": 1654,
-    "partial-overlap": 354
+    "disjoint": 124,
+    "exact-set": 1465,
+    "partial-overlap": 443
   },
-  "evidence_source": "CI batch-004 audit run 53110042532 (reports/geosite-mapping-review-batch-004)",
-  "evidence_sha256": "785dfb31d9ca31b6aeebb4119a1276e4e391d85d19991f9c08d75f6f26d9b698",
-  "public_export_allowed": false,
-  "eligible_exact_count": 1654,
-  "sampling": {
+  "evidence_source": "local full canonical (v2fly+sing, sing-box fixed commit decompile) semantic-signature/2 revalidation; detail evidence-v2.json internal",
+  "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
+  "eligible_exact_count": 1465,
+  "approved_batch_id": "stage2-exact-set-v2-20270101",
+  "approved_count": 1465,
+  "revoked_batch_ids": [
+    "stage2-exact-set-20270101",
+    "stage2-attribute-subset-20270101"
+  ],
+  "downgraded_to_pending_count": 189,
+  "formal_sample": {
     "rate": 0.05,
-    "sample_count": 83,
-    "seed_evidence_sha256": "785dfb31d9ca31b6aeebb4119a1276e4e391d85d19991f9c08d75f6f26d9b698"
+    "sample_count": 74,
+    "sample_keys_sha256": "95be00bab9733b6255da28b685bfd0d3aed2e4b590ebe1c0e6fadf88fee7b42f",
+    "audit_result": "pass",
+    "audit_error_count": 0
   },
-  "sample_audit": {
-    "sample_count": 83,
-    "error_count": 0,
-    "errors": [],
-    "result": "pass",
-    "method": "v2fly semantic set independently recomputed from fresh local pipeline; sing SRS + v2fly source file hashes re-verified against pinned Source manifests; sing semantic equality from CI batch-004 audit run 53110042532",
-    "source_files_reverified": 263
+  "license_status": "review",
+  "public_export_allowed": false,
+  "summary_only": true,
+  "r4_decision": "R4 user decision A (2027-01-01): public repository keeps counts, batch ids, hashes and conclusion summaries only; per-item mapping detail is held in internal storage outside the public tree and identified here by SHA256. Detail published before this decision remains in Git history/forks/clones and cannot be erased by summarizing the current tree. public_export_allowed=false is a data field, not access control.",
+  "internal_detail_file": {
+    "filename": "evidence-summary.json",
+    "sha256": "b4e09630f1fb2eee6f321eaeaea123e12fd0f0de047254445762da9c00b89525",
+    "byte_size": 1991,
+    "storage": "internal storage outside the public repository (identified by sha256 only; no detail in public tree)"
   }
 }

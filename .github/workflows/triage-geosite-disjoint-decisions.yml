@@ -46,12 +46,13 @@ jobs:
             echo
             echo "## 110 项 disjoint 决策矩阵（2027-01-01）"
             echo "- [x] 110 项来源级证据并行归集并校验唯一 mapping_id。"
-            echo "- [x] 13/4/78/15 四组决策风险分类及统一建议生成。"
+            echo "- [x] 13/4/86/7 四组决策风险分类及统一建议生成。"
             echo "- [x] 为每项保留 matcher 类型、属性、include provenance、license evidence 与 source integrity 引用。"
             echo "- [ ] 属性标准化模型与可逆转换规则。"
             echo "- [ ] matcher 形式语义与安全转换测试。"
             echo "- [ ] include provenance 传递闭包/属性传播验证。"
             echo "- [ ] sing GPL-3.0-or-later 对固定历史快照的许可适用范围审查。"
+            echo "- 纠错：旧分类器漏读早期 10 份旧 schema，曾将 9 项同值候选误计为无重叠；兼容解析后正确分组 13/4/86/7。"
             echo "- 所有候选 pending；approved=0；override=0；public export=false。Actions Run：$GITHUB_RUN_ID。"
           } >> DEVELOPMENT_PLAN.md
       - name: Commit triage matrix and development records

@@ -2091,3 +2091,24 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 ### 后续安排
 1. pending 45 决策、Snapshot CI Workflows 403、真机抽查、存储决策等遗留不变，待用户决策/配合。
 2. 公开导出仍须单独批准；真值变更时同步 README 当前状态段与守卫测试。
+
+## 2027-01-02：Snapshot CI workflow 落地（build-internal-snapshot，actions 钉 SHA）
+
+### 推进详情
+- 以 GitHub PAT（身份 cn-wanmei，push 已验证）解决此前 Workflows 写权限 403：基于 main `a8ed54774f0cdcc29478c7185eefb36877bfee22` 新建分支 `muse/snapshot-ci-workflow-20270102`，将备件 `.github/workflows/build-internal-snapshot.yml` 落地。备件 5 处 `uses:` 全部钉完整 commit SHA：`actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1`（2 处）、`actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0`（1 处）、`actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2`（2 处）；除钉版外未改 workflow 逻辑。
+- 底线不变：仅 v2fly（MIT）+ ipverse（CC0），sing/review 数据不 checkout 进该 job、保持隔离；`public_export=false` 由 manifest schema const、上传前硬门禁与 `permissions: contents: read` 三重保证，无 release/Pages/raw 发布步骤；Source 钉死 `c58065a1aad66ff31fd257b0b6cc54b42589c9d3`，`--assert-stage1-counts` 漂移即 fail-closed；公开树只记摘要计数/哈希，不含逐项明细。
+- 预期对照基线：本地阶段 1 snapshot build_id `20270101-4e4359531611fc91`，v2fly canonical 122,085、ipverse 1,701,814；CI artifact manifest 将与此对照（build_id 含日期成分，日期不同则后缀/计数/哈希为准并如实记录）。
+
+### 当前进度
+- workflow 已随本 PR 提交，pull_request paths 含自身，应触发 Build internal snapshot CI；CI 结果、artifact 对照与合并 SHA 在合并后补记/汇报，不在本条预先宣称成功。
+- 公开导出仍关闭，sing review 隔离；未改变任何批准状态与公开门禁。
+
+### 是否成功、失败与修复
+- 提交阶段成功与否以本 PR checks 为准；若 CI 失败，如实记录失败步骤与修复，不冒充通过。历史失败原因（Workflows 403）已由 PAT 通道绕开，token 不入文件/日志。
+
+### 测试结果
+- workflow 内含全量 unittest、snapshot 构建（stage1 计数断言）、manifest 全量校验与上传前 internal-only 硬门禁；结果以 CI run 为准。
+
+### 后续安排
+1. CI success 后下载 manifest artifact 与基线对照，核对大 artifact 名称/大小/digest，再合并；合并后 push main 应再触发一轮并确认。
+2. 随后将既有 14 个 workflow 的 `uses:` 全量钉 SHA（另行 PR），并实测 download-artifact `artifact-ids` 落盘语义。

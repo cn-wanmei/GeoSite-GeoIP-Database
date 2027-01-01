@@ -1,0 +1,257 @@
+name: Build internal snapshot (v2fly + ipverse)
+
+# Stage-1 internal production snapshot CI.
+#
+# Scope and bottom lines (do not weaken without a reviewed PR + user decision):
+# - Data: v2fly (MIT) + ipverse (CC0) only. sing/review data is never checked
+#   out into this job, so it cannot enter the artifact.
+# - public_export stays false: the manifest schema pins it as const false,
+#   this workflow re-asserts it before upload, permissions are contents:read
+#   only, and there is no release / Pages / raw-branch publishing step.
+#   Opening public export requires a schema version bump and a separate
+#   user decision; it can never happen by flipping a flag here.
+# - Source is pinned to one immutable commit (env.SOURCE_COMMIT below).
+#   workflow_dispatch deliberately takes no source_ref input, so a manual
+#   run cannot silently build from a different Source tree. Updating the
+#   pin requires a reviewed PR that records the reason and the expected
+#   count changes; --assert-stage1-counts fails closed on any drift.
+# - Failure keeps the previous version: the builder publishes atomically
+#   (staging sibling + os.rename + current symlink switch) and leaves the
+#   previous snapshot untouched on failure; in CI the upload steps only run
+#   after a successful build+validate, artifact names are build_id-scoped,
+#   and nothing here deletes or overwrites an earlier run's artifact.
+#
+# Pin history:
+# - a2296df63c076bd406ef5a0d1442e60d25c00cec: older import/canonical workflows.
+# - 750735a81f13f42cc97d17de410604e6f332dc0e: Source tree the local stage-1
+#   snapshot (build_id 20270101-4e4359531611fc91) was built from.
+# - be285244dd2e0f2c11e313818887d075cd610da1: + takeover DEVELOPMENT_LOG only.
+# - c58065a1aad66ff31fd257b0b6cc54b42589c9d3: current Source main
+#   (2027-01-01, PR #3 MIT LICENSE merge). Commits since 750735a touch only
+#   DEVELOPMENT_LOG.md / LICENSE; the five upstream data pins are unchanged.
+#   If that ever stops being true, --assert-stage1-counts fails the build
+#   instead of producing a silently different snapshot.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-internal-snapshot.yml"
+      - "tools/build_internal_snapshot.py"
+      - "tools/validate_internal_snapshot.py"
+      - "tools/atomic_publish.py"
+      - "tools/parse_v2fly_geosite.py"
+      - "tools/expand_v2fly_includes.py"
+      - "tools/canonicalize_geosite_candidates.py"
+      - "tools/parse_ipverse_geoip.py"
+      - "tools/validate_geosite_rule_records.py"
+      - "tools/validate_geosite_canonical_candidates.py"
+      - "schemas/internal-snapshot-manifest.schema.json"
+      - "schemas/geosite-rule-record.schema.json"
+      - "schemas/geosite-canonical-candidate.schema.json"
+      - "schemas/geoip-source-record.schema.json"
+      - "schemas/geoip-source-file.schema.json"
+      - "tests/test_build_internal_snapshot.py"
+      - "tests/test_validate_internal_snapshot.py"
+      - "requirements-dev.txt"
+  pull_request:
+    paths:
+      - ".github/workflows/build-internal-snapshot.yml"
+      - "tools/build_internal_snapshot.py"
+      - "tools/validate_internal_snapshot.py"
+      - "tools/atomic_publish.py"
+      - "tools/parse_v2fly_geosite.py"
+      - "tools/expand_v2fly_includes.py"
+      - "tools/canonicalize_geosite_candidates.py"
+      - "tools/parse_ipverse_geoip.py"
+      - "tools/validate_geosite_rule_records.py"
+      - "tools/validate_geosite_canonical_candidates.py"
+      - "schemas/internal-snapshot-manifest.schema.json"
+      - "schemas/geosite-rule-record.schema.json"
+      - "schemas/geosite-canonical-candidate.schema.json"
+      - "schemas/geoip-source-record.schema.json"
+      - "schemas/geoip-source-file.schema.json"
+      - "tests/test_build_internal_snapshot.py"
+      - "tests/test_validate_internal_snapshot.py"
+      - "requirements-dev.txt"
+  # Manual runs build exactly the pinned Source commit; no inputs by design.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_COMMIT: "c58065a1aad66ff31fd257b0b6cc54b42589c9d3"
+  SNAPSHOT_ROOT: "build/snapshots"
+
+concurrency:
+  group: build-internal-snapshot
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout Database
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Sparse checkout: only the ipverse archive (~295k files, required for
+      # per-file hash verification) and the v2fly data tree. No other Source
+      # dataset (sing included) is fetched into this job at all.
+      - name: Checkout pinned Source archive (sparse)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: cn-wanmei/GeoSite-GeoIP-Source
+          ref: ${{ env.SOURCE_COMMIT }}
+          path: source
+          fetch-depth: 1
+          sparse-checkout: |
+            manifests/generated/geoip/ipverse
+            sources/geoip/ipverse
+            sources/geosite/v2fly/domain-list-community
+          sparse-checkout-cone-mode: true
+
+      - name: Verify pinned Source commit
+        run: |
+          set -euo pipefail
+          actual="$(git -C source rev-parse HEAD)"
+          echo "Source HEAD: ${actual}"
+          echo "Pinned:      ${SOURCE_COMMIT}"
+          test "${actual}" = "${SOURCE_COMMIT}"
+          df -h .
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install Database validation dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests
+
+      # --keep 3 mirrors the local retention policy (newest 3 successful
+      # snapshots); on a fresh runner this only bounds the workspace.
+      # Explicit commit arguments keep the manifest provenance independent
+      # of sparse-checkout git state.
+      - name: Build internal snapshot (stage-1 counts asserted)
+        id: snapshot
+        run: |
+          set -euo pipefail
+          python tools/build_internal_snapshot.py \
+            --source-root source \
+            --output-root "${SNAPSHOT_ROOT}" \
+            --keep 3 \
+            --source-commit "${SOURCE_COMMIT}" \
+            --database-commit "${GITHUB_SHA}" \
+            --assert-stage1-counts
+          build_id="$(readlink "${SNAPSHOT_ROOT}/current")"
+          test -n "${build_id}"
+          echo "build_id=${build_id}" >> "$GITHUB_OUTPUT"
+          echo "Built internal snapshot ${build_id}"
+
+      # Full validation: manifest schema (public_export const false),
+      # per-file sha256/size/record-count against the manifest, license
+      # hashes, and canonical public_export_allowed=false on every record.
+      - name: Validate published snapshot
+        run: |
+          set -euo pipefail
+          test -f "${SNAPSHOT_ROOT}/${{ steps.snapshot.outputs.build_id }}/manifest.json"
+          python tools/validate_internal_snapshot.py "${SNAPSHOT_ROOT}/${{ steps.snapshot.outputs.build_id }}"
+
+      # Hard gate immediately before upload: internal target, public export
+      # off, provenance exactly the pinned Source commit + this Database
+      # commit. Any deviation fails here and nothing is uploaded.
+      - name: Assert internal-only gate before upload
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          build_id = "${{ steps.snapshot.outputs.build_id }}"
+          manifest = json.loads(
+              Path(os.environ["SNAPSHOT_ROOT"], build_id, "manifest.json")
+              .read_text(encoding="utf-8")
+          )
+          assert manifest["build_id"] == build_id, manifest["build_id"]
+          assert manifest["public_export"] is False, manifest["public_export"]
+          assert manifest["publication_target"] == "internal", manifest["publication_target"]
+          assert manifest["source_repository"]["commit_sha"] == os.environ["SOURCE_COMMIT"]
+          assert manifest["database_repository"]["commit_sha"] == os.environ["GITHUB_SHA"]
+          assert all(s["license_status"] == "approved" for s in manifest["sources"])
+          print(f"INTERNAL-ONLY GATE OK: {build_id} public_export=false")
+          PY
+
+      - name: Publish snapshot summary
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          build_id = "${{ steps.snapshot.outputs.build_id }}"
+          manifest = json.loads(
+              Path(os.environ["SNAPSHOT_ROOT"], build_id, "manifest.json")
+              .read_text(encoding="utf-8")
+          )
+          counts = manifest["counts"]
+          lines = [
+              "## Internal snapshot (public_export=false)",
+              "",
+              f"- build_id: `{build_id}`",
+              f"- Source commit (pinned): `{manifest['source_repository']['commit_sha']}`",
+              f"- Database commit: `{manifest['database_repository']['commit_sha']}`",
+              f"- v2fly: {counts['v2fly']['source_files']} files, {counts['v2fly']['parsed_records']} parsed, "
+              f"{counts['v2fly']['include_refs']} includes, {counts['v2fly']['expanded_contributions']} contributions, "
+              f"canonical {counts['v2fly']['canonical_records']}",
+              f"- ipverse: {counts['ipverse']['source_files']} files, "
+              f"{counts['ipverse']['normalized_records']} normalized records "
+              f"(as-ip-blocks {counts['ipverse']['by_product']['as-ip-blocks']}, "
+              f"as-metadata {counts['ipverse']['by_product']['as-metadata']}, "
+              f"country-ip-blocks {counts['ipverse']['by_product']['country-ip-blocks']}, "
+              f"geo-ip-blocks {counts['ipverse']['by_product']['geo-ip-blocks']})",
+              "- Artifacts are internal only (manifest + geosite/geoip data + licenses/); "
+              "do not redistribute as a public export.",
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
+          print("\n".join(lines))
+          PY
+
+      # Naming: internal-snapshot-<build_id> (build_id = UTC date + hash of
+      # upstream pins/builder/schema, so identical inputs reproduce the same
+      # name). Retention 30 days for the ~1.35GB data artifact; the small
+      # manifest-only artifact is kept 90 days so provenance stays auditable
+      # after the data artifact expires. Neither step overwrites or deletes
+      # a previous run's artifact, so a failed run leaves the last good
+      # snapshot downloadable until its own retention expires.
+      - name: Upload internal snapshot artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: internal-snapshot-${{ steps.snapshot.outputs.build_id }}
+          path: ${{ env.SNAPSHOT_ROOT }}/${{ steps.snapshot.outputs.build_id }}/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6
+
+      - name: Upload snapshot manifest artifact (audit copy)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: internal-snapshot-manifest-${{ steps.snapshot.outputs.build_id }}
+          path: ${{ env.SNAPSHOT_ROOT }}/${{ steps.snapshot.outputs.build_id }}/manifest.json
+          if-no-files-found: error
+          retention-days: 90
+
+      # Failure path: upload nothing. The partial staging tree (.failed-*)
+      # stays on the ephemeral runner and is discarded; the previous run's
+      # artifact is untouched. Only a text marker is written to the summary.
+      - name: Note failure retention (previous artifact untouched)
+        if: failure()
+        run: |
+          {
+            echo "## Internal snapshot build failed"
+            echo ""
+            echo "- No snapshot artifact was uploaded by this run."
+            echo "- The previous successful run's \`internal-snapshot-<build_id>\` artifact is untouched and remains downloadable until its 30-day retention expires."
+            echo "- Partial staging data is discarded with the runner; do not treat any partial output as a snapshot."
+            echo "- public_export remains false; failure never triggers a fallback publish."
+          } >> "$GITHUB_STEP_SUMMARY"

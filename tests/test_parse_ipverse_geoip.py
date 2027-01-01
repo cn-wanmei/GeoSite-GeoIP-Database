@@ -41,7 +41,7 @@ class IpverseGeoIPParserTests(unittest.TestCase):
    parse_prefix_document("geo-ip-blocks","country/ex/ex.json",data,"c"*40,item(data))
 
  def test_as_metadata_csv(self):
-  data=b"asn,handle,description,country-code\\n64500,TEST-AS,Example Org,US\\n"
+  data=b"asn,handle,description,country-code"+bytes([10])+b"64500,TEST-AS,Example Org,US"+bytes([10])
   rows=parse_as_metadata_csv("as.csv",data,"d"*40,item(data))
   self.assertEqual(rows[0]["asn"],64500)
   self.assertEqual(rows[0]["metadata"]["handle"],"TEST-AS")

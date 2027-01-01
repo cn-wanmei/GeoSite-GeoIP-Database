@@ -309,3 +309,9 @@
 
 ### 当前安全状态
 所有 2,032 项仍 pending，批准数 0，公开导出关闭。GeoIP 全量采集单独跟踪，不得计入 GeoSite 完成度。
+
+
+### 审查证据持久化要求（2027-01-01）
+- [x] 确认当前审查 Artifact 18380389283 的到期日为 2027-04-01。
+- [ ] 在到期前持久化正式审批所需 canonical IDs、逐文件 manifest refs、SHA256、source record IDs 和 builder commit；不得只保存临时 Artifact URL。
+- [ ] 如 Artifact 到期前未完成持久化，必须用固定 builder commit 和固定 Source commits 重建，并重新校验 canonical input SHA256 与 mapping registry SHA256。

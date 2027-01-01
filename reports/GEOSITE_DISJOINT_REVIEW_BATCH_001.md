@@ -173,3 +173,19 @@ v2fly 的 `full:` 在 canonical model 中为 `domain`；sing 的 SRS domain matc
 
 ### CI 状态补充：alphabet@telemetry
 - 对计划更新提交 `8d7b9a10f6c6f9a799aecbe1b586df341c4e217c` 查询 GitHub Actions push event，API 返回空 workflow_runs 数组；该提交未触发 push workflow，本轮没有新的 CI 通过或失败结果。
+
+
+## 15. 单项来源级审查：amd@cn（2027-01-01）
+
+- Mapping ID：`label-map-candidate:4c7f6c74716d5968e0fc9076211255199e88bf4dcbee817c5119111879fb8757`；队列第 7 项，双方各 1 条，exact overlap=0。
+- v2fly 固定来源：`data/amd`，commit `a54b319844636541ebe75d7b0d35cf390cd631a6`，blob `efe4bc6e45045834c1b64576783a2aa42bf88288`，SHA256 `f37c7f9895a7b88c07e80b6e5821e1c81700bbcd42f56d051ca33b0475c0a731`。候选位于第 7 行，原始规则为 `full:drivers.amd.com @cn`；canonical ID 为 `geosite-canonical:7cc2c0088080a1fe8be509e5c3b6b7c5fafd611d44aad66c17e0e73b2402c5d9`，source_record_id 为 `geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:amd:7`。
+- sing stable：`geosite-amd@cn.srs`，commit `5bc9041258ec02e28d4a92d26524bdb3cbb3097f`，blob `0813ddf216143288468175ee641e17e15fad8c2b`，SHA256 `49c9c182c0a2cb839c00961b310e9686bbd440d0046582e6c1ab449d9ec75828`，46 bytes，SRS v1。
+- sing unstable：同路径，commit `8faf00604aab4e74f42767c5d8a221d75e1c47c6`，blob `3c33f5184da1737508aadba8f361a361e1421291`，SHA256 `75ef90dcd3748d15c5d70694a67577e2433445eba772735dee34c392fcb9b914`，46 bytes，SRS v2。两份 SRS 均独立读取 base64 原始字节并计算 SHA256，与 canonical manifest 一致；其 canonical ID 为 `geosite-canonical:063408e84588e23f465f2b0a8ff8f24195c30e448db254d7faf3412aa08a0646`。
+- 双方 matcher_value 均为 `drivers.amd.com`，但 v2fly matcher 为 `domain`，sing matcher 为 `domain_suffix`，匹配范围不同，不能等价映射。
+- 属性表示不同：v2fly 规则携带 `@cn`（canonical rule_attributes=`["cn"]`），sing 标签名为 `amd@cn`（label_attribute=`cn`）。必须保留原始属性语义。
+- stable / unstable SRS 均为 46 bytes；解码后分别为 SRS v1 / SRS v2，压缩载荷相同。这不消除 matcher 差异。
+- v2fly 固定 commit LICENSE 为 MIT，blob `1f086538ba3a1d26f46ec44cfda12c2a0c4753a6`；sing 两个固定 commit 的 LICENSE 路径均返回 404，许可证 unresolved。
+- 本项无 include 链。完整机器可读证据：`reports/geosite-mapping-review-evidence/amd-cn.json`。处置：pending，不批准、不 override、不合并、不公开导出。
+
+### CI 状态补充：amd@cn
+- 本轮证据文件和文档提交完成后，按最终 commit SHA 查询 Actions push event；若 API 未返回 workflow run，则记录为未触发，不将其描述为 CI 通过。

@@ -67,4 +67,26 @@ class CanonicalGeoSiteTests(unittest.TestCase):
    self.assertEqual(main(),0)
   self.assertEqual(len(out.read_text(encoding="utf-8").splitlines()),1)
   self.assertEqual(json.loads(summ.read_text(encoding="utf-8"))["input_families"],["v2fly/domain-list-community"])
+
+ def crec(self,value,line=1):
+  return {"source_label":"china-list","rule_type":"domain_suffix","rule_value":value,"attributes":[],"record_id":f"c-{line}","raw_line":f"server=/{value}/114.114.114.114","source_snapshot":{"source_id":"geosite.felixonmars.dnsmasq-china-list","upstream_repository":"felixonmars/dnsmasq-china-list","upstream_commit":"c"*40,"source_path":"accelerated-domains.china.conf","line_number":line,"git_blob_sha":"d"*40,"content_sha256":"e"*64,"license":"WTFPL","license_scope":"repository","license_status":"approved","license_evidence_url":"https://example.com/LICENSE"}}
+ def test_china_list_only_canonical_dedup(self):
+  c=self.root/"c.jsonl";c.write_text("".join(json.dumps(x)+"\n" for x in [self.crec("example.com",1),self.crec("EXAMPLE.com.",2),self.crec("cn",3)]),encoding="utf-8")
+  r,summary=canonicalize(china_list_jsonl=c)
+  self.assertEqual(len(r),2);self.assertEqual(summary["input_families"],["felixonmars/dnsmasq-china-list"])
+  self.assertEqual({x["target_label"] for x in r},{"china-list"})
+  self.assertEqual({x["matcher_type"] for x in r},{"domain_suffix"})
+  dup=[x for x in r if x["matcher_value"]=="example.com"][0]
+  self.assertEqual(len(dup["provenance"]),2)
+  self.assertEqual(dup["source_snapshots"][0]["license"],"WTFPL")
+  self.assertEqual(dup["source_snapshots"][0]["license_status"],"approved")
+ def test_china_list_not_merged_into_cn(self):
+  self.write([self.vrec("cn","example.com"),self.vrec("geolocation-cn","example.com")],[])
+  c=self.root/"c.jsonl";c.write_text(json.dumps(self.crec("example.com"))+"\n",encoding="utf-8")
+  r,summary=canonicalize(self.v,china_list_jsonl=c)
+  self.assertEqual(len(r),3)
+  self.assertEqual({x["target_label"] for x in r},{"cn","geolocation-cn","china-list"})
+  self.assertFalse(summary["cross_source_auto_merge_performed"])
+ def test_no_input_fails_closed(self):
+  with self.assertRaisesRegex(ValueError,"at least one input"):canonicalize()
 if __name__=="__main__":unittest.main()

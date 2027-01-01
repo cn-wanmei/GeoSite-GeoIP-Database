@@ -6,6 +6,7 @@ from collections import defaultdict
 from pathlib import Path
 V2FLY_TYPE_MAP={"domain":"domain_suffix","full":"domain","keyword":"domain_keyword","regexp":"domain_regex"}
 SING_TYPE_MAP={"domain":"domain","domain_suffix":"domain_suffix","domain_keyword":"domain_keyword","domain_regex":"domain_regex"}
+CHINA_LIST_TYPE_MAP={"domain_suffix":"domain_suffix"}
 def norm_value(kind,value):
  if not isinstance(value,str) or not value.strip():raise ValueError("empty rule value")
  value=value.strip()
@@ -33,12 +34,17 @@ def convert(record,kind):
   raw_type=record["rule_type"];label_attribute=None;attrs=record.get("attributes",[])
   logical=[];invert=False;source_record_id=origin["record_id"];chain=record.get("include_chain",[])
   raw_line=origin.get("raw_line")
+ elif kind=="china-list":
+  snap=record["source_snapshot"];source_label=record["source_label"];raw_type=record["rule_type"]
+  if source_label!="china-list":raise ValueError(f"china-list record label must be china-list, got {source_label!r}")
+  label_attribute=None;attrs=record.get("attributes",[]);logical=[];invert=False
+  source_record_id=record["record_id"];chain=[];raw_line=record.get("raw_line")
  elif kind=="sing":
   snap=record["source_snapshot"];source_label=record["source_label"];raw_type=record["rule_type"]
   label_attribute=record.get("attribute");attrs=[];logical=context_semantics(record.get("logical_context",[]))
   invert=bool(record.get("invert",False));source_record_id=record["record_id"];chain=[];raw_line=None
  else:raise ValueError(f"unknown input kind {kind}")
- type_map=V2FLY_TYPE_MAP if kind=="v2fly" else SING_TYPE_MAP
+ type_map={"v2fly":V2FLY_TYPE_MAP,"sing":SING_TYPE_MAP,"china-list":CHINA_LIST_TYPE_MAP}[kind]
  if raw_type not in type_map:raise ValueError(f"unsupported rule type: {raw_type}")
  matcher=type_map[raw_type];value=norm_value(matcher,record["rule_value"])
  if not isinstance(attrs,list) or any(not isinstance(x,str) for x in attrs):raise ValueError("invalid rule attributes")
@@ -55,7 +61,7 @@ def convert(record,kind):
  return {"source_family":family,"target_label":source_label,"matcher_type":matcher,"matcher_value":value,
   "label_attribute":label_attribute,"rule_attributes":sorted(set(attrs)),"logical_context":logical,"invert":invert,
   "source_snapshot":snapshot,"provenance":provenance}
-def canonicalize(v2fly_jsonl:Path,sing_jsonl:Path|None=None):
+def canonicalize(v2fly_jsonl:Path|None=None,sing_jsonl:Path|None=None,china_list_jsonl:Path|None=None):
  groups={};cross=defaultdict(set);input_counts=defaultdict(int)
  def add(path,kind):
   with path.open(encoding="utf-8") as fh:
@@ -71,10 +77,15 @@ def canonicalize(v2fly_jsonl:Path,sing_jsonl:Path|None=None):
     group=groups.setdefault(sig,{"signature":sig_obj,"snapshots":{},"provenance":{}})
     ss=item["source_snapshot"];sk=json.dumps(ss,sort_keys=True,separators=(",",":"));group["snapshots"][sk]=ss
     pv=item["provenance"];pk=json.dumps(pv,ensure_ascii=False,sort_keys=True,separators=(",",":"));group["provenance"][pk]=pv
- input_families=["v2fly/domain-list-community"]
- add(v2fly_jsonl,"v2fly")
+ if v2fly_jsonl is None and sing_jsonl is None and china_list_jsonl is None:
+  raise ValueError("at least one input (--v2fly/--sing/--china-list) is required")
+ input_families=[]
+ if v2fly_jsonl is not None:
+  input_families.append("v2fly/domain-list-community");add(v2fly_jsonl,"v2fly")
  if sing_jsonl is not None:
   input_families.append("SagerNet/sing-geosite");add(sing_jsonl,"sing")
+ if china_list_jsonl is not None:
+  input_families.append("felixonmars/dnsmasq-china-list");add(china_list_jsonl,"china-list")
  output=[]
  for sig,g in sorted(groups.items()):
   canonical_id="geosite-canonical:"+hashlib.sha256(sig.encode("utf-8")).hexdigest()
@@ -92,12 +103,12 @@ def canonicalize(v2fly_jsonl:Path,sing_jsonl:Path|None=None):
   "cross_source_exact_candidate_group_count":len(cross_groups),
   "cross_source_auto_merge_performed":False,"public_export_allowed":False,"input_families":input_families,
   "normalization":{"v2fly_domain":"domain_suffix","v2fly_full":"domain","v2fly_keyword":"domain_keyword","v2fly_regexp":"domain_regex",
-   "sing_domain":"domain","sing_domain_suffix":"domain_suffix","sing_domain_keyword":"domain_keyword","sing_domain_regex":"domain_regex"},
-  "scope_note":"Exact deduplication only within source family, target label, matcher, value, attributes and logical semantics. Stable/unstable identical records merge with both snapshots retained. v2fly and sing families remain isolated; no cross-source auto merge or publication approval."}
+   "sing_domain":"domain","sing_domain_suffix":"domain_suffix","sing_domain_keyword":"domain_keyword","sing_domain_regex":"domain_regex","china_list_server":"domain_suffix (category china-list; not cn/geolocation-cn)"},
+  "scope_note":"Exact deduplication only within source family, target label, matcher, value, attributes and logical semantics. Stable/unstable identical records merge with both snapshots retained. v2fly, sing and china-list families remain isolated; china-list is its own category and is never merged into cn/geolocation-cn; no cross-source auto merge or publication approval."}
  return output,summary
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument("--v2fly",type=Path,required=True);p.add_argument("--sing",type=Path,default=None,help="Optional sing-geosite JSONL; omit for v2fly-only internal builds");p.add_argument("--output",type=Path,required=True);p.add_argument("--summary",type=Path,required=True);a=p.parse_args()
- try:records,summary=canonicalize(a.v2fly,a.sing)
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument("--v2fly",type=Path,default=None,help="v2fly expanded JSONL; omit only for china-list-only builds");p.add_argument("--sing",type=Path,default=None,help="Optional sing-geosite JSONL; omit for v2fly-only internal builds");p.add_argument("--china-list",type=Path,default=None,help="Optional felixonmars dnsmasq-china-list JSONL (category china-list, domain_suffix)");p.add_argument("--output",type=Path,required=True);p.add_argument("--summary",type=Path,required=True);a=p.parse_args()
+ try:records,summary=canonicalize(a.v2fly,a.sing,a.china_list)
  except (OSError,KeyError,TypeError,ValueError) as exc:print(f"ERROR: {exc}",file=sys.stderr);return 2
  a.output.parent.mkdir(parents=True,exist_ok=True)
  with a.output.open("w",encoding="utf-8") as fh:

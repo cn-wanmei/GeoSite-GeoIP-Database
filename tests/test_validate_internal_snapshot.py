@@ -16,6 +16,7 @@ PINS = {
     "geoip.ipverse.as-metadata": ("ipverse/as-metadata", "CC0-1.0", "dataset", "c" * 40),
     "geoip.ipverse.country-ip-blocks": ("ipverse/country-ip-blocks", "CC0-1.0", "dataset", "d" * 40),
     "geoip.ipverse.geo-ip-blocks": ("ipverse/geo-ip-blocks", "CC0-1.0", "repository", "e" * 40),
+    "geosite.felixonmars.dnsmasq-china-list": ("felixonmars/dnsmasq-china-list", "WTFPL", "repository", "9" * 40),
 }
 PRODUCT_SEMANTICS = {
     "as-ip-blocks": ["asn-origin-metadata", "asn-origin-prefix"],
@@ -63,6 +64,20 @@ def build_fixture(root: Path) -> dict:
         },
     ]
     write_jsonl(root / "geosite" / "v2fly-canonical.jsonl", canonical)
+    china_canonical = [{
+        "canonical_id": "geosite-canonical:" + "3" * 64,
+        "source_family": "felixonmars/dnsmasq-china-list",
+        "target_label": "china-list",
+        "matcher_type": "domain_suffix",
+        "matcher_value": "example.com",
+        "public_export_allowed": False,
+        "source_snapshots": [{
+            "source_id": "geosite.felixonmars.dnsmasq-china-list",
+            "license": "WTFPL", "license_status": "approved",
+        }],
+    }]
+    write_jsonl(root / "geosite" / "china-list-canonical.jsonl", china_canonical)
+    (root / "geosite" / "china-list-summary.json").write_text('{"parse": {}, "canonical": {}}\n')
     (root / "geosite" / "v2fly-summary.json").write_text('{"parse": {}, "expand": {}, "canonical": {}}\n')
     (root / "geoip").mkdir(parents=True, exist_ok=True)
     (root / "geoip" / "source-snapshots.json").write_text('{"schema_version": "1.0.0", "sources": []}\n')
@@ -96,8 +111,11 @@ def build_fixture(root: Path) -> dict:
     sources = []
     license_files = []
     for source_id, (repository, license_name, scope, commit) in PINS.items():
-        is_v2fly = source_id.startswith("geosite.")
-        license_path = f"licenses/{'v2fly' if is_v2fly else 'ipverse-' + source_id.rsplit('.', 1)[-1]}-LICENSE"
+        is_v2fly = source_id == "geosite.v2fly.domain-list-community"
+        is_china = source_id == "geosite.felixonmars.dnsmasq-china-list"
+        license_path = ("licenses/v2fly-LICENSE" if is_v2fly else
+                        "licenses/china-list-LICENSE" if is_china else
+                        f"licenses/ipverse-{source_id.rsplit('.', 1)[-1]}-LICENSE")
         target = root / license_path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(f"{license_name} fixture license text for {repository}\n", encoding="utf-8")
@@ -127,6 +145,10 @@ def build_fixture(root: Path) -> dict:
                    "geosite.v2fly.domain-list-community", "schemas/geosite-canonical-candidate.schema.json"),
         file_entry(root, "geosite/v2fly-summary.json", "geosite-summary",
                    "geosite.v2fly.domain-list-community", None),
+        file_entry(root, "geosite/china-list-canonical.jsonl", "geosite-canonical",
+                   "geosite.felixonmars.dnsmasq-china-list", "schemas/geosite-canonical-candidate.schema.json"),
+        file_entry(root, "geosite/china-list-summary.json", "geosite-summary",
+                   "geosite.felixonmars.dnsmasq-china-list", None),
         file_entry(root, "geoip/source-snapshots.json", "geoip-source-snapshots", None, None),
     ]
     for product in PRODUCT_SEMANTICS:
@@ -136,7 +158,7 @@ def build_fixture(root: Path) -> dict:
                                      f"geoip.ipverse.{product}", "schemas/geoip-source-file.schema.json"))
 
     manifest = {
-        "schema_version": "1.0.0",
+        "schema_version": "1.1.0",
         "snapshot_kind": "internal-production",
         "build_id": "20270101-0123456789abcdef",
         "generated_at": "2027-01-01T00:00:00Z",
@@ -156,6 +178,12 @@ def build_fixture(root: Path) -> dict:
                 "canonical_records": 2,
                 "labels": 2,
                 "expanded_records_with_attributes": 0,
+            },
+            "china_list": {
+                "source_files": 1, "total_lines": 2, "blank_lines": 0,
+                "comment_lines": 1, "parsed_records": 1, "unique_domains": 1,
+                "duplicate_records": 0, "canonical_records": 1,
+                "single_label_domains": 0,
             },
             "ipverse": {
                 "source_files": 4,
@@ -216,6 +244,33 @@ class ValidateInternalSnapshotTests(unittest.TestCase):
 
         self.rewrite_manifest(mutate)
         self.assertTrue(validate_snapshot(self.root))
+
+    def test_wtfpl_on_other_source_rejected(self):
+        def mutate(m):
+            for source in m["sources"]:
+                if source["source_id"] == "geosite.v2fly.domain-list-community":
+                    source["license"] = "WTFPL"
+
+        self.rewrite_manifest(mutate)
+        errors = validate_snapshot(self.root)
+        self.assertTrue(any("license must be MIT" in e for e in errors), errors)
+
+    def test_china_list_label_must_not_be_cn(self):
+        path = self.root / "geosite" / "china-list-canonical.jsonl"
+        record = json.loads(path.read_text(encoding="utf-8"))
+        record["target_label"] = "geolocation-cn"
+        path.write_text(json.dumps(record) + "\n", encoding="utf-8")
+        # Refresh manifest hash/size so only the semantic gate can reject.
+        def mutate(m):
+            for item in m["data_files"]:
+                if item["path"] == "geosite/china-list-canonical.jsonl":
+                    data = path.read_bytes()
+                    item["size_bytes"] = len(data)
+                    item["sha256"] = hashlib.sha256(data).hexdigest()
+
+        self.rewrite_manifest(mutate)
+        errors = validate_snapshot(self.root)
+        self.assertTrue(any("never cn/geolocation-cn" in e for e in errors), errors)
 
     def test_sha_tamper_rejected(self):
         target = self.root / "geoip" / "as-metadata.records.jsonl"

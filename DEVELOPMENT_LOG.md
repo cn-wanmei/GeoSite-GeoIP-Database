@@ -1439,3 +1439,12 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - Run `53119692827` 已启动；截至本日志提交时仍在 Checkout pinned Source archive (sparse)，尚未进入全量 parser。不能写成全量导入完成。
 - 当前预期输入规模：294,806 个数据文件、172,032,760 bytes；预期 prefix records 1,574,932（625,935 + 250,989 + 698,008），as.csv ASN metadata 126,882 条；as.json 暂时只进入 source file inventory。以上是 summary 预期值，必须以本轮成功输出为准。
 - 如果出现文件缺失、哈希不符、count mismatch、非规范 CIDR 或记录 Schema 错误，工作流 fail-closed，不会上传部分产物。
+
+## 2027-01-01：首次真实全量导入失败——ipverse 同产品存在 JSON 与 plaintext 双格式
+
+- Run 53119692827 已完成 Source sparse checkout 和依赖安装，但 parser 在处理 as-ip-blocks 时失败：`JSONDecodeError: Expecting value: line 1 column 1`。
+- 根因：ipverse as-ip-blocks 并非所有文件都是 JSON；每个 ASN 同时包含 aggregated.json、ipv4-aggregated.txt、ipv6-aggregated.txt。country-ip-blocks 同样包含 aggregated.json 与 IPv4/IPv6 plaintext；geo-ip-blocks 使用 country/<cc>/<cc>.json 与 <cc>-ipv4.txt / <cc>-ipv6.txt。
+- 这些 plaintext 文件是 JSON 结构化数据的同产品替代格式，不应重复导入 prefix records；但必须逐文件 hash 验证并写入 source-files inventory。
+- 修复提交 `6231c841e0fe35ae8c51f010e68b17c00d466174`：三个 prefix 产品仅解析 `.json`，`.txt` 只校验并列入 raw alternative inventory；as-ip-blocks 的 56 个 metadata warnings 只在 JSON 记录上统计。
+- 新增端到端 fixture，覆盖三个 prefix 产品的 JSON + plaintext 双格式，验证 TXT 不重复产生 prefix records，文件 inventory 仍完整。
+- 新 Run `53120070785` 正在执行 Source sparse checkout；Validate Run `53120095367` 正在执行单元测试。尚未得到修复后全量导入结果。

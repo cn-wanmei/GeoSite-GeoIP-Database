@@ -18,7 +18,7 @@ def as_values(value,where):
  if isinstance(value,str): return [value]
  if isinstance(value,list) and all(isinstance(x,str) for x in value): return value
  raise ValueError(f"{where}: expected string or string array")
-def extract_domain_records(document:dict,source_id:str,commit:str,label:str,blob:str,sha:str,license_commit:str):
+def extract_domain_records(document:dict,source_id:str,commit:str,label:str,blob:str,sha:str,license_commit:str,license_status:str="review",license_review_reason:str="test fixture: license applicability is under review"):
  if not isinstance(document,dict) or not isinstance(document.get("version"),int) or not 1<=document["version"]<=5: raise ValueError(f"{label}: invalid decompiled rule-set version")
  rules=document.get("rules")
  if not isinstance(rules,list): raise ValueError(f"{label}: missing rules array")
@@ -49,8 +49,8 @@ def extract_domain_records(document:dict,source_id:str,commit:str,label:str,blob
      "rule_type":field,"rule_value":value,"logical_context":list(contexts),"invert":bool(rule.get("invert",False)),
      "source_snapshot":{"source_id":source_id,"upstream_repository":REPOSITORY,"upstream_commit":commit,
       "source_path":"geosite-"+label+".srs","git_blob_sha":blob,"content_sha256":sha,
-      "license":"GPL-3.0-or-later","license_scope":"repository","license_status":"approved",
-      "license_commit":license_commit,"license_evidence_url":f"https://github.com/SagerNet/sing-geosite/blob/{license_commit}/LICENSE"},
+      "license":"GPL-3.0-or-later","license_scope":"repository","license_status":license_status,
+      "license_review_reason":license_review_reason,"license_commit":license_commit,"license_evidence_url":f"https://github.com/SagerNet/sing-geosite/blob/{license_commit}/LICENSE"},
      "public_export_allowed":False})
   if not found: raise ValueError(f"{label}: rule at {path} contains no domain fields")
  for i,rule in enumerate(rules): walk(rule,(i,),())
@@ -59,10 +59,12 @@ def parse_snapshot(directory:Path,manifest_path:Path,sing_box:Path):
  m=json.loads(manifest_path.read_text(encoding="utf-8"))
  branch=m.get("source_branch");source_id=SOURCE_IDS.get(branch)
  if source_id is None or m.get("source_id")!=source_id or m.get("upstream_repository")!=REPOSITORY: raise ValueError(f"unsupported sing-geosite manifest identity: {branch}/{m.get('source_id')}")
- commit=m.get("commit_sha");license_commit=m.get("license_commit_sha")
+ commit=m.get("commit_sha");license_commit=m.get("license_commit_sha");license_status=m.get("license_status","review");license_review_reason=m.get("license_review_reason",m.get("reason",""))
  if not isinstance(commit,str) or not re.fullmatch(r"[0-9a-f]{40}",commit): raise ValueError("invalid sing-geosite commit SHA")
  if not isinstance(license_commit,str) or not re.fullmatch(r"[0-9a-f]{40}",license_commit): raise ValueError("invalid sing-geosite license commit SHA")
- if m.get("license")!="GPL-3.0-or-later" or m.get("license_scope")!="repository": raise ValueError("sing-geosite import requires reviewed repository-scoped GPL-3.0-or-later")
+ if m.get("license")!="GPL-3.0-or-later" or m.get("license_scope")!="repository": raise ValueError("sing-geosite import requires declared repository-scoped GPL-3.0-or-later metadata")
+ if license_status not in {"approved","review","restricted"}: raise ValueError("invalid sing-geosite license_status")
+ if not isinstance(license_review_reason,str) or not license_review_reason.strip(): raise ValueError("sing-geosite license review reason is required")
  entries=m.get("files")
  if not isinstance(entries,list) or m.get("file_count")!=len(entries) or len(entries)!=2032: raise ValueError("sing-geosite manifest must contain exactly 2,032 SRS files")
  expected={}
@@ -86,10 +88,10 @@ def parse_snapshot(directory:Path,manifest_path:Path,sing_box:Path):
    try: document=json.loads(output.read_text(encoding="utf-8"))
    except (OSError,json.JSONDecodeError) as exc: raise ValueError(f"invalid decompiled JSON for {branch}/{name}: {exc}") from exc
    label=name[len("geosite-"):-len(".srs")]
-   parsed,version=extract_domain_records(document,source_id,commit,label,blob,sha,license_commit)
+   parsed,version=extract_domain_records(document,source_id,commit,label,blob,sha,license_commit,license_status,license_review_reason)
    records.extend(parsed);versions[str(version)]+=1;total_bytes+=len(payload)
  summary={"schema_version":"1.0.0","source_id":source_id,"upstream_repository":REPOSITORY,"source_branch":branch,
-  "upstream_commit":commit,"license_commit":license_commit,"source_file_count":len(expected),"source_bytes":total_bytes,
+  "upstream_commit":commit,"license_commit":license_commit,"license_status":license_status,"license_review_reason":license_review_reason,"source_file_count":len(expected),"source_bytes":total_bytes,
   "parsed_record_count":len(records),"rule_set_version_file_counts":dict(sorted(versions.items())),
   "content_sha256_verified":True,"git_blob_sha_verified":True,"public_export_allowed":False}
  return records,summary

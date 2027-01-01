@@ -27,3 +27,18 @@ Database 只接受 Source 提供的 file-level Manifest，不直接跟随上游�
 
 ## 当前状态
 契约文档已建立；parser、schema validator、数据库表和 CI 门禁尚未实现。Source 的 source-level catalog 不可当作 file-level 数据输入。
+
+## 当前许可证政策版本指针（2027-01-01）
+
+Source 的不可变 file-level manifest 现采用双重版本身份：
+- 数据快照身份：`source_id` + `upstream.commit_sha`。
+- 许可政策身份：`policy_revision`，由 `license_review`、`collection_policy` 和 license status tags 规范化计算。
+- 不可变 manifest 文件名：`source_id@commit.policy-<revision>.jsonl`。
+- Source `manifests/generated/geosite/license-policy-index.json` 是当前有效政策指针，包含 source_id、upstream_commit、policy_revision、manifest_path、license_status、public_distribution_allowed。
+
+**Database 消费强制规则：**
+1. 不能仅按 source_id + commit 读取历史 manifest；必须先读取 current license-policy-index 并按 manifest_path 定位。
+2. 必须验证 manifest 文件中的每条记录 source_id、upstream.commit_sha、license_review.status 与 collection_policy.public_distribution_allowed 和 index 一致。
+3. index 指向 review / restricted / blocked 时，即使历史不可变 manifest 仍保留 approved，也必须按 index 当前状态拒绝默认视图和公开导出。
+4. policy revision 变化只创建新的不可变 manifest；历史文件保留作审计证据，不代表当前授权。
+5. 当前 Database 对 policy index 的机器校验尚未实现；在该校验落地前，sing-geosite 历史 approved manifest 一律按 review 隔离，不得用于公开导出。

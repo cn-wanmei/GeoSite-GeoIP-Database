@@ -77,12 +77,35 @@
     "license_status": "review",
     "public_export_allowed": false
   },
+  "p1_matcher_equal_residual_batch": {
+    "batch_id": "stage2-matcher-equal-residual-v2-20270101",
+    "approval_class": "matcher-equal-residual",
+    "approved_count": 430,
+    "active_approvals_total": 1914,
+    "items_sha256": "f338b001be1a0c2fd487b4f08c5798cbc95267a668a4a1d331e611914fbfa7c9",
+    "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
+    "audit": {
+      "full_verified_count": 430,
+      "sample_count": 46,
+      "error_count": 0,
+      "result": "pass",
+      "sample_keys_sha256": "3ae10a4d6fdf75036262cd8a06b5a5dc8ec68f86aa033395ea0118b2373afc41"
+    },
+    "remaining_pending": {
+      "P2": 54,
+      "P3": 62,
+      "P4": 2
+    },
+    "mapping_decision": "approved",
+    "license_status": "review",
+    "public_export_allowed": false
+  },
   "summary_only": true,
   "r4_decision": "R4 user decision A (2027-01-01): public repository keeps counts, batch ids, hashes and conclusion summaries only; per-item mapping detail is held in internal storage outside the public tree and identified here by SHA256. Detail published before this decision remains in Git history/forks/clones and cannot be erased by summarizing the current tree. public_export_allowed=false is a data field, not access control.",
   "internal_detail_file": {
     "filename": "evidence-summary.json",
-    "sha256": "2af84335f04225a815eb6707cf5f13a61eef6365c9bcd571bc0bc9a626e45c95",
-    "byte_size": 3214,
+    "sha256": "1ebef25ff433ed8a37a11d7cc8100597acaa6a604c584e3d06175c61bd681dfe",
+    "byte_size": 4017,
     "storage": "internal storage outside the public repository (identified by sha256 only; no detail in public tree)"
   }
 }

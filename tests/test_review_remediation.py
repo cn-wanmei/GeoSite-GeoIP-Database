@@ -243,7 +243,7 @@ class R5SchemaValidationTests(unittest.TestCase):
         summary = json.loads(
             (ROOT / "reports/mapping-approvals/registry.json").read_text(encoding="utf-8"))
         self.assertTrue(summary["summary_only"])
-        self.assertEqual(summary["active_approval_count"], 1484)
+        self.assertEqual(summary["active_approval_count"], 1914)
         self.assertTrue(all("items" not in b for b in summary["batches"]))
         self.assertEqual(len(summary["internal_detail_file"]["sha256"]), 64)
         self.assertNotEqual(validate_registry(summary), [])

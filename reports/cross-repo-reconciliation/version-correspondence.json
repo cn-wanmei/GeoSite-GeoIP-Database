@@ -1,6 +1,6 @@
 {
   "approval_scope": {
-    "active": 1484,
+    "active": 1914,
     "active_batches": [
       {
         "batch_id": "stage2-exact-set-v2-20270101",
@@ -11,36 +11,41 @@
         "batch_id": "stage2-attribute-subset-v2-20270101",
         "item_count": 19,
         "items_sha256": "fa247910b14be0d6cdb6c4f2b9218ba8ded474cc9df10fa405e48c674eca0412"
+      },
+      {
+        "batch_id": "stage2-matcher-equal-residual-v2-20270101",
+        "item_count": 430,
+        "items_sha256": "f338b001be1a0c2fd487b4f08c5798cbc95267a668a4a1d331e611914fbfa7c9"
       }
     ],
     "license_status": "review",
-    "pending": 548,
+    "pending": 118,
     "pending_by_class": {
-      "disjoint": 124,
-      "partial-overlap": 424
+      "disjoint": 7,
+      "partial-overlap": 111
     },
     "public_export_allowed": false
   },
   "as_of": "2027-01-01",
   "expect": {
-    "approval_scope.active": 1484,
-    "approval_scope.pending": 548,
+    "approval_scope.active": 1914,
+    "approval_scope.pending": 118,
     "record_reconciliation.canonical_total": 251107,
-    "record_reconciliation.dropped_approved_sing_records": 16370,
-    "record_reconciliation.merged_total": 234737,
-    "record_reconciliation.retained_pending_sing_labels": 548,
+    "record_reconciliation.dropped_approved_sing_records": 40195,
+    "record_reconciliation.merged_total": 210912,
+    "record_reconciliation.retained_pending_sing_labels": 118,
     "rules_products.egern.file_count": 3433,
     "rules_products.mihomo.file_count": 7684,
     "rules_products.sing-box.file_count": 5130,
-    "version_correspondence.alias_file_sha256": "a2620e3f6fd2749ba5b3fe9a168cab6c661cb5e95566da5a03218603d5f2e135",
+    "version_correspondence.alias_file_sha256": "7cc0983f86622e75a246d87b507b3866054c9a5bda04300f7aea7ba837f51432",
     "version_correspondence.base_snapshot_build_id": "20270101-4e4359531611fc91",
     "version_correspondence.base_snapshot_manifest_sha256": "e30ed88289a93dff9aa3d0ebd8c6ab445ba8e0b35cc3c79dd955ad6ecfeb34bd",
     "version_correspondence.canonical_full_sha256": "89defd3d9ab847f419b9519f3142fbd89b7866de0c847006510c484cc1967d48",
     "version_correspondence.evidence_file_sha256": "f81ce4f3728994f32f427b0ef50db685ccfddf0eb3c1ceb01ed13efec53cd64b",
     "version_correspondence.evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
-    "version_correspondence.merged_manifest_sha256": "b76e3b119de0cbfcf4a5914dbf9e686efc99b2de720d97628f192dfebaf93458",
-    "version_correspondence.registry_canonical_json_sha256": "4c1fde296a718a91fc6bc31b6241e6d1bcd6e954e14703d7d50bd32b85a451df",
-    "version_correspondence.registry_file_sha256": "297167b738c4a62c5846b0cfd40f41a6232e00b48b1b381f426fae641d2bd775"
+    "version_correspondence.merged_manifest_sha256": "ec5b949f54f0ddb6c657a4e4950539b4c36f88168411f6e4a682eb6797c81d99",
+    "version_correspondence.registry_canonical_json_sha256": "9eff85b7400d23618ce18840e3eebf16904fd764312519eee776e9951457b3af",
+    "version_correspondence.registry_file_sha256": "27dbb0637a2dbfea6475eaee167ea0ad686304311c2387c39fb028380c5aec69"
   },
   "kind": "cross-repo-version-correspondence",
   "license_status": "review",
@@ -53,13 +58,13 @@
       "v2fly/domain-list-community": 122085
     },
     "canonical_total": 251107,
-    "dropped_approved_sing_records": 16370,
+    "dropped_approved_sing_records": 40195,
     "merged_by_family": {
-      "SagerNet/sing-geosite": 112652,
+      "SagerNet/sing-geosite": 88827,
       "v2fly/domain-list-community": 122085
     },
-    "merged_total": 234737,
-    "retained_pending_sing_labels": 548
+    "merged_total": 210912,
+    "retained_pending_sing_labels": 118
   },
   "repositories_at_audit": {
     "database": {

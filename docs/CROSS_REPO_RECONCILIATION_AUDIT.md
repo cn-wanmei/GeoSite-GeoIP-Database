@@ -9,6 +9,12 @@
 底线不变：公开导出关闭（`public_export=false`），sing 保持
 `license_status=review` 隔离，明细只存内部存储。本审计不授权任何公开分发。
 
+计数口径（动态推导，不写死）：active / pending / merged 等计数一律由审计
+从 registry、evidence 与各 manifest 实时推导并交叉勾稽，工具内不硬编码
+任何 active/pending/merged 总数作为门禁。本文表格与下节数字是
+2027-01-01 P1 批准前全量实测的历史状态；每批新批准后重跑审计并更新
+correspondence 摘要，数字随之更新。
+
 ## 版本对应（Source → Database → Rules）
 
 | 环节 | 绑定 |
@@ -30,27 +36,54 @@
 correspondence JSON + build_id/哈希链建立对应，建议后续在产物 manifest
 中内嵌构建提交。
 
-## 批准范围与 234,737 的含义
+## 批准范围（按 approval_class 独立复算证明）与 merged 含义
 
-- active 批准 1,484 = exact-set 1,465（批次
-  `stage2-exact-set-v2-20270101`，items_sha256 `3786c476…`）+
-  attribute-subset 19（批次 `stage2-attribute-subset-v2-20270101`，
-  items_sha256 `fa247910…`）。审计逐项复核：active 项只能是 exact-set
-  或已机器证明的 attribute 子集（sing_only=0、overlap 哈希 == sing
-  哈希）；disjoint 项无一被批准。
-- pending 548 = partial-overlap 424（small-diff 4 + other 420）+
-  disjoint 124。active + pending = 候选 2,032，label 集不交。
-- 三字段解耦保持：`mapping_decision=approved`、
-  `license_status=review`、`public_export_allowed=false`。批准 mapping
-  不等于许可证放行，更不等于允许公开分发。
-- 234,737 = canonical-full 251,107 − 已批准 mapping 下被 alias 层代表
-  而去除的 sing 记录 16,370；构成 = v2fly 122,085 + sing 112,652。
-  记录级恒等式已全量验证：merged 的 canonical_id 集恰等于 canonical
-  全集减去已批准 sing 记录集；保留的 sing 记录 label 集恰等于 548 项
-  pending 的 label 集。也就是说，merged 中保留的 sing 部分正是 pending
-  范围，属内部 review 数据，绝不进入公开产物。
+批准范围检查 `approval.scope_proven_by_approval_class` 不再只允许
+exact-set + attribute-subset，而是对每个 active 项按其 `approval_class`
+（item 级或 batch 级声明，两者不一致即失败；旧批次未声明时只能按
+evidence 形状推断为 exact-set / attribute-subset，绝不静默推断为
+matcher 类别）从 canonical-full 记录独立复算机器证明：
 
-## 记录级勾稽（全量实测，35 项检查全过）
+| approval_class | 复算证明 |
+|---|---|
+| `exact-set` | semantic-signature/2 双侧语义集相等且非空 |
+| `attribute-subset` | sing 语义集为 v2fly 语义集的真子集 |
+| `matcher-equal-residual`（P1） | 原始 typed matcher 集完全相等（仅前导点归一化后相等不算，P2 形状由此被拒），且每条 sing 记录都被同 matcher、相同 logical_context/invert 的 v2fly 记录残差支配（v2fly 残差属性为 sing 残差的超集；sing 超集或不可比方向失败），且语义集尚未相等 |
+| `matcher-subset-small`（P3 小规模档，本批暂缓未批准） | sing matcher 集经 domain_suffix 前导点归一化后为归一化 v2fly matcher 集的真子集，`1 <= norm_v2fly_only <= 20` 且 `norm_v2fly_only <= 归一化 v2fly matcher 数的 5%`，且归一化 matcher 匹配下残差支配方向同上 |
+
+未知 approval_class、声明不一致、或证明复算不成立的批准项（包括无已证
+类别的 disjoint 项）一律使审计失败（fail-closed）。报告
+`approval_scope` 动态给出 candidates / active /
+active_by_approval_class / pending / pending_by_class；公开摘要泄漏检查
+与公开反向扫描的 pending label 集同样由 evidence − active 动态推导，
+新批次批准后自动缩小，无需改工具。
+
+历史状态（2027-01-01 P1 批准前全量实测）：active 1,484 = exact-set
+1,465（批次 `stage2-exact-set-v2-20270101`）+ attribute-subset 19
+（批次 `stage2-attribute-subset-v2-20270101`）；pending 548 =
+partial-overlap 424 + disjoint 124；active + pending = 候选 2,032，
+label 集不交。
+
+本批决策（用户批准，门禁收紧）：只批准 P1 430 项
+`matcher-equal-residual` 成批；P3（含小规模档 36 项）暂缓，P2 54 项
+保持 pending，P4 2 项永久分开。批准后预期 active = 1,484 + 430 =
+1,914，pending = 118（P2 54 + P3 62 + P4 2）。以上为预期值，审计以
+registry/evidence 动态推导为准，不把预期写死为门禁。
+
+三字段解耦保持：`mapping_decision=approved`、
+`license_status=review`、`public_export_allowed=false`。批准 mapping
+不等于许可证放行，更不等于允许公开分发。
+
+merged 恒等式（动态）：merged = canonical-full − active 批准 mapping
+下被 alias 层代表而去除的 sing 记录；保留的 sing 记录 label 集恰等于
+pending label 集。记录级全量验证：merged 的 canonical_id 集恰等于
+canonical 全集减去已批准 sing 记录集。历史实测（P1 前）：251,107 −
+16,370 = 234,737（v2fly 122,085 + sing 112,652）；P1 批准后 sing
+去除增加 23,825，merged 预期 234,737 − 23,825 = 210,912。merged 中
+保留的 sing 部分正是 pending 范围，属内部 review 数据，绝不进入公开
+产物。
+
+## 记录级勾稽（P1 前全量实测，35 项检查全过；检查项随批次动态增减）
 
 1. 基础 snapshot：kind/公开关闭/双仓提交绑定/源白名单（approved、无
    sing）；全部 data_files 逐文件 SHA256/size/record_count 复验。
@@ -59,10 +92,11 @@ correspondence JSON + build_id/哈希链建立对应，建议后续在产物 man
    语义哈希与分类，0 不一致；sing 记录被候选完整划分
    （Σ sing_rule_count = 129,022）。
 3. registry/alias：批次 items_sha256、active 批次绑定
-   evidence/canonical/签名版本、批准范围合法性、alias 与 active
-   范围逐项一致。
+   evidence/canonical/签名版本、批准范围按 approval_class 独立复算
+   证明、active 项无重复、alias 与 active 范围及声明的
+   approval_class 逐项一致。
 4. merged：manifest 绑定链、data_files 复验、上述记录级恒等式与
-   计数勾稽（251,107 − 16,370 = 234,737）。
+   计数勾稽（canonical − dropped = merged，计数动态推导）。
 5. 公开摘要：`reports/mapping-approvals/` 四文件均为 summary-only，
    无 pending label 明细泄漏。
 6. Rules 产物：三客户端 build_id/snapshot 哈希/attribution 白名单/
@@ -76,7 +110,8 @@ correspondence JSON + build_id/哈希链建立对应，建议后续在产物 man
 
 - 未显式授权公开导出（默认拒绝；`--public-export-authorized` 只是
   必要条件，不是充分条件）；
-- pending mapping 泄漏：无 v2fly 对应名的 pending label 出现在文件名
+- pending mapping 泄漏（pending 集由 evidence − active 动态推导，
+  本批批准后即 P2/P3/P4 共 118 项）：无 v2fly 对应名的 pending label 出现在文件名
   或内容中；与 v2fly 同名的 pending label 出现在 sing/mapping/alias/
   pending 语境行；结构化 mapping 明细字段
   （`sing_source_label`/`mapping_decision`）；
@@ -93,6 +128,22 @@ correspondence JSON + build_id/哈希链建立对应，建议后续在产物 man
 公开关闭标记等；merged 另含 sing 来源与 review 状态）。合成干净且
 已授权的候选可通过，合成 pending/sing/内部路径/manifest 不一致
 候选均被拒绝（见单元测试）。
+
+## 后续补强项（PR #14 审查提出，本批未做）
+
+以下为已列明的后续补强，不在本批范围；本批只完成 approval_class
+证明适配与动态计数：
+
+1. 分类独立审计：P1–P4 分类结论由独立于分类脚本的第二实现复算，
+   而非只复算已批准项的类别证明。
+2. 反向扫描二进制盲区：当前反向扫描对非 UTF-8 文件跳过内容检查
+   （靠 manifest 哈希覆盖身份），二进制产物（如 .srs/.dat）内的
+   pending label / sing 来源标记尚无内容级扫描。
+3. manifest 全集校验：校验产物树文件全集与 manifest 清单全集一致
+   （当前只校验清单内文件存在且哈希相符，未校验清单外多余文件）。
+4. build_id 统一：merged manifest 增加自身 build_id 与构建提交、
+   Rules product-manifest 内嵌渲染器仓库提交，与基础 snapshot 的
+   build_id 口径统一（见上「已知对应缺口」）。
 
 ## 运行方式
 

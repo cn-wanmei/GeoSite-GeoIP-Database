@@ -4,11 +4,11 @@
 ChatGPT forced-audit item 1 (2027-01-01). Establishes and verifies the
 Source -> Database -> Rules version correspondence and reconciles, at record
 level, the internal-production snapshot, the full v2fly+sing canonical, the
-semantic-signature/2 evidence, the append-only approval registry (active
-1,484), the merged internal snapshot (234,737) and the Rules internal client
-products. It also provides the reverse-scan gate that must reject any public
-candidate tree containing pending-mapping / sing-review / unauthorized /
-internal-path / attribution / manifest inconsistencies.
+semantic-signature/2 evidence, the append-only approval registry, the merged
+internal snapshot and the Rules internal client products. It also provides
+the reverse-scan gate that must reject any public candidate tree containing
+pending-mapping / sing-review / unauthorized / internal-path / attribution /
+manifest inconsistencies.
 
 Fail-closed: any mismatch is an error and the exit code is 2. The report is
 summary-only (counts, hashes, batch ids); per-item mapping detail, pending
@@ -17,19 +17,44 @@ public tree. Public export stays closed: this tool never authorizes it, and
 the public-candidate scan rejects unless an explicit authorization flag is
 given *and* every other gate passes.
 
-234,737 meaning (verified below, not assumed):
-  canonical-full 251,107 (v2fly 122,085 + sing 129,022)
-  - sing records dropped under the 1,484 approved mappings: 16,370
-  = merged 234,737 (v2fly 122,085 + sing retained under the 548 pending
-    mappings 112,652). The merged snapshot is internal-only, license
-    review, public_export=false; the retained sing records are exactly the
-    pending scope and must never enter a public product.
+All counts are derived dynamically from the registry / evidence / manifests
+under audit; no active/pending/merged total is hard-coded as a gate.
+Merged identity (verified below, not assumed):
+  merged = canonical-full
+           - sing records dropped under the active approved mappings
+  retained sing records = exactly the pending scope (candidates minus
+  active), internal-only, license review, public_export=false, and must
+  never enter a public product.
+
+Approval scope is proven per approval_class, recomputed from the canonical
+records (never trusted from registry/evidence claims alone):
+  exact-set              semantic-signature/2 sets equal;
+  attribute-subset       sing semantic set is a true subset of v2fly;
+  matcher-equal-residual raw typed matcher sets equal (a leading-dot-only
+                         difference does NOT qualify) and every sing record
+                         is residual-dominated by a v2fly record with the
+                         same matcher (v2fly residual attributes are a
+                         superset; sing-superset / incomparable residual
+                         direction fails), semantic sets not already equal;
+  matcher-subset-small   sing matcher set, after leading-dot normalization
+                         of domain_suffix values, is a true subset of the
+                         normalized v2fly matcher set with
+                         1 <= norm_v2fly_only <= 20 and norm_v2fly_only
+                         <= 5% of the normalized v2fly matcher count, and
+                         the same residual-domination direction holds under
+                         normalized matcher matching.
+Any other approval_class, a batch/item approval_class disagreement, or an
+approved item whose class proof does not recompute (including disjoint
+items with no proven class) fails the audit. Legacy batches without an
+approval_class are inferred only as exact-set / attribute-subset from the
+evidence proof shape; they can never silently become a matcher class.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 from collections import Counter, defaultdict
@@ -95,6 +120,126 @@ def digest_set(values: set[str]) -> str:
     return hashlib.sha256("\n".join(sorted(values)).encode("utf-8")).hexdigest()
 
 
+APPROVAL_CLASSES = (
+    "exact-set", "attribute-subset",
+    "matcher-equal-residual", "matcher-subset-small",
+)
+# matcher-subset-small bounds (user-approved small tier): the normalized
+# v2fly-only matcher count must be at most 20 and at most 5% of the
+# normalized v2fly matcher set.
+MATCHER_SUBSET_SMALL_MAX_ONLY = 20
+MATCHER_SUBSET_SMALL_MAX_ONLY_PERCENT = 5
+
+
+def matcher_key(record: dict, normalized: bool = False) -> tuple:
+    """Typed matcher identity. Normalization strips exactly one leading dot
+    from a domain_suffix value (".example.com" -> "example.com"); it is used
+    only where the approval class explicitly allows it."""
+    value = record.get("matcher_value")
+    if normalized and record.get("matcher_type") == "domain_suffix" \
+            and isinstance(value, str) and value.startswith("."):
+        value = value[1:]
+    return (record.get("matcher_type"), value)
+
+
+def residual_attributes(record: dict,
+                        mapping_attribute: str | None) -> frozenset:
+    """Attributes left after folding the mapping attribute, mirroring the
+    semantic-signature/2 effective-attribute rule: effective =
+    rule_attributes + {label_attribute}; the mapping attribute is removed
+    only when present."""
+    effective = set(record.get("rule_attributes") or [])
+    if record.get("label_attribute"):
+        effective.add(record["label_attribute"])
+    if mapping_attribute is not None:
+        effective.discard(mapping_attribute)
+    return frozenset(effective)
+
+
+def residual_direction_ok(v2_records: list[dict], sing_records: list[dict],
+                          mapping_attribute: str | None,
+                          normalized: bool = False) -> bool:
+    """Every sing record must be dominated by a v2fly record with the same
+    matcher (raw or normalized per class), the same logical_context/invert,
+    and residual attributes that are a superset of the sing residual.
+    Sing-superset or incomparable residuals therefore fail."""
+    by_matcher: dict[tuple, list[dict]] = defaultdict(list)
+    for record in v2_records:
+        by_matcher[matcher_key(record, normalized)].append(record)
+    for sing in sing_records:
+        sing_residual = residual_attributes(sing, mapping_attribute)
+        dominated = any(
+            v2.get("logical_context", []) == sing.get("logical_context", [])
+            and v2.get("invert", False) == sing.get("invert", False)
+            and residual_attributes(v2, mapping_attribute) >= sing_residual
+            for v2 in by_matcher.get(matcher_key(sing, normalized), []))
+        if not dominated:
+            return False
+    return True
+
+
+def approval_proof(approval_class: str | None, evidence_item: dict,
+                   v2_semantics: set[str], sing_semantics: set[str],
+                   v2_records: list[dict], sing_records: list[dict]) -> bool:
+    """Recompute the machine proof for one approved item under its
+    approval_class. v2_semantics/sing_semantics and the record lists are
+    recomputed from canonical-full by the caller; evidence_item is used
+    only for the mapping attribute and cross-checked counts elsewhere."""
+    attr = evidence_item.get("attribute") \
+        if evidence_item.get("mapping_type") \
+        == "attribute-variant-to-base-label" else None
+    if approval_class == "exact-set":
+        return bool(v2_semantics) and v2_semantics == sing_semantics
+    if approval_class == "attribute-subset":
+        return bool(sing_semantics) and sing_semantics < v2_semantics
+    if approval_class == "matcher-equal-residual":
+        v2_matchers = {matcher_key(r) for r in v2_records}
+        sing_matchers = {matcher_key(r) for r in sing_records}
+        return (bool(sing_matchers)
+                and v2_matchers == sing_matchers
+                and v2_semantics != sing_semantics
+                and residual_direction_ok(v2_records, sing_records, attr))
+    if approval_class == "matcher-subset-small":
+        v2_matchers = {matcher_key(r, normalized=True) for r in v2_records}
+        sing_matchers = {matcher_key(r, normalized=True)
+                         for r in sing_records}
+        norm_v2fly_only = len(v2_matchers - sing_matchers)
+        return (bool(sing_matchers)
+                and sing_matchers < v2_matchers
+                and 1 <= norm_v2fly_only <= MATCHER_SUBSET_SMALL_MAX_ONLY
+                and norm_v2fly_only * 100
+                <= MATCHER_SUBSET_SMALL_MAX_ONLY_PERCENT * len(v2_matchers)
+                and residual_direction_ok(v2_records, sing_records, attr,
+                                          normalized=True))
+    return False
+
+
+def resolve_approval_class(item: dict, evidence_item: dict | None) -> str | None:
+    """Approval class declared on the item and/or its batch. A disagreement
+    resolves to None (unprovable). Legacy items declaring no class are
+    inferred only as exact-set / attribute-subset from the evidence shape;
+    anything else (partial-unproven, disjoint) resolves to None and can
+    never be approved without an explicit, proven class."""
+    declared = {c for c in (item.get("approval_class"),
+                            item.get("_batch_approval_class")) if c}
+    if len(declared) > 1:
+        return None
+    if declared:
+        return declared.pop()
+    if evidence_item is None:
+        return None
+    if evidence_item.get("review_class") == "exact-set":
+        return "exact-set"
+    if evidence_item.get("review_class") == "partial-overlap" \
+            and evidence_item.get("sing_only_count") == 0 \
+            and evidence_item.get("exact_overlap_count") \
+            == evidence_item.get("sing_rule_count") \
+            and evidence_item.get("v2fly_rule_count", 0) \
+            > evidence_item.get("sing_rule_count", 0):
+        return "attribute-subset"
+    return None
+
+
 class Audit:
     def __init__(self) -> None:
         self.checks: list[dict[str, Any]] = []
@@ -110,11 +255,71 @@ class Audit:
         return ok
 
 
+def safe_join(root: Path, rel: Any) -> Path | None:
+    """Join a manifest-declared relative path under root, or None if it
+    is absolute, traverses (".."/"."/empty/backslash components), or
+    passes through a symlink component (including the final one) or
+    resolves outside root. Manifest paths are untrusted input: a
+    "../outside" entry with a matching hash must never verify."""
+    if not isinstance(rel, str) or not rel or "\\" in rel or "\x00" in rel:
+        return None
+    parts = rel.split("/")
+    if rel.startswith("/") or any(p in ("", ".", "..") for p in parts):
+        return None
+    path = Path(root)
+    for part in parts:
+        path = path / part
+        if path.is_symlink():
+            return None
+    resolved_root = Path(root).resolve()
+    resolved = path.resolve()
+    if resolved != resolved_root and resolved_root not in resolved.parents:
+        return None
+    return path
+
+
+def tree_files(root: Path) -> tuple[dict[str, Path], int, int]:
+    """All regular files under root as {relative_posix: path}, plus
+    counts of symlinks and non-regular entries. Symlinked directories
+    are not descended into (their contents would escape both the scan
+    and the manifest full-set check) and are counted as violations."""
+    files: dict[str, Path] = {}
+    symlinks = 0
+    non_regular = 0
+    root = Path(root)
+    if root.is_symlink():
+        return files, 1, 0
+    for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
+        base = Path(dirpath)
+        kept = []
+        for name in dirnames:
+            if (base / name).is_symlink():
+                symlinks += 1
+            else:
+                kept.append(name)
+        dirnames[:] = kept
+        for name in filenames:
+            path = base / name
+            if path.is_symlink():
+                symlinks += 1
+            elif not path.is_file():
+                non_regular += 1
+            else:
+                files[path.relative_to(root).as_posix()] = path
+    return files, symlinks, non_regular
+
+
 def verify_data_files(audit: Audit, manifest: dict, root: Path,
                       label: str) -> None:
     bad = []
+    listed = [entry.get("path") for entry in manifest.get("data_files", [])]
+    if len(listed) != len(set(listed)):
+        bad.append("duplicate_data_file_entries")
     for entry in manifest.get("data_files", []):
-        path = root / entry["path"]
+        path = safe_join(root, entry.get("path"))
+        if path is None:
+            bad.append(f"{entry.get('path')}:unsafe_path")
+            continue
         if not path.is_file():
             bad.append(f"{entry['path']}:missing")
             continue
@@ -131,6 +336,21 @@ def verify_data_files(audit: Audit, manifest: dict, root: Path,
         if "record_count" in entry and entry["path"].endswith(".jsonl"):
             if entry["record_count"] != lines:
                 bad.append(f"{entry['path']}:record_count")
+    # Full-set check: verifying only the listed files would let an
+    # unlisted extra file (e.g. review data) ride along in the snapshot
+    # tree. Only the manifest itself may be unlisted. Unlisted names are
+    # reported as a count only (summary-only report).
+    actual, symlinks, non_regular = tree_files(root)
+    # licenses/ sidecars are part of the snapshot format (attribution
+    # evidence), like the manifest itself; anything else unlisted fails.
+    unlisted = {rel for rel in actual if rel not in set(listed)
+                and rel != "manifest.json" and not rel.startswith("licenses/")}
+    if unlisted:
+        bad.append(f"unlisted_files:{len(unlisted)}")
+    if symlinks:
+        bad.append(f"symlink_entries:{symlinks}")
+    if non_regular:
+        bad.append(f"non_regular_entries:{non_regular}")
     audit.check(f"{label}.data_files_hash_size_count", not bad,
                 {"files": len(manifest.get("data_files", [])), "bad": bad})
 
@@ -147,7 +367,8 @@ def active_and_revoked(registry: dict) -> tuple[dict, set[str], list[dict]]:
         for item in batch.get("items", []):
             key = canon([item["mapping_type"], item["sing_source_label"],
                          item["v2fly_base_label"], item.get("attribute")])
-            item = dict(item, _batch_id=batch["batch_id"])
+            item = dict(item, _batch_id=batch["batch_id"],
+                        _batch_approval_class=batch.get("approval_class"))
             active[key] = item
     return active, revoked, active_batches
 
@@ -254,29 +475,26 @@ def audit_all(base_dir: Path, merged_dir: Path, canonical_path: Path,
                  "candidates": len(items),
                  "pending_by_class": dict(sorted(Counter(
                      i["review_class"] for i in pending_items).items()))})
-    # Approved scope must be exactly exact-set + proven attribute-subset.
-    scope_bad = 0
-    for key, item in active.items():
-        ev = evidence_by_key.get(key)
-        if ev is None:
-            scope_bad += 1
-        elif ev["review_class"] == "exact-set":
-            if not (ev["sing_only_count"] == 0 and ev["v2fly_only_count"] == 0
-                    and ev["v2fly_semantic_sha256"]
-                    == ev["sing_semantic_sha256"]):
-                scope_bad += 1
-        elif ev["review_class"] == "partial-overlap":
-            if not (ev["sing_only_count"] == 0
-                    and ev["exact_overlap_count"] == ev["sing_rule_count"]
-                    and ev["overlap_semantic_sha256"]
-                    == ev["sing_semantic_sha256"]):
-                scope_bad += 1
-        else:
-            scope_bad += 1
-    audit.check("approval.scope_exact_or_proven_subset_only", scope_bad == 0,
-                {"bad": scope_bad})
+    # Approved scope: resolve each active item's approval_class now; the
+    # per-class machine proof itself is recomputed from canonical records
+    # below (approval.scope_proven_by_approval_class). Counts are dynamic:
+    # active/pending come from registry vs evidence, never hard-coded, so
+    # approving a new batch automatically shrinks the pending set used by
+    # the public-summary leak check and the reverse-scan gate.
+    resolved_class = {key: resolve_approval_class(item, evidence_by_key.get(key))
+                      for key, item in active.items()}
+    active_by_class = Counter(c or "unresolved"
+                              for c in resolved_class.values())
+    audit.check("approval.active_items_unique",
+                sum(len(b.get("items", [])) for b in active_batches)
+                == len(active),
+                {"active": len(active),
+                 "active_batch_items": sum(
+                     len(b.get("items", [])) for b in active_batches)})
 
     aliases = alias.get("aliases", [])
+    alias_class_by_label = {a["sing_source_label"]: a.get("approval_class")
+                            for a in aliases}
     audit.check("alias.matches_active_scope",
                 alias.get("alias_count") == len(aliases) == len(active)
                 and {a["sing_source_label"] for a in aliases} == approved_labels
@@ -284,6 +502,11 @@ def audit_all(base_dir: Path, merged_dir: Path, canonical_path: Path,
                         and a.get("license_status") == "review"
                         and a.get("public_export_allowed") is False
                         for a in aliases)
+                # An alias declaring an approval_class must agree with the
+                # registry-resolved class for that label.
+                and all(alias_class_by_label.get(item["sing_source_label"])
+                        in (None, resolved_class[key])
+                        for key, item in active.items())
                 and alias.get("evidence_sha256")
                 == evidence.get("evidence_sha256"),
                 {"alias_count": len(aliases),
@@ -350,8 +573,14 @@ def audit_all(base_dir: Path, merged_dir: Path, canonical_path: Path,
                 {"bad": record_gate_bad,
                  "approved_sing_records": len(approved_sing_ids),
                  "pending_sing_records": len(pending_sing_ids)})
-    # Recompute every candidate's semantic sets under /2 from the records.
+    # Recompute every candidate's semantic sets under /2 from the records,
+    # and independently recompute the approval proof of every active item
+    # under its approval_class (matcher equality/subset + residual
+    # direction included). An approved disjoint/partial item whose class
+    # proof does not recompute is a scope violation.
     mismatch = 0
+    scope_bad_by_class: Counter = Counter()
+    scope_proven = 0
     for item in items:
         variant = item["mapping_type"] == "attribute-variant-to-base-label"
         attr = item.get("attribute") if variant else None
@@ -375,11 +604,31 @@ def audit_all(base_dir: Path, merged_dir: Path, canonical_path: Path,
                 and digest_set(sk) == item["sing_semantic_sha256"]
                 and digest_set(overlap) == item["overlap_semantic_sha256"]):
             mismatch += 1
+        key = canon([item["mapping_type"], item["sing_source_label"],
+                     item["v2fly_base_label"], item.get("attribute")])
+        if key in active:
+            approval_class = resolved_class.get(key)
+            if approval_proof(approval_class, item, vk, sk,
+                              v2_records, sing_records):
+                scope_proven += 1
+            else:
+                scope_bad_by_class[approval_class or "unresolved"] += 1
     audit.check("canonical.evidence_recomputed_all_candidates",
                 mismatch == 0,
                 {"candidates": len(items), "mismatched": mismatch})
+    # Active items with no evidence candidate can never be proven.
+    scope_missing_evidence = len(set(active) - set(evidence_by_key))
+    if scope_missing_evidence:
+        scope_bad_by_class["missing-evidence"] += scope_missing_evidence
+    audit.check("approval.scope_proven_by_approval_class",
+                not scope_bad_by_class and scope_proven == len(active),
+                {"active": len(active), "proven": scope_proven,
+                 "active_by_approval_class":
+                     dict(sorted(active_by_class.items())),
+                 "bad_by_approval_class":
+                     dict(sorted(scope_bad_by_class.items()))})
 
-    # ---- Merged snapshot: the 234,737 reconciliation --------------------
+    # ---- Merged snapshot: dynamic record-level reconciliation ---------
     audit.check("merged.kind_and_closed",
                 merged_manifest.get("snapshot_kind")
                 == "geosite-merged-internal"
@@ -441,25 +690,116 @@ def audit_all(base_dir: Path, merged_dir: Path, canonical_path: Path,
                 and merged_manifest.get("merged_record_counts_by_family")
                 == dict(sorted(merged_family.items())))
 
-    # ---- Public summaries: summary-only, no pending detail --------------
+    # ---- Public summaries: summary-only, no pending detail, and every
+    # count / class count / evidence SHA a summary claims must match the
+    # recomputation above (a stale or fabricated summary must not pass
+    # on summary_only=true alone). Recursive; non-JSON files are scanned
+    # for pending labels too, and unparseable JSON fails closed.
     if public_summaries_dir is not None:
+        expected_summary = {
+            "approval_scope": {
+                "candidates": len(items),
+                "active": len(active),
+                "pending": len(pending_keys),
+                "pending_by_class": dict(sorted(Counter(
+                    i["review_class"] for i in pending_items).items())),
+                "active_by_approval_class": dict(sorted(
+                    active_by_class.items())),
+                "license_status": "review",
+                "public_export_allowed": False,
+            },
+            "record_reconciliation": {
+                "canonical_total": sum(family_counts.values()),
+                "canonical_by_family": dict(sorted(family_counts.items())),
+                "dropped_approved_sing_records": dropped,
+                "merged_total": len(merged_ids),
+                "merged_by_family": dict(sorted(merged_family.items())),
+                "retained_pending_sing_labels": len(merged_sing_labels),
+            },
+            "version_correspondence": {
+                "base_snapshot_build_id": build_id,
+                "base_snapshot_manifest_sha256": base_manifest_sha,
+                "canonical_full_sha256": canonical_sha,
+                "evidence_sha256": evidence.get("evidence_sha256"),
+                "evidence_file_sha256": sha256_file(evidence_path),
+                "registry_file_sha256": sha256_file(registry_path),
+                "registry_canonical_json_sha256": registry_canonical_sha,
+                "alias_file_sha256": sha256_file(alias_path),
+                "merged_manifest_sha256": sha256_file(
+                    merged_dir / "manifest.json"),
+            },
+        }
+        expected_batches = [
+            {"batch_id": b["batch_id"],
+             "approval_class": b.get("approval_class"),
+             "item_count": len(b.get("items", [])),
+             "items_sha256": b.get("items_sha256")}
+            for b in active_batches]
         leak_files = []
         summary_counts_ok = True
-        for path in sorted(public_summaries_dir.glob("*.json")):
-            text = path.read_text(encoding="utf-8")
-            doc = json.loads(text)
-            if doc.get("summary_only") is not True:
+        summary_mismatches: list[str] = []
+        summary_files, summary_symlinks, _ = tree_files(
+            public_summaries_dir)
+        if summary_symlinks:
+            summary_counts_ok = False
+            summary_mismatches.append("symlink_entries")
+        for rel, path in sorted(summary_files.items()):
+            raw = path.read_bytes()
+            # Pending-label scan on raw bytes (also catches non-UTF-8).
+            tokens = set(re.findall(rb"[A-Za-z0-9@!_-]+", raw))
+            if tokens & {label.encode() for label in pending_labels}:
+                leak_files.append(rel)
+            if not rel.endswith(".json"):
+                continue
+            try:
+                doc = json.loads(raw.decode("utf-8"))
+            except (ValueError, UnicodeDecodeError):
                 summary_counts_ok = False
-            # A pending label appearing as a JSON string value in a public
-            # summary is detail leakage (batch ids/hashes are fine).
-            values = set(re.findall(r'"([^"]+)"', text))
-            if values & pending_labels:
-                leak_files.append(path.name)
+                summary_mismatches.append(f"{rel}:unparseable")
+                continue
+            if not isinstance(doc, dict) \
+                    or doc.get("summary_only") is not True:
+                summary_counts_ok = False
+                summary_mismatches.append(f"{rel}:not_summary_only")
+                continue
+            for section, expected in expected_summary.items():
+                claimed = doc.get(section)
+                if claimed is None:
+                    continue
+                if not isinstance(claimed, dict):
+                    summary_counts_ok = False
+                    summary_mismatches.append(f"{rel}:{section}")
+                    continue
+                for key, value in expected.items():
+                    if key in claimed and claimed[key] != value:
+                        summary_counts_ok = False
+                        summary_mismatches.append(f"{rel}:{section}.{key}")
+            claimed_batches = (doc.get("approval_scope") or {}).get(
+                "active_batches")
+            if claimed_batches is not None:
+                def _batch_key(b):
+                    return (b.get("batch_id"), b.get("item_count"),
+                            b.get("items_sha256"))
+                if not isinstance(claimed_batches, list) or \
+                        sorted(map(_batch_key, claimed_batches)) != \
+                        sorted(map(_batch_key, expected_batches)):
+                    summary_counts_ok = False
+                    summary_mismatches.append(
+                        f"{rel}:approval_scope.active_batches")
+            expect = doc.get("expect")
+            if isinstance(expect, dict):
+                flat = {f"{section}.{key}": value
+                        for section, values in expected_summary.items()
+                        for key, value in values.items()}
+                for key, value in expect.items():
+                    if key in flat and flat[key] != value:
+                        summary_counts_ok = False
+                        summary_mismatches.append(f"{rel}:expect.{key}")
         audit.check("public_summaries.summary_only_no_pending_detail",
                     summary_counts_ok and not leak_files,
-                    {"files": sorted(p.name for p in
-                                     public_summaries_dir.glob("*.json")),
-                     "leak_files": leak_files})
+                    {"files": sorted(summary_files),
+                     "leak_files": leak_files,
+                     "mismatches": summary_mismatches})
 
     # ---- Database -> Rules: internal client products --------------------
     rules_summary: dict[str, Any] = {}
@@ -470,11 +810,32 @@ def audit_all(base_dir: Path, merged_dir: Path, canonical_path: Path,
             attribution = load_json(client_dir / "attribution.json")
             accounting = product.get("accounting", {})
             files_bad = []
+            listed = [e.get("path") for e in product.get("files", [])]
+            if len(listed) != len(set(listed)):
+                files_bad.append("duplicate_file_entries")
             for entry in product.get("files", []):
-                path = client_dir / entry["path"]
-                if not path.is_file() or sha256_file(path) != entry["sha256"] \
-                        or path.stat().st_size != entry["size_bytes"]:
-                    files_bad.append(entry["path"])
+                path = safe_join(client_dir, entry.get("path"))
+                if path is None or not path.is_file() \
+                        or sha256_file(path) != entry.get("sha256") \
+                        or path.stat().st_size != entry.get("size_bytes"):
+                    files_bad.append(str(entry.get("path")))
+            # Full-set: only known sidecars and licenses/ may be
+            # unlisted; anything else is an unaudited extra file in the
+            # client product. Names reported as a count only.
+            actual, symlinks, non_regular = tree_files(client_dir)
+            sidecars = {"product-manifest.json", "snapshot-manifest.json",
+                        "unsupported-report.json", "INTERNAL_ONLY.txt",
+                        "ATTRIBUTION.md", "attribution.json",
+                        "internal-egern-manifest.json"}
+            unlisted = {rel for rel in actual
+                        if rel not in set(listed) and rel not in sidecars
+                        and not rel.startswith("licenses/")}
+            if unlisted:
+                files_bad.append(f"unlisted_files:{len(unlisted)}")
+            if symlinks:
+                files_bad.append(f"symlink_entries:{symlinks}")
+            if non_regular:
+                files_bad.append(f"non_regular_entries:{non_regular}")
             ok = (
                 product.get("public_export") is False
                 and product.get("build_id") == build_id
@@ -537,9 +898,12 @@ def audit_all(base_dir: Path, merged_dir: Path, canonical_path: Path,
                 merged_dir / "manifest.json"),
         },
         "approval_scope": {
+            "candidates": len(items),
             "active": len(active),
+            "active_by_approval_class": dict(sorted(active_by_class.items())),
             "active_batches": [
                 {"batch_id": b["batch_id"],
+                 "approval_class": b.get("approval_class"),
                  "item_count": len(b.get("items", [])),
                  "items_sha256": b.get("items_sha256")}
                 for b in active_batches],
@@ -591,10 +955,10 @@ _SING_MARKERS = (
     "sing-geosite-unstable",
 )
 _REVIEW_RE = re.compile(
-    r'"license_status"\s*:\s*"(review|restricted|blocked)"'
-    r'|license_status\s*=\s*(review|restricted|blocked)')
+    rb'"license_status"\s*:\s*"(review|restricted|blocked)"'
+    rb'|license_status\s*=\s*(review|restricted|blocked)')
 _PUBLIC_CLOSED_RE = re.compile(
-    r'"public_export(_allowed)?"\s*:\s*false|public_export=false')
+    rb'"public_export(_allowed)?"\s*:\s*false|public_export=false')
 
 
 def scan_public_candidate(root: Path, pending_labels: set[str],
@@ -604,9 +968,12 @@ def scan_public_candidate(root: Path, pending_labels: set[str],
     """Reverse-scan gate for a would-be public product tree.
 
     Rejects (fail-closed) on: no explicit public-export authorization,
-    pending-mapping leakage, sing/review provenance, internal paths or
-    markers, missing/inconsistent attribution, and missing/inconsistent
-    manifest binding. A pending label that is also a v2fly base label may
+    pending-mapping leakage (byte-level, including non-UTF-8 binaries),
+    sing/review provenance, internal paths or markers, symlinks,
+    missing/inconsistent attribution (including attribution that does
+    not itself authorize public export), and missing/inconsistent
+    manifest binding (including unlisted extra files and unsafe
+    "../"/absolute/symlinked manifest paths). A pending label that is also a v2fly base label may
     legitimately appear as a v2fly category name; it is rejected only with
     sing/mapping context on the same line, or as structured mapping detail.
     Pending labels with no v2fly counterpart are rejected on any whole-token
@@ -621,28 +988,36 @@ def scan_public_candidate(root: Path, pending_labels: set[str],
     pending_only_bytes = {label.encode() for label in pending_only}
     pending_bytes = {label.encode() for label in pending_labels}
     token_re = re.compile(rb"[A-Za-z0-9@!_-]+")
+    # Symlinks (file or directory) and non-regular entries are rejected
+    # outright: a symlinked directory's contents would otherwise escape
+    # the scan entirely, and a symlinked file ships content from outside
+    # the candidate tree.
+    actual_files, symlinks, non_regular = tree_files(root)
+    if symlinks:
+        violations["symlink_entries"] += symlinks
+    if non_regular:
+        violations["non_regular_entries"] += non_regular
     files_scanned = 0
-    for path in sorted(p for p in root.rglob("*") if p.is_file()):
+    for rel, path in sorted(actual_files.items()):
         files_scanned += 1
-        rel = str(path.relative_to(root))
         if path.stem in pending_only and "geosite" in rel:
             violations["pending_label_filename"] += 1
+        # Byte-level scan for every file, including non-UTF-8 binaries:
+        # a binary product (.dat/.mrs/.srs) embedding a pending label,
+        # sing provenance or an internal path must not be skipped just
+        # because it does not decode as UTF-8.
         raw = path.read_bytes()
-        try:
-            text = raw.decode("utf-8")
-        except UnicodeDecodeError:
-            continue  # binary product; manifest hash check covers identity
         for marker in _INTERNAL_PATH_MARKERS:
-            if marker in text:
+            if marker.encode() in raw:
                 violations[f"internal_marker:{marker}"] += 1
         for marker in _SING_MARKERS:
-            if marker in text:
+            if marker.encode() in raw:
                 violations["sing_provenance"] += 1
-        if _REVIEW_RE.search(text):
+        if _REVIEW_RE.search(raw):
             violations["review_license_status"] += 1
-        if _PUBLIC_CLOSED_RE.search(text):
+        if _PUBLIC_CLOSED_RE.search(raw):
             violations["public_export_closed_marker"] += 1
-        if '"sing_source_label"' in text or '"mapping_decision"' in text:
+        if b'"sing_source_label"' in raw or b'"mapping_decision"' in raw:
             violations["mapping_detail"] += 1
         tokens = set(token_re.findall(raw))
         if tokens & pending_only_bytes:
@@ -658,9 +1033,13 @@ def scan_public_candidate(root: Path, pending_labels: set[str],
                 if line_tokens & pending_lower and line_tokens & context_tokens:
                     violations["pending_label_mapping_context"] += 1
                     break
-    # Attribution gate.
+    # Attribution gate: build binding, approved sources, and explicit
+    # public authorization in the attribution itself (public_export=true,
+    # no internal publication target). An attribution copied from an
+    # internal product must not pass merely because its sources are
+    # approved.
     attribution_path = root / "attribution.json"
-    if not attribution_path.is_file():
+    if attribution_path.is_symlink() or not attribution_path.is_file():
         violations["attribution_missing"] += 1
     else:
         try:
@@ -668,19 +1047,27 @@ def scan_public_candidate(root: Path, pending_labels: set[str],
             sources = attribution.get("sources", [])
             if attribution.get("build_id") != expected_build_id:
                 violations["attribution_build_id_mismatch"] += 1
-            if not sources or any(
+            if attribution.get("public_export") is not True \
+                    or attribution.get("public_export_allowed") is False \
+                    or attribution.get("publication_target") \
+                    not in (None, "public"):
+                violations["attribution_public_export_not_authorized"] += 1
+            source_ids = [s.get("source_id") for s in sources] \
+                if isinstance(sources, list) else []
+            if not sources or len(source_ids) != len(set(source_ids)) or any(
                     s.get("source_id") not in ALLOWED_PUBLIC_SOURCES
                     or s.get("license_status") != "approved"
                     or s.get("license")
                     != ALLOWED_PUBLIC_SOURCES.get(s.get("source_id"))
                     for s in sources):
                 violations["attribution_source_not_approved"] += 1
-        except (ValueError, OSError):
+        except (ValueError, OSError, AttributeError):
             violations["attribution_unreadable"] += 1
     # Manifest gate.
     manifest_path = next((root / name for name in
                           ("product-manifest.json", "manifest.json")
-                          if (root / name).is_file()), None)
+                          if (root / name).is_file()
+                          and not (root / name).is_symlink()), None)
     if manifest_path is None:
         violations["manifest_missing"] += 1
     else:
@@ -693,13 +1080,51 @@ def scan_public_candidate(root: Path, pending_labels: set[str],
                 violations["manifest_snapshot_hash_mismatch"] += 1
             if manifest.get("public_export") is not True:
                 violations["manifest_public_export_not_true"] += 1
-            for entry in manifest.get("files", []):
-                path = root / entry["path"]
-                if not path.is_file() \
-                        or sha256_file(path) != entry.get("sha256"):
+            manifest_sources = manifest.get("sources")
+            if manifest_sources is not None and (
+                    not isinstance(manifest_sources, list)
+                    or any(s.get("source_id") not in ALLOWED_PUBLIC_SOURCES
+                           or s.get("license_status") != "approved"
+                           for s in manifest_sources)):
+                violations["manifest_source_not_approved"] += 1
+            entries = manifest.get("files")
+            if not isinstance(entries, list) or not entries:
+                violations["manifest_files_missing"] += 1
+                entries = []
+            listed = [e.get("path") if isinstance(e, dict) else None
+                      for e in entries]
+            if len(listed) != len(set(listed)):
+                violations["manifest_duplicate_file_entries"] += 1
+            if "file_count" in manifest \
+                    and manifest["file_count"] != len(entries):
+                violations["manifest_file_count_mismatch"] += 1
+            for entry in entries:
+                if not isinstance(entry, dict):
                     violations["manifest_file_hash_mismatch"] += 1
                     break
-        except (ValueError, OSError):
+                # "../" / absolute / symlinked entries must never
+                # verify against a file outside the candidate tree.
+                path = safe_join(root, entry.get("path"))
+                if path is None:
+                    violations["manifest_unsafe_file_path"] += 1
+                    break
+                if not path.is_file() \
+                        or sha256_file(path) != entry.get("sha256") \
+                        or ("size_bytes" in entry
+                            and path.stat().st_size != entry["size_bytes"]):
+                    violations["manifest_file_hash_mismatch"] += 1
+                    break
+            # Full-set check: every file in the tree must be listed in
+            # the manifest, except the manifest itself and attribution
+            # sidecars. An unlisted extra file is unaudited content
+            # riding along in a would-be public product (license files
+            # must be listed too).
+            allowed_unlisted = {manifest_path.name, "attribution.json",
+                                "ATTRIBUTION.md"}
+            unlisted = set(actual_files) - set(listed) - allowed_unlisted
+            if unlisted:
+                violations["manifest_unlisted_files"] += len(unlisted)
+        except (ValueError, OSError, AttributeError):
             violations["manifest_unreadable"] += 1
     return {
         "candidate": root.name,

@@ -3,7 +3,7 @@
   "summary_only": true,
   "r4_decision": "R4 user decision A (2027-01-01): public repository keeps counts, batch ids, hashes and conclusion summaries only; per-item mapping detail is held in internal storage outside the public tree and identified here by SHA256. Detail published before this decision remains in Git history/forks/clones and cannot be erased by summarizing the current tree. public_export_allowed=false is a data field, not access control.",
   "policy_version": "stage2-mapping-approval/1",
-  "batch_count": 6,
+  "batch_count": 7,
   "batches": [
     {
       "batch_id": "stage2-exact-set-20270101",
@@ -210,15 +210,66 @@
         "audit_sample_keys_sha256": "d4f42b8bb18e9ed7ed588d19706ab673403bb205dcb21e1506dfd8d62b7408a4"
       },
       "public_export_allowed": false
+    },
+    {
+      "batch_id": "stage2-matcher-equal-residual-v2-20270101",
+      "decision": "approve",
+      "approval_class": "matcher-equal-residual",
+      "policy_version": "stage2-mapping-approval/1",
+      "signature_version": "semantic-signature/2",
+      "approved_by": "user（2027-01-01 批准按推荐执行，采纳独立审查收紧门禁：仅批P1，P3暂缓）",
+      "approved_at": "2027-01-01",
+      "evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
+      "canonical_input_sha256": "89defd3d9ab847f419b9519f3142fbd89b7866de0c847006510c484cc1967d48",
+      "classification_sha256": "5e19a5391a479f1080fdc38df4b719d26c7ac1d554b6c163a44acef693d1faa5",
+      "source_snapshots": [
+        {
+          "source_id": "geosite.sagernet.sing-geosite-stable",
+          "upstream_repository": "SagerNet/sing-geosite",
+          "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+          "license": "GPL-3.0-or-later",
+          "license_status": "review"
+        },
+        {
+          "source_id": "geosite.sagernet.sing-geosite-unstable",
+          "upstream_repository": "SagerNet/sing-geosite",
+          "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+          "license": "GPL-3.0-or-later",
+          "license_status": "review"
+        },
+        {
+          "source_id": "geosite.v2fly.domain-list-community",
+          "upstream_repository": "v2fly/domain-list-community",
+          "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+          "license": "MIT",
+          "license_status": "approved"
+        }
+      ],
+      "item_count": 430,
+      "items_sha256": "f338b001be1a0c2fd487b4f08c5798cbc95267a668a4a1d331e611914fbfa7c9",
+      "reason": "P1 matcher-equal-residual: matcher-only sets exactly equal (no leading-dot normalization), /2 difference only v2fly residual attribute superset; eligibility recomputed from canonical records matches classification P1 item for item; 100% machine verification (residual direction, stable/unstable, source hashes) plus stratified sample audit >=46 covering small-diff and special attributes; user approved P1 only 2027-01-01 (P3 deferred, P2/P4 not approved)",
+      "license_status_at_approval": "review",
+      "sampling": {
+        "rate": 0.10697674418604651,
+        "sample_count": 46,
+        "sample_keys_sha256": "3ae10a4d6fdf75036262cd8a06b5a5dc8ec68f86aa033395ea0118b2373afc41",
+        "audit_result": "pass",
+        "audit_error_count": 0,
+        "audit_evidence_sha256": "e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c",
+        "audit_sample_keys_sha256": "3ae10a4d6fdf75036262cd8a06b5a5dc8ec68f86aa033395ea0118b2373afc41",
+        "audit_classification_sha256": "5e19a5391a479f1080fdc38df4b719d26c7ac1d554b6c163a44acef693d1faa5",
+        "full_verified_count": 430
+      },
+      "public_export_allowed": false
     }
   ],
-  "active_approval_count": 1484,
+  "active_approval_count": 1914,
   "conclusion": "append-only approval batches summarized by count and items_sha256; the authoritative per-item registry is the internal detail file (validate-registry runs against it, not against this summary)",
   "public_export_allowed": false,
   "internal_detail_file": {
     "filename": "registry.json",
-    "sha256": "297167b738c4a62c5846b0cfd40f41a6232e00b48b1b381f426fae641d2bd775",
-    "byte_size": 1322255,
+    "sha256": "27dbb0637a2dbfea6475eaee167ea0ad686304311c2387c39fb028380c5aec69",
+    "byte_size": 1923492,
     "storage": "internal storage outside the public repository (identified by sha256 only; no detail in public tree)"
   }
 }

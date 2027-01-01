@@ -1,0 +1,119 @@
+name: Parallel audit of exact-set and partial-overlap GeoSite candidates
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/audit_geosite_mapping_classes.py"
+      - ".github/workflows/audit-geosite-mapping-classes.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: geosite-mapping-classes-main
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        review_class: [exact-set, partial-overlap]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Checkout exact Source snapshot archive
+        uses: actions/checkout@v4
+        with:
+          repository: cn-wanmei/GeoSite-GeoIP-Source
+          ref: 01ee1ce13b483a5b9c0458e11b367379bab6fc39
+          path: source
+      - name: Download corrected canonical candidate artifact
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18389848552
+          repository: cn-wanmei/GeoSite-GeoIP-Database
+          run-id: 53110042532
+          github-token: ${{ github.token }}
+          path: /tmp/canonical-artifact
+      - name: Compile class auditor
+        run: python -m py_compile tools/audit_geosite_mapping_classes.py
+      - name: Audit complete candidate class
+        run: |
+          python tools/audit_geosite_mapping_classes.py \
+            --artifact-dir /tmp/canonical-artifact \
+            --source-root source \
+            --review-class "${{ matrix.review_class }}" \
+            --artifact-id 18389848552 \
+            --workflow-run-id 53110042532 \
+            --output-dir "/tmp/output/${{ matrix.review_class }}"
+      - name: Upload class review result
+        uses: actions/upload-artifact@v4
+        with:
+          name: mapping-review-${{ matrix.review_class }}
+          path: /tmp/output/${{ matrix.review_class }}/*
+          if-no-files-found: error
+          retention-days: 30
+  publish:
+    needs: review
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download both parallel class results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: mapping-review-*
+          merge-multiple: true
+          path: /tmp/mapping-review-results
+      - name: Validate both reports and publish evidence
+        run: |
+          set -euo pipefail
+          mkdir -p reports/geosite-mapping-review-batch-004
+          python - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          root=Path('/tmp/mapping-review-results')
+          out=Path('reports/geosite-mapping-review-batch-004')
+          expected={'exact-set':1654,'partial-overlap':354}
+          for cls,count in expected.items():
+              j=root/(cls+'.json'); m=root/(cls+'.md')
+              if not j.is_file() or not m.is_file(): raise SystemExit('missing parallel result '+cls)
+              d=json.loads(j.read_text(encoding='utf-8'))
+              if d['candidate_count']!=count or d['pending_count']!=count or d['approved_count']!=0:
+                  raise SystemExit('candidate count or approval gate mismatch '+cls)
+              if d['source_file_integrity']!='verified': raise SystemExit('source integrity gate failed '+cls)
+              shutil.copy2(j,out/j.name); shutil.copy2(m,out/m.name)
+              print(json.dumps({'class':cls,'candidates':count,'totals':d['candidate_rule_totals'],'unique_source_files_verified':d['unique_source_files_verified'],'include_chains':d['candidate_rule_totals']['include_chains']},ensure_ascii=False))
+          PY
+      - name: Record both parallel audit work packages in Chinese documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('reports/geosite-mapping-review-batch-004')
+          rows=[json.loads((root/(c+'.json')).read_text(encoding='utf-8')) for c in ('exact-set','partial-overlap')]
+          lines=['','## 2027-01-01：exact-set 与 partial-overlap 两个审查工作包并行完成','']
+          for x in rows:
+              t=x['candidate_rule_totals']
+              lines.append(f"- {x['review_class']}：{x['candidate_count']} candidates；v2fly {t['v2fly_rules']} rules；sing {t['sing_rules']} rules；semantic overlap {t['overlap']}；v2fly residual {t['v2fly_residual']}；sing residual {t['sing_residual']}；unique Source files {x['unique_source_files_verified']}；include provenance {t['include_chains']}。")
+          lines += ['- 两个 matrix job 均对完整 canonical records 计算语义集合，并对唯一 Source 文件重新计算 SHA256、Git blob SHA、大小。','- exact-set 仅表示当前语义签名集合相等，不代表许可证或跨来源 alias 已获批准。','- partial-overlap 保留共同子集和两侧 residual，不批准整体 alias。','- 两组均 pending；approved=0；override=0；production merge=0；public export=false。','']
+          block='\n'.join(lines)
+          for name in ('DEVELOPMENT_LOG.md','DEVELOPMENT_PLAN.md'):
+              p=Path(name);p.write_text(p.read_text(encoding='utf-8')+block,encoding='utf-8')
+          PY
+      - name: Commit both batch reports and development records
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/geosite-mapping-review-batch-004 DEVELOPMENT_LOG.md DEVELOPMENT_PLAN.md
+          git commit -m "audit(geosite): review exact and partial mapping classes in parallel"
+          git pull --rebase origin main
+          git push origin HEAD:main

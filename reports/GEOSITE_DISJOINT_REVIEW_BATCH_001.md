@@ -90,3 +90,16 @@ v2fly 的 `full:` 在 canonical model 中为 `domain`；sing 的 SRS domain matc
 - 许可证：sing 两个固定快照的 `LICENSE` 路径均返回 404；在较新的仓库 commit `dd64ae0ebf2ee69166c0510042b3e96c085f27df` 找到 GPL-3.0 LICENSE（blob `3e3e29e359d205307555aa41f19fb2a8415de885`），但这不能单独证明历史固定快照文件的适用许可证。该项许可证证据仍 unresolved。
 - 单项机器可读证据：`reports/geosite-mapping-review-evidence/acfun-ads.json`。
 - 处置：保持 pending；没有批准、override、合并或公开导出。此为自动化来源级技术审查，不代表人工批准。
+
+
+## 10. 单项来源级审查：acfun@telemetry（2027-01-01）
+
+- Mapping ID：`label-map-candidate:28d26bea7c6e3f06f17f9242355a64cfb3d2b128e0099dcaece66896a1d8eee6`。
+- v2fly 侧与 `acfun@ads` 共用同一原始记录：`data/acfun` 第 12 行 `full:apilog-web.acfun.cn @ads @telemetry`；commit、Git blob、SHA256、canonical ID 与 MIT LICENSE 证据见上一节。
+- sing stable：`geosite-acfun@telemetry.srs`，commit `5bc9041258ec02e28d4a92d26524bdb3cbb3097f`，Git blob `c14afa57c77f4a86280bae18fbde8c4894ed4721`，SHA256 `f8cbe5674d4b41dae8c392b7ff4ba2b1c4a920148fbe8c4351b1bec31338f24b`。
+- sing unstable：同路径，commit `8faf00604aab4e74f42767c5d8a221d75e1c47c6`，Git blob `ef491bf2c3433536b306d5788ea68140ed5b43d3`，SHA256 `43e9c25bcf64905bc15dfae9356376abba18c0f83439e7f51f68aa8798e64626`。两份文件均独立读取，哈希与 canonical manifest 一致。
+- matcher 仍为 v2fly `domain` 对 sing `domain_suffix`；v2fly 原始记录同时带 ads 和 telemetry。不能因为当前候选是 telemetry 就丢弃 ads 属性。
+- 额外发现：在 stable 快照中，`acfun@ads` 与 `acfun@telemetry` 的 SRS 文件字节哈希相同；unstable 快照亦相同。这只能证明二者当前编译 payload 相同，不证明标签策略、属性语义或许可等价。
+- sing 固定快照许可证仍 unresolved，原因与上一节相同。
+- 单项机器可读证据：`reports/geosite-mapping-review-evidence/acfun-telemetry.json`。
+- 处置：pending；不批准、不 override、不合并、不公开导出。

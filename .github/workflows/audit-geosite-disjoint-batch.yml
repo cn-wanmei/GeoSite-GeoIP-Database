@@ -33,7 +33,7 @@ jobs:
           artifact-ids: 18380389283
           repository: cn-wanmei/GeoSite-GeoIP-Database
           run-id: 53088664433
-          github-token: \${{ github.token }}
+          github-token: ${{ github.token }}
           path: /tmp/canonical-artifact
       - name: Run batch review and verify all referenced raw files
         run: |
@@ -54,9 +54,9 @@ jobs:
             echo "- 完整统计见 reports/GEOSITE_DISJOINT_REVIEW_BATCH_002.md；逐项证据见 reports/geosite-mapping-review-evidence/。"
             echo
             echo "### 并行审查工作流执行结果"
-            echo "- GitHub Actions Run：\${GITHUB_RUN_ID}"
-            echo "- Workflow：\${GITHUB_WORKFLOW}"
-            echo "- Head commit：\${GITHUB_SHA}"
+            echo "- GitHub Actions Run：${GITHUB_RUN_ID}"
+            echo "- Workflow：${GITHUB_WORKFLOW}"
+            echo "- Head commit：${GITHUB_SHA}"
           } >> DEVELOPMENT_LOG.md
           {
             echo
@@ -66,7 +66,7 @@ jobs:
             echo "- [x] 对候选涉及的唯一 Source 原始文件重新校验大小、SHA256、Git blob SHA 和固定 commit manifest。"
             echo "- [x] 保留 matcher 类型差异、规则属性、逻辑上下文和 include provenance。"
             echo "- [ ] 映射批准与公开导出仍需独立语义/许可证审查；本批不自动批准。"
-            echo "- 本轮 Actions Run：\${GITHUB_RUN_ID}；结果见 reports/GEOSITE_DISJOINT_REVIEW_BATCH_002.md。"
+            echo "- 本轮 Actions Run：${GITHUB_RUN_ID}；结果见 reports/GEOSITE_DISJOINT_REVIEW_BATCH_002.md。"
           } >> DEVELOPMENT_PLAN.md
       - name: Commit batch evidence and development records
         shell: bash

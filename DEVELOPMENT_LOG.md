@@ -759,3 +759,15 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - 新增 review queue builder、严格 Schema、7 项单元测试、workflow 全量接入和说明文档。
 - 之前 mapping registry builder 的 ResourceWarning 已由显式文件上下文管理修复；Run 53087818452 已复验无 ResourceWarning。
 - 本次完整 job 的所有步骤成功；日志未见 ResourceWarning、unclosed file、Traceback 或测试失败。
+
+
+## 2027-01-01 最终三仓库 CI 计数复核
+- Database Actions 最终 67 次：49 success / 18 historical failure / 0 in_progress。此前日志中的 63 和 65 分别是更早的历史快照，不是当前总数。
+- Build canonical GeoSite candidate workflow：11 次，7 success / 4 failure。
+- Validate Database manifest workflow：33 次，26 success / 7 failure。
+- Audit MetaCubeX dependencies：4 次，3 success / 1 failure。
+- Parse v2fly：8 次，4 success / 4 failure。
+- Parse sing-geosite：4 次，3 success / 1 failure。
+- Validate GeoSite label index：7 次，6 success / 1 failure。
+- 最新 Build Run 53088664433 与 Validate manifest Run 53088664322 均 success；99/99 tests。
+- 最新 Artifact 18380389283，2,032 条 mapping review queue，approved=0、public_export_allowed=false。

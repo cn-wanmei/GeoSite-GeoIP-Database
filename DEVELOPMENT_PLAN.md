@@ -286,3 +286,10 @@
 - [ ] 逐项人工审查映射语义、属性、规则差异和许可证；不自动批准 exact-set。
 - [ ] 建立带审查人、时间、证据引用和理由的 mapping approval / override registry。
 - [ ] 基于已审核的映射和来源许可状态构建正式 Database snapshot；Rules handoff 继续关闭。
+
+
+## 2027-01-01 最终 CI 计数复核
+- [x] Database Actions 全部 67 次：49 success / 18 historical failure / 0 in_progress。
+- [x] 六个 workflow 的分项计数已与 Actions API 对账，总数 67。
+- [x] 最新 Build Run 53088664433 和 manifest Run 53088664322 均 success；99/99 tests。
+- [x] mapping review queue 2,032 条，exact-set 1,401 / partial 521 / disjoint 110；全部待审，批准数 0。

@@ -68,3 +68,9 @@ Database 接收 Source 提供的固定版本输入，完成解析、规范化、
 
 
 - [x] mapping review queue 全量 CI 验收：Run 53088664433 success，99/99 tests；2,032 条候选分为 exact-set 1,401、partial-overlap 521、disjoint 110；全部待人工审查，批准数 0。
+
+
+## 最终 CI 状态（2027-01-01）
+- Database Actions：67 total / 49 success / 18 historical failure。
+- 最新 GeoSite pipeline：Run 53088664433 success，99/99 tests；Artifact 18380389283。
+- Mapping review queue：2,032 items，approved=0，public_export_allowed=false。

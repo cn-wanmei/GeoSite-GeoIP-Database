@@ -4,52 +4,247 @@
   "title": "GeoIP source-preserving normalized record",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "record_id", "dataset_kind", "semantics", "source", "provenance"],
+  "required": [
+    "schema_version",
+    "record_id",
+    "dataset_kind",
+    "semantics",
+    "source",
+    "provenance"
+  ],
   "properties": {
-    "schema_version": {"const": "1.0.0"},
-    "record_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-    "dataset_kind": {"enum": ["ip-prefix", "asn-metadata"]},
-    "semantics": {"enum": ["asn-origin-prefix", "rir-delegated-country", "network-registration-country", "asn-registration-metadata"]},
-    "prefix": {"type": ["string", "null"]},
-    "address_family": {"enum": [4, 6, null]},
-    "asn": {"type": ["integer", "null"], "minimum": 0},
-    "country_name": {"type": ["string", "null"]},
-    "country_code": {"type": ["string", "null"], "pattern": "^[A-Z]{2}$"},
-    "delegation_status": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
-    "export_mode": {"type": ["string", "null"]},
-    "metadata": {"type": "object"},
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "dataset_kind": {
+      "enum": [
+        "ip-prefix",
+        "asn-metadata"
+      ]
+    },
+    "semantics": {
+      "enum": [
+        "asn-origin-prefix",
+        "rir-delegated-country",
+        "network-registration-country",
+        "asn-registration-metadata"
+      ]
+    },
+    "prefix": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "address_family": {
+      "enum": [
+        4,
+        6,
+        null
+      ]
+    },
+    "asn": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "country_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "country_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{2}$"
+    },
+    "delegation_status": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "export_mode": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "metadata": {
+      "type": "object"
+    },
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source_id", "product", "repository", "commit_sha", "source_path", "license"],
+      "required": [
+        "source_id",
+        "product",
+        "repository",
+        "commit_sha",
+        "source_path",
+        "license",
+        "license_scope",
+        "captured_at",
+        "tree_sha",
+        "license_file_sha256",
+        "license_file_blob_sha",
+        "readme_sha256",
+        "readme_blob_sha"
+      ],
       "properties": {
-        "source_id": {"type": "string", "minLength": 1},
-        "product": {"type": "string", "minLength": 1},
-        "repository": {"type": "string", "minLength": 1},
-        "commit_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
-        "source_path": {"type": "string", "minLength": 1},
-        "license": {"const": "CC0-1.0"}
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "product": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "source_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license": {
+          "const": "CC0-1.0"
+        },
+        "license_scope": {
+          "enum": [
+            "dataset",
+            "repository"
+          ]
+        },
+        "captured_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "tree_sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "license_file_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "license_file_blob_sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "readme_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "readme_blob_sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{40}$"
+        }
       }
     },
     "provenance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["git_blob_sha", "sha256", "size_bytes"],
+      "required": [
+        "git_blob_sha",
+        "sha256",
+        "size_bytes"
+      ],
       "properties": {
-        "git_blob_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
-        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-        "size_bytes": {"type": "integer", "minimum": 0}
+        "git_blob_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
       }
     }
   },
   "allOf": [
     {
-      "if": {"properties": {"dataset_kind": {"const": "ip-prefix"}}},
-      "then": {"required": ["prefix", "address_family"], "properties": {"prefix": {"type": "string"}, "address_family": {"enum": [4, 6]}}}
+      "if": {
+        "properties": {
+          "dataset_kind": {
+            "const": "ip-prefix"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "prefix",
+          "address_family"
+        ],
+        "properties": {
+          "prefix": {
+            "type": "string"
+          },
+          "address_family": {
+            "enum": [
+              4,
+              6
+            ]
+          }
+        }
+      }
     },
     {
-      "if": {"properties": {"dataset_kind": {"const": "asn-metadata"}}},
-      "then": {"required": ["asn"], "properties": {"asn": {"type": "integer", "minimum": 0}}}
+      "if": {
+        "properties": {
+          "dataset_kind": {
+            "const": "asn-metadata"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "asn"
+        ],
+        "properties": {
+          "asn": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
     }
   ]
 }

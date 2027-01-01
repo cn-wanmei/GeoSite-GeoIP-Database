@@ -499,3 +499,15 @@
 - [ ] sing GPL-3.0-or-later 对固定历史快照的许可适用范围审查。
 - 纠错：旧分类器漏读早期 10 份旧 schema，曾将 9 项同值候选误计为无重叠；兼容解析后正确分组 13/4/86/7。
 - 所有候选 pending；approved=0；override=0；public export=false。Actions Run：53109727002。
+
+
+## Matcher 来源语义修复与重新建队列（2027-01-01）
+
+- [x] 依据 sing-box 官方规则文档确认 domain 与 domain_suffix 为不同匹配语义。
+- [x] 拆分 v2fly / sing-box matcher map；sing domain 保留为 canonical domain。
+- [x] 新增 exact-domain、suffix-domain 与跨来源不等价回归测试。
+- [x] 新增 matcher/attribute 语义规范并链接到 DATA_MODEL。
+- [ ] 等待 canonical rebuild workflow 全部通过。
+- [ ] 重新生成 immutable canonical artifact、mapping candidates 与 review queue。
+- [ ] 用新 artifact 重新并行生成 disjoint source evidence；旧 110 项 triage 仅保留历史记录，不再作为批准依据。
+- 映射批准 0；override 0；production merge 0；public export false。

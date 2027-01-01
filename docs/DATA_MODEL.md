@@ -81,3 +81,10 @@ GeoSite 标签元数据先独立建立 source label index，不与域名规则�
 每条记录保留 source_id、snapshot_id、upstream commit、source_path、Git blob SHA、内容 SHA256 状态和许可证据。未采集文件内容时 content_sha256 必须为 null。标签名相同不证明规则内容相同；规范化映射 approved 必须提供证据引用。
 
 本版索引 Schema 固定 `public_export_allowed=false`，不包含域名规则内容。Source 的 review / restricted / blocked 来源继续隔离，MetaCubeX 配置键不得被当作可直接分发的域名规则。
+
+
+## Matcher / attribute 来源语义约束（2027-01-01）
+
+GeoSite canonical matcher 必须按来源区分映射：v2fly 的 `full` -> `domain`、`domain` -> `domain_suffix`；sing-box 的 `domain` -> `domain`、`domain_suffix` -> `domain_suffix`。两来源字段名相同不意味着语义相同，sing-box `domain` 不得降格为 `domain_suffix`。
+
+`label_attribute`、`rule_attributes` 与 include 指令上的属性必须分层保存，不允许去重时静默折叠。详细规范与合并门禁见 `docs/GEOSITE_MATCHER_ATTRIBUTE_SEMANTICS.md`。

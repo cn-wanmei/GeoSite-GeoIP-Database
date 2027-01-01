@@ -1,0 +1,65 @@
+name: Triage all GeoSite disjoint mapping decisions in parallel
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/triage_geosite_disjoint_decisions.py"
+      - ".github/workflows/triage-geosite-disjoint-decisions.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: geosite-disjoint-decision-triage-main
+  cancel-in-progress: false
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Rebase on latest main
+        run: git pull --rebase origin main
+      - name: Validate triage generator
+        run: python -m py_compile tools/triage_geosite_disjoint_decisions.py
+      - name: Generate decision matrix for all 110 candidates
+        run: python tools/triage_geosite_disjoint_decisions.py
+      - name: Record batch decision triage in Chinese development documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo
+            echo "## 2027-01-01：110 项 disjoint 候选并行决策矩阵"
+            echo
+            echo "- 新增工具：tools/triage_geosite_disjoint_decisions.py。"
+            echo "- 输入：reports/geosite-mapping-review-evidence/ 下 110 份已核验来源证据；逐一检查 mapping_id 唯一性、候选数量、来源完整性状态。"
+            echo "- 输出：reports/GEOSITE_DISJOINT_DECISION_TRIAGE_002.md 与 reports/geosite-disjoint-decision-queue.json。"
+            echo "- 分组：13 项完整 typed matcher 集合、4 项部分重叠、78 项同值但 matcher 类型不同、15 项无值重叠。"
+            echo "- 统一处置：110 项均拒绝直接 alias；按组分别保留属性、拆分残差、保留 matcher 类型或独立标签。"
+            echo "- 许可阻断：sing-geosite 固定数据 commit 与独立 GPL-3.0-or-later LICENSE commit 的适用范围仍待确认。"
+            echo "- 不批准映射、不创建 override、不修改生产 canonical database 或 Rules 输出；approved=0，public export=false。"
+            echo "- Actions Run：$GITHUB_RUN_ID；详细结果见决策矩阵与 JSON 队列。"
+          } >> DEVELOPMENT_LOG.md
+          {
+            echo
+            echo "## 110 项 disjoint 决策矩阵（2027-01-01）"
+            echo "- [x] 110 项来源级证据并行归集并校验唯一 mapping_id。"
+            echo "- [x] 13/4/78/15 四组决策风险分类及统一建议生成。"
+            echo "- [x] 为每项保留 matcher 类型、属性、include provenance、license evidence 与 source integrity 引用。"
+            echo "- [ ] 属性标准化模型与可逆转换规则。"
+            echo "- [ ] matcher 形式语义与安全转换测试。"
+            echo "- [ ] include provenance 传递闭包/属性传播验证。"
+            echo "- [ ] sing GPL-3.0-or-later 对固定历史快照的许可适用范围审查。"
+            echo "- 所有候选 pending；approved=0；override=0；public export=false。Actions Run：$GITHUB_RUN_ID。"
+          } >> DEVELOPMENT_PLAN.md
+      - name: Commit triage matrix and development records
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/GEOSITE_DISJOINT_DECISION_TRIAGE_002.md reports/geosite-disjoint-decision-queue.json DEVELOPMENT_LOG.md DEVELOPMENT_PLAN.md
+          git commit -m "audit(geosite): triage all disjoint mapping decisions in parallel"
+          git pull --rebase origin main
+          git push origin HEAD:main

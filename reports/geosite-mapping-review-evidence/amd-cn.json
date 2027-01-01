@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0.0",
+  "review_id": "geosite-disjoint-review:amd-cn",
+  "mapping_id": "label-map-candidate:4c7f6c74716d5968e0fc9076211255199e88bf4dcbee817c5119111879fb8757",
+  "queue_position": 7,
+  "mapping_type": "attribute-variant-to-base-label",
+  "review_class": "disjoint",
+  "priority": "high",
+  "source_labels": {
+    "v2fly": "amd",
+    "sing": "amd@cn",
+    "attribute": "cn"
+  },
+  "review_status": "pending",
+  "approved": false,
+  "public_export_allowed": false,
+  "candidate_counts": {
+    "v2fly": 1,
+    "sing": 1,
+    "exact_overlap": 0,
+    "v2fly_only": 1,
+    "sing_only": 1
+  },
+  "canonical_records": [
+    {
+      "canonical_id": "geosite-canonical:7cc2c0088080a1fe8be509e5c3b6b7c5fafd611d44aad66c17e0e73b2402c5d9",
+      "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:amd:7",
+      "source_snapshot_id": "geosite.v2fly.domain-list-community",
+      "source_repository": "v2fly/domain-list-community",
+      "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "source_path": "data/amd",
+      "source_line": 7,
+      "raw_line": "full:drivers.amd.com @cn",
+      "git_blob_sha": "efe4bc6e45045834c1b64576783a2aa42bf88288",
+      "content_sha256": "f37c7f9895a7b88c07e80b6e5821e1c81700bbcd42f56d051ca33b0475c0a731",
+      "matcher_type": "domain",
+      "matcher_value": "drivers.amd.com",
+      "rule_attributes": [
+        "cn"
+      ],
+      "label_attribute": null,
+      "logical_context": [],
+      "invert": false,
+      "include_chain": []
+    },
+    {
+      "canonical_id": "geosite-canonical:063408e84588e23f465f2b0a8ff8f24195c30e448db254d7faf3412aa08a0646",
+      "source_record_ids": [
+        "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:amd@cn:0:domain:0",
+        "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:amd@cn:0:domain:0"
+      ],
+      "source_snapshots": [
+        {
+          "source_id": "geosite.sagernet.sing-geosite-stable",
+          "source_repository": "SagerNet/sing-geosite",
+          "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
+          "source_path": "geosite-amd@cn.srs",
+          "git_blob_sha": "0813ddf216143288468175ee641e17e15fad8c2b",
+          "content_sha256": "49c9c182c0a2cb839c00961b310e9686bbd440d0046582e6c1ab449d9ec75828"
+        },
+        {
+          "source_id": "geosite.sagernet.sing-geosite-unstable",
+          "source_repository": "SagerNet/sing-geosite",
+          "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
+          "source_path": "geosite-amd@cn.srs",
+          "git_blob_sha": "3c33f5184da1737508aadba8f361a361e1421291",
+          "content_sha256": "75ef90dcd3748d15c5d70694a67577e2433445eba772735dee34c392fcb9b914"
+        }
+      ],
+      "matcher_type": "domain_suffix",
+      "matcher_value": "drivers.amd.com",
+      "rule_attributes": [],
+      "label_attribute": "cn",
+      "logical_context": [],
+      "invert": false,
+      "include_chain": []
+    }
+  ],
+  "source_file_findings": {
+    "v2fly": {
+      "retrieved": true,
+      "license": "MIT",
+      "license_blob_sha": "1f086538ba3a1d26f46ec44cfda12c2a0c4753a6",
+      "content_excerpt": "full:drivers.amd.com @cn"
+    },
+    "sing": {
+      "stable": {
+        "retrieved": true,
+        "srs_format_version": 1,
+        "byte_length": 46,
+        "content_sha256": "49c9c182c0a2cb839c00961b310e9686bbd440d0046582e6c1ab449d9ec75828"
+      },
+      "unstable": {
+        "retrieved": true,
+        "srs_format_version": 2,
+        "byte_length": 46,
+        "content_sha256": "75ef90dcd3748d15c5d70694a67577e2433445eba772735dee34c392fcb9b914"
+      },
+      "stable_license_path_result": "404 Not Found at fixed commit",
+      "unstable_license_path_result": "404 Not Found at fixed commit",
+      "license_status": "unresolved"
+    }
+  },
+  "findings": [
+    "双方 matcher_value 均为 drivers.amd.com，但 v2fly matcher_type=domain，sing matcher_type=domain_suffix；匹配语义不同，不得视为等价。",
+    "v2fly 规则属性为 cn，sing 以标签后缀 @cn 表达 label_attribute=cn；来源属性表示必须保留。",
+    "sing stable 与 unstable SRS 均为 46 bytes，除格式版本头分别为 SRS v1 / SRS v2 外，压缩载荷字节相同；这不消除 matcher 语义差异。",
+    "v2fly 固定快照 LICENSE 为 MIT；sing 两个固定快照 LICENSE 路径均 404，许可证证据未解决。不得用其他 commit 的 LICENSE 推断固定快照许可。",
+    "双方各 1 条候选规则，exact overlap=0；无 include 链。"
+  ],
+  "disposition": "保持 pending；不批准、不创建 override、不合并至 canonical mapping、不允许公开导出。",
+  "evidence_integrity": {
+    "canonical_jsonl_sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
+    "review_queue_artifact_id": 18380389283,
+    "artifact_sha256": "e56de6e26540abff2ea341cc3e73c84e0d89744d28e49760f4d650eb6b029aa5"
+  }
+}

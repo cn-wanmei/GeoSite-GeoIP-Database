@@ -415,3 +415,12 @@
 - [x] 保留 matcher 类型差异、规则属性、逻辑上下文和 include provenance。
 - [ ] 映射批准与公开导出仍需独立语义/许可证审查；本批不自动批准。
 - 本轮 Actions Run：53106822971；结果见 reports/GEOSITE_DISJOINT_REVIEW_BATCH_002.md。
+
+
+## 最终状态校准（2027-01-01，批次 002 已验收）
+- [x] disjoint 来源级技术证据 110/110 完成：此前 10 项 + 本批并行完成 100 项。
+- [x] 本批 100 份独立证据、批次报告和中文开发记录已提交并回读；Actions Run 53106822971 success；最终 commit 6ee680856d0177a66b2fd7c01f4de1b5ed1a582b。
+- [x] 本批 4,220 条 canonical records、305 个去重来源文件、534 条 include provenance 已完成技术核验。
+- [ ] 正式 mapping approval 仍为 0/110；110 项全部 pending，需继续并行完成 matcher 语义与许可证适用范围决策。
+- [ ] override、生产 canonical database 合并、Rules handoff 与 public export 继续关闭。
+- 下一阶段按 matcher 类型、属性语义、include 链和许可证组并行审查，不再按单候选串行推进。

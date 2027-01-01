@@ -331,3 +331,11 @@
 - [ ] 继续完成剩余 108 项 disjoint 候选来源级审查。
 
 当前进度：110 项中 2 项完成来源级技术证据审查；最终批准 0；公开导出关闭。
+
+
+### 2027-01-01：逐项审查进度更新（alibaba@cn）
+- [x] 完成第三项 disjoint 候选 `alibaba@cn` 来源级技术证据审查；核验 v2fly include 链、四条原始规则、sing stable/unstable 两份 SRS 的 SHA256、matcher 和许可证状态。
+- [x] 新增 `reports/geosite-mapping-review-evidence/alibaba-cn.json`，并将详细结论追加至 disjoint 批次报告第 11 节。
+- [ ] 继续完成剩余 107 项 disjoint 候选来源级审查。
+
+当前进度：110 项中 3 项完成来源级技术证据审查；最终批准 0；公开导出关闭。

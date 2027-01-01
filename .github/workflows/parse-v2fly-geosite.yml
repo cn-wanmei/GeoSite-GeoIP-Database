@@ -8,6 +8,11 @@ on:
  workflow_dispatch:
 permissions:
  contents: read
+concurrency:
+  group: parse-v2fly-geosite-${{ github.ref }}
+  cancel-in-progress: false
+  queue: max
+
 jobs:
  parse:
   runs-on: ubuntu-latest

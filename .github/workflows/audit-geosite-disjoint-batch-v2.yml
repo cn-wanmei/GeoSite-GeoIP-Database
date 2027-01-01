@@ -31,9 +31,9 @@ jobs:
       - name: Download corrected canonical candidate artifact
         uses: actions/download-artifact@v4
         with:
-          artifact-ids: 18389848552
+          artifact-ids: 18390642608
           repository: cn-wanmei/GeoSite-GeoIP-Database
-          run-id: 53110042532
+          run-id: 53112571019
           github-token: ${{ github.token }}
           path: /tmp/canonical-artifact-v2
       - name: Compile batch auditor
@@ -43,8 +43,8 @@ jobs:
           python tools/audit_geosite_disjoint_batch_v2.py \
             --artifact-dir /tmp/canonical-artifact-v2 \
             --source-root source \
-            --artifact-id 18389848552 \
-            --workflow-run-id 53110042532
+            --artifact-id 18390642608 \
+            --workflow-run-id 53112571019
       - name: Record corrected matcher audit in Chinese development documents
         shell: bash
         run: |
@@ -55,7 +55,7 @@ jobs:
             echo
             echo "## 2027-01-01：修复 matcher 语义后的 disjoint 候选并行来源审查"
             echo
-            echo "- 输入 canonical Artifact：18389848552 / Run 53110042532；canonical JSONL SHA256 由 queue summary 三方校验。"
+            echo "- 输入 canonical Artifact：18390642608 / Run 53112571019；canonical JSONL SHA256 由 queue summary 三方校验。"
             echo "- 新 disjoint queue 候选：$count；本批一次性生成全部独立来源证据。"
             echo "- 逐候选读取完整 canonical records；对去重 Source 原始文件重算大小、SHA256、Git blob SHA，并与 Source manifest/canonical snapshot 比对。"
             echo "- 证据目录：reports/geosite-mapping-review-evidence-v2/；报告：reports/GEOSITE_DISJOINT_REVIEW_BATCH_003.md。"

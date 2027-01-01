@@ -1,5 +1,8 @@
 # GeoSite disjoint 110 项并行决策矩阵 002
 
+> **历史结果 / 已暂停用于决策：** 后续发现 canonicalizer 曾将 sing-box `domain` 错误转换为 `domain_suffix`。本报告基于旧 matcher 语义，必须等待修复后的 canonical rebuild 与新 review queue；不得据此批准或拒绝任何新映射。
+
+
 - 输入：证据目录中的 110 份记录，覆盖早期单项证据 10 份及并行批次证据 100 份。
 - 自动校验 mapping_id 唯一性、approved=false、public_export_allowed=false，并统一新旧证据格式的 matcher/value 字段。
 - 候选总数：110；include provenance 引用：538。

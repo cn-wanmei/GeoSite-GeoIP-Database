@@ -152,3 +152,7 @@ v2fly 的 `full:` 在 canonical model 中为 `domain`；sing 的 SRS domain matc
 - v2fly 固定 commit LICENSE 为 MIT；sing 两个固定 commit 的 LICENSE 路径均返回 404，许可证 unresolved。
 - `data/googlefcm` 还含有不带 `!cn` 的其他记录；本候选只包含上述七条，不得把叶文件全部记录误纳入此属性变体。
 - 单项机器可读证据：`reports/geosite-mapping-review-evidence/alphabet-not-cn.json`。处置：pending，不批准、不 override、不合并、不公开导出。
+
+
+### CI 状态补充：alphabet@!cn
+- 对计划更新提交 `5f672b1348aa32e67056f687ae0dc19c2211a281` 查询 GitHub Actions push event，API 返回空 workflow_runs 数组；该提交未触发 push workflow，本轮没有新的 CI 通过或失败结果。

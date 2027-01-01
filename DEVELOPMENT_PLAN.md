@@ -526,7 +526,7 @@
 - [x] 修正 sing-box domain exact / domain_suffix 语义，canonical JSONL SHA256 为 8a000cb7919ea3d59db009a2a9a062ba0d134b84043988e9fa8905d35bd2bdd4。
 - [x] 重新生成 2,032 项 review queue：disjoint 24、exact-set 1,654、partial-overlap 354。
 - [x] disjoint 24/24 批量来源审查完成（Run 53110557940），112 个唯一 Source 文件哈希复核通过，include provenance 429 条。
-- [x] partial-overlap 354 项完整规则语义/来源哈希批量审计（Run 53110765362）；[ ] 共同子集与 residual 物化输出。
+- [x] partial-overlap 354 项完整规则语义/来源哈希批量审计（Run 53110765362）；[x] 共同子集与两侧 residual 已物化（Artifact 18390450599）。
 - [x] exact-set 1,654 项完整规则语义/来源哈希批量审计（Run 53110765362）；[ ] 许可证、属性、provenance 与维护策略审批。
 - [x] matcher 来源语义规范已建立；[ ] 属性标准化、include 传递闭包和跨来源可逆映射规范。
 - [ ] sing GPL-3.0-or-later 对固定历史快照的适用范围最终确认。
@@ -548,8 +548,8 @@
 - [x] exact-set 1,654/1,654 全量 canonical 语义集合审计，4,761 个唯一来源文件复核。
 - [x] partial-overlap 354/354 全量 canonical 语义集合审计，2,228 个唯一来源文件复核。
 - [x] 三类合计 2,032/2,032 技术审计完成；汇总报告 reports/GEOSITE_MAPPING_DECISION_MATRIX_003.md。
-- [ ] partial-overlap 共同子集与两侧 residual 生成可审查、可回滚的物化方案。
-- [ ] exact-set 建立可逆 mapping proposal，仍需独立属性与许可证批准。
+- [x] partial-overlap 共同子集与两侧 residual 已生成可审查物化方案（Artifact 18390450599）；[ ] 后续审批/发布。
+- [x] exact-set 22,725 组可逆 source-paired mapping proposal 已生成（Artifact 18390450599）；[ ] 仍需独立属性与许可证批准。
 - [ ] include provenance 传递闭包、属性传播及循环检测。
 - [ ] sing GPL-3.0-or-later 对固定历史数据快照的法律适用范围确认。
 - **发布门禁保持关闭：** approved=0；override=0；production merge=0；public export=false。

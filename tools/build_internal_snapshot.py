@@ -473,7 +473,7 @@ def build_snapshot(
             V2FLY_SOURCE_ID: V2FLY_PIN["upstream_commit"],
             CHINA_SOURCE_ID: CHINA_PIN["upstream_commit"],
             DBIP_SOURCE_ID: DBIP_PIN["upstream_release"],
-            LOYAL_SOURCE_ID: LOYAL_PIN["upstream_release"],
+            LOYAL_SOURCE_ID: LOYAL_PIN["upstream_commit"],
             **{pin["source_id"]: pin["upstream_commit"] for pin in IPVERSE_PINS.values()},
         }
         if not pins_match:

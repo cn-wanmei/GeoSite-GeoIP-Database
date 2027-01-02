@@ -109,3 +109,24 @@
 - Database PR #35（分支 `muse/claude-fix-a-reports-gate-20270102`，提交 `46fe1c379743cbeeb9fa01188502fe88de2a325f`，175 文件）；PR CI Validate Database manifest Run 53230411396 success（含全量 unittest 与新增 reports 门禁步骤）。本地未运行仓库测试：本地克隆内容触发执行风险检查，按限制改走 GitHub API 核实 + CI 全量验证，如实记录、不宣称本地通过。
 - Actions 产物删除完成：39/39 删除成功（HTTP 204），Database 未过期产物 112 → 73。清单（名称×数量）：geosite-canonical-candidate-snapshot×17、sing-geosite-parsed-rules×8、mapping-review-exact-set×5、mapping-review-partial-overlap×5、geosite-mapping-materialization-005×4；逐个 ID/大小/过期时间清单存内部存储（public-reports-sing-detail-20270102/_deleted-artifacts.json）。保留：摘要类、geosite-v2fly-parsed-rules（MIT）、internal-snapshot（无 sing）、ipverse、geosite-label-index-full（仅标签元数据）、metacubex 审计摘要。注意：已归档 workflow 中引用被删 artifact-id（如 materialize 的 18390642608）的手动重跑将 fail-closed 失败，属预期；如需重跑须重新生成并只进内部存储。
 - Source 侧存量登记见 Source PR（docs/PUBLIC_REVIEW_STOCK_REGISTER.md）；sing SRS 4,064 不删除、不改写历史。
+
+## 2027-01-02：GEOIP 服务集全链纳入（Database：geoip-service 标准化，schema 1.4.0 八来源）
+
+### 推进详情
+- 用户批准 GEOIP 按上游许可纳入后，Loyalsoldier/geoip Release `202612310016`（release 分支提交 `5f9d62ce7792bc54d7ce7597baed6194d9519b3a`）四服务集 google 6,733 / netflix 122 / telegram 12 / twitter 20（合计 6,887，v4 3,097 / v6 3,790）标准化为独立命名空间 `geoip-service/{google,netflix,telegram,twitter}`，semantics `service-prefix`，记录新增 `category` 字段、`country_code` 恒 null；与 `geoip-country`（DB-IP 地理位置）、`rir-country`（RIR 注册）严格区分，不冒充、不合并，不生成 geoip.dat。
+- 新增 `tools/parse_loyalsoldier_geoip_service.py`：Source 归档 manifest 的 pin/双许可证/MaxMind 署名/每文件哈希/字节/条数/家族计数逐项 fail-closed，非规范 CIDR、重复、类别外文件拒绝；产物 `geoip/loyalsoldier-geoip-service.{records,source-files}.jsonl` + summary。
+- `build_internal_snapshot.py`：snapshot schema 1.3.0 → 1.4.0、七来源 → 八来源，新增 `counts.loyalsoldier_geoip_service` 与 pin 计数断言（4 文件 / 6,887 / 四类别条数），双许可证文件（`licenses/loyalsoldier-CC-BY-SA-4.0-LICENSE` + `loyalsoldier-GPL-3.0-LICENSE`）随 snapshot 携带，sources 条目登记 release/commit/署名/MaxMind URL。
+- `validate_internal_snapshot.py` + schema：allowlist 新增 `geoip.loyalsoldier.geoip`（`CC-BY-SA-4.0 AND GPL-3.0-only`），新增 `schemas/geoip-loyalsoldier-source-file.schema.json`，逐条校验 source_file_id/category/semantics/country_code=null/规范 CIDR/重复/计数家族对账，双许可证路径集与哈希校验；`geoip-source-record.schema.json` semantics 新增 `service-prefix` 与 `category` 枚举。
+- 许可证/保留口径：上游双许可文本未划分代码/数据范围，两份全带；署名逐字含 MaxMind GeoLite2 句；仅最新版分发、旧版 30 天内销毁（Source 只归档最新版、dist 旧 tag 30 天内删，Git 历史/fork 无法抹除如实记录）；放行仅限四类别固定发行，`geoip.maxmind.geolite2` 镜像源仍 restricted，`public_export=false` 不变。
+- 测试 fixture 同步：build/validate snapshot 测试新增 loyalsoldier 四类别 5 条 fixture 与双许可证断言，新增 parser 单元测试（类别/semantics/署名、许可证漂移拒绝、哈希漂移拒绝）；`build-internal-snapshot.yml` sparse checkout 新增 Loyalsoldier 归档路径、触发路径与 summary 行，Source pin 更新至 GEOIP 合并后 main。
+- 文档：新增 docs/GEOIP_SERVICE.md，README 当前状态新增 geoip-service 条目并同步 schema 1.4.0/八来源表述。
+
+### 当前进度 / 是否成功
+- 变更经独立分支/PR 推进，以 PR CI（validate + build-internal-snapshot 全量构建与逐条校验）为准；本地未运行克隆仓库代码（执行风险检查限制，与此前 A/B 线口径一致），自己新写的 parser/采集逻辑以 CI 与 fixture 验证，不预先宣称通过。PR 号、CI run、合并 SHA 于回填节记录。
+
+### 失败与修复
+- 无（CI 若失败，原因与修复于回填节记录；失败保留上一版 snapshot/dist，不覆盖）。
+
+### 后续安排
+1. PR 合并后 Rules 更新 Source/Database pin 并 dispatch publish-dist 新 tag，走新门禁全量验证（逐条对账/类别集合/dat 解码/上一版比较），Raw 回验 GEOIP 四类别条数；失败保留 r6。
+2. 上游新版发布时按 30 天口径升级 pin 并移除旧归档/旧 dist tag。

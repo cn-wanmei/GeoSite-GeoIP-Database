@@ -1,0 +1,638 @@
+# 开发日志归档（2026-12-31）
+
+> 2027-01-02 清理归档：以下条目自根目录 `DEVELOPMENT_LOG.md` 按条目标题日期拆分迁入，条目正文逐字保留、未改写；同一日期内保持原相对顺序。原日志中个别条目日期与相邻条目不一致（如补记），按其标题日期归入本文件。索引见 [`../README.md`](../README.md) 与根目录 `DEVELOPMENT_LOG.md`。
+
+## 2026-12-31：仓库初始化
+- 创建并核验 `cn-wanmei/GeoSite-GeoIP-Database`，Public，默认分支 main。
+- 初始化 README、开发规划、开发日志、数据模型和处理流程文档。
+- 尚未实现 parser、normalizer、去重、冲突处理或数据库构建。
+
+## 2026-12-31：上游审查依赖同步
+- 明确 Database 必须消费 Source 固定版本的 manifest，而不是直接抓取浮动分支。
+- GeoSite 同名规则不能覆盖；sing 属性变体必须保留原始标签、属性和 provenance。
+- GeoIP 聚合数据存在多种第三方输入，不能按单一聚合仓库 LICENSE 推断所有数据可分发。
+
+## 2026-12-31：Source Manifest 输入契约
+- 新增 `docs/SOURCE_MANIFEST_CONTRACT.md`，规定 Database 必须消费 file-level manifest，记录 commit、路径、blob/tree SHA、SHA256、provenance、license_review 和 collection_policy。
+- review/restricted/blocked 不得进入默认可分发视图；approved-with-obligations 必须履行所有义务。
+- 混合数据中任何未放行输入都会阻止整体发布；GeoLite2 不得进入永久历史数据库快照。
+
+## 2026-12-31：非 Git Feed 输入约束同步
+- Source Manifest schema 已支持 `live-feed` / `url`，Git commit SHA 和 tree/blob SHA 对非 Git Feed 可为空，不得伪造版本号。
+- 非 Git Feed 必须记录 captured_at；实际抓取后仍需计算内容 SHA256，ETag/Last-Modified 仅为辅助证据。
+- Source Actions Run 52930595879 成功：16 项 catalog 校验通过，8 项测试通过。
+- Database 当前仅定义输入契约，尚未消费真实 file-level manifest；schema validator、数据库表、parser、normalizer、冲突处理和 CI 均未实现。
+
+### 下一步
+Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Database 再实现 schema 兼容性校验、来源关联表、许可约束表和最小解析流水线。
+
+## 2026-12-31：Database 许可义务与来源快照追溯设计补强
+
+- 更新 `docs/DATA_MODEL.md`：增加 source snapshot 独立实体字段，包含 source_id、snapshot_id、file manifest、captured_at、content_sha256、record locator、license evidence、attribution、obligation refs 和 retention/delete policy。
+- 明确记录去重合并时必须合并 provenance refs，不得丢弃来源义务；多来源按最严格义务组合。
+- 以 DB-IP Lite 为字段示例：`IP Geolocation by DB-IP — https://db-ip.com`，CC BY 4.0 链接，以及 Web 展示/使用页面回链义务。说明仅有 sidecar 不自动代表所有场景均满足许可。
+- 更新 `docs/PIPELINE.md`：要求 obligation coverage report，review/restricted/blocked、provenance 缺失或义务未解决时阻断公开构建。
+- 更新 `DEVELOPMENT_PLAN.md` 和本日志。
+- 本轮仅设计文档，无 Schema/代码/CI 变更；不得声称已实现数据库义务验证器。
+- 本轮无执行错误。
+- 后续：将设计转为版本化 JSON Schema、样例 fixture、校验器和单元测试；与 Source file-level manifest 字段对齐。
+
+## 2026-12-31：Database 来源追溯 Schema 与许可门禁实现（第一批）
+
+### 1. 变更目标与文件
+将此前仅存在于设计文档中的 source snapshot / provenance / license obligations 模型转为机器可校验契约。
+
+新增：
+- schemas/database-input-manifest.schema.json：JSON Schema Draft 2020-12，版本 1.0.0。
+- tools/validate_database_manifest.py：JSON Schema + 跨对象语义校验 CLI。
+- tests/fixtures/database_manifest_internal_review.json：review 来源仅用于内部审查的合成样例。
+- tests/fixtures/database_manifest_dbip_public.json：DB-IP CC BY 4.0 两项义务的合成公开样例。
+- tests/test_database_manifest.py：许可门禁、provenance 和 retention 测试。
+- requirements-dev.txt：固定 jsonschema==4.25.1。
+- .github/workflows/validate-database-manifest.yml：GitHub Actions 自动校验工作流。
+- docs/DATABASE_INPUT_MANIFEST_SCHEMA.md：字段、约束和当前实现边界说明。
+
+更新：
+- docs/DATA_MODEL.md：将来源追溯与义务覆盖机器字段指向 Schema 1.0.0。
+- docs/PIPELINE.md：增加自动校验命令、CI 和发布门禁说明。
+- DEVELOPMENT_PLAN.md：将 Schema / validator / fixtures / tests / workflow 标记为已写入，CI 结果保持待核验。
+
+### 2. 校验器行为
+- 校验 schema_version、source snapshot 必填字段、URL/时间格式、SHA256 格式、许可状态、义务字段和保留策略。
+- (source_id, snapshot_id) 必须唯一。
+- 每条记录的 provenance 必须引用已登记 source snapshot。
+- provenance 不得引用未知 obligation，也不得遗漏该 source snapshot 的任何 obligation ID。
+- temporary-processing-only 必须提供 delete_after。
+- publication_target=public 时，只允许 approved / approved-with-obligations 且 public_distribution_allowed=true。
+- 对所有来源义务逐项要求 coverage；缺少 coverage、pending 或没有 evidence_ref 均阻断公开目标。
+- review / restricted / blocked 在 Schema 层就不能将 public_distribution_allowed 设为 true。
+
+### 3. 测试设计
+当前测试覆盖：
+1. review 来源可用于 internal manifest；
+2. DB-IP 两项义务全部覆盖时合成 public manifest 通过；
+3. review 来源不能公开；
+4. 缺少 obligation coverage 阻断；
+5. pending obligation 阻断；
+6. provenance 必须解析到 snapshot；
+7. provenance 不得引用未知 obligation；
+8. provenance 不得丢失来源已有 obligation；
+9. snapshot identity 不得重复；
+10. temporary snapshot 必须有 delete_after。
+
+### 4. GitHub 提交
+- Schema：da7c4c7918be5b9e07d9c1d32510e5e654129d06
+- Validator 初版：2c2f369a0424c3bb8bd1e0f390f9e0019aad601a
+- internal fixture：1681b34482f5090810b69bddfe0b0537990dcdf0
+- DB-IP fixture：f3e6cd529021e58bf35a76877e03796e79003697
+- 测试初版：d619b6451690d6ea1a264e2c254af9eca063b37e
+- requirements：486f19370b2f19db4e3866b12ce087b5a0a2ce01
+- provenance 义务完整性修复：5754b7fb6228a74b5171498771c9fe61cf48a8b4
+- 义务丢失回归测试：f245ebcbf84970cf5b58297af442fe1173347ee9
+- CI workflow：b77b33da0c6ecf381640164207aedff7085f3902
+
+### 5. 执行错误与恢复
+- 首次查询 Source Schema 时误用了不存在的 schemas/file-level-manifest.schema.json 路径，GitHub 返回 404；未产生写入。随后从真实 Source Git tree 确认正确文件为 schemas/source-manifest.schema.json，并读取实际 DB-IP file-level manifest 对齐字段。
+- 首次查询 Database tree 与 Source tree 时，其中一个并行请求因错误路径失败，导致该批并行结果整体未返回；无写入。拆分并行查询后成功取得两仓库 tree。
+- 检查 Database Actions runs 时暂时返回 total_count=0；不能据此声称 CI 成功或失败。随后确认 workflow 文件存在于 main，仍需继续核验是否触发。
+- 编写本轮文档的首次脚本因 JS template literal 内嵌 Markdown 反引号导致 SyntaxError；错误发生在 API 调用之前，无仓库副作用。改用不含反引号的普通文档文本后重新执行。
+- 本轮没有改动 Source 或 Rules 仓库；没有下载或保留新的上游数据。
+
+### 6. 当前验收状态
+- Schema、validator、fixture、测试和 workflow 已写入 Database main。
+- 当前 main HEAD（workflow 创建提交）为 b77b33da0c6ecf381640164207aedff7085f3902。
+- GitHub Actions 运行状态：截至本日志更新时，尚未取得本 workflow 的 run ID / jobs / logs；因此 10 项测试只是代码中定义的测试，不得报告为已运行通过。
+- 尚未接入真实 Source manifest 批量导入，也没有生产数据库快照。
+- DB-IP public fixture 是合成门禁测试，不代表真实 DB-IP 产物已经获准或 Rules 已完成署名。
+- Source 中 Potaroo/RIR/Cloudflare/Google/Fastly/Telegram/Tor 等 review 来源继续受隔离，不得进入公开 Database / Rules。
+
+### 7. 后续安排
+1. 回读 Validate Database manifest workflow 的 Actions run、job 与完整日志；如未触发，排查 Actions 状态并用后续代码提交触发，不得虚报通过。
+2. 若 CI 失败，逐条读取日志，修复后重新运行，并记录失败 run 与修复 run。
+3. 将 Source 的真实 file-level manifest 映射为 Database source snapshot；先做只读导入和 fixture 测试，不抓取未获准数据。
+4. 在不改变许可状态的前提下，扩展 GeoIP / GeoSite 记录 Schema 与冲突模型。
+5. Rules 后续接入时复用同一 obligation IDs 与 coverage evidence，不得只依赖 attribution sidecar。
+
+
+### 2026-12-31 补充：Database Manifest CI 实际结果
+
+前一版日志在 workflow 创建后首次回读 Actions API 时得到 total_count=0，因此暂时标记 CI 待核验。随后再次查询及按 workflow head commit 查询，确认该次 push 已生成并完成运行：
+
+- Workflow：Validate Database manifest。
+- Run：52958429164，run_number=1，event=push，head SHA=b77b33da0c6ecf381640164207aedff7085f3902。
+- 结论：completed / success。
+- Job：163965054983，validate，completed / success。
+- 步骤：依赖安装、internal fixture 校验、DB-IP public fixture 校验、单元测试全部 success。
+- CLI 输出：
+  - OK: Database manifest (1 source snapshots, 1 records, target=internal)
+  - OK: Database manifest (1 source snapshots, 1 records, target=public)
+- 单元测试：Ran 10 tests，OK，10/10 passed。
+- 日志未发现 ERROR、Traceback 或测试失败；出现 GitHub Actions Node.js 20 弃用警告（checkout@v4 / setup-python@v5 被 runner 强制迁移至 Node.js 24），非本次功能失败。
+- 该 CI 对应代码与 workflow 提交 b77b33da0c6ecf381640164207aedff7085f3902。其后的文档提交不在 workflow path filter 内，不声称由该次 CI 验证。
+- 因此 DEVELOPMENT_PLAN 中 CI 待核验状态已更正为通过。
+- 当前 Database main HEAD 在本次文档回写后为 a905c78b4d21faf0f18a7e0be24c6c1486996b3e；仍需区分 HEAD 与实际 CI head SHA。
+
+## 2026-12-31：三仓库 CI 历史审计复核
+- 本轮读取本仓库全部 Actions runs：共 1 次，Run 52958429164 / Job 163965054983，completed / success；未发现失败运行。
+- 日志确认 internal 与 public 两个合成 manifest fixture 校验通过，10/10 tests passed。该 public fixture 仅验证义务门禁逻辑，不代表任何真实 DB-IP 数据已获公开发布批准。
+- 重新核验 main HEAD：6b86537055bb3fb89c980a19fc7c6ab671fd11fd；本仓库本轮未修改业务代码。
+- Source 全量审计已更新至 224 次 Actions runs，其中 134 success、90 historical failure；新增外部 GeoSite 快照核验 workflow 的 3 次失败也已由 Run 52971563866 成功闭环。详情见 Source 仓库根目录 CI_FAILURE_AUDIT.md。
+- 当前无 Database CI 待修复项。后续仍需实现真实 Source manifest 只读导入、业务 parser/normalizer、冲突处理和 snapshot builder；不得将当前 fixture CI 误报为生产流水线完成。
+
+## 2026-12-31：GeoSite 标签索引 Schema 与校验器（metadata-only）
+
+### 目标
+根据 Source 全标签审计结果，先建立不丢失来源差异的标签元数据模型，再开展真实 Source manifest 导入和规则内容解析。避免把 v2fly、sing-geosite 和 MetaCubeX 的同名字符串当作同一条规则。
+
+### 新增文件
+- `schemas/geosite-label-index.schema.json`：Draft 2020-12，Schema 1.0.0，定义 base-label、attribute-variant、generator-config-key、derived-label 四类记录。
+- `tools/validate_geosite_label_index.py`：JSON Schema + 语义校验，检查标签/属性一致性、来源定位唯一性、内容 SHA 状态、规范映射证据和许可证门禁。
+- `tests/fixtures/geosite_label_index.json`：三条代表性 fixture，分别覆盖 v2fly google 基础标签、sing-geosite google@ads 属性变体、MetaCubeX geosite.yaml 的 biliintl generator-config-key。
+- `tests/test_geosite_label_index.py`：8 项测试。
+- `.github/workflows/validate-geosite-label-index.yml`：fixture CLI 校验与 Database 全量单元测试。
+- `docs/GEOSITE_LABEL_INDEX.md`：字段、映射状态、许可边界和当前未实现事项。
+
+### 模型关键约束
+- 保留 source_label 原值；属性变体同时保存 base_label 与 attribute，不能将 google@ads 折叠成 google。
+- 来源引用保留 source_id、snapshot_id、上游仓库/commit、source_path、Git blob SHA、内容 SHA256 状态及许可证据。
+- 未下载内容时 content_state=not-collected，content_sha256 必须为 null；Git blob SHA 不是内容 SHA256。
+- 规范化映射状态分为 not-applicable、unmapped、candidate、approved、conflict；approved 必须有 normalized_label_id、normalized_label 和证据。
+- generator-config-key 必须为 not-applicable，不能当作域名规则标签。
+- 本版 Schema 将 public_export_allowed 固定为 false；标签目录不含域名规则内容，不得直接交给 Rules 分发。
+- approved-with-obligations 必须保留 obligation IDs；review/restricted/blocked 继续隔离。
+
+### CI 失败与修复
+- Run 52974119454 / Job 164017018451 首次失败：Schema JSON 的 allOf 条件对象缺少闭合花括号，CLI 在读取 Schema 时返回 JSONDecodeError（line 99 column 9）。
+- Run 52974112385 / Job 164016995874 的完整 manifest workflow 也因导入新测试模块时读取同一份无效 Schema 而失败；日志为 ImportError / JSONDecodeError，11 项测试中 1 项导入错误。
+- 修复方式：重新构造 Schema JSON 对象并序列化，删除不必要的复杂 allOf 结构，把跨字段语义条件集中到 Python validator，避免手写嵌套 JSON 括号错误。
+- 最终专项 Run 52974349884 / Job 164017779895：completed / success；CLI 输出 3 source label records，metadata-only，public export disabled；18/18 tests passed。
+- 最终全量 Database manifest Run 52974349791 / Job 164017779050：completed / success；internal/public 合成 fixture 均通过；18/18 tests passed。
+
+### 真实 CI 验收边界
+- fixture 的三个上游 commit、path 和 Git blob SHA 与 Source 审计固定版本对应；没有把完整域名规则内容复制到 Database。
+- 当前仅验证 3 条标签元数据记录的结构和语义约束，不代表已导入全部 1,572 个 v2fly 标签或 4,064 个 sing-geosite SRS 文件。
+- 没有实现 Source file-level manifest 自动导入、SRS 解码、域名规则解析、跨源内容去重、语义映射或生产数据库快照。
+- 标签索引 public export 固定关闭，未批准来源和 MetaCubeX 编译产物继续受 Source 许可门禁约束。
+
+### 下一步
+1. 实现只读 Source file-level manifest ingestion，自动核对 source_id、commit、source_path、Git blob SHA 与 license status。
+2. 生成完整的 1,572 个 v2fly 基础标签和 4,064 个 sing-geosite 文件级标签索引，不下载或解析未授权内容。
+3. 对 463 个属性变体建立语义字典，先保留原值，映射需有上游证据。
+4. 为 MetaCubeX 34 个配置键建立逐键依赖图，补齐 community/data 与 temp-gfwlist 构建输入。
+
+### 跨仓库状态更新
+- Source GeoSite 标签审计 Run 52973165702 success，报告已归档；Source Actions 全量更新为 234 次，138 success、96 historical failure。详情见 Source 根目录 CI_FAILURE_AUDIT.md。
+
+## 2026-12-31：GeoSite 标签索引阶段最终 CI 与运行统计
+- 本轮 Database Actions 累计 8 次运行：6 success、2 historical failure。新增两次失败均来自 GeoSite label index 首次 Schema JSON 括号错误，已由 Schema 重建和最终成功运行闭环。
+- 最新 GeoSite label index workflow：Run 52974349884 / Job 164017779895，completed / success；CLI 3 records 校验通过，18/18 tests。
+- 最新 Database manifest workflow：Run 52974349791 / Job 164017779050，completed / success；internal/public 合成 manifest 均通过，18/18 tests。
+- 两次最终 CI 均针对代码提交 d689bc46f93d0d3cc6bb133e57cecb8681090c8a；后续 README、开发日志和开发计划为文档更新，不改变上述测试代码。
+- 当前标签索引仍是 metadata-only：三条 fixture，不含规则内容，public_export_allowed 固定 false。真实 Source manifest ingestion 和全量标签导入仍未实现。
+
+## 2026-12-31：Source GeoSite file-level manifest importer（初版）
+
+### 实现内容
+- 新增 `tools/import_source_geosite_labels.py`：读取 Source `build_file_manifest.py` 输出的 file-level JSONL，将支持的 GeoSite 文件名映射为 metadata-only label index 记录。
+- v2fly 仅支持 `data/<label>` 一级路径；sing-geosite 支持 `geosite-<label>.srs` 和 `geosite-<label>@<attribute>.srs`，原始属性和值均保留。
+- 未支持 source_id 会输出明确 SKIP，不会误把 MetaCubeX generator config、dnsmasq、GFWList、WindowsSpyBlocker 或 review 来源转为基础 GeoSite 标签。
+- approved-with-obligations 如果没有稳定 obligation IDs 会失败关闭；内容未采集时 content_sha256 保持 null；所有导入记录 public_export_allowed=false。
+- 新增 `tests/fixtures/source_geosite_file_manifests.jsonl` 和 `tests/test_source_geosite_importer.py`，覆盖 v2fly、sing 属性变体、review 来源跳过、SHA 缺失、无效 blob、路径约束、重复记录和 obligation ID 缺失。
+- 更新 GeoSite label index workflow：执行 Schema fixture CLI、Source manifest importer CLI、Database 全量单元测试。
+
+### CI 结果
+- Run 52975065418 / Job 164020169423：专项 workflow success，26/26 tests；Source importer CLI 初版已跑通。
+- Run 52975217829 / Job 164020673606：专项 workflow success，26/26 tests；CLI 输出导入 2 条标签记录，明确跳过 1 条 xishang review-only 输入；Schema 校验和输出文件生成成功。
+- 本轮没有 importer 功能失败；前序 GeoSite index Schema 的两次 JSON 语法失败已在 Run 52974349884 / 52974349791 中闭环。
+
+### 当前边界
+- 本轮使用合成 JSONL fixture，不是 Source 真实全量 file-level JSONL；尚未批量导入 v2fly 1,572 个标签或 sing stable/unstable 共 4,064 个文件。
+- importer 仅解析文件路径，不读取域名列表内容，不解析 SRS 二进制；不做跨来源语义归一化。
+- Source file-level JSONL 目前由 Source Actions 作为 artifact 生成，尚未建立 Database 对 Source artifact 的自动拉取/校验链路。
+- MetaCubeX generator-config-key 需要单独读取 YAML 内容并保留其第三方依赖图，不由文件名 importer 猜测。
+
+### 下一步
+1. 设计 Source artifact 或稳定 Raw manifest 交接方式，确保 Database 可取得完整 file-level JSONL，且验证输入 artifact/run/commit provenance。
+2. 将 v2fly 与 sing stable/unstable 的全量 JSONL 接入 importer，生成 5,636 条标签/文件元数据记录（按现有 dry-run 规模），并核对记录数与 Source 报告。
+3. 增加 MetaCubeX YAML 规则键专用解析器和逐键依赖/许可证状态映射；xishang、XIU2 仍保持 review。
+4. 完成后再开始 SRS 解析与域名规则内容处理；当前没有生产 Database snapshot。
+
+
+
+### 2026-12-31 补充：Source importer 最终运行与 Actions 总量
+- Source GeoSite importer 的最新专项 Run 52975217829 / Job 164020673606 success：fixture CLI 校验通过、Source JSONL 导入 2 条支持记录、明确 SKIP 1 条 xishang review-only 输入、26/26 tests。
+- Database manifest workflow 最新 Run 52975210348 success；GeoSite label index workflow 最新 Run 52975217829 success。
+- 重新分页读取本仓库全部 Actions runs：共 15 次，13 success、2 failure。两次失败均为初版 Schema JSON 括号错误，最终 Schema 修复后全部最新工作流通过。
+- 当前 importer 仍使用合成 Source JSONL fixture；Source 真实全量 file-level JSONL artifact 的自动交接尚未建立，不能报告为真实全量 ingestion。
+
+## 2026-12-31：Source 不可变 Raw Manifest 交接与 5,636 条真实 GeoSite 标签元数据导入
+
+### Source 侧交接
+- Source 新增 `tools/publish_geosite_file_manifests.py` 与 `.github/workflows/publish-geosite-file-manifests.yml`，在 Source manifest CI 成功后按固定上游 commit 发布不可变 JSONL。
+- Source publisher Run 52975864361 success：首次发布 7 个版本化 JSONL，合计 5,646 条文件级元数据；其中 v2fly 1,572、sing stable 2,032、sing unstable 2,032，其他四类已批准外部源合计 10。
+- Source publisher Run 52975867069 success：再次执行时检测 7 个版本均已存在且内容身份一致，0 个覆盖写入；证明相同 commit 不会被新生成时间戳改写。
+- 版本路径位于 Source `manifests/generated/geosite/`，文件名包含 source_id 和完整上游 commit SHA；Git blob SHA、路径、许可证状态保留在 JSONL 中。该数据是元数据清单，不是原始规则内容。
+
+### Database 实际导入
+- Database workflow 通过 GitHub Raw 下载 Source 三份固定 JSONL：v2fly、sing-geosite stable、sing-geosite unstable。
+- Run 52976238093 / Job 164024082988 completed / success：导入真实 5,636 条 GeoSite 标签元数据。
+- 来源计数：v2fly 1,572；sing stable 2,032；sing unstable 2,032。
+- record_kind：base-label 4,710；attribute-variant 926。
+- 全部记录 content_state=not-collected、content_sha256=null、mapping.status=unmapped、public_export_allowed=false；workflow 还验证所有记录没有内容 SHA256 声明、没有开启公开导出。
+- Database 全量标签索引 Artifact：18333947250，名称 geosite-label-index-full，287,645 bytes，保留至 2027-03-31。
+- 同次 workflow 的 Database tests：26/26 passed；合成 importer fixture 仍明确展示 review-only 来源的 SKIP 行为。
+
+### 当前边界
+- 这是真实 file-level manifest 的全量标签元数据导入，不是域名规则内容下载或解析。
+- 尚未计算实际文件内容 SHA256；Git blob SHA 仍只表示 Git 对象身份。
+- 尚未做跨来源语义映射、域名规则去重、冲突队列、人工 override 或生产数据库 snapshot。
+- MetaCubeX 34 个配置键尚未批量导入；仍需独立解析配置文件并建立第三方输入依赖矩阵。xishang 与 XIU2 继续 review。
+
+### CI 总量与后续
+- Database Actions 全量 17 次运行：15 success、2 historical failure；两次失败均为初版 GeoSite index Schema JSON 括号错误，已修复闭环。
+- 下一步：建立 MetaCubeX YAML generator-config-key 专用导入器，保留逐键依赖和许可证状态；随后设计 v2fly 文本规则解析和 sing SRS 解析，仍保持公开导出关闭。
+
+
+
+### 2026-12-31 补充：全量导入报告归档
+- 新增 `reports/GEOSITE_LABEL_INDEX_IMPORT.md`，记录真实 Raw 输入、来源固定 commit、5,636 条记录构成、门禁核验和未完成边界。
+- 新增 `reports/geosite-label-index-import-summary.json`，提供机器可读来源计数、记录类型、artifact ID、输入 Raw URLs 和公开导出门禁。
+- README 已链接报告与 Actions Run 52976238093。
+- 文档/报告同步前核验的 Database main HEAD 为 dcd815321b28a0b50644f401981fc2184933050d；测试通过的代码提交为 72303978078c0968a3730fb12fb3253c0a5122dd，后续提交仅更新文档与报告。最终 main HEAD 以 GitHub ref 最新复核值为准。
+
+## 2026-12-31：GeoSite 全量原始归档复核与 v2fly 规则解析器首轮实现
+
+### 1. Source 全量采集状态
+- 重新读取三个仓库 main HEAD、Source 递归 Git tree、README、上游 manifest 和 Actions 运行记录。
+- Source main HEAD：\`01ee1ce13b483a5b9c0458e11b367379bab6fc39\`。
+- v2fly/domain-list-community 固定 commit \`a54b319844636541ebe75d7b0d35cf390cd631a6\`：1,572 个原始数据文件。
+- sing-geosite stable 固定 commit \`5bc9041258ec02e28d4a92d26524bdb3cbb3097f\`：2,032 个 SRS 文件。
+- sing-geosite unstable 固定 commit \`8faf00604aab4e74f42767c5d8a221d75e1c47c6\`：2,032 个 SRS 文件。
+- 其他已批准 GeoSite 原始来源：10 个文件。
+- 合计 5,646 个文件、7,243,170 bytes。Source README、递归 tree 与 UPSTREAM_MANIFEST 可交叉核验。
+- v2fly 采集 Run 52964302868 success；sing-geosite 采集 Run 52965091138 success；file-level publisher Run 52975864361、重复运行 Run 52975867069 success，重复运行 7/7 unchanged。
+- 结论：已批准来源的 GeoSite 原始文件全量采集完成；不包括尚未获许可的 review 来源，也不等于 Database 已解析规则内容。
+
+### 2. Database 现状
+- 本轮实现前 Database main HEAD：\`5aec601acbe8f6d1a7c68130cc5b8828d6ccb57b\`。
+- 已有 5,636 条标签元数据：v2fly 1,572、sing stable 2,032、sing unstable 2,032。
+- 标签元数据 content_state=not-collected、content_sha256=null、mapping=unmapped、public_export_allowed=false。not-collected 表示 Database 规则解析流水线尚未消费内容，不表示 Source 缺少原始文件。
+- Database 标签索引 Run 52976238093 success，26/26 tests。
+
+### 3. 新增 v2fly 规则解析器
+- \`tools/parse_v2fly_geosite.py\`：支持默认 domain、full、domain、keyword、regexp、include；保留属性、原始行、行号和 source label。
+- 对 Source UPSTREAM_MANIFEST 中的全部文件执行文件集合、size、SHA256、Git blob SHA 校验；任何差异均失败关闭。
+- \`schemas/geosite-rule-record.schema.json\`：规则记录 Schema 1.0.0，保存固定 commit、文件路径、行号、Git blob SHA、内容 SHA256 和 MIT 许可证据。
+- \`tools/validate_geosite_rule_records.py\`：逐行 JSONL Schema 与唯一 record_id 校验；公开导出固定关闭。
+- \`tests/test_parse_v2fly_geosite.py\`：11 项测试覆盖规则类型、include、属性、注释、未知 token、Git blob SHA、manifest 完整性、摘要失败和许可证失败关闭。
+- \`.github/workflows/parse-v2fly-geosite.yml\`：下载固定上游 commit 和 Source 固定 commit 的 UPSTREAM_MANIFEST，执行完整性验证、解析、Schema 校验和 artifact 上传。
+- \`docs/V2FLY_GEBSITE_PARSER.md\`：记录语法、字段、执行方式和边界。
+
+### 4. 本地验证与待验收项
+- 工作容器执行 \`python -m unittest discover -s tests -v\`，11/11 tests passed。
+- 本地环境无外网 DNS，未在本地拉取 1,572 个上游文件；真实全量解析交由 GitHub Actions 执行。
+- GitHub Actions 返回成功前，不声称全量规则解析完成；不得用 fixture 测试替代全量 CI。
+
+### 5. 安全边界
+- include 引用保留为独立记录，本阶段不展开。
+- 不做跨源去重、语义合并、规范化映射或客户端输出。
+- 所有规则记录 public_export_allowed=false；解析成功不自动开放公开分发。
+- sing SRS、MetaCubeX generator config 和 review 来源不由本解析器处理。
+
+### 6. 后续安排
+1. 检查 Parse pinned v2fly GeoSite rules workflow；若失败，读取 job logs、修复并重跑。
+2. 若成功，记录解析记录数、rule_type 分布、include 数量、artifact ID/大小和 SHA256。
+3. 实现 include 依赖图与循环/缺失引用检测。
+4. 研究 sing SRS 格式并建立独立 parser，stable/unstable 保持独立快照。
+5. 审计 MetaCubeX 34 个配置键的依赖和第三方许可。
+6. 最后进行多源规范化、去重、冲突审查和 Rules 客户端分发；Egern 必须纳入。
+
+
+### 2026-12-31：v2fly parser 首次 CI 失败与修复
+- 首次 parser workflow Run 52982234252 / Job 164043959670：failure。
+- 失败步骤：Run unit tests；37 项测试中 35 项通过，1 error、1 failure。
+- 根因：解析器在通用 \`parse_tree()\` 中硬编码要求 1,572 个文件，导致单文件 fixture 无法验证正常解析和 SHA256 mismatch 错误分支；这是测试层级设计错误，不是上游文件缺失。
+- 修复：从通用 parser 移除固定 1,572 数量限制；文件数完整性仍由 manifest file_count 与实际文件集合严格校验。正式全量工作流继续在独立 Verify full source coverage step 断言 source_file_count == 1572。
+- 修复提交后必须重跑全量 workflow；成功前，1,572 文件实际解析状态仍为 pending。
+
+
+### 2026-12-31：v2fly include 属性语法修复
+- 修复提交前的第二次真实解析 Run 52982379992 / Job 164044443354：unit tests 全部通过（37/37），固定上游归档与 Source manifest 下载成功；解析步骤失败。
+- 根因：真实 v2fly 文件包含 \`include:36kr @ads\`，include 指令允许附带属性。首版解析器把 include target 后任何空格内容都判为非法，未覆盖上游实际语法。
+- 修复：include 解析改为拆分目标标签和属性列表，属性必须以 \`@\` 开头并逐项保留；未知尾随 token 仍失败关闭。增加 \`include:36kr @ads\` 回归测试。
+- 本次未产出全量规则 artifact；待新提交 CI 复验。
+
+
+### 2026-12-31：include 属性修复后的测试文件转义错误
+- Run 52982495066 / Job 164044826297：failure，失败发生在单元测试模块导入阶段。
+- 根因：更新测试文件时把换行转义序列 \`\\n\` 原样写入 Python 源码，导致 SyntaxError；解析器 include 属性逻辑本身尚未执行。
+- 修复：将测试方法恢复为真实 Python 多行定义，保留普通 include 与 \`include:36kr @ads\` 两个断言。
+- 下一次 CI 需先通过全部单元测试，再进入真实 1,572 文件解析。
+
+
+### v2fly 全量规则解析验收（Run 52982610604）
+- [x] 真实下载固定 v2fly commit \`a54b319844636541ebe75d7b0d35cf390cd631a6\` 和 Source 固定 commit \`01ee1ce13b483a5b9c0458e11b367379bab6fc39\` 的 UPSTREAM_MANIFEST。
+- [x] 1,572 / 1,572 个源文件通过文件集合、size、SHA256、Git blob SHA 校验。
+- [x] 解析 43,754 条规则记录；类型统计：domain 38,845、full 2,910、include 1,836、regexp 163。
+- [x] 37/37 tests passed；JSONL Schema / 唯一 record_id validator 通过。
+- [x] Run 52982610604 completed/success；Job 164045210114 success。
+- [x] Artifact 18337372167，geosite-v2fly-parsed-rules，1,088,671 bytes；Artifact digest SHA256 \`489f291e09b8a5b36b771cdb6f2151c219db71ba8c6070518e0c7c62cd6e8fce\`；expires 2027-03-31。
+- [x] 两次早期失败均完成根因记录和修复：Run 52982234252（fixture 被硬编码 1,572 限制阻断）；Run 52982379992（include 属性语法未支持）；Run 52982495066（新增测试源码换行转义错误）。最终 Run 52982610604 全部通过。
+- [ ] include 1,836 条仍为独立引用，尚未构建依赖图或展开；不把它们计为已展开的终态规则。
+- [ ] sing stable/unstable 4,064 个 SRS 文件尚未解码；跨源规范化、去重、冲突审查和生产 snapshot 仍未完成。
+
+## 2026-12-31：sing-geosite SRS 解码器首版实现（等待 CI）
+### 技术核验
+- sing-geosite stable/unstable 共 4,064 个 SRS 文件，分别固定 commit \`5bc9041258ec02e28d4a92d26524bdb3cbb3097f\` 和 \`8faf00604aab4e74f42767c5d8a221d75e1c47c6\`。
+- Source manifests 明确 \`source_branch\`、\`source_id\`、\`license=GPL-3.0-or-later\`、\`license_commit_sha=dd64ae0ebf2ee69166c0510042b3e96c085f27df\`，各 2,032 files。
+- 官方 sing-box 源码存在 \`rule-set decompile\` 子命令；其实现通过 \`common/srs.Read(reader, true)\` 读取 SRS 并恢复 domain matcher。固定工具源码 commit \`6ce13cc0689d78a035b90d350103a7a5ac3f592c\`。
+### 实现内容
+- 新增 \`tools/parse_sing_geosite_srs.py\`：对 stable/unstable 独立校验文件集合、size、SHA256、Git blob SHA，再调用固定 sing-box decompiler。
+- 输出 domain/domain_suffix/domain_keyword/domain_regex 规则，保留 label、base label、attribute、rule-set version、logical context/invert 和逐文件 provenance。
+- 遇到非域名字段或 decompiler 不支持的结构直接失败关闭，不静默丢弃。
+- 新增规则记录 Schema、JSONL validator、10 项单元测试、GitHub Actions workflow 和本说明文档。
+- 所有输出记录 public_export_allowed=false。
+### 本地验证
+- 本地 10/10 tests passed；仅验证 decompiled JSON 转换、字段保留、Schema 和失败关闭逻辑，不代表 4,064 个 SRS 已真实解码。
+### 待验收
+- GitHub Actions 需构建固定 sing-box commit，下载 Source 固定 commit archive，逐文件解码 4,064 个 SRS；成功后记录规则数量、rule-set version 分布、artifact 和 SHA256。
+
+## 2026-12-31：sing-geosite stable/unstable SRS 全量解码验收
+
+### 1. 固定输入
+- Source 仓库固定 commit：\`01ee1ce13b483a5b9c0458e11b367379bab6fc39\`。
+- stable：上游 commit \`5bc9041258ec02e28d4a92d26524bdb3cbb3097f\`，2,032 个 SRS。
+- unstable：上游 commit \`8faf00604aab4e74f42767c5d8a221d75e1c47c6\`，2,032 个 SRS。
+- 许可证：GPL-3.0-or-later，license commit \`dd64ae0ebf2ee69166c0510042b3e96c085f27df\`。
+- stable/unstable 文件路径集合相同，但文件 Git blob SHA 和内容不同，独立解析、独立保留。
+
+### 2. 解码实现
+- 固定 sing-box 源码 commit：\`6ce13cc0689d78a035b90d350103a7a5ac3f592c\`。
+- 使用官方 \`sing-box rule-set decompile\`，不自行猜测 SRS 二进制格式。
+- 对每个 SRS 文件先核验文件集合、size、SHA256、Git blob SHA，再 decompile。
+- 输出 domain、domain_suffix、domain_keyword、domain_regex；保留 label、base label、attribute、rule-set version、logical context/invert、source commit、文件 hash 和许可证据。
+- 遇到非域名字段时失败关闭，防止丢弃语义。
+
+### 3. CI 验收
+- Run 52983369772 / Job 164047736990 completed / success。
+- 构建固定 sing-box decompiler 成功。
+- stable + unstable 共 4,064 / 4,064 个 SRS 文件完整性核验并解码成功。
+- 输出 258,044 条规则记录；JSONL validator 全部通过；47/47 tests passed。
+- Artifact 18337343648，名称 \`sing-geosite-parsed-rules\`，4,258,667 bytes，expires 2027-03-31。
+- Artifact digest SHA256：\`3bf31d035baba64bfbb2edb9ee5c7644636e178def5e5f8324595813f7b33b61\`。
+- 所有记录 public_export_allowed=false。
+
+### 4. MetaCubeX 配置依赖审计
+- 核验 MetaCubeX/meta-rules-dat commit \`1c2632157e3aa3e80c66d0ac74a9bc620a61e18d\` 的完整 Git tree：22 个文件；没有 \`community/data\` 和 \`gfwlist2dnsmasq/temp-gfwlist.txt\`，它们由 workflow 另外 checkout/generate。
+- \`geosite.yaml\` 12 个配置键，\`geosite-lite.yaml\` 24 个键，union 34 个；21 个键名与 v2fly 基础标签一致，13 个键名不同。
+- README 和 workflow 明确 MetaCubeX 还会 checkout v2fly、meta-rules-converter、gfwlist2dnsmasq，并从 xishang、XIU2 等外部来源取数据。
+- workflow 的多个外部 checkout 使用默认分支，raw URL 使用 main/master/release，转换器/geo 工具也使用浮动分支；MetaCubeX commit 本身不足以复现最终构建输入。
+- 逐键依赖和许可证结论见 \`reports/METACUBEX_GEOSITE_DEPENDENCY_AUDIT.md\`。
+- xishang 的 biliintl/sharepoint 继续 review；XIU2 tracker list 混合第三方输入继续 review；GFWList 派生结果需保留 LGPL-2.1 数据来源和转换器版本；不把工具 GPL-3.0 误判为自动适用于所有输出数据。
+- MetaCubeX geosite.dat/geosite.db/MRS/SRS 编译产物仍不导入、不公开分发。
+
+### 5. 当前进度与下一步
+- v2fly 1,572 个文本文件已解析为 43,754 条规则。
+- sing-geosite stable/unstable 4,064 个 SRS 已解析为 258,044 条规则。
+- Source 已批准原始文件 5,646 个全部归档；Database 已解析两大主干共 301,798 条规则记录（43,754 + 258,044），但尚未做跨源去重、规范化合并和公开发布审批。
+- 下一步：MetaCubeX 34 个 generator-config-key 及依赖图入库；include 引用图；stable/unstable 差异审计；跨源去重与冲突队列。
+
+
+### 补充：同一测试问题触发的配套 manifest workflow 失败
+- Run 52982234067 / Job 164043959319（Validate Database manifest）在 Run unit tests 步骤失败，与同一提交的 parser workflow Run 52982234252 属于相同的 1,572 fixture 文件数硬编码问题。
+- Run 52982495151 / Job 164044826594（Validate Database manifest）在 Run unit tests 步骤失败，与同一提交的 parser workflow Run 52982495066 属于相同的测试源码字面 \`\\n\` 转义导致的 SyntaxError。
+- 两次配套 workflow 均在后续提交中由相同修复闭环；修复后的 manifest workflow Run 52982610599 与后续 Run 52983369880 均 success。
+
+## 2026-12-31：include 依赖图与 stable/unstable 差异分析工具首版
+### 本轮实现
+- 新增 \`tools/analyze_v2fly_includes.py\`：从 v2fly 全量规则 JSONL 和固定 Source manifest 构建 1,572 标签节点、include 边、目标缺失检查、Tarjan 强连通分量/循环检测、自环、孤立标签统计；保留 include 属性、行号和 record_id。
+- include 属性（例如 \`@ads\`）只作为边元数据保留，不猜测其展开语义；本轮不展开 include，不生成合并规则。
+- 新增 \`tests/test_analyze_v2fly_includes.py\`，覆盖边、属性、缺失目标、循环、自环和未知来源标签。
+- 新增 \`tools/compare_sing_geosite_snapshots.py\`：按稳定语义签名比较 stable/unstable 规则多重集；签名保留 label、base label、attribute、rule-set version、rule_type/value、logical context 和 invert；输出新增/移除规则、重复数量差异和逐标签汇总。
+- 新增 \`tests/test_compare_sing_geosite_snapshots.py\`，覆盖相同规则、增删、属性差异、逻辑上下文差异、重复数量和未知来源失败关闭。
+- 更新两个全量解析 workflow：解析成功后自动生成 include graph 与 stable/unstable diff，并把报告上传为 Actions artifact。
+### 本地静态验证边界
+- 本次提交前完成代码结构与 workflow 插入点检查；未在此处声称已运行 GitHub Actions，也未声称已得到真实 include 缺失/循环数量或 stable/unstable 变化数量。
+- 真实全量结果以本次新提交触发的两个 GitHub Actions run 为准。任何缺失目标或循环都只报告证据，不擅自展开或删除。
+### 安全约束
+- 所有解析数据仍 public_export_allowed=false。
+- stable 与 unstable 继续独立保留，不覆盖、不自动替换。
+- include 图不等于 include 展开；在明确 v2fly include 语义及属性继承前，不进行扁平化。
+
+
+### CI 失败记录：include graph workflow 命令续行符错误
+- Run 52984476228 / Job 164051426167：v2fly 全量文件解析、完整性校验和既有测试均成功；新增 include graph step 失败。
+- 根因：workflow 新增多行命令时，命令行尾部写入两个反斜杠而不是 shell 续行所需的一个反斜杠，导致参数行被当作独立命令，argparse 报缺少 --jsonl / --manifest / --output。
+- 修复：将 v2fly include graph 和 sing-geosite diff 两个 workflow 新增命令中的重复反斜杠统一改为单个 shell line-continuation 字符。
+- Run 52984476239（sing-geosite）在此修复提交前已进入全量 SRS decompile；其 diff step 也使用同一错误续行写法。需在后续 CI 验证修复后的 workflow。
+- 此失败不影响已完成的 v2fly 1,572 文件解析与 43,754 条规则；仅新增分析报告步骤未执行。修复后重新跑完整 workflow。
+
+## 2026-12-31：MetaCubeX GeoSite generator config 自动审计器
+- 新增 YAML 专用解析器，使用固定 PyYAML 版本，读取 Source 已归档的 geosite.yaml / geosite-lite.yaml。
+- 对两个 YAML 文件逐一核验 Source manifest 中的 file_count、size、SHA256 和 Git blob SHA，固定 MetaCubeX commit 不匹配则失败关闭。
+- 解析所有 generator config keys、from dependencies、include edges、add/exclude/min_entries transforms。
+- 依赖许可分类：v2fly MIT、dnsmasq-china-list WTFPL v2、WindowsSpyBlocker MIT 为 approved；xishang rules、XIU2 mixed list、GFWList 派生输入和未知 URL 保持 review。
+- MetaCubeX 配置本身 GPL-3.0 不会覆盖其引用的第三方数据许可；所有配置键 public_export_allowed=false。
+- 新增 6 项测试和独立 GitHub Actions workflow；预期验证 2 个配置文件、36 个配置定义、34 个唯一 key、无 unresolved config includes。
+- 此提交后真实 Actions 验证尚待运行；本日志不提前报告通过。
+
+
+### 差异比较器语义修正：sing rule-set binary version 不等于规则语义
+- 首轮比较 Run 52984623127 success，但报告显示 stable/unstable 0 条共同规则。进一步检查实际解析 summary 发现 stable 的 2,032 个文件全部是 rule-set version 1，unstable 的 2,032 个文件全部是 version 2。
+- 根因：首版比较器把 rule_set_version（SRS 二进制/JSON rule-set 格式版本）放进语义签名，导致同一域名规则即使内容相同，也因格式版本不同而被判定为新增/删除；同时 logical_context.path 是规则树位置元数据，不应作为语义相等的必要条件。
+- 修复：从语义签名中移除 rule_set_version 和 logical_context.path；继续保留 source_label、base_label、attribute、rule_type/value、logical mode/invert、rule-level invert。原始记录仍完整保留 rule_set_version 和 path 以供溯源。
+- 新增两项回归测试：不同 rule-set version 的相同规则视为语义相同；logical child path 不同但 mode/invert 相同的规则视为语义相同。
+- 首轮报告保留为失败分析证据，不作为 stable/unstable 实际差异结论。修复后的比较报告必须由新 CI 重新生成。
+
+
+### CI 触发路径补充
+- 发现 parser workflows 原始 paths filter 只列出 parser 本体和原 parser tests，没有列入新增加的 include/diff analyzer 及其 tests。
+- 修复：v2fly workflow 增加 analyze_v2fly_includes.py 与 test_analyze_v2fly_includes.py；sing workflow 增加 compare_sing_geosite_snapshots.py 与 test_compare_sing_geosite_snapshots.py。
+- 后续只修改分析器或分析器测试时，也会触发对应全量审计。
+
+## v2fly include 语义核实与展开器首版
+- 核验固定 v2fly commit a54b319844636541ebe75d7b0d35cf390cd631a6 的 README「Structure of data」原文：include 属性是 selective inclusion（筛选），不是给被引入规则追加属性；正属性要求命中，@-属性要求不命中；多个过滤条件同时满足。
+- 新增 tools/expand_v2fly_includes.py：先调用全量依赖图检查，只有缺失目标=0、循环=0 才允许展开；递归展开并保留原始规则 attributes、origin record_id、原始 source snapshot、include record_id/line 和完整 include chain。
+- 当前只生成 expanded contributions，不做去重/归一化/分类；重复贡献显式计数，避免静默删除 provenance。
+- 新增 6 项测试：正负属性筛选、属性不被追加、嵌套 include lineage、缺失目标/循环失败关闭、重复贡献保留。
+- v2fly workflow 增加真实 1,572 标签 include 展开和 summary artifact。
+- 真实全量扩展数量尚未由 CI 验收，不能预报具体数字；所有输出 public_export_allowed=false。
+
+
+### MetaCubeX 配置依赖许可状态的传递闭包修复
+- 首轮审计 Run 52985162899 success：36 个配置定义、34 个唯一键、4 条 include 边；汇总为 approved 29、review 6、inherits-dependency 1。
+- 复核发现 geolocation-!cn include gfw，而 gfw 本身直接依赖 review 状态的 GFWList 派生文件。首版报告只标记 inherits-dependency，没有把被 include 配置的 review 状态传递给调用方。
+- 修复：为每个配置键计算 effective license status 的依赖传递闭包；若任意直接或间接依赖为 review，则调用方也为 review。配置 include 环若存在则失败关闭。
+- 新增回归测试：geo include gfw 时，gfw 直接 review，geo 即使直接 v2fly base 依赖 approved，effective status 仍必须为 review。
+- 原报告作为首轮结果保留；本次 CI 将重新生成最终依赖许可状态报告。
+
+
+### MetaCubeX 许可传递修复 CI 失败与恢复
+- Run 52986060517 / Job 164056769325：unit tests 阶段失败，73 项测试中 5 项报错。
+- 根因：新增依赖传递闭包时使用 defaultdict，但遗漏 collections.defaultdict import；属于实现缺失，不是上游 YAML/manifest 问题。
+- 修复：补充 from collections import Counter,defaultdict；原有依赖传播逻辑与失败关闭策略不变。
+- 修复后必须重跑完整测试和 MetaCubeX 固定 Source archive 审计。
+
+## MetaCubeX generator-config-key 元数据正式接入 GeoSite label index
+- 在自动审计器中增加 build_label_index()，将两个配置文件中的 36 个 key definition 转为 36 条 generator-config-key 元数据记录；同名键在不同配置文件中分别保留来源。
+- 每条记录保留配置文件 Source ID、MetaCubeX 固定 commit、config path、Git blob SHA、SHA256、GPL-3.0 许可证证据 URL。
+- mapping 固定 not-applicable；public_export_allowed 固定 false；配置键不会伪装成已解析的域名规则。
+- Workflow 新增调用既有 GeoSite label index validator，验证 Schema 和 generator-config-key 语义；Artifact 同时上传依赖审计报告与 36 条元数据索引。
+- 新增索引 Schema 回归测试。该提交后的真实 CI 尚待验收。
+
+## 2026-12-31：GeoSite 全量解析后的依赖展开、版本差异和 MetaCubeX 配置索引验收
+
+### 1. v2fly include 依赖图与展开
+- Run 52984623130：include graph 首次真实全量验收成功，1,572 标签节点、1,836 include 边、0 缺失目标、0 循环、0 自环；58/58 tests。
+- 核对固定上游 README：include 属性为选择性筛选，不是给引入规则追加属性；正属性必须全部存在，@-属性必须全部不存在。
+- Run 52985766736 / Job 164055772267：全量解析 + include graph + include expansion completed/success；72/72 tests。
+- 固定 v2fly commit a54b319844636541ebe75d7b0d35cf390cd631a6，1,572 文件、43,754 原始记录，1,836 include 引用。
+- 展开结果：125,286 条 expanded contributions；按目标标签内 rule_type/value/attributes 计算 122,085 条唯一规则贡献；3,201 条重复贡献保留在输出中，未静默去重。
+- 所有展开记录保留 origin record_id、source snapshot、原始行、include record id/line 和完整 include chain。
+- Artifact 18337099156，9,834,574 bytes，SHA256 digest 97648d00e3c810d1e66650d9e41f320bf98607dbbdf4ed5e94bf866d3ee3d23d，expires 2027-03-31。
+- include 展开不是最终 canonical database；尚未去重、规范化、跨源合并或公开发布。
+
+### 2. sing-geosite stable / unstable 语义差异审计
+- stable：2,032 SRS、129,022 parsed records、rule-set format version 1。
+- unstable：2,032 SRS、129,022 parsed records、rule-set format version 2。
+- 首版 comparator 把 binary format version 和 logical tree path index 放进语义签名，错误地将 129,022 条记录全报为新增、全报为删除；首轮结果不作为有效差异结论。
+- 修复后签名保留 source_label/base_label/attribute、rule_type/value、logical mode/invert、rule-level invert；排除二进制格式版本和 path index。
+- Run 52985496842 / Job 164054868359 completed/success；66/66 tests；stable=129,022、unstable=129,022、common=129,022、added=0、removed=0、changed labels=0。
+- 结论：这两个固定快照的域名规则语义完全相同；stable 与 unstable 的 SRS 容器/格式版本分别为 1 和 2，不能因此覆盖或合并其独立 provenance。
+- Artifact 18337384218，4,260,192 bytes，digest SHA256 d77ecf6480c24dd910b4ac4fb29e1bc319ee93fae44fc26a565a6e772b2934b5，expires 2027-03-31。
+
+### 3. MetaCubeX 34 个唯一 generator config keys 入库
+- 固定 MetaCubeX commit 1c2632157e3aa3e80c66d0ac74a9bc620a61e18d；两个 YAML 文件的 Source manifest size、SHA256、Git blob SHA 全部通过。
+- 2 个配置文件有 36 个 key definitions，去重后 34 个唯一 key；两个重名键分别是 cn、biliintl；4 条 generator config include edges，0 unresolved。
+- 依赖许可证传递闭包修复后，36 个定义有效状态为 approved 29、review 7。被 review 的第三方输入不能因 MetaCubeX 自身 GPL-3.0 而自动获批。
+- Run 52986175805 / Job 164057165815：依赖闭包审计 success，73/73 tests。
+- Run 52986406816 / Job 164057958728：配置依赖审计 + GeoSite label index 验证 success，74/74 tests；CLI 输出 36 source label records，metadata-only，public export disabled。
+- 36 条 generator-config-key 元数据分别保留 config path、Source ID、upstream commit、Git blob SHA、SHA256、GPL-3.0 许可证证据；mapping=not-applicable。
+- Artifact 18338861971，5,386 bytes，digest SHA256 24fb6f05e062b82466db8944cdd1b7657996c08a751f68634a976e3eaaee9a27，expires 2027-03-31。
+
+### 4. 本轮失败与修复
+- Run 52984476228：v2fly include graph step 因 workflow 新增命令使用两个反斜杠而不是一个 shell line continuation 失败；修复两个 workflow 的命令续行。
+- Run 52984476239：sing 全量解析完成后，新增 diff step 同样受双反斜杠问题影响；修复后 Run 52985496842 成功。
+- Run 52984623127：首次 stable/unstable comparator 语义签名错误，误把 rule-set version 1/2 当作规则内容差异；新增两项回归测试并修复后 Run 52985496842 66/66 tests、0 semantic diff。
+- Run 52986060517（MetaCubeX audit）和配套 Run 52986060495（Database manifest）因遗漏 collections.defaultdict import 而在单元测试阶段失败；补充 import 后 Run 52986175805、52986175817 成功。
+- MetaCubeX 首次审计 Run 52985162899 发现 include dependency 的 review 状态未向调用方传递；修复 effective license closure 后最终状态为 approved 29 / review 7。
+- 所有失败的根因、修复提交与成功复验均在本日志记录；没有将失败 run 计为成功。
+
+### 5. 当前数据库边界
+- v2fly：43,754 原始规则记录 + 125,286 include 展开贡献（含重复来源贡献）。
+- sing-geosite：258,044 原始规则记录；stable/unstable 语义相同但快照身份独立。
+- MetaCubeX：36 条 generator-config-key 元数据记录，不是域名规则。
+- 尚未完成统一 canonical record、跨源精确去重、冲突队列、人工 override、质量评分、正式 Database snapshot 和 Rules handoff。
+- 所有原始、展开、标签和 generator config 元数据仍 public_export_allowed=false。
+
+## GeoSite canonical candidate normalizer（首版待 CI）
+- 新增统一 matcher 映射：v2fly domain -> domain_suffix、full -> domain、keyword -> domain_keyword、regexp -> domain_regex；sing domain matcher 保持 sing 语义。
+- 对 domain/domain_suffix 进行 IDNA ASCII + lowercase + trailing-dot normalization；keyword casefold；regex 保留原值。
+- 以 source family + target label + matcher/value + rule/label attributes + logical mode/invert 为精确去重签名。
+- stable/unstable 相同语义规则合并为一个 canonical candidate，但两个独立 source snapshots 和全部 provenance 都保留。
+- v2fly 与 sing 来源族隔离，不做跨源自动合并；只计算 exact candidate groups，后续需要映射证据和人工审查。
+- 生成 canonical candidate Schema、JSONL validator、6 项测试和完整重建 workflow（固定 Source commit + 固定 sing-box decompiler）。
+- 输出仅是 canonical candidates，不是生产数据库；public_export_allowed=false。
+- 该提交后的真实全量 CI 尚待运行，记录数以 CI 实际结果为准。
+
+
+### Canonical normalizer CI 失败与 domain_suffix 前导点修复
+- Run 52986971709：固定 Source 下载、v2fly 1,572 文件解析/include 展开、sing stable/unstable 4,064 SRS 解码全部成功；canonicalizer 在 IDNA normalization 失败关闭。
+- 失败值：\`.alibaba\`。根因：sing domain_suffix 允许前导点表示后缀匹配范围，首版 normalizer 将整个值直接送入 IDNA codec，IDNA 不接受前导点。
+- 修复：仅对 domain_suffix 单个前导点后的 DNS 名称做 IDNA/lowercase/trailing-dot normalization，再保留原始前导点；多个前导点仍失败关闭；domain exact 不接受此特殊处理。
+- 新增 \`.alibaba\` 回归测试，后续 CI 重跑完整 383,330 条输入。
+
+## GeoSite canonical candidate 全量 CI 验收与跨来源候选审计首版
+- Run 52987344126 / Job 164060998426 completed/success；81/81 tests。
+- 全量固定输入：v2fly include-expanded 125,286 contributions；sing stable/unstable 258,044 records；合计 383,330。
+- canonicalizer 输出 251,107 个 canonical candidates；合并重复贡献 132,223；保留 380,255 个 source snapshot references、383,330 条 provenance references。
+- source-family counts：v2fly 122,085 canonical candidates；sing-geosite 129,022。
+- 102,193 组跨来源 exact candidate groups；v2fly 与 sing 仍隔离，不自动合并。候选相同不等于许可证、语义或维护状态完全等价。
+- Artifact 18337764235，22,222,506 bytes，SHA256 digest b43ea42328beaf011296b0ad7cbe79dc4c8681891893e27552764b9383dc4d4c，expires 2027-03-31。
+- 首次 canonicalizer CI Run 52986971709 在 domain_suffix 前导点 .alibaba 处失败；修复保留单个前导点后，Run 52987344126 完整通过。
+- 新增跨来源候选分析器与 5 项测试，计算精确候选组、标签覆盖差异和 matcher 分布；本次提交后 CI 待复验。
+
+
+### 跨来源候选审计器内存优化
+- 将 canonical JSONL 输入改为逐行流式读取，避免对约 375 MB 的全量候选文件执行 read_text().splitlines() 造成额外内存峰值。
+- 分组签名和候选计数逻辑不变；仅降低内存占用。
+
+## 2026-12-31：跨来源精确候选审计结果与规范化候选阶段验收
+
+### 1. canonical candidate 全量构建
+- Run 52988010375 / Job 164063235939 completed/success；86/86 tests。
+- 输入：v2fly include-expanded 125,286 contributions + sing stable/unstable 258,044 records = 383,330。
+- canonical candidates：251,107。
+- 合并重复贡献：132,223；保留 source snapshot references 380,255、provenance references 383,330。
+- 来源族候选数量：v2fly 122,085；sing-geosite 129,022。
+- 所有候选 public_export_allowed=false；没有构建客户端规则或开放分发。
+- Artifact 18338468897，22,226,890 bytes，digest SHA256 909e13ff1a624f806fe8aa5565d04de5f67011e3ef77634feefea3cdeaa03c5c，expires 2027-03-31。
+
+### 2. 跨来源 exact candidate 审计
+- v2fly 标签节点 1,572；sing-geosite 标签节点 2,032。
+- 同名标签 1,569；v2fly 独有 3 个：kingdee、nfnews、xinhua。
+- sing 独有 463 个，全部是属性变体标签；没有额外的 sing-only base label。
+- 精确跨源候选组 102,193，分布在 1,536 个标签。
+- matcher：domain_suffix 101,862；domain_regex 331。
+- 按 canonical family 候选数量计算，精确重叠约占 v2fly 83.71%、sing 79.21%。
+- 精确候选最多标签：geolocation-!cn 23,566；cn 8,092；geolocation-cn 8,091；category-companies 7,102；category-porn 6,654。
+- 候选签名要求 target_label、matcher type/value、label_attribute、rule_attributes、logical context 和 invert 全部相同。
+- 102,193 组只是候选重叠，不等于两个上游可互相替代；v2fly 与 sing 来源族不自动合并，需逐标签映射与许可/语义审查。
+- Audit workflow Run 52988010375 success；Artifact 18338468897 已包含 canonical candidates 与 cross-source report。
+
+### 3. 后续内存优化
+- 新增跨源审计器输入逐行读取，避免对约 375 MB canonical JSONL 进行 read_text().splitlines() 的额外内存复制。
+- 最新 main 对应 streaming audit workflow Run 52988083320 / Job 164063477621 completed/success；86/86 tests，逐行读取审计通过，最终仍为 102,193 exact candidate groups across 1,536 labels。Artifact 18339097419，22,226,890 bytes，digest SHA256 c71e82739daed3dc5cc8eef2d63137303c60155aa6e94ae4b1063eb2a9c1deed，expires 2027-03-31。
+
+### 4. 当前边界
+- 已有 canonical candidates，但仍不是生产 Database snapshot。
+- 102,193 个跨源候选尚未建立 approved label mapping；不能自动合并。
+- 未处理冲突队列、人工 override、质量分级和完整规则分类。
+- public_export_allowed 继续关闭；Rules 尚未接收生产数据。
+
+
+### 最新 main 完整复验
+- 当前分析器流式读取版本由 Run 52988083320 在提交 e7614f7deb9a26e9d2f2d8ec2e1f5a32bbf10eb2 上完成全量复验。
+- 86/86 tests；383,330 输入 -> 251,107 canonical candidates；102,193 exact cross-source candidates；全部 publication gates false。
+
+
+### 属性变体跨来源映射审计扩展（首版待 CI）
+- 观察到 463 个 sing-only 标签全部是 base@attribute 变体，且其 base label 均存在于 v2fly。
+- 增加第二种候选比较：将 v2fly base label 中含指定 rule attribute 的规则，与 sing 对应 base@attribute 标签的规则进行比较；v2fly 规则可同时带其他属性，不把其他属性误当作排除条件。
+- 本地从已通过的 canonical candidate artifact 做独立分析：v2fly 有 484 个 base/attribute 组合，sing 有 463 个属性变体组合；463 个组合两侧均存在，另有 21 个 v2fly-only 属性组合，sing-only 为 0。
+- 规则签名匹配结果：v2fly 侧 13,010 条 filtered rule signatures，sing 侧 10,224 条；exact overlap 7,028，v2fly-only 5,982，sing-only 3,196。
+- 新增属性变体候选审计字段、top pairs 报告和回归测试；真实 CI 待验收。该统计不批准自动合并。
+
+
+### 属性变体候选审计 CI 失败与修复
+- Run 52989204461 / Job 164062xxx（commit b22e3e7）：88 项测试中 2 项新增属性变体测试失败。
+- 根因：测试辅助函数 write() 接收单一 JSONL 记录列表，但新增测试误传入两个位置参数（v2fly list、sing list），测试没有按实际单文件混合来源输入模型编写。
+- 修复：将 v2fly 和 sing 两条候选记录合并传给 write()；测试 helper 同时按 sing 标签名提取 label_attribute。
+- 顺便将跨来源审计器改为 with path.open() 上下文管理，消除流式读取 ResourceWarning，确保文件句柄正常关闭。
+- 修复后新 CI 需重新跑全量 4,064 SRS、1,572 v2fly labels、canonicalizer 和属性变体审计。
+
+## GeoSite label mapping candidate registry 首版（待 CI）
+- 新增 build_geosite_label_mapping_candidates.py，按 canonical candidates 生成 review-only mapping registry。
+- 预计候选包含 1,569 个同名基础标签映射和 463 个 sing base@attribute 到 v2fly base+rule-attribute 映射，总计 2,032。
+- 每条候选包含双方规则数量、精确重叠数、v2fly-only / sing-only 差异数、source snapshot commit 和 mapping_status=candidate-review。
+- 3 个 v2fly-only 基础标签与 21 个 v2fly-only attribute pairs 单独列为未匹配项。
+- approved_mapping_count 固定 0；不自动合并、不允许公开导出。
+- 新增 4 项单元测试并接入完整 canonical workflow；真实全量 CI 待验收。
+
+
+### Label mapping candidate CI 测试边界修复
+- Run 52990014532：92 项测试中 1 项失败，失败在 test_unmatched_base_and_attribute_pairs_remain_unmapped。
+- 根因：测试样例只有 sing 的 google@ads 属性变体，没有 sing 的 google 基础标签；因此从基础标签集合看，google 本来就应计入 v2fly-only base labels。测试原先只期望 kingdee，漏掉了这个样例自身的结构。
+- 修复：将预期 v2fly-only base labels 更新为 google、kingdee；生产映射逻辑不变。
+- 后续 CI 重新验证 2,032 个映射候选和完整全量 pipeline。
+
+
+### sing 属性变体跨源匹配审计真实 CI 验收
+- Run 52989535456 / Job 164068351386 completed/success；88/88 tests；完整 4,064 SRS 解码和 1,572 标签 include expansion 均重跑成功。
+- 直接同名基础标签精确候选仍为 102,193 组，覆盖 1,536 标签。
+- 属性变体候选：v2fly 有 484 个 base/attribute 组合，sing 有 463 个属性变体；463 个组合两侧均有规则，21 个 v2fly-only，0 个 sing-only。
+- 属性规则签名：v2fly filtered 13,010；sing variant 10,224；交集 7,028；v2fly-only 5,982；sing-only 3,196。
+- 交集 matcher：domain_suffix 7,001；domain_regex 27。
+- 此审计只证明精确规则内容重叠；不同来源的属性模型仍需审核，不自动合并。
+- Artifact 18339968508，22,228,225 bytes，SHA256 digest 3c03e6b770ff9c7992691284d2e8dbc7ba402c1da5a1c7b2ce961a1abe8890a0，expires 2027-03-31。
+- 额外记录 Run 52989265517 与 52989204461：两者在相同测试辅助函数调用错误上失败；修复后 Run 52989535456 88/88 tests 通过。

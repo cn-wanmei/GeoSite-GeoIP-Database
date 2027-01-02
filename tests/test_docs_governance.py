@@ -24,6 +24,18 @@ class DocsGovernanceTest(unittest.TestCase):
         self.assertIn("cn-wanmei", lic)
         self.assertIn("does not relicense", lic)
 
+    def test_archive_index_and_no_geb_legacy(self):
+        # 2027-01-02 清理守卫：归档索引存在、根日志链向归档、旧拼写报告与
+        # workflow 生成路径引用不得复活。
+        self.assertTrue((ROOT / "docs/archive/README.md").is_file())
+        self.assertTrue((ROOT / "docs/archive/development-log").is_dir())
+        log = (ROOT / "DEVELOPMENT_LOG.md").read_text(encoding="utf-8")
+        self.assertIn("docs/archive/", log)
+        self.assertFalse((ROOT / "reports/SING_GEBSITE_STABLE_UNSTABLE_DIFF.md").exists())
+        wf = (ROOT / ".github/workflows/parse-sing-geosite-srs.yml").read_text(encoding="utf-8")
+        self.assertNotIn("GEBSITE", wf)
+        self.assertIn("reports/SING_GEOSITE_STABLE_UNSTABLE_DIFF.md", wf)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -82,7 +82,7 @@ jobs:
       python tools/compare_sing_geosite_snapshots.py \
        --jsonl /tmp/sing-geosite-rules.jsonl \
        --output reports/sing-geosite-stable-unstable-diff.json \
-       --markdown reports/SING_GEBSITE_STABLE_UNSTABLE_DIFF.md
+       --markdown reports/SING_GEOSITE_STABLE_UNSTABLE_DIFF.md
    - name: Verify full snapshot coverage and publication gate
      run: |
       python - <<'PY'

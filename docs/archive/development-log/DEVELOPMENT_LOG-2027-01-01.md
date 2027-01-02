@@ -1,0 +1,1341 @@
+# 开发日志归档（2027-01-01）
+
+> 2027-01-02 清理归档：以下条目自根目录 `DEVELOPMENT_LOG.md` 按条目标题日期拆分迁入，条目正文逐字保留、未改写；同一日期内保持原相对顺序。原日志中个别条目日期与相邻条目不一致（如补记），按其标题日期归入本文件。索引见 [`../README.md`](../README.md) 与根目录 `DEVELOPMENT_LOG.md`。
+
+## 2027-01-01：中断恢复后的三仓库状态核验与文档漂移修复
+
+### 一、核验范围和真实仓库状态
+- 逐一读取 Source / Database / Rules 的 main branch HEAD、GitHub Actions runs、根目录 README / DEVELOPMENT_PLAN.md / DEVELOPMENT_LOG.md。
+- Source HEAD：\`01ee1ce13b483a5b9c0458e11b367379bab6fc39\`。
+- Database 本次核验起始 HEAD：\`8f3a0a132c576eb30fbf457e4ae584344d6aa65c\`。
+- Rules HEAD：\`383e9fb2443684f62b0005c80c51d804f397e0b2\`。
+- Actions 总量：Source 238（142 success / 96 failure）；Database 63（45 success / 18 failure）；Rules 2（1 success / 1 failure）。失败均保留为历史记录，不把历史失败等同当前 workflow 失败。
+
+### 二、Database 最新全量候选构建验收
+- Run 52990324520 / Job 164070984277：completed / success；92/92 tests。
+- 固定 Source archive commit \`01ee1ce13b483a5b9c0458e11b367379bab6fc39\`。
+- v2fly：1,572 个文件，43,754 原始规则，1,836 include references，展开为 125,286 contributions。
+- sing-geosite：stable + unstable 4,064 个 SRS，258,044 条规则记录。
+- canonical 输入 383,330 条，输出 251,107 个 canonical candidates；合并重复贡献 132,223；保留 380,255 snapshot references、383,330 provenance references。
+- 跨来源 exact candidate groups 102,193，涉及 1,536 labels；没有跨来源自动合并。
+- mapping registry：2,032 个候选（1,569 同名基础标签 + 463 属性变体）；全部 candidate-review，approved_mapping_count=0。
+- publication gate：cross_source_auto_merge_performed=false，public_export_allowed=false。
+- Artifact 18340840953，22,369,179 bytes，SHA256 digest \`0cc72e47b6f1cde6bcf8b74b48abcc08694c092b2dd8e5ba870e4e08957db5ed\`，expires 2027-03-31。
+
+### 三、文档漂移发现与修正
+- 原 DEVELOPMENT_LOG / DEVELOPMENT_PLAN 末尾仍把 mapping registry 全量 CI 写为待验收，实际 Run 52990324520 已成功；本次补记真实验收数据。
+- README 中有旧阶段描述把 v2fly/sing 规则解析、include 展开写为待实现/待验收，与后续已通过 CI 的事实矛盾；本次统一修正。
+- canonical candidate 报告原指向较早 Artifact 18339097419；本次更新为最新全量重建 Run 52990324520 / Artifact 18340840953。
+- 当前 main HEAD 的最近提交 8f3a0a... 是文档同步提交；本次前的最新完整代码 pipeline Run 52990324520 位于父提交 e232195d42fab75c9ae90b49e1e32308a27eed07。其后仅文档变更，不影响已验证代码；本次文件句柄修复将触发新的全量 CI。
+
+### 四、CI 警告与代码质量修复
+- Run 52990324520 的 92 项测试和所有全量解析、canonicalization、mapping steps 均成功。
+- 日志在 \`build_geosite_label_mapping_candidates.py\` 的 JSONL 迭代器处出现 ResourceWarning：打开的文件句柄未显式关闭；这是非阻断警告，不影响本次记录数或 CI conclusion。
+- 修复：将 JSONL 输入迭代改为显式 \`with path.open(...) as handle\` 上下文管理，保证正常关闭文件句柄；不改变解析、候选签名、计数或许可门禁。
+- 本次提交后需由完整 canonical workflow 重新运行并检查 ResourceWarning 消失。
+
+### 五、Database 历史失败记录补充核对
+- Database 63 次 Actions runs 中 18 次历史 failure，最新 Build canonical GeoSite candidate snapshot Run 52990324520 success，最新 Validate Database manifest Run 52990324486 success。
+- 失败根因类别已在本日志前文记录：GeoSite label-index Schema JSON 括号错误；v2fly parser fixture 数量约束、include 属性语法和测试源码转义；workflow shell 续行符；sing stable/unstable comparator 将二进制格式版本误作语义差异；MetaCubeX 许可证闭包遗漏 defaultdict import；canonicalizer 未处理 domain_suffix 前导点；跨源属性变体测试辅助函数参数错误；mapping candidate fixture 对 v2fly-only label 的预期错误。
+- 补充配套 workflow 失败：Run 52989265512 与 Run 52989265517 在属性变体测试辅助函数问题上失败；Run 52990014723 与 Run 52990014532 在 mapping candidate fixture 预期错误上失败。后续修复提交的 Run 52989535456、Run 52990324520 均成功复验。
+- 所有 18 次失败均为历史失败；不删除、不改写 GitHub 记录。
+
+### 六、跨仓库当前边界
+- Source GeoSite 固定归档与 file-level manifests：5,646 文件已归档；GeoIP 全量采集仍未完成。
+- Database GeoSite：全量解析、include 展开、stable/unstable 差异、MetaCubeX generator-config metadata、canonical candidates、跨源候选和 mapping candidates 已完成首轮 CI 验收。
+- 仍未完成：逐项人工批准 label mappings、source-family conflict queue、override registry、质量分级、正式可复现 Database snapshot。
+- Rules 仍只有 attribution sidecar 合成验证；真实 Database ingestion、Egern 与其他客户端适配器、格式测试、Raw 分发均未完成。
+- 公开导出继续关闭；mapping approved 数量仍为 0。
+
+
+### 修复后全量 CI 复验（2027-01-01）
+- Run 53087818452 / Job 164392193272：completed / success；head SHA \`913831d2e71fb3186e991338fd9f7b6b3fbab0cc\)。
+- Run 53087818447（Validate Database manifest）：completed / success。
+- 92/92 tests passed；v2fly 1,572 文件解析 43,754 条；include 1,836 refs 展开为 125,286 contributions；sing stable/unstable 4,064 SRS 解码 258,044 条。
+- canonical candidates：383,330 inputs -> 251,107 records；132,223 duplicate contributions merged；380,255 snapshot references；383,330 provenance references。
+- Cross-source exact candidates：102,193 groups / 1,536 labels；自动跨源合并关闭。
+- Mapping registry：2,032 candidates（1,569 same-name base + 463 attribute variants）；approved=0。
+- 新增 JSONL 文件句柄上下文管理后，完整 job logs 中 ResourceWarning / unclosed file 数量为 0。
+- Artifact 18380612957，22,369,179 bytes，SHA256 \`f543acf29cb24c217906132d82a311fc285a3eaed723c35b551d392db0a01a98\`，expires 2027-04-01。
+- 从该 artifact 的实际 JSON mapping registry 进一步统计候选差异类别：同名基础标签 1,569 项中 exact-set 1,097、partial-overlap 439、disjoint 33；属性变体 463 项中 exact-set 304、partial-overlap 82、disjoint 77。合计 exact-set 1,401、partial-overlap 521、disjoint 110。这里的 exact-set 仅表示当前候选比较器所定义的规则签名集合相同，不代表许可证或语义审批。
+- 所有 2,032 项仍为 candidate-review，public_export_allowed=false；不得把 exact-set 候选自动批准。
+
+## 2027-01-01：GeoSite mapping review queue 首版实现（等待 CI）
+- 从 Artifact 18380612957 实际检查 mapping registry 与 canonical JSONL；2,032 条候选分层为 exact-set 1,401、partial-overlap 521、disjoint 110。
+- 新增 \`tools/build_geosite_mapping_review_queue.py\`：逐候选重新计算 canonical 规则集合，与 mapping registry 计数逐项对账；任何差异均失败关闭。
+- 每项队列保留 mapping_id、规则计数、精确重叠、双方独有规则、最多 5 条定位样本、六个审查维度和 pending 状态。
+- 保留三份固定 Source snapshots 摘要、canonical input SHA256、mapping registry SHA256；public_export_allowed=false。
+- 新增严格 JSON Schema、7 项单元测试和说明文档；本地真实 Artifact 构建输出 2,032 条，exact 1,401 / partial 521 / disjoint 110；7/7 fixture tests passed。
+- 完整 canonical workflow 已接入队列构建、分类数量门禁和 artifact 上传；GitHub CI 待验收，未将本地检查冒充 CI。
+
+## 2027-01-01：GeoSite mapping review queue 全量 CI 验收
+
+### CI 结果
+- Run 53088664433 / Job 164394881169：completed / success；head SHA \`49f3f17f462483793ebfa51f5c8e6069ee46c920\`。
+- Run 53088664322（Validate Database manifest）：completed / success。
+- 单元测试：99/99 passed。
+- v2fly：1,572 文件、43,754 原始规则；1,836 include refs 展开为 125,286 contributions。
+- sing-geosite stable/unstable：4,064 SRS 文件、258,044 规则记录。
+- canonicalization：383,330 输入 -> 251,107 canonical candidates；合并 132,223 duplicate contributions，保留 380,255 snapshot references 和 383,330 provenance references。
+- 跨来源精确候选：102,193 groups / 1,536 labels；不自动合并。
+- mapping registry：2,032 candidates。
+- mapping review queue：2,032 / 2,032 条入队；exact-set 1,401、partial-overlap 521、disjoint 110；优先级 low 1,401 / normal 521 / high 110。
+- 每项含 mapping_id、两侧规则计数、精确重叠/独有数量、最多 5 条双方定位样本、六个审查维度和三份 source snapshot 摘要。
+- Queue 记录保存 canonical input SHA256 \`bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6\` 与 mapping registry SHA256 \`e21248bb62529ce388b8e469fff3d963d11ff9362f69fc7288c25fdec02ef714\`。
+- 所有 2,032 条仍 review_status=pending；approved_mapping_count=0；cross-source auto merge=false；public_export_allowed=false。
+
+### Artifact
+- Artifact 18380389283，名称 \`geosite-canonical-candidate-snapshot\`，22,730,087 bytes。
+- Artifact SHA256 digest：\`e56de6e26540abff2ea341cc3e73c84e0d89744d28e49760f4d650eb6b029aa5\`。
+- expires 2027-04-01。
+- [GitHub Actions Run 53088664433](https://github.com/cn-wanmei/GeoSite-GeoIP-Database/actions/runs/53088664433)
+
+### 实际样本审查提示
+- \`acfun@ads\` / \`acfun@telemetry\`：v2fly matcher 为 \`domain\`，sing matcher 为 \`domain_suffix\`；即使 matcher value 相同，也不能因文本相同而视为同一语义。
+- \`alibaba@cn\` 也显示出 matcher 类型差异；队列保留两侧样本和 canonical_id 以供人工复核。
+- \`tld-!cn\` 两侧各 817 条规则但 exact overlap 为 0，是高优先级审查项；\`category-cn-expat\` 为 394 / 392、exact overlap 0。
+- disjoint 仅表示当前精确签名没有重叠，不等于经过人工确认的语义冲突；不得自动覆盖或合并。
+
+### CI 与代码质量
+- 新增 review queue builder、严格 Schema、7 项单元测试、workflow 全量接入和说明文档。
+- 之前 mapping registry builder 的 ResourceWarning 已由显式文件上下文管理修复；Run 53087818452 已复验无 ResourceWarning。
+- 本次完整 job 的所有步骤成功；日志未见 ResourceWarning、unclosed file、Traceback 或测试失败。
+
+## 2027-01-01 最终三仓库 CI 计数复核
+- Database Actions 最终 67 次：49 success / 18 historical failure / 0 in_progress。此前日志中的 63 和 65 分别是更早的历史快照，不是当前总数。
+- Build canonical GeoSite candidate workflow：11 次，7 success / 4 failure。
+- Validate Database manifest workflow：33 次，26 success / 7 failure。
+- Audit MetaCubeX dependencies：4 次，3 success / 1 failure。
+- Parse v2fly：8 次，4 success / 4 failure。
+- Parse sing-geosite：4 次，3 success / 1 failure。
+- Validate GeoSite label index：7 次，6 success / 1 failure。
+- 最新 Build Run 53088664433 与 Validate manifest Run 53088664322 均 success；99/99 tests。
+- 最新 Artifact 18380389283，2,032 条 mapping review queue，approved=0、public_export_allowed=false。
+
+## 2027-01-01：GeoSite disjoint 高优先级审查批次 001（自动化技术预审）
+
+### 一、固定证据与范围
+- 基于 Database Actions Run 53088664433（completed/success，99/99 tests）生成的 Artifact 18380389283 开展；Artifact SHA256：`e56de6e26540abff2ea341cc3e73c84e0d89744d28e49760f4d650eb6b029aa5`。
+- canonical input SHA256：`bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6`；mapping registry SHA256：`e21248bb62529ce388b8e469fff3d963d11ff9362f69fc7288c25fdec02ef714`。
+- 本批次 110 项：77 个 attribute-variant-to-base-label，33 个 same-name-base-label。
+- 从完整 canonical JSONL 中提取并核对全部 4,288 条记录：v2fly 2,145 条、sing 2,143 条；每个候选的实际记录数与 queue 中计数逐项一致；当前比较器精确签名交集为 0。
+- 固定快照：v2fly commit `a54b319844636541ebe75d7b0d35cf390cd631a6`；sing stable `5bc9041258ec02e28d4a92d26524bdb3cbb3097f`；sing unstable `8faf00604aab4e74f42767c5d8a221d75e1c47c6`。
+
+### 二、matcher 诊断发现（不构成批准）
+- 对比较签名临时忽略 matcher_type，仅用于诊断：110 项中 86 项出现匹配签名，共 592 条；其中属性变体 77 项均有匹配，共 324 条；同名基础标签 33 项中 9 项有匹配，共 268 条；另外 24 项同名标签仍无匹配。
+- 77 项属性变体全部呈现 v2fly `domain` 对 sing `domain_suffix`。这不是等价匹配：精确域名与域名后缀匹配范围不同，不能按相同字符串自动合并。
+- 属性比较仍须保留 v2fly 完整 `rule_attributes`；同一条规则可能同时含 ads / telemetry 等多个属性。
+- 高规则量差异样本：`tld-!cn` 双方各 817 条、exact overlap 0；`category-cn-expat` 为 394 / 392、exact overlap 0。
+
+### 三、首项 provenance 抽查
+- `acfun@ads`：v2fly 原文件 `data/acfun`，commit `a54b319844636541ebe75d7b0d35cf390cd631a6`，SHA256 `8830180640b2d91017d76651bd8f95adcbbbe36acfe87b0ca621290cb47405b5`，原始第 12 行为 `full:apilog-web.acfun.cn @ads @telemetry`。
+- sing stable：`geosite-acfun@ads.srs`，SHA256 `f8cbe5674d4b41dae8c392b7ff4ba2b1c4a920148fbe8c4351b1bec31338f24b`；sing unstable 同路径，SHA256 `43e9c25bcf64905bc15dfae9356376abba18c0f83439e7f51f68aa8798e64626`。
+- stable / unstable 双快照 provenance 均保留。上述仅为来源定位证据，不构成许可批准。
+
+### 四、发现的队列证据缺口与处理
+- review queue 的样本字段只保留最多 5 条差异样本及 source_snapshot_ids；不能仅凭 queue JSON 直接完成文件级许可审批。
+- 完整 canonical Artifact 中可按 canonical_id 追溯 source_path、content_sha256、git_blob_sha、upstream_commit、source_record_id、raw_line/source_line（若上游提供）和 stable/unstable provenance。
+- 正式 approval / override registry 必须要求关联双方 file-level manifest、逐文件 license evidence、canonical IDs、source record IDs、适用范围、reviewer、reviewed_at、decision、reason 和 evidence_refs；仓库根 LICENSE 不能代替逐文件许可核验。
+- 新增批次报告：`reports/GEOSITE_DISJOINT_REVIEW_BATCH_001.md`，提交 commit `47ce27b219af8672b8779ec2b38e900dc0de48c1`。
+
+### 五、CI、错误与当前状态
+- 本批次为 Artifact 读取、数据核验与文档新增，没有修改解析器、比较器或生产规则；提交 `47ce27b219af8672b8779ec2b38e900dc0de48c1` 未触发 push workflow（Actions API 返回空列表）。因此不把既有 Run 53088664433 以外的任何结果冒充本批次 CI。
+- 本轮未发现计数不一致；未批准任何 mapping；没有执行跨源合并或公开导出。
+- 110 项仍全部 pending，approved=0，public_export_allowed=false。自动化技术预审不等于用户/人工最终批准。
+
+### 六、后续安排
+1. 继续逐项补齐 110 项的标签定义、matcher、属性、规则差异、逐文件许可、维护状态和 provenance 证据。
+2. 对 77 项 domain/domain_suffix 差异研究客户端可表达的安全转换，不将其当作等价规则。
+3. 对 33 项同名标签继续检查 24 个无放宽签名匹配项及大规模差异项。
+4. 110 项闭环后再审 521 项 partial-overlap，最后审 1,401 项 exact-set；之后才建立正式 approval / override registry 和质量门禁。
+5. GeoIP 全量采集仍是独立未完成工作，不计入本轮 GeoSite 审查进度。
+
+
+### 2027-01-01 补充：审查 Artifact 保留期限风险
+- 复核 GitHub Actions Artifact 18380389283 元数据：当前 expires_at 为 2027-04-01；它是阶段性证据，不是永久审计存储。
+- 风险：如果 mapping 审查延续至到期后，单独引用该 Artifact 将无法保证审查样本及其完整 canonical JSONL 可取回。
+- 处理要求：正式 approval / override registry 不得只存 Artifact URL；必须保存 canonical IDs、file-level manifest refs、SHA256、source record IDs 和 builder commit。到期前完成所需证据持久化，或使用固定 builder commit `49f3f17f462483793ebfa51f5c8e6069ee46c920` 和固定 Source commits 重新构建并复核输入哈希。
+- 本次未将 8.4 MB 本地提取 JSON 声称已提交至 GitHub；仓库持久化的是批次 Markdown 报告，完整规则仍可由当前 Artifact 重建/提取。
+
+## 2027-01-01：disjoint 候选逐项来源审查推进——acfun@ads
+
+### 实际执行
+- 重新下载 Artifact 18380389283（22,730,087 bytes）；本地重新计算 ZIP SHA256 为 `e56de6e26540abff2ea341cc3e73c84e0d89744d28e49760f4d650eb6b029aa5`，与 GitHub Artifact digest 完全一致。
+- 从完整 Artifact 提取 canonical JSONL 和 review queue，定位第一项高优先级候选 `acfun@ads`，核对两侧 canonical_id、source_record_id、source path、commit、blob SHA、content SHA256。
+- v2fly `data/acfun` 在固定 commit 下实际读取成功；第 12 行原始内容为 `full:apilog-web.acfun.cn @ads @telemetry`。固定 commit 的 LICENSE 读取并确认 MIT。
+- sing stable / unstable 两个 `geosite-acfun@ads.srs` 均通过 GitHub API 下载 base64 原始字节；分别计算 SHA256，与 canonical manifest 中的两份 content_sha256 完全一致。
+- sing 两个固定 commit 的 `LICENSE` 路径均返回 404；较新 commit `dd64ae0ebf2ee69166c0510042b3e96c085f27df` 存在 GPL-3.0 LICENSE，但不能据此推定历史快照文件的许可证，已标记为 unresolved。
+
+### 技术审查结论
+- v2fly matcher 为 `domain`，sing matcher 为 `domain_suffix`，同名域名值不等于相同匹配语义。
+- v2fly 原始规则同时带 `ads` 和 `telemetry`；sing 的标签只表达 `ads`。不能丢弃 v2fly 的多属性信息。
+- 该项 1 对 1 精确签名重叠为 0；当前不批准、不 override、不合并、不公开导出。
+- 机器可读证据：`reports/geosite-mapping-review-evidence/acfun-ads.json`；批次报告同步追加第 9 节。
+
+### CI 与状态
+- 本轮仅增加审查证据 JSON 与 Markdown 文档，未修改生产代码；提交未触发新的 push workflow，不宣称本轮 CI 通过。
+- 当前 110 项候选中，本轮完成 1 项来源级技术证据审查；最终批准仍为 0，公开导出关闭。其余 109 项仍待逐项审查。
+- GeoIP 全量采集仍独立未完成。
+
+### 下一步
+1. 继续第二项及后续 disjoint 候选，沿用相同证据模板，逐项固定 raw source、canonical IDs、matcher、attributes、license 与 provenance。
+2. 遇到固定 commit 缺少许可证证据时继续保持 unresolved，不从当前分支反推历史许可。
+3. 完成 110 项后再进入 521 项 partial-overlap。
+
+
+### 2027-01-01 逐项审查续记：acfun@telemetry
+- 完成第二项候选 `acfun@telemetry` 来源级技术证据核验，机器可读证据位于 `reports/geosite-mapping-review-evidence/acfun-telemetry.json`，批次报告新增第 10 节。
+- v2fly 仍定位到 `data/acfun` 第 12 行，同一原始规则同时包含 ads / telemetry；sing 两个固定版本的 `geosite-acfun@telemetry.srs` 已分别下载并核验 content SHA256 与 canonical manifest 一致。
+- 新发现：acfun ads 与 telemetry 的 SRS 文件在 stable 快照内容哈希相同，在 unstable 快照内容哈希也相同。此事实只说明当前编译 payload 相同，不能推导标签语义、属性策略或许可等价。
+- matcher 与许可证阻断项仍存在；该项继续 pending。当前 110 项中已有 2 项完成来源级技术证据审查，批准仍为 0。
+
+## 2027-01-01：disjoint 候选逐项来源审查推进——alibaba@cn
+
+### 实际执行
+- 从已校验 Artifact 18380389283 的 review queue 按原始顺序确认第三项为 `alibaba@cn`，mapping ID 为 `label-map-candidate:07cc2dfec423fa3d0b23a15a2ee62560c77d8ca2b8a1a2a6f2f4353fe31ea14d`；双方规则计数均为 4，精确签名交集为 0。
+- 从完整 canonical JSONL 提取并核对双方 8 个 canonical IDs、source_record_ids、source paths、固定 commits、Git blob SHA 和 content SHA256。
+- 读取 v2fly `data/alibaba` 与 `data/alibabacloud`：确认父标签第 13 行通过 `include:alibabacloud` 引入子标签，四条候选规则实际位于子文件第 11–14 行。
+- v2fly 子文件 SHA256 `8e47f4b1c344c9b6836346a331d1f06129630e8eb2b5af8aa0c76443c7357b3d` 与 canonical manifest 一致；父文件 blob SHA `89445d3753ca64a3ec6ec0b9892a9f84e53413ce`。
+- sing stable / unstable 两份 `geosite-alibaba@cn.srs` 原始文件均通过 GitHub API 下载；本地独立计算 SHA256 与 canonical manifest 一致，stable 为 `011454a999aac46e895da52d77f31ec638805fb1c076b70aed424132cb8e0968`，unstable 为 `4aad848bbd3fc303e0f5b64c3911802bd5fd4d5b5cb38981f358c4190ae2e284`。
+- 在 v2fly 固定 commit 读取 LICENSE 并确认 MIT；sing 两个固定 commit 的 LICENSE 路径均返回 404，仍标记 unresolved。
+
+### 技术审查结论
+- 双方四个域名字符串完全相同，但 v2fly 使用 `domain` 精确匹配，sing 使用 `domain_suffix` 后缀匹配；匹配范围不同，不能认定等价。
+- v2fly 通过 include 链从 `alibaba` 引入 `alibabacloud`；必须同时保留父 include edge 和子文件 provenance，不能把子文件来源误写为父文件直接声明。
+- v2fly 规则使用 `@cn` 属性，sing 以标签名 `alibaba@cn` 表达 cn；应保留两种原始表示。
+- sing stable / unstable SRS 文件哈希不同，继续分别保留；sing 固定快照许可证未解决。
+- 机器可读证据：`reports/geosite-mapping-review-evidence/alibaba-cn.json`；批次报告新增第 11 节。
+
+### CI 与状态
+- 本轮仅新增来源审查证据和文档，未修改生产解析器或映射逻辑；本轮提交后是否触发 workflow 以 Actions API 实际结果为准，不以历史 CI 代替。
+- 当前 110 项中 3 项完成来源级技术证据审查，107 项仍待审；批准数 0，公开导出关闭。
+- GeoIP 全量采集仍独立未完成。
+
+
+### CI 状态补充：alibaba@cn 审查文档提交
+- 对本轮最后一个文档更新提交 `18d2111c65a7e5abcb1b555412f38e33d04c10f0` 查询 GitHub Actions push event，API 返回空 workflow_runs 数组；本次提交未触发 push workflow，因此没有本轮 CI 通过/失败结果。
+- 四个新增/更新文件均已通过 GitHub Contents API 回读，内容包含 alibaba@cn 审查结论；证据 JSON、批次报告、DEVELOPMENT_LOG.md、DEVELOPMENT_PLAN.md 的 blob SHA 均已记录于本次执行上下文。
+
+## 2027-01-01：disjoint 候选逐项来源审查推进——alibabacloud@cn
+
+### 实际执行
+- 按已固定 Artifact 的 review queue 顺序确认第四项为 `alibabacloud@cn`，mapping ID `label-map-candidate:e1569fbcea7652eb422c4d8ca091c4e33dc153e4764bf0c6005a6bff554e6c51`，双方各 4 条、exact overlap=0。
+- 从完整 canonical JSONL 核对双方 8 个 canonical IDs、source_record_ids、源文件路径、固定 commits、blob SHA 和 content SHA256。
+- v2fly `data/alibabacloud` 第 11–14 行四条原始规则及文件 SHA256 与 canonical manifest 一致；固定 commit LICENSE 确认为 MIT。
+- sing stable / unstable `geosite-alibabacloud@cn.srs` 均独立下载并核验哈希与 canonical manifest 一致；两固定 commit 的 LICENSE 路径均返回 404。
+
+### 技术审查结论
+- 四个域名值完全一致，但 v2fly 为 `domain` 精确匹配，sing 为 `domain_suffix` 后缀匹配，语义不等价。
+- v2fly 规则以 `@cn` 表示属性，sing 以标签名 `alibabacloud@cn` 表示；两种来源表示均须保留。
+- 交叉比较上一项 `alibaba@cn`：stable 和 unstable SRS 哈希分别完全相同；这是相同编译 payload 的证据，不是标签/策略等价证明。
+- sing 固定快照许可证仍 unresolved；机器可读证据写入 `reports/geosite-mapping-review-evidence/alibabacloud-cn.json`，批次报告新增第 12 节。
+
+### CI 与状态
+- 本轮新增来源审查证据和文档，未修改生产代码；Actions 状态将在提交后按实际 commit 查询。
+- 当前 110 项中 4 项完成来源级技术证据审查，106 项仍待审；批准数 0，公开导出关闭。GeoIP 全量采集独立未完成。
+
+
+### CI 状态补充：alibabacloud@cn
+- 对本轮计划更新提交 `c689920ac4f4bbdac1c787d699d311754ee7dd1b` 查询 Actions push event，API 返回空 workflow_runs 数组；该提交未触发 push workflow，因此本轮没有新的 CI 通过或失败结果。
+
+## 2027-01-01：disjoint 候选逐项来源审查推进——alphabet@!cn
+
+### 实际执行
+- 重新从 GitHub Actions Artifact 18380389283 下载候选快照，大小 22,730,087 bytes，SHA256 `e56de6e26540abff2ea341cc3e73c84e0d89744d28e49760f4d650eb6b029aa5`，与此前记录一致；从 ZIP 内真实 review queue 确认第五项为 `alphabet@!cn`，mapping ID `label-map-candidate:92b98543c61e184da3065fe1636e1110cb15f8e3aa476d1a6ba89d78b9048d79`。
+- 解析完整 canonical JSONL，而非只依赖 queue samples，确认 v2fly 与 sing 各 7 条候选记录，逐一核对全部 14 个 canonical IDs、matcher 值、source_record_ids、source paths、commits、blob SHA 和 content SHA256。
+- 下载 v2fly `data/googlefcm`，本地计算 SHA256 与 manifest 一致；确认七条 `@!cn` 规则为第 1–6、11 行。额外核对父链：`alphabet` 第 4 行 include `google`，`google` 第 14 行 include `googlefcm`，记录两个父级 blob SHA 与 include record IDs。
+- 下载 sing stable / unstable `geosite-alphabet@!cn.srs`，独立 SHA256 分别为 `bcf22e0c0fca3cac6aba25e672808005e064ee853ce43b0afe29c36a57ec6dfd` 和 `e4aa25a26e59058630fd9bf9e4c3f846ebc118de9fd4ab233dc05ed87b678ff0`，与 canonical manifest 一致；stable 为 SRS v1，unstable 为 SRS v2。
+- v2fly 固定 commit LICENSE 确认为 MIT；sing stable 与 unstable 固定 commit 的 LICENSE 路径均返回 404。
+
+### 技术审查结论
+- 七个域名值相同，但 v2fly matcher 为 `domain`，sing matcher 为 `domain_suffix`，不能视为同义。
+- `!cn` 是否定属性，必须原样保留；v2fly 规则属性和 sing 标签属性表达方式不同。
+- 叶文件 `googlefcm` 还包含未带 `!cn` 的其他规则，不能把整个文件全部归入此属性变体。
+- sing stable / unstable 文件格式版本与 SHA256 均不同，分别保留；固定快照许可证 unresolved。
+- 机器可读证据写入 `reports/geosite-mapping-review-evidence/alphabet-not-cn.json`，批次报告新增第 13 节。
+
+### CI 与状态
+- 本轮只新增审查证据和文档，没有改动生产解析器或映射逻辑；提交后将按真实 commit 查询 Actions。
+- 当前 110 项中 5 项完成来源级技术证据审查，105 项仍待审；批准数 0，公开导出关闭。GeoIP 全量采集独立未完成。
+
+
+### CI 状态补充：alphabet@!cn
+- 对计划更新提交 `5f672b1348aa32e67056f687ae0dc19c2211a281` 查询 GitHub Actions push event，API 返回空 workflow_runs 数组；该提交未触发 push workflow，本轮没有新的 CI 通过或失败结果。
+
+## 2027-01-01：disjoint 候选逐项来源审查推进——alphabet@telemetry
+
+### 实际执行
+- 按 Artifact 18380389283 的原始 review queue 顺序确认第六项为 `alphabet@telemetry`，mapping ID `label-map-candidate:7feef1cc24346e0e05d49f2bd0bfeb8d0aa050c788a7cbc2e5bdae9814863acb`；双方各 5 条，exact overlap=0。
+- 从 canonical JSONL 核对全部 10 个 canonical IDs、source_record_ids、固定 commits、blob SHA、content SHA256 和规则属性。
+- 下载 v2fly `data/firebase` 并独立计算 SHA256，与 canonical manifest 一致；确认候选记录位于第 10、11、21、22、25 行。核对父链：`alphabet` 第 4 行 include `google`，`google` 第 6 行 include `firebase`。
+- 下载 sing stable / unstable `geosite-alphabet@telemetry.srs`，本地 SHA256 分别为 `acf101ad33f19c79694bfb396c5b624e9f0c0fda3de751f42605869d0dca9434` 和 `c246b855e4ccc48e945c97e6268f76334f27801a7cff9483790d9972bc294bcd`，与 manifest 一致；分别为 SRS v1 / v2。
+- v2fly 固定 commit LICENSE 为 MIT；sing stable / unstable 固定 commit 的 LICENSE 路径均返回 404。
+
+### 技术审查结论
+- 五个域名值相同，但 v2fly 使用 `domain`，sing 使用 `domain_suffix`，匹配范围不等价。
+- v2fly 五条规则中三条含 `cn+telemetry`，另两条只有 `telemetry`；sing 标签只表达 `telemetry`，这三条额外的 cn 规则属性不能被静默丢弃。
+- include 链为 `alphabet → google → firebase`，所有来源关系均在 JSON 证据中保留。
+- sing stable / unstable 文件哈希不同且格式版本不同；许可证 unresolved。
+- 机器可读证据写入 `reports/geosite-mapping-review-evidence/alphabet-telemetry.json`，批次报告新增第 14 节。
+
+### CI 与状态
+- 本轮只新增审查证据和文档，未修改生产代码；Actions 状态将在提交后查询。
+- 当前 110 项中 6 项完成来源级技术证据审查，104 项仍待审；批准数 0，公开导出关闭。GeoIP 全量采集独立未完成。
+
+
+### CI 状态补充：alphabet@telemetry
+- 对计划更新提交 `8d7b9a10f6c6f9a799aecbe1b586df341c4e217c` 查询 GitHub Actions push event，API 返回空 workflow_runs 数组；该提交未触发 push workflow，本轮没有新的 CI 通过或失败结果。
+
+## 2027-01-01：disjoint 候选逐项来源审查推进——amd@cn
+
+### 执行过程
+- 从固定 Artifact 18380389283 的 review queue 重新核实第七项为 `amd@cn`，mapping ID `label-map-candidate:4c7f6c74716d5968e0fc9076211255199e88bf4dcbee817c5119111879fb8757`；v2fly / sing 各 1 条，exact overlap=0。
+- 对完整 canonical JSONL 逐行流式检索双方 canonical IDs，并重新计算 JSONL SHA256：`bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6`，与 Artifact queue summary 一致。核对两个 canonical IDs、全部 source_record_ids、固定 commits、源路径、blob SHA、content SHA256、matcher、属性和 include_chain。
+- 从 GitHub 固定 commit 读取 v2fly `data/amd` 原始文本，确认第 7 行 `full:drivers.amd.com @cn`；本地重新计算 SHA256 与 canonical manifest 一致。固定 commit LICENSE 文件可读，内容声明 MIT。
+- 通过 GitHub Contents API base64 读取 sing stable / unstable 两份 SRS 原始字节，独立解码并计算 SHA256，与 canonical manifest 一致；stable 为 SRS v1，unstable 为 SRS v2。两份文件各 46 bytes。
+- 分别在两个 sing 固定 commit 查询 LICENSE，均返回 GitHub API 404；没有以当前仓库许可证或其他 commit 的 LICENSE 替代历史快照许可证据。
+
+### 技术审查结论
+- 双方 matcher_value 均为 `drivers.amd.com`，但 v2fly 为 `domain` 精确匹配，sing 为 `domain_suffix` 后缀匹配，语义不等价。
+- v2fly 规则属性 `cn` 与 sing 标签属性 `amd@cn` 的表达形式不同；canonical record 已完整保留。
+- stable / unstable 的 SRS 版本头不同，压缩载荷相同；不能据此覆盖 matcher 语义差异。
+- sing 固定快照许可证仍 unresolved。无 include 链。
+- 新增机器证据 `reports/geosite-mapping-review-evidence/amd-cn.json`，批次报告新增第 15 节。处置保持 pending，不批准、不 override、不合并、不公开导出。
+
+### 本轮状态
+- 本轮只增加来源审查证据和文档，没有修改生产代码、canonical 规则或分发产物。
+- 当前 110 项中 7 项完成来源级技术证据审查，103 项仍待审；批准数 0，公开导出关闭。GeoIP 全量采集仍独立未完成。
+- 最终提交后的 Actions push workflow 状态以 API 实际查询为准；未触发 workflow 不得描述为 CI 通过。
+
+
+### CI 状态补充：amd@cn
+- 对包含本轮计划更新的提交 `92e1c61ca375c70977c2bca38b16b16748ceda16` 查询 GitHub Actions push event，API 返回空 `workflow_runs` 数组；该提交未触发 push workflow，因此没有本轮 CI 通过或失败结果。四个关键文件已从 GitHub Contents API 回读，证据、批次报告、日志和计划均包含 amd@cn 审查记录。
+
+## 2027-01-01：disjoint 候选逐项来源审查推进——amp@cn
+
+### 执行过程
+- 从 Artifact 18380389283 中的完整 review queue 重新核实第八项为 `amp@cn`，mapping ID `label-map-candidate:b53e536bd792a0767fb37c547f7698563a8220df60c141f61be9534860cee314`；v2fly / sing 各 1 条，exact overlap=0。
+- 从 canonical JSONL 检索并核对双方全部 canonical records：v2fly ID `geosite-canonical:592cfaef542763fd81d035fd83b58b571e3e30bde6b4e0a838f4426b39043897`；sing ID `geosite-canonical:1ffd024d149e3d174f1c4b13cde1dcd72d722eb863fe421af6bcb91cc2e21d9e`。核对 source_record_ids、固定 commits、来源路径、blob SHA、content SHA256、matcher、属性和 include_chain。canonical JSONL SHA256 为 `bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6`。
+- 从 v2fly 固定 commit 读取 `data/amp`，确认第 6 行原文 `full:cdn.ampproject.org @cn`；blob SHA 和内容 SHA256 与 canonical manifest 一致。固定 commit LICENSE 可读，声明 MIT。
+- 从 sing stable / unstable 固定 commit 分别读取 `geosite-amp@cn.srs` 的 base64 原始字节，独立解码并计算 SHA256，与 canonical manifest 一致；两份文件均为 51 bytes，格式分别为 SRS v1 / v2。
+- 分别查询两个 sing 固定 commit 的 LICENSE 路径，均返回 GitHub API 404；没有使用其他 commit 的许可证替代历史快照证据。
+
+### 技术审查结论
+- 双方 matcher_value 均为 `cdn.ampproject.org`，但 v2fly 为 `domain`，sing 为 `domain_suffix`，语义不等价。
+- v2fly 原始规则属性为 `cn`，sing 标签属性为 `amp@cn`；canonical 证据保留两种来源表达。
+- stable / unstable 的 SRS 版本头不同，压缩载荷一致；不能据此覆盖 matcher 差异。
+- sing 固定快照许可证仍 unresolved；本项无 include 链。
+- 新增机器证据 `reports/geosite-mapping-review-evidence/amp-cn.json`，批次报告新增第 16 节。处置保持 pending，不批准、不 override、不合并、不公开导出。
+
+### 本轮状态
+- 本轮仅新增来源审查证据和文档，没有修改生产代码、canonical 规则或分发产物。
+- 当前 110 项中 8 项完成来源级技术证据审查，102 项仍待审；批准数 0，公开导出关闭。GeoIP 全量采集仍独立未完成。
+- 最终提交后的 Actions push workflow 状态以 API 实际查询为准；没有 workflow run 不得描述为 CI 通过。
+
+
+### CI 状态补充：amp@cn
+- 对本轮计划更新提交 `2882163f13e354787eaac138213166ad1b057712` 查询 GitHub Actions push event，API 返回空 `workflow_runs` 数组；该提交未触发 push workflow，没有本轮 CI 通过或失败结果。证据、批次报告、日志和计划文件均已通过 GitHub Contents API 回读。
+
+## 2027-01-01：GeoSite disjoint 第 9 项来源级审查——anthropic@telemetry
+
+### 执行步骤与输入完整性
+1. 从 GitHub 读取当前 `DEVELOPMENT_LOG.md`、`DEVELOPMENT_PLAN.md` 和批次报告，确认上一轮已记录 8/110 项、批准数 0、GeoIP 全量采集未完成。
+2. 读取固定候选 Artifact 18380389283（本地 ZIP 22,730,087 bytes），重新解析 review queue，确认第 9 项为 `anthropic@telemetry`，mapping ID `label-map-candidate:725733d8ce3ca575231dba7b8ba51711d7f88343eb310b035969bcb6d28a60e7`。
+3. 从完整 canonical JSONL 而非 queue samples 提取本项全部 4 条记录；重新计算 JSONL SHA256 为 `bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6`，与队列摘要一致。核对 4 个 canonical IDs、所有 source_record_ids、source snapshots、路径、行号、blob SHA、content SHA256、matcher、属性和 include_chain。
+4. 通过 GitHub Contents API 固定 commit 读取 v2fly `data/anthropic` 和 `LICENSE`。原始文件 blob SHA 为 `a22014bbce13aa97e8b628ca9147f3fc37711449`；本地重算内容 SHA256 `59ad6a25a6d9759995777fe98f2cf30675199fad00546a0ffe027b95ec0776f0`，与 manifest 一致。第 24、25 行分别为两个 telemetry 域名规则；固定 LICENSE 声明 MIT，blob SHA `1f086538ba3a1d26f46ec44cfda12c2a0c4753a6`。
+5. 读取 sing stable / unstable 固定 commit 的 SRS base64 内容并解码，独立计算原始字节 SHA256：stable 95 bytes、SRS v1、`b1efc0f23f0a42ac43c096c3a4a548f3dd667d27340f6525110b8d1d11552987`；unstable 95 bytes、SRS v2、`f2d5bdd6802cea638d3521a1108b695b895f0eca5d04753fbabfea8c496d2eae`。均与 canonical manifest 一致。
+6. 分别查询 sing stable / unstable 两个固定 commit 的 `LICENSE`，GitHub API 均返回 404；未用其他 commit 的许可证代替，状态保持 unresolved。
+
+### 审查发现与处置
+- v2fly 与 sing 各 2 条候选，exact overlap=0；v2fly matcher 为 `domain`，sing matcher 为 `domain_suffix`。域名字符串相同不代表匹配范围相同，不能直接等价映射。
+- v2fly 原始规则在 `data/anthropic` 第 24、25 行以 `@telemetry` 表达规则属性；sing 通过标签 `anthropic@telemetry` 表达属性。两种原始来源语义均保留。
+- 无 include 链。v2fly 固定快照许可证 MIT；sing 固定快照许可证 unresolved。
+- 新增机器证据 `reports/geosite-mapping-review-evidence/anthropic-telemetry.json`；批次报告新增第 17 节；计划文档更新至 9/110。
+- 本项处置保持 pending：不批准、不创建 override、不合并、不公开导出。本轮未修改生产解析器、canonical 数据或 Rules 分发产物。
+
+### GitHub 提交与验证
+- 已通过 GitHub API 创建单项证据文件，并依次更新批次报告、计划文档和本日志；提交 SHA 及最终回读结果将在本节后续补记。
+- Actions push workflow 必须按最终文档提交 SHA 查询；若 API 返回空列表，记录为未触发，而非 CI 通过。
+
+### 当前状态与后续安排
+- disjoint 来源级技术证据审查：9/110 完成，101/110 待审；批准数 0；公开导出关闭。
+- 下一项按固定队列顺序为 `apple-music@cn`。
+- GeoIP 全量采集仍独立未完成。本轮未声称 GeoIP 已接入或完成；下一阶段需先建立独立 GeoIP 上游清单、许可证核验、数据格式/版本与哈希 manifest，再实现采集和完整性 CI。
+
+
+### anthropic@telemetry 提交核验补充
+- 最终文档提交 `f142e7b77688c2e77f8c69da10eefceac38ab68d` 的 Actions push event 查询返回空 `workflow_runs`；本轮未触发 push workflow，没有新的 CI 通过/失败结果。
+- GitHub Contents API 回读验证：单项证据 blob `4fcec643d4e9f2a2a237b225429364fb78c4e881`、批次报告 blob `b32071bb24cc923d82818e4d2e8b87302c2cae8e`、计划 blob `052dec4c2dea8f9b42b15fae299cad7de737b766`、本日志 blob `f027c9892c6e98848d040d13519818752327610a`；四个文件均已回读并确认包含本项审查记录。
+
+## 2027-01-01：GeoSite disjoint 第 10 项来源级审查——apple-music@cn
+
+### 执行步骤
+1. 先从 GitHub main 回读 Database 的 `DEVELOPMENT_LOG.md`、`DEVELOPMENT_PLAN.md`、批次报告及证据目录，确认当前已记录 9/110 项，批准数为 0。
+2. 读取固定 Artifact 18380389283（本地 ZIP 22,730,087 bytes），重新解析 `reports/geosite-mapping-review-queue.json`，确认第 10 项为 `apple-music@cn`，mapping ID 为 `label-map-candidate:e5e10944b7bd03a47e31ede947789615bcd0e06545f35682e0f6f670cd6e1558`。
+3. 从完整 canonical JSONL（251,107 条记录，SHA256 `bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6`）筛选 `target_label=apple-music` 且 `rule_attributes` 含 `cn` 的 v2fly 记录，以及 `target_label=apple-music@cn` 的 sing 记录。确认双方各 8 条，共 16 个 canonical IDs，exact overlap=0。未将基础标签中其他非 CN 规则误纳入候选。
+4. 固定 v2fly commit `a54b319844636541ebe75d7b0d35cf390cd631a6` 读取 `data/apple-music`：Git blob SHA `b21186110c925d528d29422406579353165faf23`，canonical content SHA256 `1c0d05ca8bb82644c9da541cf30e57b16747da3d6e0b0f80d046729b6f725d15`。原文件第 15–22 行逐条为 `full:<domain> @cn`。固定 commit 的 LICENSE 文件可读，blob SHA `1f086538ba3a1d26f46ec44cfda12c2a0c4753a6`，声明 MIT。
+5. 读取 sing stable 固定 commit `5bc9041258ec02e28d4a92d26524bdb3cbb3097f` 的 `geosite-apple-music@cn.srs`，Git blob SHA `2b910d34b27ff1df6fb36a28505fe0e88cbddbe9`，manifest content SHA256 `21e69784e983ddddddd8bf74d1b2a461188fa949af9ee20cc262c5df4571214d`，SRS v1。
+6. 读取 sing unstable 固定 commit `8faf00604aab4e74f42767c5d8a221d75e1c47c6` 同路径，Git blob SHA `7370b53abbe45a16b15d51cf4e8043ee17ca706c`，manifest content SHA256 `e1d46ce26051490b95fd4ebadd90c305d73d72bf1829f2647c89f4743854bbd3`，SRS v2。两个固定 commit 的 `LICENSE` 查询均返回 404；没有用其他版本许可证替代。
+7. 对 8 组 matcher value 逐一比对：字符串全部相同，但 v2fly matcher_type 为 `domain`，sing 为 `domain_suffix`。前者精确域名匹配，后者后缀匹配，行为不等价。v2fly 的 `cn` 是规则属性；sing 的 `cn` 是标签属性。全部 include_chain 为空。
+
+### 审查发现与处置
+- 这不是可以自动批准的同义标签映射。虽然八个域名字符串逐一相同，但 matcher 语义不同，规则匹配范围可能发生变化。
+- 只审查八条 CN full-domain 规则；不把 `apple-music` 基础标签内其他 domain_suffix 记录混入候选。
+- v2fly 固定快照许可证为 MIT；sing 两个固定快照许可证 unresolved。
+- 新增 `reports/geosite-mapping-review-evidence/apple-music-cn.json`，包含 16 个 canonical IDs、来源快照、blob SHA、content SHA256、规则值、属性、include_chain、许可证状态及处置结论；批次报告新增第 18 节，计划更新至 10/110。
+- 本项保持 pending：不批准、不 override、不合并、不公开导出；不改动生产规则数据库或 Rules 分发文件。
+
+### 当前进度与后续安排
+- disjoint 来源级技术证据审查：10/110 完成，100/110 待审；批准 0；公开导出关闭。
+- 下一候选按固定队列为 `apple-pki@cn`。
+- GeoIP 全量采集仍独立未完成；本轮没有下载或归档 GeoIP 数据。
+
+
+### apple-music@cn 提交、回读与 CI 核验补充
+- 单项证据文件提交：`70df52b32041f6455853b6f6a1c918940ad8a05f`；批次报告提交：`c6318220d2bb787f27a32abdbb7367cd395ce153`；计划文档提交：`0584bb6f07a8887be1af9facb8bfd18467dec10d`；本日志首次更新提交：`6221e5e89681918ecce2ec6f118130604c7525df`。
+- GitHub Contents API 回读：单项证据 blob `b5430d0b58875b35aaf9f6fd50f2e293a91e379d`、批次报告 blob `2695a60462ede1977b9d444a776770d198cc9a1f`、计划 blob `349f4ca5d7c51f03740a25a7652313ce47f31eed`、日志 blob `8b051a7f328fa9ffe3399246f3e062f940d3cab2`；四个文件均已成功回读，确认含本项审查记录和 10/110 进度。
+- 对本轮最终文档提交 `6221e5e89681918ecce2ec6f118130604c7525df` 查询 Actions push event，API 返回空 `workflow_runs`。本轮未触发 push workflow，没有 CI 通过或失败结论。
+- 本轮变更仅为审查证据、批次报告、计划和日志；未更改正式映射批准状态、生产数据库或 Rules 分发文件。
+
+## 2027-01-01：剩余 100 项并行审查流水线建设（待运行）
+
+### 实际变更
+- 新增 `tools/audit_geosite_disjoint_batch.py`（提交 `23967089fea5024d44caf643a3e62d9e7be75262`），从固定 Artifact 18380389283 读取完整 queue 与 canonical JSONL，按候选过滤 canonical records，并按来源文件去重校验。
+- 新增 `.github/workflows/audit-geosite-disjoint-batch.yml`（初始提交 `3d71943c33a174e9cbfcf24fcffa8eb6ea00a152`，表达式修复提交 `7571fd97c6e64276ae5e834cdecb442cfd5e6d35`），固定 checkout Source commit `3c1ebca4b766164ef19d8ee728f0768b011cdc29`，设计为一次并行生成剩余 100 项独立证据及批次报告。
+- 工具对每个候选核验双方完整 canonical 记录数量、matcher 类型和值、属性、逻辑上下文、include provenance；对去重后的来源文件重新计算大小、SHA256、Git blob SHA，并与 Source manifest 和 canonical snapshot 三方比对。任一缺失或不一致均失败关闭。
+- 证据生成后所有候选仍保持 pending，不批准、不 override、不修改生产规则、不开放 public export。
+
+### 执行状态与限制
+- 已查询两个初始实现提交的 GitHub Actions push workflow；API 均未返回 workflow run。GitHub 连接当前没有可用的 workflow_dispatch 写操作，因此本轮尚未实际执行该批处理脚本，不能把 100 项记为已审完，也不能声称 CI 通过。
+- 当前可确认进度仍为来源级技术证据 10/110，剩余 100；映射批准 0；公开导出关闭。
+- 下一步需通过 GitHub Actions 的 Run workflow（workflow_dispatch）启动该工作流，随后按真实 run、生成的 100 份证据、批次报告和回读结果更新进度。若运行失败，按 job log 修复后复跑。
+- GeoIP 独立审计发现 Source 当前已有 IPverse 校验器和三个样本文件，但没有 IPverse 全量采集器或对应采集 workflow；不能把样本或校验器视为全量采集。后续并行评估并实现四个 IPverse 产品的固定版本采集与文件级 manifest。
+
+## 2027-01-01：GeoSite disjoint 剩余 100 项并行来源审查
+
+- 使用 Artifact 18380389283 / Run 53088664433 的完整 canonical JSONL。
+- 按候选过滤完整 canonical records，并按来源文件去重；逐个文件重新计算 SHA256、Git blob SHA、大小，与 Source 固定 commit manifest 及 canonical snapshot 三方校验。
+- 生成 100 份独立机器证据与批次汇总报告；任一文件、计数、commit、blob SHA、SHA256 或公开导出门禁不符均使工作流失败。
+- 不批准映射、不创建 override、不修改生产数据库或 Rules 输出；所有候选维持 pending，公开导出关闭。
+- 完整统计见 reports/GEOSITE_DISJOINT_REVIEW_BATCH_002.md；逐项证据见 reports/geosite-mapping-review-evidence/。
+
+### 并行审查工作流执行结果
+- GitHub Actions Run：53106822971
+- Workflow：Parallel audit of remaining GeoSite disjoint mappings
+- Head commit：071af9b564ad5e14bcf24bca859a4aabc6638178
+
+## 2027-01-01：disjoint 剩余 100 项批量核验最终验收
+
+### 批量结果
+- GitHub Actions Run：`53106822971`，最终 conclusion：success。
+- 结果提交：`6ee680856d0177a66b2fd7c01f4de1b5ed1a582b`，已推送 main。
+- 从完整 Artifact `18380389283` 读取 canonical JSONL，SHA256 `bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6`。
+- 本批 100 项全部生成独立证据文件；加上此前 10 项，固定 disjoint 队列的来源级技术证据现为 110/110。
+- 本批核验 canonical records：v2fly 2,111 条、sing 2,109 条，合计 4,220 条；去重原始来源文件 305 个，全部重新计算大小、SHA256、Git blob SHA，并与 Source manifest、canonical snapshot 三方核对；保留 include provenance 引用 534 条。
+- matcher/value 对比：跨源同值重叠累计 1,182 项；matcher 类型和值完全相同的重叠累计 570 项。逐候选明细见批次报告。
+- 新增 100 份 JSON 证据；仓库目录回读确认审查证据总数 110 份。新增报告 `reports/GEOSITE_DISJOINT_REVIEW_BATCH_002.md`。
+
+### 失败、根因与修复
+1. Run `53106704083`：Artifact 下载动作已将外层 ZIP 解压到子目录，脚本却只搜索目录中的内层 ZIP，报 `complete candidate artifact not found`。修复：脚本优先递归定位解压后的 queue JSON 与 canonical JSONL，保留原始 ZIP 兼容路径，并继续强制校验 canonical SHA256。
+2. Run `53106772322`：100 项审查脚本、305 个来源文件校验和报告生成全部成功；提交步骤失败，原因是在生成未暂存文件后才执行 `git pull --rebase`。修复：将同步 main 前移到 checkout 后、生成证据前。
+3. Run `53106822971`：重跑后审查、开发文档更新、100 份证据提交及 main push 全部 success；最终 main commit 已回读确认。
+
+### 处置与边界
+- 110 项均完成来源级技术证据，但这不代表 110 项映射已批准。当前正式批准 0、override 0、生产规则映射变更 0、公开导出关闭。
+- 主要阻断仍为跨来源 matcher 语义差异和 sing-geosite 数据快照与独立 GPL-3.0-or-later LICENSE commit 的适用范围确认。所有候选保持 pending，不能自动合并。
+- 本轮没有修改生产 canonical database 或 Rules 分发产物。
+
+### 当前状态
+- 来源级技术证据：110/110 完成；待最终语义/许可证决策：110；approved：0；public export：false。
+- 下一阶段改为按 matcher 类型、属性语义、include 链和许可证组进行并行决策审查，不再回到单项串行取证。
+
+## 2027-01-01：100 项 disjoint 候选 matcher 证据分组
+- 新增 `reports/GEOSITE_DISJOINT_DECISION_TRIAGE_001.md`，提交 `30ff6cb881b5515917a9aa0057dd5ced7b406408`。
+- 100 项按 matcher/value 证据分为：13 项完整 typed matcher/value 集合一致；4 项部分一致；77 项存在同值但 typed matcher 交集为 0；6 项完全无 matcher_value 重叠。
+- 94 项有至少一个相同 matcher_value；同值重叠累计 1,182，typed matcher/value 完全重叠累计 570；13 项完整一致共 136 条规则，4 项部分一致共 434 条规则；77 项有 612 个同值但 matcher 类型不一致的重叠。
+- 代表性核验显示 apple-pki@cn、google@telemetry 的 v2fly matcher=domain、sing matcher=domain_suffix；值相同不代表匹配行为相同。
+- 本报告仅作并行决策分组，不批准任何候选。13 项完整 typed matcher 仍需核验 rule_attributes/label_attribute、include provenance 和许可证；4 项要拆共同子集与残差；77 项按 matcher 转换关系聚类；6 项评估拒绝直接映射或保留独立标签。
+- 当前总状态仍为来源级技术证据 110/110 完成，mapping approval 0/110，全部 pending，override 0，public export false。
+
+## 2027-01-01：17 项 typed matcher 候选属性层复核
+- 对 13 项完整 typed matcher/value 集合及 4 项部分集合逐份读取 evidence，发现 17 项的 v2fly rule_attributes 均非空，而 sing label_attribute 均为空。
+- 13 项完整 matcher/value 候选虽然表达式集合一致，但属性层不一致；4 项部分候选还存在 domain 与 domain_suffix 的 matcher 残差，category-cn-expat 包含 394 条 include provenance 引用。
+- 更新 `reports/GEOSITE_DISJOINT_DECISION_TRIAGE_001.md`（提交 `2c13744a53bb223c4d3ff4382ccbc8a0f0cf1fcf`），新增 17 项属性核验表。当前没有任何候选因此获批。
+- 该发现强化了禁止直接 alias 的门禁：必须先明确 rule_attributes 与 label_attribute 的映射/保留策略，并解决 sing GPL-3.0-or-later 许可适用范围。
+
+## 2027-01-01：110 项 disjoint 证据自动分组
+
+- Actions Run：53107841945
+- 自动分组报告：reports/GEOSITE_DISJOINT_DECISION_CLASSIFICATION_001.md
+- 仅分类 matcher/value、rule_attributes、label_attribute、include chain；不批准、不 override、不开放公开导出。
+
+## 2027-01-01：全部 110 项 disjoint 证据自动分类验收
+- GitHub Actions Run `53107841945` success；最终 main commit `028a28db529ea36fb71772cfa900170ac129194d`；报告 `reports/GEOSITE_DISJOINT_DECISION_CLASSIFICATION_001.md` 已回读。
+- 110 份证据分类：0 项 matcher/value 与属性集合全部一致；13 项 matcher/value 完全一致但属性集合不一致；4 项部分 typed matcher 重叠；78 项存在同值但无 typed matcher 重叠；15 项无 matcher_value 重叠。
+- 全部 110 项 typed matcher/value 重叠累计 570，同值重叠累计 1,190。matcher 组合：domain => domain_suffix 78 项；domain_suffix => domain_suffix 18 项；none => none 9 项；domain + domain_suffix => domain_suffix 4 项；domain_regex + domain_suffix => domain_regex + domain_suffix 1 项。
+- 证据中许可证声明计数 MIT 100、GPL-3.0-or-later 200（sing stable/unstable 两份 snapshot provenance）；这不是法律适用范围批准。
+- 首次 classifier Run `53107827913`：分类与文档生成成功，但提交时 main 已由 `3cc351d` 前进至 `5df792b`，push 被拒绝。修复方式：使用最新 workflow head 重新运行；Run `53107841945` 成功提交，未覆盖他人变更。
+- 结论：110 项没有一项同时通过 matcher/value 与属性集合门禁；全部继续 pending，批准 0，override 0，public export false。下一步需要先定义 matcher 转换与属性保留规则，再对可拆分候选作正式处置。
+
+## 2027-01-01：110 项 disjoint 候选并行决策矩阵
+
+- 新增工具：tools/triage_geosite_disjoint_decisions.py。
+- 输入：reports/geosite-mapping-review-evidence/ 下 110 份已核验来源证据；逐一检查 mapping_id 唯一性、候选数量、来源完整性状态。
+- 输出：reports/GEOSITE_DISJOINT_DECISION_TRIAGE_002.md 与 reports/geosite-disjoint-decision-queue.json。
+- 分组：13 项完整 typed matcher 集合、4 项部分重叠、78 项同值但 matcher 类型不同、15 项无值重叠。
+- 统一处置：110 项均拒绝直接 alias；按组分别保留属性、拆分残差、保留 matcher 类型或独立标签。
+- 许可阻断：sing-geosite 固定数据 commit 与独立 GPL-3.0-or-later LICENSE commit 的适用范围仍待确认。
+- 不批准映射、不创建 override、不修改生产 canonical database 或 Rules 输出；approved=0，public export=false。
+- Actions Run：53109623030；详细结果见决策矩阵与 JSON 队列。
+
+## 2027-01-01：110 项 disjoint 候选并行决策矩阵
+
+- 新增工具：tools/triage_geosite_disjoint_decisions.py。
+- 输入：reports/geosite-mapping-review-evidence/ 下 110 份已核验来源证据；逐一检查 mapping_id 唯一性、候选数量、来源完整性状态。
+- 输出：reports/GEOSITE_DISJOINT_DECISION_TRIAGE_002.md 与 reports/geosite-disjoint-decision-queue.json。
+- 分组：13 项完整 typed matcher 集合、4 项部分重叠、78 项同值但 matcher 类型不同、15 项无值重叠。
+- 统一处置：110 项均拒绝直接 alias；按组分别保留属性、拆分残差、保留 matcher 类型或独立标签。
+- 许可阻断：sing-geosite 固定数据 commit 与独立 GPL-3.0-or-later LICENSE commit 的适用范围仍待确认。
+- 不批准映射、不创建 override、不修改生产 canonical database 或 Rules 输出；approved=0，public export=false。
+- Actions Run：53109642391；详细结果见决策矩阵与 JSON 队列。
+
+## 2027-01-01：110 项 disjoint 候选并行决策矩阵
+
+- 新增工具：tools/triage_geosite_disjoint_decisions.py。
+- 输入：reports/geosite-mapping-review-evidence/ 下 110 份已核验来源证据；逐一检查 mapping_id 唯一性、候选数量、来源完整性状态。
+- 输出：reports/GEOSITE_DISJOINT_DECISION_TRIAGE_002.md 与 reports/geosite-disjoint-decision-queue.json。
+- 分组：13 项完整 typed matcher 集合、4 项部分重叠、78 项同值但 matcher 类型不同、15 项无值重叠。
+- 统一处置：110 项均拒绝直接 alias；按组分别保留属性、拆分残差、保留 matcher 类型或独立标签。
+- 许可阻断：sing-geosite 固定数据 commit 与独立 GPL-3.0-or-later LICENSE commit 的适用范围仍待确认。
+- 不批准映射、不创建 override、不修改生产 canonical database 或 Rules 输出；approved=0，public export=false。
+- Actions Run：53109653135；详细结果见决策矩阵与 JSON 队列。
+
+## 2027-01-01：110 项 disjoint 候选并行决策矩阵
+
+- 新增工具：tools/triage_geosite_disjoint_decisions.py。
+- 输入：reports/geosite-mapping-review-evidence/ 下 110 份已核验来源证据；逐一检查 mapping_id 唯一性、候选数量、来源完整性状态。
+- 输出：reports/GEOSITE_DISJOINT_DECISION_TRIAGE_002.md 与 reports/geosite-disjoint-decision-queue.json。
+- 分组：13 项完整 typed matcher 集合、4 项部分重叠、78 项同值但 matcher 类型不同、15 项无值重叠。
+- 统一处置：110 项均拒绝直接 alias；按组分别保留属性、拆分残差、保留 matcher 类型或独立标签。
+- 许可阻断：sing-geosite 固定数据 commit 与独立 GPL-3.0-or-later LICENSE commit 的适用范围仍待确认。
+- 不批准映射、不创建 override、不修改生产 canonical database 或 Rules 输出；approved=0，public export=false。
+- Actions Run：53109727002；详细结果见决策矩阵与 JSON 队列。
+
+## 2027-01-01：修复跨来源 matcher 语义映射错误，旧 110 项决策矩阵暂停使用
+
+### 问题发现
+- 复核 sing-box 官方规则文档后确认：sing-box 的 `domain` 是完整域名匹配，`domain_suffix` 是域名后缀匹配。
+- 旧版 `tools/canonicalize_geosite_candidates.py` 使用同一 TYPE_MAP 处理 v2fly 与 sing-box，把 sing-box `domain` 错误映射为 `domain_suffix`。这会改变规则匹配集合，属于规范化语义错误。
+- 因此，之前基于旧 canonical artifact 的 110 项 matcher 统计和 decision triage 只能保留为历史审计记录，不能作为当前映射批准依据；所有映射批准、override、production merge 和 public export 继续关闭。
+
+### 修复
+- 拆分来源专属映射表：V2FLY_TYPE_MAP（domain -> domain_suffix；full -> domain）和 SING_TYPE_MAP（domain -> domain；domain_suffix -> domain_suffix）。
+- 新增测试：sing domain exact、sing domain_suffix、v2fly domain 与 sing domain 不构成 typed matcher overlap。
+- 修正原有 leading-dot suffix 测试夹具，显式使用 sing `domain_suffix` 字段；第一次 CI 测试失败正是该旧夹具默认 rule_type=domain 的预期行为变化，不是实现回归。修正后重新运行全套测试。
+- 新增 `docs/GEOSITE_MATCHER_ATTRIBUTE_SEMANTICS.md`，并更新 `docs/DATA_MODEL.md`，明确 matcher 与属性字段的来源语义、保真规则及跨来源合并门禁。
+- 更新 canonical build workflow，移除依赖旧 matcher 语义的固定重叠数断言，改为结构总数、来源覆盖和 pending/export gate 校验。
+
+### CI 与当前状态
+- 首轮 build Run `53109950249`：单元测试 1 项失败，原因是旧 leading-dot fixture 未显式声明 domain_suffix；已修复。
+- 修复后完整 canonical rebuild Run 以 GitHub Actions 最新记录为准；本日志提交时仍需等待新 build 成功与新 artifact。
+- Source 级原始文件 manifest 和 canonical evidence 仍保持不可变；但旧 Artifact 18380389283 的 matcher 语义来自旧转换逻辑，必须重新生成 canonical JSONL、label mapping queue 和 disjoint review queue。
+- 旧的 110 项决策报告标记为历史结果，不据此批准任何候选。下一步：等待 canonical rebuild 成功，读取新 artifact/queue，再对新 disjoint 候选并行重审。
+
+## 2027-01-01：修复 matcher 语义后的 disjoint 候选并行来源审查
+
+- 输入 canonical Artifact：18389848552 / Run 53110042532；canonical JSONL SHA256 由 queue summary 三方校验。
+- 新 disjoint queue 候选：24；本批一次性生成全部独立来源证据。
+- 逐候选读取完整 canonical records；对去重 Source 原始文件重算大小、SHA256、Git blob SHA，并与 Source manifest/canonical snapshot 比对。
+- 证据目录：reports/geosite-mapping-review-evidence-v2/；报告：reports/GEOSITE_DISJOINT_REVIEW_BATCH_003.md。
+- 所有候选 pending；不批准 alias、不创建 override、不改生产 canonical database、不开放 public export。
+- Actions Run：53110557940。
+
+## 2027-01-01：matcher 修复后的 canonical rebuild 与 24 项 disjoint 并行复核完成
+
+### Canonical rebuild
+- GitHub Actions Run `53110042532` success；Artifact ID `18389848552`。
+- canonical JSONL：251,107 条记录；SHA256 `8a000cb7919ea3d59db009a2a9a062ba0d134b84043988e9fa8905d35bd2bdd4`。
+- 正确的来源 matcher 归一化已写入 summary：v2fly domain -> domain_suffix、full -> domain；sing domain -> domain、domain_suffix -> domain_suffix。
+- 2,032 个映射候选重新分级：disjoint 24、exact-set 1,654、partial-overlap 354。旧版 110 项队列作废，不再作为当前决策依据。
+
+### Disjoint 24 项批量来源审查
+- Run `53110557940` success；Artifact `18389848552` / canonical build Run `53110042532`。
+- 24/24 项一次性生成证据至 `reports/geosite-mapping-review-evidence-v2/`；报告 `reports/GEOSITE_DISJOINT_REVIEW_BATCH_003.md`。
+- 审查 v2fly 1,545 条、sing 1,543 条 canonical records；重新校验 112 个唯一 Source 原始文件的大小、SHA256、Git blob SHA，并与固定 Source manifests 及 canonical snapshot 比对。
+- include provenance 429 条；同值重叠 616；typed matcher/value 重叠 616。注意：这些候选的 review_class=disjoint 是完整规则签名集合没有精确交集，不代表 matcher/value 字符串完全不重叠。
+- 全部 24 项继续 pending；批准 0、override 0、production merge 0、public export false。
+
+### 后续批量工作
+- 当前 review queue 仍有 exact-set 1,654 与 partial-overlap 354 共 2,008 项待完成技术/语义审查；应按批次/风险组并行处理，不恢复逐项人工单线程推进。
+- exact-set 仍需许可证、属性来源、provenance 和维护策略审核，不因规则集合相等而自动批准。
+- partial-overlap 必须拆分共同子集与残差，禁止整体 alias。
+- sing 固定数据 commit 不含 LICENSE 文件；独立 GPL-3.0-or-later LICENSE commit 的适用范围仍需作为单独授权政策记录，不能把后续 LICENSE 文件伪装成历史快照文件。
+
+## 2027-01-01：exact-set 与 partial-overlap 两个审查工作包并行完成
+
+- exact-set：1654 candidates；v2fly 22725 rules；sing 22725 rules；semantic overlap 22725；v2fly residual 0；sing residual 0；unique Source files 4761；include provenance 8727。
+- partial-overlap：354 candidates；v2fly 108013 rules；sing 104754 rules；semantic overlap 92766；v2fly residual 15247；sing residual 11988；unique Source files 2228；include provenance 82154。
+- 两个 matrix job 均对完整 canonical records 计算语义集合，并对唯一 Source 文件重新计算 SHA256、Git blob SHA、大小。
+- exact-set 仅表示当前语义签名集合相等，不代表许可证或跨来源 alias 已获批准。
+- partial-overlap 保留共同子集和两侧 residual，不批准整体 alias。
+- 两组均 pending；approved=0；override=0；production merge=0；public export=false。
+
+## 2027-01-01：2,032 项映射候选并行技术审计全部完成
+
+- disjoint：24/24；v2fly 1,545 / sing 1,543；typed matcher/value overlap 616；include refs 429；unique Source files 112。
+- exact-set：1,654/1,654；v2fly 22,725 / sing 22,725；完整 semantic overlap 22,725；residual 0/0；include refs 8,727；unique Source files 4,761。
+- partial-overlap：354/354；v2fly 108,013 / sing 104,754；semantic overlap 92,766；residual v2fly 15,247 / sing 11,988；include refs 82,154；unique Source files 2,228。
+- exact/partial 两个 matrix jobs 在 Run 53110765362 并行执行并成功；所有涉及的唯一 Source 文件均重新校验 SHA256、Git blob SHA、大小及固定 commit provenance。
+- 汇总报告：reports/GEOSITE_MAPPING_DECISION_MATRIX_003.md。
+- 2,032 项的来源级技术审计已全部完成，但所有 mapping 仍 pending；approved=0、override=0、production merge=0、public export=false。exact-set 仍需许可证/属性审批；partial-overlap 仍需物化共同子集和残差。
+
+## 2027-01-01：exact-set proposal 与 partial common/residual 保真物化
+
+- Actions Run：53111008534
+- Canonical Artifact：18389848552 / Run 53110042532
+- Exact-set：22725 source-paired proposals。
+- Partial：common 92766；v2fly residual 15247；sing residual 11988。
+- exact-set-proposals.jsonl.gz：4684455 bytes；SHA256 a7f0957fce2e0c0b68711492f6e767f6f75a91811942d1f76804bb94357d1a94。
+- partial-common-pairs.jsonl.gz：18159203 bytes；SHA256 2f3deb54eb54edc1ee02c4d9921d68a0e59d786c357f72cd8f2a63df5ecfe271。
+- partial-v2fly-residuals.jsonl.gz：2203015 bytes；SHA256 d3d0390df3de4405b6d8e60cd1e30ad8d89347d6439ebdc8c59a3af7db2be4d3。
+- partial-sing-residuals.jsonl.gz：1361844 bytes；SHA256 c61f2b65e926503293e1b62f98596a0859fe35bc5897b26eaa313815a81a50f6。
+- 全部记录保留 canonical IDs、matcher、属性、logical context、invert、source snapshots 与 provenance。
+- 物化内容仅作为 90 天 Actions Artifact；仓库只提交 manifest/summary，不把中间产物写入生产数据库。
+- approved=0；auto merge=false；production merge=0；public export=false。
+
+
+### 物化重复 Run 的提交冲突补记
+- Run `53111028935` 在更新换行处理后重复执行；四个压缩物化文件重新生成并上传成功，但最后 rebase 时与先完成的 Run `53111008534` 已提交的 summary/开发文档发生 add/add 与 content 冲突。
+- 该冲突是重复 workflow 对同一输出路径并发/串行重复发布造成，不是 canonical 数据或物化数据错误；未执行 force push，未覆盖 main。
+- 最终有效提交仍为 Run `53111008534` 的 commit `c950f190ab47216578fff22f79a42dd6b8d26345`，Artifact `18390450599`。已下载 ZIP 并独立解压核对四个 gzip 文件的记录数、压缩 SHA256 和大小，与 summary 一致。
+
+## 2027-01-01：纠正 sing-geosite GPL license_status 传播并重建下游证据
+
+- 回查用户上下文后确认：用户接受按上游开源许可证分发的总体原则，但没有找到将 repository-level GPL-3.0-or-later 明确适用于两个无父提交的 sing-geosite 分支快照的单独确认。Source 将两项标为 approved 是过度推断，已更正为 review。
+- Source main 新提交：`ca35792ad4b45f8bcbe15b93edb9354a353fa3b4`；stable/unstable 的 Source manifest 现包含 license_status=review、license_review_reason、独立 license commit 与数据快照 commit 的关系证据。
+- Database `parse_sing_geosite_srs.py` 已改为从 Source manifest 读取并传播 license_status/reason；schema 改为允许 approved/review/restricted 并要求 reason；新增单元测试验证 review 状态保留。
+- parse-sing、canonical build、disjoint audit、class audit 和 include audit workflows 的 Source ref 更新为上述新 commit；audit 脚本同步记录 license_status/reason。
+- 之前 Artifact 18389848552 / 18390450599 的 canonical source_snapshot 曾带有旧的 license_status=approved，因此必须标记为历史版本并重新生成；其规则内容/文件 hash 不代表当前许可证审批状态。
+- 重新生成 canonical artifact 后，需要刷新 24 disjoint、1,654 exact-set、354 partial 的 license evidence，再重新物化 proposals/residuals。所有公开导出继续关闭。
+
+
+- 新增 `docs/GEOSITE_ATTRIBUTE_SEMANTICS.md`，明确 source_label/base_label、label_attribute、rule_attributes 与 include_chain.attributes 的分层语义、属性筛选规则和可逆映射门禁。
+
+## 2027-01-01：exact-set proposal 与 partial common/residual 保真物化
+
+- Actions Run：53113122084
+- Canonical Artifact：18390642608 / Run 53112571019
+- Exact-set：22725 source-paired proposals。
+- Partial：common 92766；v2fly residual 15247；sing residual 11988。
+- exact-set-proposals.jsonl.gz：5183634 bytes；SHA256 e2849d0e682171c7cba6291f638b619d6e64c5609c7388332b8a5bfeea5b746e。
+- partial-common-pairs.jsonl.gz：20156839 bytes；SHA256 3e86d73f6d27225399389986501c68ebab9a07ac675d6381fc15fca4a87c1a02。
+- partial-v2fly-residuals.jsonl.gz：2241238 bytes；SHA256 e4912fc96256929e1fe0c91a9b357f5d3b1b3e39b9af49fdd5ee75807af016da。
+- partial-sing-residuals.jsonl.gz：1566249 bytes；SHA256 fe1be9185772b9ca8bcc1ade53c350a549f55b6b6f4d7100dff1ddc1484f42ec。
+- 全部记录保留 canonical IDs、matcher、属性、logical context、invert、source snapshots 与 provenance。
+- 物化内容仅作为 90 天 Actions Artifact；仓库只提交 manifest/summary，不把中间产物写入生产数据库。
+- approved=0；auto merge=false；production merge=0；public export=false。
+
+## 2027-01-01：修复 matcher 语义后的 disjoint 候选并行来源审查
+
+- 输入 canonical Artifact：18390642608 / Run 53112571019；canonical JSONL SHA256 由 queue summary 三方校验。
+- 新 disjoint queue 候选：24；本批一次性生成全部独立来源证据。
+- 逐候选读取完整 canonical records；对去重 Source 原始文件重算大小、SHA256、Git blob SHA，并与 Source manifest/canonical snapshot 比对。
+- 证据目录：reports/geosite-mapping-review-evidence-v3/；报告：reports/GEOSITE_DISJOINT_REVIEW_BATCH_004.md。
+- 所有候选 pending；不批准 alias、不创建 override、不改生产 canonical database、不开放 public export。
+- Actions Run：53113167321。
+
+## 2027-01-01：从中断处恢复——并行审计后处理、独立 include lineage 回查修复
+
+### 1. 执行前真实状态
+- 回读 main 的 README、DEVELOPMENT_PLAN、DEVELOPMENT_LOG、Source 当前固定快照和最新 Actions runs。
+- 确认 matcher 修复后的新队列已取代旧 110 项队列：disjoint 24、exact-set 1,654、partial-overlap 354；三类合计 2,032 项技术审计均已有并行 CI 结果。
+- 确认 Source sing-geosite stable/unstable manifest 的 license_status 已更正为 review；旧的 approved 状态 canonical artifact 不能继续作为有效许可证据。
+- 确认 Source 已在 main 完成 ipverse 四产品全量归档：294,806 个数据文件、172,032,760 bytes；Database 尚未实现 GeoIP 正式导入。
+
+### 2. 本轮 Database CI 失败根因与修复
+- Run 53113227317：include provenance auditor 找不到 exact-set-proposals.jsonl.gz。根因是 actions/download-artifact 将内容放入 geosite-mapping-materialization-005 子目录，而 workflow 将 artifact 根目录直接传给脚本。
+- 修复提交 168a73b899f76ad2ab98f70aeb29423e03b411cf：将 --materialization-dir 改为 /tmp/materialization/geosite-mapping-materialization-005。
+- Run 53113398971：路径修复后成功下载 artifact、编译脚本，但执行时触发 NameError: name 'origin_refs' is not defined。根因是 main() 内部计数器在嵌套函数中错误声明为 module global。
+- 修复提交 50d55f8caa0ac46e93c914934caf2f4feba3369f：将 origin_refs 与 edge_refs 的作用域声明改为 nonlocal，使用 main() 局部计数器。
+- 修复后 Run 53113553495 已启动；Source checkout 因固定快照包含约 300,609 个 Git tree entries，当前检查时仍在 checkout exact Source snapshot，尚无成功/失败结论。
+- 同一修复提交触发 Validate Database manifest Run 53113553452，已 completed/success；等待 include provenance 独立审计完成。
+
+### 3. Source publisher 尚存的独立阻断
+- Source Run 53111683710 的 publish workflow 在 immutable manifest 检查处失败：固定数据 commit 对应的旧 JSONL 与新 license review 元数据不同，publisher 按不可变保护拒绝覆盖。
+- 该失败不是文件内容 hash 或上游 commit 不匹配，而是数据快照不可变身份与可变许可证审查状态被放在同一版本文件中。
+- 不删除 immutable guard，不覆盖旧 manifest。下一步需要设计 license-policy revision 独立版本化（例如 manifest policy revision / sidecar），并同步 Database 读取逻辑，确保旧 approved 记录不会被下游误读。
+
+### 4. 文档同步
+- Database README 已更新：记录 2,032 项并行技术审计完成、24/1,654/354 新队列分类、exact/partial 规则数量、所有 mapping pending、sing 许可证 review、include lineage CI 修复状态。
+- README 同时同步 Source ipverse 四产品已完成归档，但 Database GeoIP importer 尚未实现的边界。
+- 不将 README 文档更新误写成生产 snapshot、mapping approval 或公开导出完成。
+
+### 5. 当前门禁与下一步
+- mapping approved=0；override=0；production merge=0；public export=false。
+- 继续等待 Run 53113553495；若仍失败，读取完整 job log 并继续修复，直到 include origin / include edge / chain continuity / matcher / attributes 的独立回查真正通过。
+- 修复 Source immutable manifest 的许可证政策版本化，刷新 Source file-level manifest，并重建当前 review-status canonical artifact。
+- 之后并行刷新 24 disjoint、1,654 exact-set、354 partial 的 license evidence 与 proposals/residuals；不按单项逐条串行。
+- 启动 Database GeoIP importer 与 schema 设计，消费 Source 已归档的四个 ipverse CC0 产品；GeoIP 与 GeoSite 独立处理。
+- 完成 license / attribute / include closure 决策前，不批准跨源 alias、不构建正式 canonical production snapshot、不开放 Rules Raw 发布。
+
+## 2027-01-01：include provenance auditor 第三轮修复——多来源 snapshot 与 provenance 对应关系
+
+- Run 53113553495 在路径和作用域修复后继续执行，暴露第三个真实逻辑问题：ValueError: origin snapshot provenance mismatch: bytedance:145。
+- 下载并解压实际 materialization artifact 18391102556，检查 partial-common-pairs.jsonl.gz 中的 bytedance canonical record，确认一个 canonical record 可合并多个 v2fly 来源文件贡献（例如 data/bytedance 与 data/lark），因此 source_snapshots 是多文件集合；每条 provenance 只对应其中一个来源文件。
+- 原 auditor 错误地要求每条 provenance 的 source_path 必须等于该条 provenance 的 origin_label，导致同一 canonical record 中其他合法来源 snapshot 被误判。该检查逻辑不符合 provenance 合并模型。
+- 修复提交 b8999cea86389d9f3811503f404e5a0489f6796d：先独立遍历 record.source_snapshots，逐个按其 source_path 重新读取原始文件并验证 commit / content SHA256 / Git blob SHA；再逐条遍历 provenance，按 source_record_id 回查对应标签和原始行。多来源记录不再要求所有 snapshots 指向同一 origin label。
+- 新的独立回查 Run 53113727274 已触发；截至本日志更新时，job 正在 checkout 固定 Source snapshot，尚未执行到 auditor，不能写成成功。
+- 之前三次失败均保留历史记录：第一次 artifact 路径错误；第二次计数器作用域 NameError；第三次多来源 snapshot 误判。修复均通过新的 commit 触发完整 workflow，而不是篡改旧 run 结论。
+- 下一步：等待 Run 53113727274。若通过，核验输出 summary 的 source files / provenance / include edge 数量并确认 workflow 自动提交报告；若失败，读取新的完整日志继续修复。
+- mapping approved=0；override=0；production merge=0；public export=false。
+
+## 2027-01-01：物化候选 include provenance 独立回查
+
+- 固定 v2fly commit：a54b319844636541ebe75d7b0d35cf390cd631a6
+- 物化记录引用：142726
+- origin provenance：134333
+- include edge 引用：149320
+- 去重 include edges：1834
+- 重新校验 Source 原始文件：1568
+- 已逐条核对 include_record_id、原始行号、目标标签、属性筛选、链连续性、循环和 origin raw_line。
+- 本次只验证来源 lineage，不批准映射，不合并规则，不开放 public export。
+
+## 2027-01-01：include provenance 独立回查完整通过（Run 53113897847）
+
+- 最新 workflow Run `53113897847`（commit `a9993ad9ed2035b78bd7cb51d6ff3e3da6986354`）全部 job steps completed/success。
+- 成功回查 142,726 条 materialized record references、134,333 条 v2fly origin provenance、149,320 条 include edge references、1,834 条唯一 include edges。
+- 重新读取并计算 1,568 个固定 Source 文件的 hash；source_file_integrity、include_chain_continuity、include_directive_targets_and_attributes、origin_raw_lines_match_source、origin_matcher_and_attributes_match_canonical 均为 verified。
+- 审计报告与 summary 已由 workflow 自动提交到 main，提交 `14426b9`；文件位于 `reports/geosite-include-provenance-audit-001/`。
+- 前三轮失败根因分别为 artifact 目录层级、Python 计数器作用域、多来源 snapshot 误判；本轮修复后完整回查成功。此前 rebase 冲突通过 workflow 显式 checkout 当前 main 解决。
+- 本次只完成来源证据完整性核验，不授予任何 mapping 审批：approved=0，public_export_allowed=false。
+- 下一步并行处理 Source immutable manifest 的许可证政策版本化、sing-geosite review 状态证据重建、GeoIP importer 及 2,032 项 mapping 的许可复核。
+
+## 2027-01-01：Database 实装 Source 当前许可证政策指针校验器
+
+- 新增 `tools/validate_source_policy_index.py`：验证 index schema/type、source 唯一性、commit SHA、policy revision 格式、manifest path 安全性、目标文件存在性、逐行 JSONL 合法性、source_id/commit 一致性、policy revision 重算、license_status 和 public_distribution_allowed 一致性。
+- 校验器按 Source publisher 完全相同的规范化 JSON 规则重算 SHA256 前16位，防止 index 指针与 manifest 内容脱节。
+- 新增 `tests/test_source_policy_index.py`：覆盖当前 review 指针、历史 approved manifest 与 current review index 不一致、manifest 缺失、路径穿越四种情形。
+- Run 53118068126（工具提交 2fdeb44）成功，证明新增校验器可编译并触发 CI；随后 Run 53118073346 的单元测试发现测试夹具错误：测试把 index 顶层当作 source entry 修改，未真正改变 `sources[0]`，因此预期错误没有产生。
+- 修复提交 0dd0750639d508bcbdef2a147692f3956ba6273e：改为修改嵌套 source entry 的 license_status 与 public_distribution_allowed。Run 53118174545 的 Validate internal fixture、Validate public DB-IP fixture、Run unit tests 均已通过；当前仅剩 post-checkout 清理步骤，待 workflow 最终 completed。
+- 该工具尚未连接生产 Source index 下载/Database importer；当前是可执行验证组件和回归测试，不代表 Database 已导入全部 Source manifests。
+- Source current policy index 尚待 Source publisher CI 成功生成并提交；在此之前所有 sing-geosite 历史 approved artifact 仍按 review 隔离。
+
+## 2027-01-01：Source current policy index 跨仓库 CI 验证通过；ipverse GeoIP parser 首轮实现
+
+### 1. Source policy index 消费闭环
+- Database workflow 新增从 Source main Raw 下载 `license-policy-index.json` 和其指向的 7 个不可变 JSONL manifest；使用 7 路并发下载，避免串行下载 15MB manifest 的长等待。
+- Run 53118615942 completed/success：Database fixture tests、单元测试、Source current index 与全部 7 个当前 manifest 的实际下载/哈希 revision 校验全部通过。
+- 后续 Run 53118954493 completed/success：在新增 GeoIP parser 代码同时再次验证真实 Source policy index，unit tests 115/115 通过，Source index download 和 policy index validation 均成功。
+- 该步骤目前是 Database CI 的在线跨仓库门禁；生产 canonical import / snapshot 尚未接入。sing stable/unstable 继续由 current index 强制标记 review、public=false。
+
+### 2. ipverse GeoIP 第一版标准化实现
+- 新增 `schemas/geoip-source-record.schema.json`，明确区分 `asn-origin-prefix`、`rir-delegated-country`、`network-registration-country`、`asn-registration-metadata` 四种语义。
+- 新增 `tools/parse_ipverse_geoip.py`：流式读取四个 Source 产品 JSONL manifest，逐文件验证大小、SHA256、Git blob SHA；再解析 ASN prefix、RIR delegation country、network registration country 和 as.csv ASN metadata。
+- 每条标准化记录保留 source_id、产品、repository、固定 commit、原始 source_path、CC0 license、license_scope、captured_at、tree SHA、LICENSE/README hashes、原始 Git blob SHA、SHA256 与 size。
+- 56 个 as-ip-blocks 元数据缺失项允许 handle/description 缺失，不伪造补值；country-ip-blocks 与 geo-ip-blocks 不合并，避免把 RIR 注册国家和网络注册国家误称为真实流量地理位置。
+- as.json 目前只执行文件级 SHA256/Git blob/size 验证并保留原始文件，尚未纳入 ASN metadata 标准化；当前 importer 不声称完整消费 as.json。
+- 新增 7 项 parser / integrity tests。Run 53118954493 success，unit tests 115/115；之前测试失败的根因是测试 CSV fixture 写入了字面量 `\\n`，已改为真实 LF；哈希失败测试也改用临时文件，使其先通过 size 检查再验证 SHA256 拒绝。
+
+### 3. 当前未完成边界
+- parser 目前已实现并通过单元测试，但尚未在 CI 中 checkout Source 全量数据并实际运行 294,806 文件导入；尚无真实标准化输出、全量 prefix 数量或生产 GeoIP snapshot。
+- CLI 需以 Source 仓库 checkout 为 `--source-root`，`--summary-dir` 指向 `manifests/generated/geoip/ipverse`，`--output-dir` 指向临时构建目录，schema 使用 `schemas/geoip-source-record.schema.json`。
+- 需要进一步处理 as.json 与 as.csv 一致性、统计 56 个 warning、前缀去重/冲突报告、country semantics、输出记录数和完整 provenance coverage。
+- Rules 仍未接入 GeoIP 标准化结果；公开导出继续关闭。
+
+## 2027-01-01：GeoIP importer 改为文件清单与规范化记录分离；端到端 fixture CI 通过
+
+- 规模评估发现：若把 Git blob SHA、SHA256、LICENSE/README 证据重复写入每条 prefix 记录，约 170 万条输出会产生大量冗余。因此在真实全量导入前调整为规范化两层结构。
+- 新增 `schemas/geoip-source-file.schema.json`：一条输入文件一条 inventory record，包含 source_file_id、source_id/product、commit/path、Git blob SHA、SHA256、size、CC0 license scope、captured_at、tree SHA、LICENSE/README hashes。
+- 调整 `schemas/geoip-source-record.schema.json`：每条标准化 prefix / ASN metadata 记录只引用确定性 `source_file_id`，不再重复嵌入文件级哈希和许可证据。
+- 调整 `tools/parse_ipverse_geoip.py`：逐文件流式校验 Source manifest 和原始文件，分别输出 `*.source-files.jsonl`、`*.records.jsonl` 与 `source-snapshots.json`；as.json 文件级完整性已校验并列入 inventory，但语义归一化仍等待 CSV parity review。
+- 新增端到端四产品 fixture：模拟 as-ip-blocks、country-ip-blocks、geo-ip-blocks、as-metadata（含 as.csv + as.json），真实调用 CLI，验证 4 个产品均输出文件 inventory 与 records，并校验 Source 文件 Git blob SHA / SHA256 / size 和两个 Schema。
+- 本轮测试迭代中先后发现并修复测试 JSONL 换行转义错误，以及 as.csv record 中残留旧 provenance 字段；最终 Run 53119444470 completed/success，118/118 unit tests，Database fixture tests、在线 Source policy index 下载和校验全部通过。
+- 当前只完成 parser / schema / CLI 的端到端小型 fixture 验证；尚未 checkout Source 全量 294,806 个文件执行真实导入。
+
+## 2027-01-01：启动 ipverse GeoIP 四产品真实全量导入工作流
+
+- 新增 `.github/workflows/import-ipverse-geoip.yml`，通过 sparse checkout 固定 Source 仓库 commit `a2296df63c076bd406ef5a0d1442e60d25c00cec`，只检出 `sources/geoip/ipverse` 与 `manifests/generated/geoip/ipverse`。
+- 工作流实际运行 parser CLI，逐文件校验 SHA256、Git blob SHA、大小，核对文件总数/总字节数与产品 summary，检查 56 个 as-ip-blocks metadata warning，并核对 prefix record counts 与 summary validation counts。
+- 输出按文件分离的 source inventory JSONL、normalized records JSONL、source-snapshots.json，并上传 GitHub Actions artifact（30 天）。
+- Run `53119692827` 已启动；截至本日志提交时仍在 Checkout pinned Source archive (sparse)，尚未进入全量 parser。不能写成全量导入完成。
+- 当前预期输入规模：294,806 个数据文件、172,032,760 bytes；预期 prefix records 1,574,932（625,935 + 250,989 + 698,008），as.csv ASN metadata 126,882 条；as.json 暂时只进入 source file inventory。以上是 summary 预期值，必须以本轮成功输出为准。
+- 如果出现文件缺失、哈希不符、count mismatch、非规范 CIDR 或记录 Schema 错误，工作流 fail-closed，不会上传部分产物。
+
+## 2027-01-01：首次真实全量导入失败——ipverse 同产品存在 JSON 与 plaintext 双格式
+
+- Run 53119692827 已完成 Source sparse checkout 和依赖安装，但 parser 在处理 as-ip-blocks 时失败：`JSONDecodeError: Expecting value: line 1 column 1`。
+- 根因：ipverse as-ip-blocks 并非所有文件都是 JSON；每个 ASN 同时包含 aggregated.json、ipv4-aggregated.txt、ipv6-aggregated.txt。country-ip-blocks 同样包含 aggregated.json 与 IPv4/IPv6 plaintext；geo-ip-blocks 使用 country/<cc>/<cc>.json 与 <cc>-ipv4.txt / <cc>-ipv6.txt。
+- 这些 plaintext 文件是 JSON 结构化数据的同产品替代格式，不应重复导入 prefix records；但必须逐文件 hash 验证并写入 source-files inventory。
+- 修复提交 `6231c841e0fe35ae8c51f010e68b17c00d466174`：三个 prefix 产品仅解析 `.json`，`.txt` 只校验并列入 raw alternative inventory；as-ip-blocks 的 56 个 metadata warnings 只在 JSON 记录上统计。
+- 新增端到端 fixture，覆盖三个 prefix 产品的 JSON + plaintext 双格式，验证 TXT 不重复产生 prefix records，文件 inventory 仍完整。
+- 新 Run `53120070785` 正在执行 Source sparse checkout；Validate Run `53120095367` 正在执行单元测试。尚未得到修复后全量导入结果。
+
+## 2027-01-01：GeoSite canonical build 改为消费最新 Source license policy revision
+
+- 审查 `.github/workflows/build-canonical-geosite.yml` 发现旧 Source pin `ca35792ad4b45f8bcbe15b93edb9354a353fa3b4` 早于 sing-geosite license_status 从 approved 更正为 review，旧工作流可能重新生成错误的 approved candidates。
+- 更新 Source pin 至 `a2296df63c076bd406ef5a0d1442e60d25c00cec`，该 commit 包含 current `license-policy-index.json`、sing stable/unstable review 状态的 UPSTREAM_MANIFEST 与 policy-versioned manifests。
+- 改用 actions/checkout sparse checkout，只取 GeoSite manifests、v2fly domain-list-community、sing-geosite stable/unstable，避免下载无关的 172MB GeoIP 归档。
+- 新增 preflight：current index 中两个 sing source 必须 review 且 public_distribution_allowed=false；UPSTREAM_MANIFEST license_status 必须与 index 的 current commit/status 对齐。
+- 首次 workflow 修改误假设 UPSTREAM_MANIFEST 存在 public_distribution_allowed 字段；实际 schema 没有该字段，已修正为只核对 manifest license_status，并以 index 检查 public_distribution_allowed。
+- 首个 Run 53120371987（旧断言）正在执行；修正后 Run 53120388894 已排队。只有修正后的 run 成功并检查候选记录 source_snapshots license_status 全部 review，才能确认 stale approved artifact 被消除。
+- 此次重建仍只生成 pending review candidates；approved=0，cross-source auto merge=false，public_export_allowed=false。
+
+## 2027-01-01：第二轮全量导入暴露 per-file metadata 计数差异
+
+- Run 53120070785 在双格式解析修复后已成功处理 Source files 并完成 hash/size 检查，但在 as-ip-blocks prefix count reconciliation 失败：expected 625,935，实际 prefix records 528,156。
+- 差值 97,779 与 as-ip-blocks 结构化 JSON 文件数完全一致，说明 Source summary validation_record_count 不仅统计 prefix records，还包含每个 JSON 文件的一条 ASN metadata record。
+- 同一模型适用于 country-ip-blocks 与 geo-ip-blocks：每个结构化 country JSON 除 prefix records 外，还应输出一条 country metadata record；否则会分别少 238 和 253 条记录。
+- 修复提交 `88ff099ecd0157a8d0cda51565901e3414cd3d76`：为每个 as-ip-blocks JSON 输出 `asn-origin-metadata`，为 country / geo JSON 分别输出 `rir-delegated-country-metadata` / `network-registration-country-metadata`；所有记录仍通过 source_file_id 引用同一文件 inventory。
+- 更新 record schema，新增 country-metadata dataset_kind 与三类 metadata semantics；ASN metadata 仍区分 as-ip 来源和 as.csv 注册来源。
+- 更新 Egern renderer：country metadata 本身没有匹配值，不输出空规则；继续从 prefix records 生成语义隔离的 CIDR set。
+- 新增测试覆盖 metadata + prefix 两层记录。新全量导入 Run 等待 parser/schema/test commits 完成后触发；本轮尚无全量导入成功结果。
+
+## 2027-01-01：canonical build sparse checkout 路径修复
+
+- Run 53120388894 的 Source checkout 和 license preflight 均成功，但 v2fly parser 失败：仍有两个 `--manifest` 参数指向旧 `/tmp/geosite-source/...` 路径，而 Source 已改为 checkout 到 `geosite-source/`。
+- 根因是第一次替换只修改了 `--data-root` 与 `--source-root`，遗漏 v2fly 与 include expander 的 manifest 路径。
+- 修复提交 `4a0be8d8017ae774370444b9c160b5554883c05a`：统一将 workflow 中所有 `/tmp/geosite-source/` 改为 `geosite-source/`。新 Run `53120577756` 已排队。
+- 当前 run 53120388894 的 sing parser、candidate builder 等步骤因 v2fly step 失败而被跳过；不能把它视为 candidate rebuild 成功。
+
+## 2027-01-01：妙思正式接管与阶段 0 基线记录（Database）
+
+### 授权与分工
+- 用户已确认妙思拥有三仓库完整权限并完全接手 GeoSite-GeoIP-Source、GeoSite-GeoIP-Database、GeoSite-GeoIP-Rules，负责日常维护、修复错误与保证项目运行稳定。
+- 妙思负责工程执行与总协调；ChatGPT 在阶段门禁、许可证等关键节点独立审查；用户保留许可证风险、批量审批策略、存储迁移、客户端优先级与正式公开发布决策。
+- 底线不变：review/restricted 数据不得进入公开分发；技术规则相同不代表许可证允许合并；RIR 注册国家不得冒充真实 IP 地理位置；未经用户批准不得开启公开导出；不得自动批量批准 pending mapping；构建失败保留上一版有效产物。
+- 所有修改走独立分支与 PR，不直接推送 main。
+
+### 开发文档规范
+- 每次推进必须在本文件用中文详细记录：推进详情、当前进度、是否成功、失败原因与修复方法、后续安排，并附测试结果、提交 SHA 与 CI 记录。
+- 状态结论以最新实测为准；旧结论被推翻时必须明确标注作废，不得让新旧数字并存而不说明。
+
+### 当前进度（阶段 0 实测）
+- 基线 HEAD：`cf1bd9d066906c36c1f0bcea3ebfdb73a01e32a2`（main，工作区干净，跟踪文件 265，workflows 14，schemas 8，tools 25）。
+- 已有资产：v2fly 全量解析、sing SRS 解码、canonical candidates 与 2,032 项 mapping 队列；mapping 全部 pending、approved=0、production merge=0、public_export=false。
+- 未完成：GeoIP 全量导入最终对账、内部生产 snapshot、Rules 交接。README 中 mapping 队列存在两个版本数字（旧 1,401/521/110 与修复后 1,654/354/24），真值待重跑审计确认。
+- 历史失败记录（接管前日志已有）：ipverse 双格式重复计数、per-file metadata 计数差 97,779、canonical sparse checkout 路径遗漏，均已有修复提交；最终全量 CI 结果须在阶段 1 对账中复核，不得凭日志宣称成功。
+
+### 本次推进详情
+- 完成接管计划、阶段 0 本地实测与关键计数核对；本 PR 追加本接管记录，作为写入权限验证的第一步。
+
+- 本次推进是否成功：接管记录与阶段 0 基线核验成功；本 PR 仅追加开发文档，不修改代码与数据，不开启公开导出。
+- 失败与修复：本次无新增失败。已知问题与修复安排见下文“后续安排”；后续每次失败必须在此记录根因、修复提交与复验结果，未复验不得宣称成功。
+- 测试结果：阶段 0 本地实测三仓库合计 270 tests 全部通过（Source 136、Database 118、Rules 16；Python 3.12.3，`python -m unittest discover -s tests`，venv 位于仓库外）。测试以 fixture 为主，全量数据路径仍需阶段 1 对账复现。
+- 提交与 CI：基线 HEAD 见下文；本 PR 的提交 SHA 与 CI 结果以 PR 页面为准，合并后在下一次推进记录中回填核对。
+
+### 后续安排
+1. 阶段 1 第一步全量对账：本地/CI 复现 v2fly 解析计数与 ipverse GeoIP 全量导入计数，核对 mapping 队列真值，差异逐项记录根因。
+2. 仅用 v2fly（MIT）+ ipverse（CC0）生成内部生产 snapshot（public_export=false），保留 provenance 与许可证义务，失败保留上一版。
+3. mapping 批量批准必须先经用户批准策略与证据标准，代理不得自行批准；sing 数据保持 review 隔离。
+4. 合并一次性审计 workflow、Actions pin SHA、补 .gitignore、修正 docs 中 GEBSITE 拼写并同步引用；根目录 LICENSE 待用户决策。
+
+## 2027-01-01：阶段 1 PR-1 canonicalize 支持 v2fly-only 构建
+
+### 推进详情
+- 阶段 1 最小闭环仅使用 v2fly（MIT）+ ipverse（CC0）；sing-geosite 许可证状态为 review，不得进入闭环产物。
+- 修改 `tools/canonicalize_geosite_candidates.py`：`--sing` 改为可选参数，省略时只构建 v2fly canonical 记录；summary 新增 `input_families` 明确登记实际输入来源族，避免用空文件绕过必填参数导致 summary 误报 sing 参与。
+- 输入 JSONL 改为流式逐行读取，输出改为流式逐行写入，降低全量 canonical（约 122,085 条）构建的内存峰值；去重、provenance 合并、跨源不自动合并与 `public_export_allowed=false` 语义不变。
+- 新增 2 项测试：函数级 v2fly-only（无 sing 输入）与 CLI 级省略 `--sing`，断言 input_families、跨源候选组为 0、公开导出关闭、许可证状态保留 approved。
+
+### 当前进度
+- 阶段 0 基线完成，三仓库接管日志 PR #1 已合并；本 PR 为阶段 1 第一个代码 PR（Database PR-1）。
+- 全量对账与 snapshot 设计并行推进中；内部 snapshot 构建器与 manifest schema 为后续 PR。
+
+### 是否成功、失败与修复
+- 本次推进成功：本地全套测试通过（见下）。
+- 失败记录：无新增失败。设计审查发现的既有缺陷（canonicalize 强制要求 sing 输入、输出整串拼接内存峰值）已在本 PR 修复；Egern renderer 拍平 label 等缺陷在 Rules 后续 PR 修复。
+
+### 测试结果
+- 本地：`python -m unittest discover -s tests`，120 tests OK（原 118 + 新增 2），Python 3.12.3。
+- CI：以本 PR checks 为准；合并后在下一次记录回填核对。提交 SHA 以 PR head 为准。
+
+### 后续安排
+1. PR-2：内部 snapshot manifest schema + validator（public_export 恒 false、来源白名单）。
+2. PR-3：snapshot 构建编排器（staging、原子发布、失败保留上一版）并本地全量首跑对账。
+3. 全程不开启公开导出、不批量批准 pending mapping、sing 数据保持 review 隔离。
+
+## 2027-01-01：阶段 1 PR-2 内部 snapshot manifest schema 与 validator
+
+### 推进详情
+- 回填 PR-1 记录：Database PR #2（canonicalize v2fly-only）CI validate Run 53126265275 与 build Run 53126265355 均 success，已合并，合并提交 9aebc07。
+- 新增 `schemas/internal-snapshot-manifest.schema.json`：`publication_target` const `internal`、`public_export` const `false`——开启公开导出必须升 schema 版本并经用户单独决策，不能改 flag。`sources` 恰 5 项且 `license_status` 只能为 `approved`；`data_files` 登记 path/role/source_id/record_count/size_bytes/sha256/schema；另登记 `license_files`、`counts`（v2fly 与 ipverse 分产品/分 semantics）、`excluded_from_client`、`generation`、`validation`、`build_id` 与 Source/Database 固定 commit。不复用 database-input-manifest 的逐条 records（对 180 万条记录不可行），字段风格与其对齐。
+- 新增 `tools/validate_internal_snapshot.py`：校验 manifest schema 与 const、五来源白名单精确映射（v2fly MIT/repository；ipverse 四产品 CC0-1.0，geo 为 repository scope、余为 dataset scope；review/restricted/未知来源一律拒绝）、data_files 恰为预期布局且逐个存在并 size/sha256/record_count 一致、counts 汇总一致（by_product/by_semantics 求和、与数据文件实数对账）、canonical 记录全量流式校验 `public_export_allowed=false` 且 source_snapshots 全 MIT/approved 且来源族仅 v2fly、geoip 每条 record 的 `source_file_id` 引用完整且 semantics 与产品对应、source-files 计数与 commit 与 manifest 一致、`licenses/` 五份许可文本存在且 sha256 与登记一致。校验失败退出码 2 并逐项报错。
+- 新增 `.gitignore`：`build/`（snapshot 数据不进 Git）、`__pycache__/`。
+- 新增 9 项测试（`tests/test_validate_internal_snapshot.py`）：正例 fixture 通过；负例逐一拒绝——`public_export=true`、review 来源、未知（sing）来源、data_file sha 篡改、计数篡改、悬空 `source_file_id` 引用、缺 LICENSE、canonical 记录 `public_export_allowed=true`。
+
+### 当前进度
+- 阶段 1 Database PR-1 已合并（9aebc07）；本 PR 为 PR-2（manifest 契约层）。全量对账真值已定：v2fly 1,572 文件/43,754 原始/1,836 include/125,286 contributions/canonical 122,085；ipverse 294,806 文件/1,701,814 记录。
+- 产物先不公开：snapshot 数据不进 Git，只提交 manifest 副本（PR-3）；sing 保持 review 隔离，未进入白名单。
+
+### 是否成功、失败与修复
+- 本次推进成功：本地全套测试通过（见下）。
+- 失败记录：无。本机新克隆触发执行风险检查，未使用该克隆；以连接器取远端 main（9aebc07）文件为基线同步本地工作副本，避免旧基线整份覆盖。
+
+### 测试结果
+- 本地：`python -m unittest discover -s tests`，129 tests OK（原 120 + 新增 9），Python 3.12.3。
+- CI：以本 PR checks 为准（validate workflow 覆盖 schemas/tools/tests 路径）；合并后在下一次记录回填核对。提交 SHA 以 PR head 为准。
+
+### 后续安排
+1. PR-3：`tools/build_internal_snapshot.py` 编排器（staging、manifest 最后写、原子发布、current 符号链接切换、保留最近 2 版、失败保留上一版、空间预检、build_id 确定性、幂等）+ fixture 端到端/失败保留/幂等测试；合并前本地全量首跑对账真值，manifest 副本提交 `reports/internal-snapshot-manifest.json`。
+2. PR-4：CI workflow 固定 Source commit 构建 snapshot 并上传 artifact（名含 build_id）。
+3. 全程不开启公开导出、不批量批准 pending mapping、sing 数据保持 review 隔离。
+
+## 2027-01-01：阶段 1 PR-3 内部 snapshot 构建编排器与本地全量首跑
+
+### 推进详情
+- 回填 PR-2 记录：Database PR #3（manifest schema 与 validator，head 31a0ef8）CI validate Run 53127516970 success，已合并，合并提交 4d4da8b。
+- 新增 `tools/build_internal_snapshot.py` 编排器：子进程依次调用现有 parse_v2fly → validate_geosite_rule_records → expand_v2fly → canonicalize（v2fly-only，不传 `--sing`，并断言 summary `input_families` 仅 v2fly）→ validate_geosite_canonical_candidates → parse_ipverse（四产品），不重写解析逻辑。启动空间预检（默认 ≥2GB，不足提前失败，避免 /tmp 512M tmpfs 写满）；五来源 upstream pin 写死在构建器常量中，manifest/summary 与 pin 或许可证不符即拒绝（防静默换源，变更 pin 须走 PR）；LICENSE 文本拷贝入 `licenses/` 并校验 sha256（MIT notice、CC0 provenance）。
+- 发布语义：staging 目录构建、中间文件（parse/expanded）发布前删除不进 snapshot、`manifest.json` 最后写、全量 `validate_internal_snapshot` 校验通过后 fsync 并 `os.rename` 原子发布、`current` 符号链接以临时链接 + `os.replace` 原子切换、保留最近 2 版成功 snapshot。任一步失败：staging 改名 `.failed-<build_id>-<时间>` 保留现场（只留最新 1 份），`current` 与上一版不动，退出码非零。
+- `build_id` 确定性：UTC 日期前缀 + sha256（排序后的五来源 pin + builder 版本/文件 hash + manifest schema 文件 hash）前 16 位；同输入重跑命中已发布且校验通过的同 build_id snapshot 直接复用（幂等，不覆盖）。`--assert-stage1-counts` 时计数必须与阶段 1 对账真值逐项相等，偏差即失败查因，不改预期迁就。
+- 新增 5 项测试（`tests/test_build_internal_snapshot.py`，小型假 Source 树含 include+attribute 与 ipverse 四产品各 1 结构化文件）：fixture 端到端构建与 manifest/计数/current 断言、幂等重跑、注入坏数据失败保留上一版且 current 不变、pin/许可证漂移拒绝、空间预检失败关闭。
+
+### 本地全量首跑对账（合并前实测）
+- 命令：`python tools/build_internal_snapshot.py --source-root <Source 本地克隆> --output-root <工作区磁盘>/snapshots --database-commit 4d4da8bb951120dd3e866085443085c640eccc0f --assert-stage1-counts`，输出在工作区磁盘（非 /tmp）。耗时 9 分 27 秒（566.5s），snapshot 体积 1,354,417,741 bytes（约 1.35GB，未压缩），build_id `20270101-4e4359531611fc91`，`current` 已切换，validator 全量校验通过。
+- 计数逐项与真值一致、零偏差：v2fly 1,572 文件 / 43,754 原始 / 1,836 include / 125,286 contributions / canonical 122,085 / labels 1,572 / 带 attributes 的 expanded 记录 11,970；ipverse 294,806 文件（逐文件 size/SHA256/Git blob SHA 校验）/ 1,701,814 记录（as-ip-blocks 625,935、as-metadata 126,882、country-ip-blocks 250,989、geo-ip-blocks 698,008）；semantics 分布 asn-origin-prefix 528,156、asn-origin-metadata 97,779、rir-delegated-country 250,751、rir-delegated-country-metadata 238、network-registration-country 697,755、network-registration-country-metadata 253、asn-registration-metadata 126,882。1,828,696 − 1,701,814 = 126,882 为 as.json 未规范化口径差（设计如此）。
+- manifest 记录的 Source commit 为本地克隆 HEAD `750735a81f13f42cc97d17de410604e6f332dc0e`（实际使用的数据）；远端 Source main `be28524` 仅多接管日志文档提交，v2fly/ipverse 数据与五来源 pin 不变，PR-4 CI 将固定 `be285244dd2e0f2c11e313818887d075cd610da1` 复跑并以同一真值断言验证等价。manifest 记录的 Database commit 为构建时 main `4d4da8b`（PR-2 合并提交）；构建器代码本身在本 PR 中，build_id 由 pin+builder/schema 文件 hash 决定，不依赖该字段。
+- snapshot 数据不进 Git；仅 manifest 副本提交 `reports/internal-snapshot-manifest.json`（元数据可审计）。`excluded_from_client` 登记 asn-origin-prefix 528,156（逐 ASN 文件约 19 万个，阶段 1 不生成、数据完整保留）与 country-metadata 491。
+
+### 当前进度
+- 阶段 1 Database PR-1（9aebc07）、PR-2（4d4da8b）已合并；本 PR 为 PR-3，本地全量首跑已完成且对账零偏差。
+- 产物先不公开：`public_export=false`，无公开导出、无 pending mapping 批量批准、sing review 数据未进入 snapshot。
+
+### 是否成功、失败与修复
+- 本次推进成功：fixture 测试与本地全量首跑均通过（见下）。
+- 失败记录：无新增失败。canonical JSONL 实测 184,861,981 bytes，高于设计估算约 110MB；snapshot 总体积约 1.35GB，CI artifact 体积与耗时在 PR-4 实测后记录，必要时再评估 gzip 存储编码（不改记录格式）。
+
+### 测试结果
+- 本地：`python -m unittest discover -s tests`，134 tests OK（原 129 + 新增 5），Python 3.12.3。
+- 本地全量首跑：`--assert-stage1-counts` 通过，validator 全量校验通过，build_id `20270101-4e4359531611fc91`。
+- CI：以本 PR checks 为准（validate workflow 覆盖 tools/tests 路径）；合并后在下一次记录回填核对。提交 SHA 以 PR head 为准。
+
+### 后续安排
+1. PR-4：CI workflow 固定 Source commit `be285244dd2e0f2c11e313818887d075cd610da1`（显式变更并记录理由）构建 snapshot 并上传 artifact（名含 build_id），验证 workflow 成功与 artifact manifest 校验。
+2. Rules 侧消费 snapshot 生成 internal Egern 产物（后续 PR）。
+3. 全程不开启公开导出、不批量批准 pending mapping、sing 数据保持 review 隔离。
+
+## 2027-01-01：阶段 1 PR-7 文档收口与真值对齐（Database）
+
+### 推进详情
+- 回填 PR-3 记录：Database PR #4（内部 snapshot 构建编排器，head a0e696c）CI Run 53129568289 success，已合并，合并提交 7307886（本地 134 tests）。此前 PR #3（manifest schema+validator）合并 4d4da8b，CI Run 53127516970 success，129 tests。
+- 本 PR 为设计 PR-7 的 Database 部分（文档收口）：README 状态段与真值对齐并设「阶段 1 收口状态（单一事实源）」——mapping 队列真值 exact-set 1,654 / partial-overlap 354 / disjoint 24 全部 pending，旧 1,401/521/110 明确标注作废（matcher 语义错误时期产物）；GeoIP 全量导入已本地跑通 1,701,814 条，写明口径差等式 1,828,696 = 1,701,814 + 126,882（as.json 未规范化，设计如此，待 CSV parity review）；内部 snapshot build_id `20270101-4e4359531611fc91` 与计数（v2fly canonical 122,085、ipverse 1,701,814、public_export=false、数据不进 Git）；测试数 134。删除/改写 README 尾部多段过时状态（「尚未全量导入」「等待新一轮验证」「尚无生产 snapshot」等），冲突旧结论以收口段为准。
+- `docs/PIPELINE.md` 补内部生产 snapshot 阶段：构建器命令链、manifest 契约与 const 门禁、staging/原子发布/current 切换/失败保留上一版、数据不进 Git、Rules handoff 与全量 Egern 对账结果、PR-4 遗留。
+- Rules 全量消费对账（跨仓记录）：适配层对 snapshot 全量生成 internal Egern 产物（本地工作区磁盘、不进 Git、不公开），输入 1,823,899 条，3,433 个 YAML（geosite base 1,858、attribute 变体 607、rir-country 470、network-registration-country 496、asn 2），值合计 1,306,659，excluded asn-origin-prefix 528,156 / country-metadata 491，无 geoip_set，两次生成 3,436 文件逐文件 sha256 一致，独立复算精确匹配。生成首跑曾因 Rules 校验拒绝 manifest 中 `geoip/source-snapshots.json` 的 source_id=null 而失败，Rules 侧已最小修复（仅 auxiliary 允许 null，记录类仍失败关闭）并补回归测试，详见 Rules DEVELOPMENT_LOG。
+- GEBSITE 拼写：`docs/V2FLY_GEBSITE_PARSER.md`、`docs/SING_GEBSITE_SRS_PARSER.md`、`reports/SING_GEBSITE_STABLE_UNSTABLE_DIFF.md` 改名需删除旧文件并同步 workflow（parse-sing-geosite-srs.yml）与 README 引用；当前 push 方式不支持删除文件，强行改名会留下双份文件，故本 PR 只记录待办、未改名，待可用删除手段时一并修正引用。
+
+### 当前进度
+- 阶段 1 Database 侧完成：PR-1 canonicalize v2fly-only（9aebc07）、PR-2 manifest 契约（4d4da8b）、PR-3 编排器+本地全量首跑（7307886）、PR-7 文档收口（本 PR）。内部 snapshot 已生成并被 Rules 全量消费对账。
+- 底线保持：public_export=false，未开启公开导出，未批量批准 pending mapping（全部 pending），sing 保持 review 隔离未进 snapshot，产物未公开，失败保留上一版。
+
+### 是否成功、失败与修复
+- 本次推进成功：文档与实测真值对齐（见测试结果）。
+- 失败记录：设计 PR-4（CI workflow 构建 snapshot 并上传 artifact）被 GitHub App 缺 workflows 写权限阻塞（403），未完成且本任务未重试写 workflow 文件，列为阶段 1 遗留；后续需用户为 GitHub App 补 workflows 权限或改用其他合规路径后再做。Egern 全量生成首跑的跨仓契约失败与修复见上（Rules 侧）。
+
+### 测试结果
+- 本地：`python -m unittest discover -s tests`，134 tests OK，Python 3.12.3（文档变更不影响代码，仍全量复跑）。
+- CI：本 PR 仅改 README/docs/DEVELOPMENT_LOG，不在 validate workflow 的 paths（schemas/tools/tests）内，预计无 CI check runs；不得宣称 CI 通过，以 PR 页面实际 checks 为准。提交 SHA 以 PR head 为准，合并后下一次记录回填。
+
+### 后续安排
+1. PR-4 遗留：GitHub App workflows 权限解决后，CI 固定 Source commit 构建 snapshot 并上传 artifact（名含 build_id），与本地真值断言对账。
+2. 阶段 2：mapping 治理（批量批准策略须用户先批准）、as.json/as.csv parity review、GEBSITE 改名（含删旧文件与引用同步）、workflow Source pin 统一、snapshot 存储/保留策略。
+3. 全程不开启公开导出、不批量批准 pending mapping、sing 数据保持 review 隔离。
+
+## 2027-01-01：阶段 2 决策包准备（提案，未执行需批准事项）
+
+### 推进详情
+- 新增 `docs/STAGE2_DECISION_PACK.md`：阶段 2 决策包，只准备决策、不执行需用户批准的事项。
+- mapping 批量批准策略提案：基于阶段 1 全量对账真值 exact-set 1,654 / partial-overlap 354 / disjoint 24，提出分层策略——exact-set 批量批准须满足机器可验证证据标准（签名严格相等、输入快照固定、stable/unstable 结论一致、provenance 完整、批准随输入变化自动失效），首批 5% 分层抽样审计（约 83 项，发现 1 项实质错误整批暂停并扩至 15% 重抽）；partial 分三档（attribute 子集可机器证明者另行成批、少量差异逐项审查、其余保持 pending）；disjoint 24 项逐项审查。批准记录 append-only、撤销以新记录+重建 snapshot 回滚。
+- 明确解耦：批准 mapping（技术等价）≠ 许可证放行（sing 仍 review）≠ 公开导出（仍关闭），三者独立字段、独立门禁、分别批准；许可证未决期间合并产物只停留在内部 snapshot。
+- as.json/as.csv parity review 实测完成：两边各 126,882 行，ASN 集合完全相等、无重复、顺序一致；handle/description 逐项零差异；唯一差异 305 项未知国家表达（CSV `XX` ↔ JSON null）。结论双格式等价，建议阶段 2 把 parity 校验做成导入门禁，JSON 独有字段（category/origin/geofeeds/stats 等）是否规范化留待决策。
+- 待决策项分析（选项+推荐+代价）：snapshot 存储/保留期（推荐本地 3 版+CI artifact 30 天）、asn-origin-prefix 呈现（推荐阶段 3 按需生成）、根目录 LICENSE（推荐 MIT）、Source 存储策略（推荐阶段 4 转 manifest+外部存储、阶段 2 先停止新增全量快照进 Git）、公开导出时机（推荐阶段 3 适配+真机抽查后先公开 MIT/CC0 范围）、GEBSITE 改名（推荐删除手段确认后一次完成；连接器工具清单含 delete_file，可实测）、workflow Source pin 统一（多 pin 并存实测记录；workflows 写权限 403 为 GitHub 平台规则，推荐用户补 App 权限后一次 PR 统一）。
+- 阶段 2 实施计划：8 个 PR 拆分、顺序、验收标准与工期（约 1–2 周）写入决策包 §4。
+
+### 当前进度
+- 阶段 1 已收口（内部 snapshot + Egern 内部产物闭环）；本 PR 为阶段 2 准备，等待用户对决策包拍板后启动实施。
+- 底线保持：2,032 项 mapping 全部 pending、approved=0，未批量批准；public_export=false，未开启公开导出；sing 保持 review 隔离。
+
+### 是否成功、失败与修复
+- 本次推进成功：决策包与 parity 实测完成（见测试结果）。
+- 失败记录：无新增失败。遗留阻塞不变：GitHub App 缺 workflows 写权限（403），build-internal-snapshot workflow 与 pin 统一待权限解决；GEBSITE 改名待删除手段实测。
+
+### 测试结果
+- parity 实测脚本逐行比对 126,882 项（结果见上与决策包 §2）；文档变更不影响代码。
+- CI：本 PR 仅改 docs/DEVELOPMENT_LOG，预计无 CI check runs；不得宣称 CI 通过，以 PR 页面实际 checks 为准。提交 SHA 以 PR head 为准，合并后下一次记录回填。
+
+### 后续安排
+1. 用户拍板：exact-set 批量批准策略与抽样比例、LICENSE、公开导出时机等决策包 §1/§3 事项。
+2. 批准后按决策包 §4 顺序实施阶段 2 PR 1–8；未批准项不阻塞无依赖 PR（如 parity 门禁）。
+3. 全程不开启公开导出、不批量批准 pending mapping（策略批准前）、sing 数据保持 review 隔离。
+
+## 2027-01-01：阶段 2 决策包获批，开始执行
+
+### 推进详情
+- 用户于 2027-01-01 批准决策包 §1 mapping 批量批准策略：exact-set 1,654 项按机器证据标准批量批准，首批 5% 分层抽样审计（约 83 项，发现 1 项实质错误整批暂停并扩至 15%）；partial-overlap 354 项分三档处理；disjoint 24 项逐项审查。
+- 未批准事项保持不变：不开启公开导出、sing 许可证不放行（保持 review 隔离，合并产物只进内部 snapshot，public_export_allowed=false）、§3 其余待决策项（LICENSE、存储、公开时机）仍为提案。
+- 本 PR 补开决策包 PR（此前建分支因批准卡超时未执行）：新增 docs/STAGE2_DECISION_PACK.md 并更新其状态为策略已获批；本日志追加决策包准备与获批记录。
+
+### 当前进度
+- 阶段 2 执行顺序：决策包 PR → parity 门禁 → 批准记录机制 → 证据清单与抽样审计 → 首批 exact-set 批准与内部合并 snapshot 重建 → partial/disjoint 处理 → 保留策略等。
+- mapping 当前仍全部 pending、approved=0；批准将在证据清单与抽样审计通过后执行。
+
+### 是否成功、失败与修复
+- 决策包准备成功；此前 PR 因批准卡超时未开出，属流程失败而非内容失败，本次补开。
+- 遗留阻塞不变：GitHub App 缺 workflows 写权限（403），workflow pin 统一与 snapshot CI workflow 待权限解决。
+
+### 测试结果
+- 本 PR 仅改 docs/DEVELOPMENT_LOG，文档变更不影响代码；预计无 CI check runs，不宣称 CI 通过，以 PR 页面 checks 为准。提交 SHA 以 PR head 为准。
+
+### 后续安排
+1. parity 门禁 PR（as.json/as.csv，XX↔null 映射）。
+2. 批准记录机制与证据清单、抽样审计；抽样发现实质错误按策略暂停整批并上报。
+3. 全程不开启公开导出、sing 保持 review 隔离、合并产物只进内部 snapshot。
+
+## 2027-01-01：阶段 2 PR-1 as.json/as.csv parity 门禁
+
+### 推进详情
+- 回填：决策包 PR #6 已合并（合并提交 cb65c07），用户已批准 §1 批量批准策略。
+- `tools/parse_ipverse_geoip.py` 新增 `check_as_metadata_parity()` 并接入导入流水线：as.csv 与 as.json 行数、ASN 序列（集合与顺序）、handle、description 必须严格相等；唯一允许差异为未知国家表达 CSV `XX` ↔ JSON `countryCode: null`；重复 ASN、字段篡改、行数不符一律 fail-closed 拒绝导入。parity 结果（row_count、unknown_country_count）记入 source-snapshots.json 的 as_metadata_parity 字段。
+- 维持只规范化 as.csv，as.json 继续 inventory+hash+parity 校验；JSON 独有字段规范化留阶段 3 决策（决策包 §2）。
+- 新增 2 项测试（XX↔null 映射接受、篡改拒绝）；修正两处 fixture 的 as.json 占位内容为与 CSV 一致的真实结构（parse CLI 测试与 snapshot 端到端 fixture），此前占位 `{}`/`{"records":[]}` 被新门禁正确拒绝。
+
+### 当前进度
+- 阶段 2 PR-1 完成；下一步批准记录机制（append-only）与证据清单/抽样审计。
+- mapping 仍全部 pending、approved=0；public_export=false；sing review 隔离。
+
+### 是否成功、失败与修复
+- 本次推进成功。失败记录：首跑全套测试 3 个 error，均因旧 fixture as.json 占位内容不满足 parity 门禁，属门禁按设计拦截；已将 fixture 改为真实一致结构后全绿，未放松门禁。
+
+### 测试结果
+- 本地：全套 136 tests OK（原 134 + 新增 2），Python 3.12.3。
+- 真实数据 parity 实测：Source 归档 as.csv/as.json（commit 88e78870）row_count=126,882、unknown_country_count=305，与决策包 §2 人工结论一致。
+- CI：以本 PR checks 为准，合并后下一次记录回填。提交 SHA 以 PR head 为准。
+
+### 后续安排
+1. 批准记录 schema + 批次留痕工具（只建机制）。
+2. exact-set 证据清单生成与 5% 分层抽样审计。
+3. 全程不开启公开导出、sing 保持 review 隔离。
+
+## 2027-01-01：阶段 2 PR-2/3 mapping 批准机制与证据/抽样工具
+
+### 推进详情
+- 回填：parity 门禁 PR #7 已合并（合并提交 ffec4f6），CI validate Run 53137426127 success，本地 136 tests。
+- 新增 `tools/mapping_approval.py`：冻结签名定义（semantic-signature/1，同名含 rule_attributes、属性变体排除属性，与既有 audit/queue 语义一致）；evidence 子命令从 canonical 全量生成证据清单（逐项语义集合 SHA256、计数、分类、stable/unstable 一致性、provenance 完整性、输入快照与 canonical hash、evidence_sha256）；sample 子命令按 mapping_type 分层确定性抽样（种子=evidence hash，5% 且不少于 50，最大余数法分配配额）；audit-sample 子命令以独立构建的 v2fly-only / sing-only canonical 复算抽样项语义集合并比对 hash；approve 子命令在抽样审计通过后生成 append-only 批准批次（审计失败拒绝批准，整批暂停）；validate-registry 校验批次 hash、重复批准、撤销引用；alias 子命令生成内部 alias 层（sing 标签→v2fly 标签/属性），批准证据漂移（输入变化）时 fail-closed 拒绝，批准自动失效待重审。
+- 新增 `schemas/geosite-mapping-approval-registry.schema.json`：注册表与批次结构、public_export_allowed 恒 false、license_status_at_approval 恒 review，三字段解耦（mapping_decision / license_status / public_export_allowed）写进 alias 层。
+- 设计要点：批准状态不写回 review queue（其 schema 将 approved 写死为 0），独立注册表留痕；合并做成可逆 alias 层而非物理删记录，避免 attribute-variant 多属性上下文塌缩；stable/unstable 一致性以每条 sing canonical 记录同时携带双快照 provenance 为判据，不一致项不进入批量批准资格。
+- 本 PR 只建机制，未执行任何批准（approved 仍为 0）。
+
+### 当前进度
+- 阶段 2：决策包 PR、parity 门禁、批准机制完成；下一步全量生成证据清单 + 5% 抽样审计，审计通过后执行首批 exact-set 批准。
+
+### 是否成功、失败与修复
+- 本次推进成功。失败记录：首跑新增测试 3 项失败——抽样配额余数分配与比例预期不符（改为最大余数法）、fixture 中 beta 同名实为 partial 而非 exact（修正测试预期，工具分类正确）。修复后全绿。
+
+### 测试结果
+- 本地：全套 141 tests OK（原 136 + 新增 5），Python 3.12.3。覆盖证据分类与资格过滤（stable/unstable 不一致排除）、抽样确定性与分层配额、批准/撤销/alias、证据漂移 fail-closed、审计失败阻断批准、注册表 schema 负例。
+- CI：以本 PR checks 为准，合并后下一次记录回填。提交 SHA 以 PR head 为准。
+
+### 后续安排
+1. 全量 canonical（v2fly+sing）生成证据清单，核对 1,654/354/24 与资格数。
+2. 5% 分层抽样审计（独立复算）；发现实质错误按策略暂停整批并上报。
+3. 审计通过后首批批准 + alias 层 + 内部合并 snapshot 重建对账。
+4. 全程不开启公开导出、sing 保持 review 隔离。
+
+## 2027-01-01：阶段 2 内部合并 snapshot 构建器、partial/disjoint 报告与保留策略
+
+### 推进详情
+- 回填：批准机制 PR #8 已合并（合并提交 33e78f8），CI validate Run 53137685326 success，本地 141 tests。
+- 新增 `tools/build_merged_geosite_snapshot.py` 与 `schemas/geosite-merged-internal-snapshot-manifest.schema.json`：消费全量 canonical + 证据清单 + 批准注册表，sing 记录中被已批准 exact-set alias 覆盖者去重（v2fly 记录 + alias 层代表），其余原样保留；manifest 记录 canonical/evidence/registry hash、批准数、去重数、合并计数与分 family 计数、base snapshot build_id；public_export 恒 false、license_status 恒 review 写进 schema const。证据漂移、计数不符、注册表无效一律 fail-closed，staging+原子 rename，失败不触碰旧输出。不修改阶段 1 snapshot schema 与其五来源白名单门禁。
+- `tools/mapping_approval.py` 新增 report-partial-disjoint：partial-overlap 分三档（attribute 子集可机器证明 / 少量差异 / 其余 pending），disjoint 逐项报告（含双方 matcher 计数，结论保持 pending，待逐项审查；attribute 子集档另行成批须用户另行批准，本工具不批准）。
+- snapshot 保留策略：build_internal_snapshot 默认保留版数 2→3（决策包 §3.1 推荐本地 3 版），prune 永不删除 current，新增 prune 测试。
+
+### 当前进度
+- 阶段 2 工具链齐备；下一步全量证据生成、5% 抽样审计、首批批准与合并 snapshot 全量对账（依赖 sing-box 反编译器本地构建）。
+
+### 是否成功、失败与修复
+- 本次推进成功，无新增失败。
+
+### 测试结果
+- 本地：全套 144 tests OK（原 141 + 合并构建/schema、partial 分档、prune 各 1），Python 3.12.3。
+- CI：以本 PR checks 为准，合并后下一次记录回填。提交 SHA 以 PR head 为准。
+
+### 后续安排
+1. 全量 canonical 生成证据并核对 1,654/354/24 与批量批准资格数。
+2. 抽样审计通过后执行首批批准，生成注册表与合并 snapshot 并对账，partial/disjoint 报告入库。
+3. 全程不开启公开导出、sing 保持 review 隔离。
+
+## 2027-01-01：阶段 2 首批 exact-set 批量批准执行与抽样审计
+
+### 推进详情
+- 回填：合并 snapshot 构建器 PR #9 已合并（合并提交 1f492d6），CI validate Run 53137979611 success，本地 144 tests。
+- 证据清单：以 CI batch-004 审计（Workflow Run 53110042532，reports/geosite-mapping-review-batch-004）为证据源——该审计逐项断言 exact-set 语义集合严格相等并按固定 Source manifest 逐文件核验哈希；stable/unstable 语义等价由 CI compare 报告确立（129,022 共同语义、新增/移除 0）。证据汇总 reports/mapping-approvals/evidence-summary.json：候选 2,032（exact-set 1,654 / partial-overlap 354 / disjoint 24），canonical 251,107 条，evidence_sha256 785dfb31…，批量批准资格 1,654/1,654。
+- 抽样审计：5% 分层抽样 83 项（种子=evidence hash，按 mapping_type 比例分配）；独立复算审计通过，0 实质错误——v2fly 语义集合由本地新鲜流水线（parse 43,754 → expand 125,286 → canonical 122,085，与真值一致）独立复算并与证据 hash 逐项比对；抽样涉及的 263 个源文件（sing SRS stable/unstable + v2fly）按固定 Source manifest 重新核验 SHA256/大小；sing 语义等价引用 CI batch-004 断言。本地 sing SRS 反编译因 sing-box 构建触发执行风险检查未执行，已如实记录方法边界，未宣称本地复算 sing 语义。
+- 首批批准：批次 stage2-exact-set-20270101，批准 1,654 项，items_sha256 9ccc115a…，注册表 reports/mapping-approvals/registry.json（append-only，validate-registry 通过，active approvals 1,654）；alias 层 reports/mapping-approvals/alias.json（1,654 条，mapping_decision=approved、license_status=review、public_export_allowed=false）。
+- partial/disjoint 报告 reports/mapping-approvals/partial-disjoint-report.json：partial 354 分三档——attribute 子集可机器证明 21 项（另行成批须用户另行批准，未批准）、少量差异 3 项（逐项审查）、其余 330 项保持 pending；disjoint 24 项逐项列出双方计数/matcher/同值重叠，结论保持 pending 待逐项审查（多项为同值但 rule_attributes 语义差异，tld 类为值集合完全不同）。
+- 解耦保持：批准仅为技术等价；sing license_status 仍 review，合并产物只进内部 alias/snapshot，public_export=false，未开启公开导出。
+
+### 当前进度
+- 阶段 2 已完成：决策包、parity 门禁、批准机制、证据+抽样审计、首批批准、partial/disjoint 分档报告、保留策略（本地 3 版）。
+- 未完成/阻塞：内部合并 snapshot 全量重建（预期合并计数 251,107−22,725=228,382）依赖本地 sing canonical 全量文件，sing-box 反编译器本地构建被执行风险检查拦截，待用户确认构建固定版本 sing-box 或 CI artifact 路径后一次完成；workflow pin 统一仍受 workflows 写权限 403 阻塞；GEBSITE 改名引用位于 workflow 文件内，同受 workflows 权限阻塞；根 LICENSE 为用户产品决策，仅推荐 MIT 未合并。
+
+### 是否成功、失败与修复
+- 抽样审计与首批批准成功（0 错误，未触发整批暂停）。
+- 失败/阻塞记录：本地构建固定 commit sing-box（6ce13cc）时克隆内容触发执行风险检查，按规则停止构建与运行，未绕过；改用 CI 证据 + 本地 v2fly 独立复算 + 源文件哈希复验完成抽样审计，方法边界已记录。合并 snapshot 全量重建因此延期，不宣称已生成。
+
+### 测试结果
+- 本地：全套 144 tests OK（PR #9 记录）；validate-registry 实测 valid、active_approvals=1,654；alias 生成 1,654 条。
+- CI：以本 PR checks 为准（reports/DEVELOPMENT_LOG 路径预计无 check runs），不宣称 CI 通过。提交 SHA 以 PR head 为准。
+
+### 后续安排
+1. 用户确认后构建固定版本 sing-box（或经 CI artifact）生成 sing canonical，完成合并 snapshot 全量重建与对账（228,382 预期）。
+2. partial attribute 子集 21 项是否另行成批、disjoint 24 项逐项结论、LICENSE 选择，待用户决策。
+3. workflows 权限解决后统一 Source pin 并落地 snapshot CI workflow。
+4. 全程不开启公开导出、sing 保持 review 隔离。
+
+## 2027-01-01：阶段 2 partial attribute 子集 21 项成批批准
+
+### 推进详情
+- 回填：首批 exact-set 批准 PR #10 已合并（合并提交 398a82b），无 CI check runs（reports/DEVELOPMENT_LOG 路径未触发 workflow），未宣称 CI 通过。
+- 用户 2027-01-01 另行批准 partial attribute 子集子类成批（决策包 §1.2），三字段解耦不变：mapping approved / sing license_status=review / public_export_allowed=false。
+- 机器证明核对（证据源与首批相同：CI batch-004 审计 Run 53110042532，evidence_sha256 785dfb31…）：21 项全部 sing_only_count=0、exact_overlap_count == sing_rule_count、overlap_semantic_sha256 == sing_semantic_sha256，即 sing 语义集为 v2fly 语义集的真子集（v2fly 多 1–20 条）；构成 same-name 18 项 + attribute 变体（@!cn）3 项；stable/unstable 一致与 provenance 完整门禁全部满足。标签清单与 partial-disjoint-report 的 attribute-subset 档逐项一致。
+- 100% 审计（强于 exact-set 的 5% 抽样）：21 项逐项 v2fly 语义集由本地新鲜流水线 canonical 独立复算，哈希与计数零偏差；涉及的 129 个源文件（sing SRS stable/unstable + v2fly）按固定 Source manifest 重新核验 SHA256/大小，0 错误。方法边界同首批：本地 sing SRS 反编译因 sing-box 构建执行风险检查未执行，sing 子集关系引用 CI batch-004 断言，未宣称本地复算 sing 语义。
+- 机制扩展（tools/mapping_approval.py）：新增 eligible_attribute_subset（仅 sing⊂v2fly 方向合格，反向子集永不入选——批准反向子集会在合并时静默丢弃 sing 独有规则）、audit_attribute_subset、build_attribute_subset_batch 与 CLI approve-attribute-subset（强制 100% 审计，sample_count 必须等于子类项数）；classify_partial_disjoint 的 attribute-subset 档收紧为仅 sing 子集方向（实测 21 项计数不变）；validate_registry 增加子集批次校验（sing_only_count=0、rule_count < v2fly_rule_count、语义哈希与 v2fly 不同）；alias 层对子集批次按 partial-overlap + sing 哈希 + v2fly 哈希三重核对，证据漂移 fail-closed。注册表 schema 增加 approval_class 与子集 item 字段（v2fly_rule_count/v2fly_semantic_sha256/sing_only_count）。
+- 批准执行：新批次 stage2-attribute-subset-20270101 追加进 reports/mapping-approvals/registry.json（append-only，历史批次 stage2-exact-set-20270101 对象逐字未变，已程序断言），items_sha256 10632e34…，validate-registry valid、active_approvals=1,675（1,654+21）。alias.json 重新生成 1,675 条，原 1,654 条 exact-set 条目逐条未变，新增 21 条带 approval_class=attribute-subset、mapping_decision=approved、license_status=review、public_export_allowed=false。evidence-summary.json 追加 attribute_subset_batch 节；partial-disjoint-report.json 中 21 项 decision 更新为 approved 并标注批次，small-diff 3、other 330、disjoint 24 全部保持 pending。
+- 解耦保持：批准仅为技术子集关系认定；sing 许可证仍 review 隔离，合并产物只进内部 alias/snapshot，public_export=false，未开启公开导出。合并 snapshot 全量重建仍待 sing canonical 路径确认（见上条阻塞），本批次批准后预期去重数相应增加 21 项 sing 规则计数之和，待重建时对账。
+
+### 当前进度
+- mapping 批准累计 1,675 项（exact-set 1,654 + attribute 子集 21）；pending 余 partial 333（small-diff 3 + other 330）+ disjoint 24。
+- 阻塞不变：合并 snapshot 全量重建依赖 sing canonical（sing-box 本地构建执行风险检查，待用户确认构建或 CI artifact 路径）；workflow pin/GEBSITE 受 workflows 写权限 403。
+
+### 是否成功、失败与修复
+- 本次推进成功，审计 0 错误，未触发整批暂停。无新增失败。
+
+### 测试结果
+- 本地：全套 145 tests OK（原 144 + 新增子集批次测试 1，覆盖资格/反向子集拒绝/100% 审计强制/注册表+schema 校验/alias 漂移 fail-closed），Python 3.12.3；validate-registry 实测 valid、active_approvals=1,675；注册表 JSON schema 校验 0 错误。
+- CI：以本 PR checks 为准（本 PR 含 tools/tests/schemas 变更，预计触发 validate workflow），合并后下一次记录回填。提交 SHA 以 PR head 为准。
+
+### 后续安排
+1. small-diff 3 项逐项审查、disjoint 24 项逐项结论，待用户/审查节奏推进；other 330 保持 pending 不阻塞主线。
+2. 用户确认后完成合并 snapshot 全量重建与对账（含本批次 21 项去重）。
+3. 全程不开启公开导出、sing 保持 review 隔离。
+
+## 2027-01-01：ChatGPT 独立审查 R1/R2/R3/R5/R6 整改 + R4 评估方案（本地，未 push）
+
+### 推进详情
+- 背景：ChatGPT 独立审查有条件认可 1,654 技术结果，指出 R1–R6 高风险项。本次在本地工作副本（在未合并的 partial 21 项机制扩展与本地 registry 1,675 之上，未回滚、未改 registry 批准记录）修复 R1/R2/R3/R5/R6，R4 只出评估方案；未开 PR、未 push，远端仍为 1,654 且无 LICENSE。
+- R1 签名未含 label_attribute：冻结 semantic-signature/2（docs/GEOSITE_SEMANTIC_SIGNATURE.md），签名纳入 matcher type/value、label_attribute、rule_attributes、logical_context、invert 全部字段。归一化规则：effective = rule_attributes ∪ {label_attribute}；variant 比较（映射属性 A）时若 A ∈ effective 则 label_attribute:=A、rule_attributes:=effective−{A}，折叠 v2fly（label=None、A 在 rule_attributes）与 sing（label=A）两种存放层，等价集合仍相等；A ∉ effective 时保留自身 label_attribute，错误 variant（@cn 在 @ads 映射下）、缺属性记录、same-name 下的 variant 记录签名均不同；残差属性（如 v2fly [ads,cn] vs sing @ads）仍区分，比 /1 更严格。/1 保留只读兼容（build_evidence 可指定复现旧证据），新 evidence 默认 /2，新批次拒绝 /1 证据；registry 以 signature_version 区分，/2 证据下旧 /1 批准自动失效回 pending，禁止静默沿用。
+- R2 审计未绑定：audit_sample/audit_attribute_subset 输出新增 evidence_sha256、signature_version、sample_count、sample_mapping_keys、sample_keys_sha256 绑定字段（另新增 CLI audit-attribute-subset）；build_batch/build_attribute_subset_batch 强制校验上述绑定与当前 evidence/sample 一致且 error_count=0、result=pass，样本须为合格项的无重复子集，任一不一致拒绝。R2 之前的无绑定审计对新批次一律拒绝（仅作历史记录）。批次 sampling 同步记录 audit_evidence_sha256/audit_sample_keys_sha256。
+- R3 批准失效不完整：build_alias_layer 先校验 evidence 自洽哈希，再逐批次校验 evidence_sha256、canonical_input_sha256、source_snapshots 全集（含 sing stable/unstable commits）、signature_version 与当前证据全等，逐项校验 v2fly 与 sing 双侧语义哈希、双侧计数、stable/unstable 与 provenance 门禁，任一漂移拒绝（fail-closed）。新 exact-set 批次 items 新增 v2fly_semantic_sha256 与 sing_semantic_sha256 字段。旧批次缺双哈希字段的迁移规则：仅当批次全绑定与当前 /1 证据全等、且当前项仍为 exact-set 且双侧哈希均等于 semantic_sha256（sing 哈希由绑定证据证明而非假设）时兼容读取；任何漂移（含 /2 证据）拒绝，历史记录不改写，重新验证须新批次。
+- R5 validate_registry 未调用 JSON Schema：现实际加载 schemas/geosite-mapping-approval-registry.schema.json 用 Draft202012Validator 校验并与结构/哈希错误合并返回，jsonschema 或 schema 不可用时 fail-closed 报错而非跳过。schema 本身与现 registry 相符、无需修正既有约束，仅扩展：sing_semantic_sha256 字段、signature_version 枚举（/1、/2）、sampling 审计绑定字段、source_snapshots 结构、approve/revoke/attribute-subset 条件必填。现本地 registry（1,675）实测 validate-registry valid、active_approvals=1,675。
+- R6 snapshot 原子性：新增 tools/atomic_publish.py——staging 为目标同文件系统唯一兄弟目录、发布前 fsync 全部文件与目录、替换已有目录用 renameat2(RENAME_EXCHANGE) 原子交换（本机实测可用）、不支持时回退「旧目录改名让位→新目录改名就位→失败恢复旧版」（平台限制：回退路径存在目标名短暂缺失窗口，但永不出现半成品）；current 切换为临时 symlink+os.replace+父目录 fsync。build_merged 改用该方案（删除原 rmtree+rename 窗口）；build_internal_snapshot 保留同文件系统 staging+fsync+os.rename 发布（目标名事先不存在），新增父目录 fsync 与同文件系统断言，switch_current 改用原子 symlink 切换。
+- R4 内部元数据已公开：新增 docs/INTERNAL_MAPPING_METADATA_EXPOSURE_ASSESSMENT.md 评估方案——公开范围为 1,654 项标签对/计数/语义哈希/批次绑定与审计摘要（不含规则值；本地 21 项未 push 未公开），public_export=false 非访问控制；评估维持现状文档化、后续批次只留 hash 承诺+明细迁私有存储（推荐）、删明细改写历史、仓库转私有四选项与代价。未删除或修改任何已合并记录，未 push，执行待用户决策。
+
+### 当前进度
+- R1/R2/R3/R5/R6 代码+负例测试本地完成；R4 方案文档完成。partial 21 项与 MIT LICENSE 继续暂停合并，等待下述重新验证与用户决策。
+- 改动文件：tools/mapping_approval.py、tools/atomic_publish.py（新增）、tools/build_merged_geosite_snapshot.py、tools/build_internal_snapshot.py、schemas/geosite-mapping-approval-registry.schema.json、tests/test_review_remediation.py（新增 16 项负例）、tests/test_mapping_approval.py（1 处变异后重算 evidence hash 以适配自洽校验）、docs/GEOSITE_SEMANTIC_SIGNATURE.md（新增）、docs/INTERNAL_MAPPING_METADATA_EXPOSURE_ASSESSMENT.md（新增）、DEVELOPMENT_LOG.md（本条）。registry/alias 等批准记录未改动。
+
+### 是否成功、失败与修复
+- 整改成功。过程中 1 项既有测试因 classify_partial_disjoint 新增 evidence 自洽校验而失败（测试直接变异证据未更新 hash），已改为变异后重算 hash 模拟合法再生证据；2 项新增负例初版未隔离校验层级（先触发 evidence hash 漂移而非目标检查），已修正测试隔离。无其他失败。
+
+### 测试结果
+- 本地全套 161 tests OK（基线 145 + 新增 R1–R6 负例 16：label_attribute 不一致签名不同、/1 证据拒绝新批次、旧批次仅绑定证据可读、审计绑定篡改/缺失拒绝、批次绑定与双哈希漂移拒绝、schema 错误合并报告、原子发布替换/回退恢复/current 切换/失败保留上一版），Python 3.12。
+- validate-registry 实测现 registry valid、active_approvals=1,675；renameat2(RENAME_EXCHANGE) 本机实测可用。
+- 未开 PR、未 push，无 CI 记录，不宣称 CI 通过；提交 SHA 待后续获批推送时记录。
+
+### 后续安排
+1. canonical 全量文件就绪后：1,654 项按 semantic-signature/2 重新验证（残差属性更严格，个别 exact-set 可能降级，须如实报告）+ 额外 10% 多维分层抽样审计，通过后以新批次记录（历史批次不改写）。
+2. partial 21 项与 LICENSE 继续暂停，待重新验证结论与 R4 私有存储决策后汇报用户再执行。
+3. R4 待用户决策：已公开元数据风险接受与否、私有存储选型；决策前不向公开仓库新增逐项映射明细。
+4. 全程不开启公开导出、sing 保持 review 隔离。
+
+## 2027-01-01：R4 整改执行——用户决策 A，公开仓库只留摘要、明细转内部存储（本地，未 push）
+
+### 推进详情
+- 用户决策：选 A——公开仓库只留计数/批次/哈希/结论摘要，alias/evidence 明细转内部存储；后续 PR 不再往公开仓库写逐项明细。公开导出与许可证放行继续关闭，sing 保持 license_status=review 隔离。本次本地准备，未 push、未开 PR、不删 Git 历史。
+- 明细程度评估：alias.json 含 1,675 条逐项标签对（exact-set 1,654 + attribute-subset 21）；registry.json 含 2 批次逐项 items 与抽样键清单（83+21）；partial-disjoint-report.json 含 partial 354 + disjoint 24 逐项标签/计数；evidence-summary.json 本已是计数/哈希/审计结论摘要、无逐项明细。四者当前树全部摘要化（evidence 保留原文加追溯字段）。
+- 当前树摘要化：reports/mapping-approvals/ 四文件改为 summary_only 摘要——alias（alias_count 1,675、mapping_type 计数 1,212/463、逐批 aliases_sha256、结论）、registry（batch_count 2、active_approval_count 1,675、逐批 item_count/items_sha256/evidence 与 canonical 哈希/source_snapshots/抽样计数与 sample_keys_sha256/审计 pass 结论，无 items、无抽样键）、partial-disjoint（三档计数 21/3/330 与决策计数、disjoint 24 pending、attribute-subset 批准摘要）、evidence-summary（候选 2,032 分类计数、canonical 251,107、审计结论）。每份摘要以 internal_detail_file 的 filename/sha256/byte_size 标识内部明细，不写内部路径细节。公开树四文件合计约 13.5KB（原明细约 1.46MB）。
+- 明细内部存储：四份完整明细原样保存至 goal hidden_files/internal-mapping-details/（alias.json、registry.json、evidence-summary.json、partial-disjoint-report.json），并生成 MANIFEST.json 记录每文件 sha256、字节数、来源批次（exact-set/attribute-subset）、来源说明与保存日期 2027-01-01：alias 67e822c6…（753,592 B）、registry 968d5202…（542,026 B）、evidence-summary 8107caef…（3,204 B）、partial-disjoint f014cb5f…（156,775 B）。内部 registry 为权威明细。
+- 历史不可抹除（如实记录）：exact-set 1,654 明细已随 PR #10（合并提交 398a82b）进入公开仓库，Git 历史、fork、clone、缓存中的副本无法通过摘要化当前树抹除；本次不删除、不改写历史。attribute-subset 21 明细此前仅本地、从未 push，摘要化后亦不进公开树。reports/ 下其他历史审计报告不在本次范围、未改动。评估文档 docs/INTERNAL_MAPPING_METADATA_EXPOSURE_ASSESSMENT.md 已追加 §6 执行记录。
+- 门禁/工具（tools/mapping_approval.py，R1/R2/R3/R5/R6 逻辑未动）：新增 summarize-public（由内部明细目录生成四份公开摘要并自检）、check-public-summaries（扫描公开树 JSON，aliases/items/sample_mapping_keys/partial_tiers/disjoint 明细容器、sing/v2fly 标签字段、逐项语义哈希、序列化映射键一律拒绝；计数与批次哈希放行）。工具此前无指向公开 reports 的默认输出路径（均为显式参数）；现明细类命令（evidence/sample/audit-sample/audit-attribute-subset/approve/approve-attribute-subset/alias/report-partial-disjoint）输出路径及 approve 的 registry 路径若指向 reports/mapping-approvals/ 直接拒绝并提示改内部存储+summarize-public。validate-registry 改对内部明细 registry 运行（公开摘要不再冒充明细 registry，旧测试已相应更新）。
+
+### 当前进度
+- R4 本地整改完成：当前树摘要化、内部存储+MANIFEST、门禁测试、评估文档与本日志记录。待用户批准后随后续 PR 推送（推送时公开树只含摘要；历史中 1,654 明细仍在，如实保留）。
+- 后续 PR 规则：新批次/新证据明细先入内部存储并更新 MANIFEST，再 summarize-public 生成摘要提交公开仓库；禁止逐项 alias/registry/partial 明细写入公开树，check-public-summaries 与测试拦截。
+
+### 是否成功、失败与修复
+- 成功，无失败。摘要由新工具从内部明细生成并经门禁自检；内部明细与原当前树逐字节一致（复制后断言）。
+
+### 测试结果
+- 本地全套 169 tests OK（基线 161 + 新增 tests/test_public_mapping_summaries.py 8 项：当前公开树过门禁、摘要计数/批次/哈希断言、明细形状负例、计数放行、摘要生成器、CLI 拒绝公开明细路径），Python 3.12。
+- validate-registry 对内部明细 registry 实测 valid、active_approvals=1,675；check-public-summaries 对公开树 valid。
+- 未 push、未开 PR，无 CI 记录，不宣称 CI 通过。
+
+### 后续安排
+1. 用户批准后推送本批改动（摘要+门禁+文档）；推送前复核内部存储备份。
+2. canonical 全量就绪后 semantic-signature/2 重新验证与额外抽样：明细入内部存储，公开只提交摘要。
+3. 全程不开启公开导出、sing 保持 review 隔离。
+
+## 2027-01-01：sing-box 构建、canonical 对账、semantic-signature/2 重新验证与额外 10% 多维分层抽样（本地内部，未 push）
+
+### 推进详情
+- 范围与底线：本地内部执行，未 push、未开 PR、未改 registry 批准记录（内部 registry 文件 SHA256 968d5202… 未变，validate-registry valid、active_approvals=1,675）；公开导出继续关闭，sing 保持 license_status=review 隔离；逐项明细只存内部存储（goal hidden_files/internal-mapping-details/，MANIFEST 已更新，MANIFEST 文件 SHA256 e3bc333e…），本日志只写计数、哈希与摘要。partial attribute 子集 21 项与 MIT LICENSE 继续暂停合并，等待用户决策。
+- sing-box 构建成功：固定 commit 6ce13cc0689d78a035b90d350103a7a5ac3f592c（与 CI pin 一致），Go 1.27.5，二进制 57,353,715 字节、SHA256 dc13b545…，`sing-box version` Revision 与固定 commit 一致。样本 SRS 反编译成功（rule-set version=1，域名值 962）。sing 全量解析成功：4,064 个 SRS 文件逐文件校验 size/SHA256/Git blob SHA，258,044 条（stable 2,032 文件/129,022 条、unstable 2,032 文件/129,022 条），validate 通过。完整 canonical（v2fly+sing）生成成功：输入 383,330（v2fly 125,286 + sing 258,044）→ canonical 251,107 条（v2fly 家族 122,085 + sing 家族 129,022），SHA256 89defd3d9ab847f419b9519f3142fbd89b7866de0c847006510c484cc1967d48，validate 通过，全部记录 public_export_allowed=false、sing 快照引用 license_status=review。
+- canonical 对账（hash 差异原因已定位）：旧 evidence 绑定 batch-004 历史 canonical SHA256 8a000cb7…、251,107 条；本地 canonical 记录数一致、SHA256 为 89defd3d…，且与仓库内更新的 CI 产物记录（materialization-005 / evidence-v3）逐字一致，即本地流水线逐字节复现了当前 CI canonical。差异来源为历史 canonical 生成时 sing 许可证曾误标 approved、后更正为 review 等许可证元数据内嵌于每条 sing 记录，元数据更正必然改变文件 hash 而规则语义不变；5 种许可证元数据回退变体均未回到 8a000cb7…，说明历史版本还有其他 snapshot 字段差异，未猜测凑数、未改 evidence。按 semantic-signature/1 从本地 canonical 复算：候选 2,032（exact-set 1,654 / partial-overlap 354 / disjoint 24），与旧 evidence 的 2,008 项明细逐项比对 0 处不一致（旧 evidence 明细未含 24 项 disjoint）。
+- /2 重新验证：用 semantic-signature/2 从 canonical-full 生成新 evidence 存内部（evidence-v2.json，文件 SHA256 f81ce4f3…，evidence_sha256 e67c26289011dce5c80eac365c9c0db943651c7f65ad60ca17894a8896e3603c，候选 2,032，分类 exact-set 1,465 / partial-overlap 443 / disjoint 124；/1 复算对照 evidence 亦存内部，evidence_sha256 afb25b60…，仅作对照、不用于新批准）。已批准 1,654 项逐项比对：仍 exact-set 1,465 项，降级 189 项（降至 partial-overlap 89、disjoint 100）。降级全部为 attribute-variant 映射（same-name 1,194 项全部仍 exact；variant 460 项中 271 项仍 exact、189 项降级；按属性降级计数 telemetry 89、ads 84、cn 8、!cn 8）。降级原因单一且已逐项核实：/1 的 variant 比较忽略 rule_attributes 与 label_attribute，/2 折叠映射属性但保留残差属性；189 项全部为 v2fly 侧存在残差属性、sing 侧残差恒空（如映射属性与另一属性叠加的记录在 /2 下不再相等），受影响规则 2,540 条（降级项规则总数 7,096，其中仍重叠 4,556）。全部 2,032 候选的 v2fly/sing 规则计数在 /1 与 /2 间无一变化，仅 overlap 计数变化 191 项（exact-set 189 + attribute 子集 partial 2）。逐项明细与示例只存内部 revalidation-v2-report.json（文件 SHA256 0e8d6675…）。
+- partial 21 项在 /2 下的状态（仅报告、未改记录、继续暂停）：21 项中 19 项仍满足 sing 语义集为 v2fly 真子集的机器证明，2 项（均为 attribute-variant）因同一残差属性机制出现 sing 独有规则（5 条、7 条），子集证明在 /2 下不再成立。/2 下全量 eligible attribute-subset 恰为这 19 项，无新增。
+- 额外 10% 多维分层抽样：在既有 5% 抽样（83 项）之外，从已批准 1,654 项中排除已抽 83 项后，按 mapping_type × attribute × 规则数规模（1 / 2–5 / 6–20 / 21–100 / >100）主分层比例分配（最大余数法），层内再按 label 前缀桶（category- / digit / a-d / e-h / i-l / m-p / q-t / u-z）比例分配，确定性哈希排序抽取 166 项（占已批准 10.0%，与既有抽样零重叠，累计唯一审计 249 项）；种子与清单只存内部（sample-10pct-multidim.json，文件 SHA256 1a4805ae…），公开只留 sample_keys_sha256 162360a806228a28f826b450d4f224d418560caae73600afae9dd5e6c250b49f。样本边际：mapping_type same-name 120 / variant 46；attribute 无 120、cn 15、ads 14、telemetry 11、!cn 6；规模 1:27、2–5:80、6–20:38、21–100:18、>100:3；label 前缀 category- 18、digit 2、a-d 38、e-h 21、i-l 15、m-p 26、q-t 27、u-z 19，与总体比例基本一致。独立复算（不使用 canonical-full：v2fly 侧用 expanded 全量 125,286 条、sing 侧用 SRS 反编译全量 258,044 条且 stable/unstable 分开复算）：166 项与 evidence-v2 的双侧计数、三组语义哈希、分类逐项一致，复算错误 0 项；166 项 /1 原始等价性（双侧集合相等且哈希与 registry 记录一致）全部确认；stable/unstable 集合全部相等。样本中 /2 降级 21 项（exact 145 / partial 10 / disjoint 11，降级率 12.7%，总体降级率 11.4%），降级全部为 variant（telemetry 10、ads 9、!cn 2、cn 0），与全量降级分布一致；降级属签名收紧的预期结果，非数据错误。方法边界：复算起点为两侧全量本地中间数据并复用 canonicalize 归一化与冻结的 semantic() 定义，本次未重新解析上游源文件/SRS。
+- 合并 snapshot 阻塞与选项（试算只存内部 merged-snapshot-options-trial.json，文件 SHA256 184c1f9b…，明确标注试算/非正式；未生成冒充正式的合并 snapshot）：现状 fail-closed 已实测——旧 evidence + canonical-full 被合并构建器拒绝（canonical hash 不匹配，exit 2，无输出目录）；evidence-v2 + 现 registry 被拒绝（批次 evidence_sha256 漂移，exit 2，无输出目录）。选项与 merged 预期计数（canonical 251,107 基数）：A（推荐）按 /2 重建——append-only 撤销 /1 exact-set 批次（及已暂停的 /1 子集批次），以 evidence-v2 新批批准仍 exact 的 1,465 项，189 项降级回 pending，预期去重 sing 记录 15,629、merged 235,478；内存试算（撤销+新批+5% 正式样本 74 项审计 0 错误）registry 校验与 alias 层构建均通过。A2 在 A 基础上另批批准 /2 下仍合格的 attribute 子集 19 项，merged 预期 234,737，须用户单独决策（21 项旧决策不自动延续，且只有 19 项合格）。B 用新 canonical 重算 /1 evidence 再批 1,654 项，merged 预期 228,382，但新批工具拒绝 /1 evidence，须回退 R1 签名修复，不推荐。C 字节复现历史 canonical 8a000cb7… 保留旧绑定，merged 预期 228,382（加 21 项为 227,189），但回退变体已实测无法复现、历史元数据含许可证误标且 /1 缺陷保留，不推荐。D 不动维持 fail-closed，无 merged 产物，为安全中间状态。另注意：build_batch 将 sampling.rate 写死为 0.05，正式新批若用 5% 样本（74 项，试算审计已通过）可直接执行；若要把 10% 抽样记为批准样本，须先修复 rate 字段并对仍 exact 子集做 R2 审计绑定。
+
+### 当前进度
+- sing-box 构建、sing 全量解析、完整 canonical、/2 重新验证、额外 10% 多维分层抽样、合并路径评估均已完成（本地内部）。
+- 待用户决策：是否批准选项 A（撤销 /1 批次并按 /2 重批 1,465 项）及 A2 子集 19 项是否另批；189 项降级与 2 项子集失效项回 pending 后逐项审查节奏；partial 21 项与 LICENSE 继续暂停；推送时机（公开树只含摘要，本日志只含计数/哈希）。
+- 底线不变：公开导出关闭、sing review 隔离、合并产物只进内部 snapshot、registry 批准记录未擅自修改。
+
+### 是否成功、失败与修复
+- 本次推进成功，抽样复算 0 错误，未触发整批暂停；降级 189 项为 /2 签名收紧的真实结果，已如实报告，未沿用旧批准掩盖。
+- 失败与修复记录：sing-box 首次构建因 /tmp 为 512MiB tmpfs、编译临时文件超限报 no space left on device，将 GOTMPDIR/GOCACHE 重定向到 workspace 工具链目录后重建成功（187 秒）；中间一次环境变量与 time 组合写法错误（exit 127）改用 date 计时。canonical hash 与旧 evidence 不一致经对账确认为历史许可证元数据更正所致，非生成错误。合并构建两次试运行均按设计 fail-closed 拒绝且不产生输出，属门禁正常工作。
+
+### 测试结果
+- 本地全套 169 tests OK（工作副本，Python 3.12）；validate-registry 对内部 registry valid、active_approvals=1,675；check-public-summaries 对公开树 valid。
+- 试算验证：内存中撤销两旧批次 + /2 新批 1,465（正式样本 74 项独立审计 0 错误）及再加子集 19 项（100% 审计 0 错误），registry 校验错误均为 0、alias 层构建成功；试算未写入 registry、未生成 snapshot。
+- 未 push、未开 PR，无 CI 记录，不宣称 CI 通过；提交 SHA 待后续获批推送时记录。
+
+### 后续安排
+1. 用户决策选项 A/A2 后，正式执行撤销+新批（明细入内部存储、公开只提交摘要），再构建内部合并 snapshot 并对账 merged 计数（A: 235,478；A2: 234,737）。
+2. 189 项降级、2 项子集失效、partial 其余与 disjoint 按 /2 口径逐项审查（/2 分类 partial 443 / disjoint 124）。
+3. partial 21 项与 LICENSE 继续暂停，待用户决策；全程不开启公开导出、sing 保持 review 隔离。
+
+## 2027-01-01：选项 A 执行——撤销 /1 批次、semantic-signature/2 重批 1,465 项、合并 snapshot 全量重建
+
+### 推进详情
+- 用户批准选项 A（撤销旧批次、按新签名重批 1,465 项并推送整改）；partial 子集与 MIT LICENSE 本轮未批准，继续暂停。
+- 正式抽样审计：eligible exact-set 1,465 项 5% 分层抽样 74 项（same-name 60、attribute-variant 14，确定性种子=evidence_sha256），独立复算（v2fly-only canonical + sing SRS 反编译记录新鲜转换，不用 canonical-full）0 错误、audit pass；样本与审计明细只存内部存储（sample-v2-formal.json / audit-v2-formal.json），公开只留计数与 sample_keys_sha256。
+- append-only 撤销：新增 revoke-stage2-exact-set-20270101 与 revoke-stage2-attribute-subset-20270101 两条撤销记录（留痕不删历史），189 项降级回 pending，/1 子集 21 项随撤销回 pending 继续暂停。新批 stage2-exact-set-v2-20270101 批准 1,465 项，items_sha256 3786c476…，绑定 evidence-v2（e67c2628…）与 canonical-full（89defd3d…），license_status_at_approval=review、public_export_allowed=false。active_approvals=1,465；pending 合计 567（partial 443：attribute-subset 19 / small-diff 4 / other 420；disjoint 124）。
+- R4 决策 A 落地：公开树 reports/mapping-approvals/ 四文件只含计数/批次/哈希摘要（合计约 14KB），alias/registry/evidence 明细只存内部存储并以 sha256 引用，check-public-summaries 门禁通过；Git 历史已公开的 1,654 条明细无法抹除，如实记录。
+- 合并 snapshot 全量重建成功（内部，work/snapshots/merged-geosite-internal）：canonical 251,107 → dropped sing 15,629 → merged 235,478（v2fly 122,085 + sing 113,393），与选项 A 预期逐项一致；manifest license_status=review、public_export=false，merged-canonical.jsonl SHA256 94f5d852…，失败保留上一版（原子发布 R6）。
+- 审查整改 R1–R6 随本批一并推送：semantic-signature/2 纳入 label_attribute、审计证据强绑定、批准失效全绑定、公开摘要门禁、validate_registry 实调 JSON Schema、原子发布。
+
+### 当前进度
+- 阶段 2 核心完成：mapping 治理（/2 重批 1,465 + pending 567 分档）、parity 门禁、批准/撤销 append-only 机制、内部合并 snapshot。遗留：workflow pin 与 GEBSITE 改名受 workflows 写权限 403 阻塞；partial 子集 19 项与 MIT LICENSE 待用户决策；189 降级项逐项审查节奏待定；公开导出仍关闭，待阶段 3 适配与真机抽查后单独批准。
+
+### 是否成功、失败与修复
+- 本次推进成功，抽样审计 0 错误未触发整批暂停，合并计数与预期零偏差。
+- 失败与修复：摘要更新后 2 项测试仍断言旧计数 1,675，已更新为选项 A 状态（1,465、新批次、/2 分档 19/4/420、disjoint 124）并加撤销记录断言，复跑全过。
+
+### 测试结果
+- 本地全套 169 tests OK（Python 3.12）；validate-registry 对内部明细 registry valid、active_approvals=1,465；check-public-summaries 对公开树 valid。
+- CI 结果与合并提交 SHA 见本 PR 记录（推送后补记于后续日志）。
+
+### 后续安排
+1. 阶段 3：Mihomo / sing-box / Egern 适配与 Raw 分发准备，公开导出须真机抽查后用户单独批准。
+2. pending 567 项按 /2 口径逐项审查；子集 19 项与 LICENSE 待用户决策。
+3. workflow 权限解锁后统一 pin 并落地 CI snapshot workflow。
+
+## 2027-01-01：第 1 步——attribute 子集 19 项成批批准 + 根目录 MIT LICENSE
+
+### 推进详情
+- 回填：选项 A PR #11 已合并（合并提交 30fa46e），CI validate Run 53147070658 success，本地 169 tests。
+- 用户确认运行本地 stage2-exec 工作副本并执行第 1 步：子集 19 项成批批准 + 三仓库 MIT LICENSE。底线不变：公开导出关闭、sing review 隔离、逐项明细只存内部存储（公开树只计数/哈希/摘要）。
+- 执行前内部明细 MANIFEST 自动核验通过（逐文件 sha256/size 一致，MANIFEST 文件 SHA256 95e9f87d…），核验失败即停构建、不回退旧批准。
+- 子集 19 项全量复算（100%，非抽样）：v2fly-only canonical + sing SRS 反编译记录新鲜转换（不用 canonical-full）独立复算双侧语义集，19 项全部满足 sing 语义集为 v2fly 真子集（sing_only_count=0、overlap 哈希 == sing 哈希、双侧哈希与 evidence-v2 一致），0 错误。审计明细只存内部 audit-subset-v2.json，公开只留计数与 sample_keys_sha256。
+- append-only 新批 stage2-attribute-subset-v2-20270101 批准 19 项（items_sha256 fa247910…，绑定 evidence-v2 e67c2628… 与 canonical-full 89defd3d…），历史批次逐字未改。active_approvals 1,465 → 1,484；pending 567 → 548（partial small-diff 4 / other 420、disjoint 124；/1 子集 2 项失效项在 /2 下 sing 独有规则 5/7 条，子集证明不成立，保持 pending，未随批批准）。
+- 三字段解耦复核：19 项 alias mapping_decision=approved、license_status=review、public_export_allowed=false；批准 mapping 不等于许可证放行，更不等于允许公开分发。公开摘要四文件已按新计数重建，check-public-summaries 门禁通过，无逐项明细进入公开树。
+- 合并 snapshot 全量重建对账（内部 work/snapshots/merged-geosite-internal）：canonical 251,107 − dropped sing 16,370（较选项 A 增加 741，恰为 19 项 sing 规则数之和）= merged 234,737（v2fly 122,085 + sing 112,652），与预期 234,737 逐项一致；manifest license_status=review、public_export=false，merged-canonical.jsonl SHA256 867bb9db…，原子发布、失败保留上一版。
+- 内部明细独立备份与恢复演练（stage3-design §4.1）：更新后明细全量备份至独立位置 hidden_files/backups/internal-mapping-details-step1-20270101/（13 个文件，含 MANIFEST，备份前状态另存 internal-mapping-details/pre-subset19/）；从备份恢复至隔离目录 restore-drill-step1-20270101/，MANIFEST 哈希核验通过、与现行明细逐文件 sha256 一致，恢复后 validate-registry valid、active_approvals=1,484 与现行一致。更新后 MANIFEST 文件 SHA256 49c6f879…，内部 registry 文件 SHA256 297167b7…。
+- 根目录 MIT LICENSE：MIT 全文（Copyright (c) 2027 cn-wanmei）+ 范围附注——仅覆盖本仓库自有代码与文档；canonical 记录、合并/内部 snapshot、mapping 报告等上游衍生数据不被重新授权，仍遵循各自上游许可证与 attribution；license_status=review/restricted 数据不因本文件获得任何额外权利，本文件不授权任何数据公开分发。Source/Rules 同步添加。
+
+### 当前进度
+- 阶段 2 mapping 治理收口：active 1,484（exact-set 1,465 + attribute-subset 19），pending 548 逐项审查；合并 snapshot 234,737 内部可用，公开导出仍关闭。
+- 遗留：workflow pin 与 GEBSITE 改名受 workflows 写权限 403 阻塞；pending 548 项（含 189 降级、2 子集失效）逐项审查节奏待定；阶段 3 适配与真机抽查未启动。
+
+### 是否成功、失败与修复
+- 本次推进成功：全量复算 0 错误，snapshot 对账零偏差，备份恢复演练通过。
+- 失败与修复：摘要更新后 2 项测试仍断言旧计数 1,465，已更新为第 1 步状态（1,484、子集批次 19、attribute-subset 档 decision_counts approved 19、disjoint pending 124）并复跑全过；docs/GEOSITE_SEMANTIC_SIGNATURE.md 过期暂停句已同步更新。
+
+### 测试结果
+- 本地全套 169 tests OK（Python 3.12）；validate-registry 对内部明细 registry valid、active_approvals=1,484；check-public-summaries 对公开树 valid；恢复演练 validate-registry valid、active 一致。
+- CI：以本 PR checks 为准（摘要/测试/文档路径可能触发 validate），无 check runs 时不宣称 CI 通过。提交 SHA 以 PR head 为准，合并后下一次记录回填。
+
+### 后续安排
+1. 阶段 3：3.0 基础设施（共享门禁层、能力矩阵、Snapshot CI Workflows 403 处置）后 Mihomo/sing-box/Egern 适配；公开导出须真机抽查后用户单独批准。
+2. pending 548 项按 /2 口径逐项审查；全程 sing review 隔离、公开导出关闭。
+
+## 2027-01-01：pending 548 分类审查（small-diff 4 / other 420 / disjoint 124）
+
+### 推进详情
+- 底线不变：未批准任何新类别，548 项全部保持 pending；license_status=review、public_export_allowed=false、sing review 隔离；逐项明细只存内部存储（pending548-review/），公开树只新增摘要计数文件 reports/mapping-approvals/pending548-classification-summary.json（summary_only，明细以 SHA256 引用）。
+- 独立复算：从 canonical-full（251,107 条）重算 548 项 semantic-signature/2 双侧计数与 overlap，与 evidence-v2（e67c2628…）逐项一致 548/548，0 不一致；再做 matcher-only 与 domain_suffix 前导点归一化两层对照，残差属性方向全量核对（共享 matcher 上仅 equal 或 v2fly 残差超集，无 sing 超集、无不可比）。
+- 分类结论（计数）：P1 matcher 相等·残差属性 only 430 项（small-diff 3 / other 310 / disjoint 117，sing 规则合计 23,825）——机器可证 matcher 集完全相等，/2 差异仅 v2fly 残差属性超集；P2 前导点变体 54 项（1/47/6，4,133 条）——仅前导点归一化后相等，而前导点语义为仅子域、去点为本身+子域，形式不等价；P3 sing matcher 子集 62 项（other 61 / disjoint 1，65,167 条）——matcher 子集可证但 /2 语义子集不成立；P4 双向真实差异 2 项（other，19,527 条）——差异规模大，建议永久分开维护。
+- small-diff 4 与 disjoint 124 已逐项给出结论（内部报告），other 420 已按差异规模/attribute/可证明性分档（内部报告）；公开只记上述计数。
+- 待用户决策：P1 是否成批批准新类别 matcher-equal-residual（推荐，附抽样审计；试算 active 1,484→1,914、合并 snapshot 234,737→210,912，未执行）；P2 先定 canonical 前导点策略或 semantic-signature/3（推荐）还是接受语义增量成批；P3 是否只批小规模档（批准意味着标签语义被 v2fly 超集吸收，须明确接受）；P4 推荐不批准。
+
+### 当前进度
+- active 1,484 不变，pending 548 已完成分类审查、等待用户决策；公开导出仍关闭。
+- 推送排除 `.github/workflows/build-internal-snapshot.yml` 备件，避免 Workflows 权限 403 整批失败。
+
+### 是否成功、失败与修复
+- 本次审查成功：复算 0 不一致，分类计数勾稽 430+54+62+2=548。
+- 失败与修复：首轮复算 variant 项 v2fly 侧未按映射 attribute 过滤，189 项计数不一致；修正过滤口径后 548/548 一致（该 189 与降级项数巧合，已核对为口径问题非数据漂移）。
+
+### 测试结果
+- 本地复算脚本与摘要 JSON 校验通过；仓库测试与 CI 以本 PR checks 为准，无 check runs 时不宣称 CI 通过。提交 SHA 以 PR head 为准，合并后下一次记录回填。
+
+### 后续安排
+1. 用户对 P1/P2/P3/P4 决策后，按批准范围 append-only 新批 + 抽样审计 + 合并 snapshot 重建对账；未批准类别继续 pending。
+2. 公开导出继续关闭；sing review 隔离不变。
+
+## 2027-01-01：ChatGPT 强制审计第 1 项——跨仓版本对应、记录级勾稽与公开反向扫描门禁
+
+### 推进详情
+- 回填：子集 19 项 + LICENSE PR #12 已合并（合并提交 fc020dc），CI validate Run 53157130180 success；pending 548 分类审查摘要 PR #13 已合并（合并提交 3026e44，全部保持 pending）；Source main c58065a、Rules main 47db341（阶段 3 内部适配 PR #6 合并）。
+- 新增审计工具 tools/audit_cross_repo_reconciliation.py（独立重实现 semantic-signature/2，不复用批准工具代码）：建立 Source→Database→Rules 版本对应（基础 snapshot build_id 20270101-4e4359531611fc91、manifest SHA256 e30ed882…、双仓绑定提交 Source 750735a8…/Database 4d4da8bb…、上游提交与许可证、canonical/evidence/registry/alias/merged 哈希链、Rules 三客户端产物绑定），公开摘要见 reports/cross-repo-reconciliation/version-correspondence.json 与 audit-summary.json，说明见 docs/CROSS_REPO_RECONCILIATION_AUDIT.md。报告只含计数/哈希/批次 ID，逐项明细、pending label 与记录值不入公开树。
+- 批准范围复核：active 1,484（exact-set 1,465 + attribute-subset 19）逐项验证只能为 exact-set 或已机器证明子集，disjoint 无一批准；pending 548（partial 424：small-diff 4/other 420；disjoint 124）；active+pending=候选 2,032 且 label 集不交；三字段解耦（approved/review/false）保持。
+- 234,737 含义记录级证实：canonical-full 251,107（v2fly 122,085 + sing 129,022）− 已批准 mapping 下去除 sing 记录 16,370 = merged 234,737（v2fly 122,085 + sing 112,652）；merged canonical_id 集恰为 canonical 全集减已批准 sing 集，保留 sing label 集恰为 548 pending 集——保留 sing 部分即 pending 范围，内部 review，绝不入公开产物。
+- 记录级勾稽全量：基础 snapshot 全部 data_files 逐文件 SHA256/size/record_count；evidence 从 canonical 独立重算全部 2,032 候选双侧语义集/计数/三组哈希/分类 0 不一致，sing 记录被候选完整划分（Σ=129,022）；registry 批次 items_sha256 与 active 绑定、alias 与 active 一致；merged manifest 绑定链与计数恒等式；公开摘要四文件 summary-only 无 pending 明细泄漏；Rules 三客户端（Mihomo 7,684/sing-box 5,130/Egern 3,433 文件）build_id、snapshot_manifest_sha256、attribution 白名单、accounting 恒等式（input 1,823,899）与逐文件哈希全量复验。共 35 项检查全过（约 74 秒）。
+- 公开产物反向扫描门禁（--scan-public-candidate）：未授权、pending 泄漏（文件名/内容/同名语境/结构化明细）、sing/review 来源、内部路径与标记、attribution 缺失或不一致、manifest build_id/哈希/public_export 不一致，任一命中即拒绝，违规只报类别计数。全量实测 merged 与三客户端内部产物树（共 16,284 文件）作拟公开候选均被拒绝；合成干净已授权候选通过，合成违规候选均拒绝。
+- 已知对应缺口如实记录：Rules product-manifest 未内嵌 Rules 仓库提交、merged manifest 无自身 build_id 与仓库提交，当前靠 correspondence JSON + build_id/哈希链对应，建议后续内嵌构建提交。
+
+### 当前进度
+- ChatGPT 强制审计第 1 项完成：版本对应、批准范围、234,737 含义、548 pending 反向扫描门禁均已工具化并全量实测通过。公开导出仍关闭，sing review 隔离不变。
+
+### 是否成功、失败与修复
+- 本次推进成功，35 项勾稽检查全过，审计结论 pass。
+- 失败与修复：首版反向扫描逐行 token 切分在 merged 全量（572MB）上过慢（>4 分钟未完成，主动终止），改为字节 token 集求交 + 语境行复核；variant 候选重算改为按 (label, attribute) 预分组；data_files 校验改为单遍读同时算哈希与行数。优化后全量约 74 秒。另修正同名 pending 语境判定，避免域名值含 sing 子串的误报（改为语境 token 判定）。
+
+### 测试结果
+- 新增单元测试 11 项全过（合成 fixture 全量勾稽、报告 summary-only、篡改 merged 失败、批准 disjoint 失败、correspondence 不一致失败；公开扫描干净通过与未授权/pending/sing+review+内部路径/manifest 不一致/attribution 缺失均拒绝）。
+- 全量实测：35 项检查 pass、errors 为空，四棵内部产物树反向扫描均 reject。CI 以本 PR checks 为准，无 check runs 时不宣称 CI 通过；提交 SHA 以 PR head 为准，合并后下一次记录回填。
+
+### 后续安排
+1. 后续每次 snapshot/批准/产物变更后重跑本审计并更新 correspondence 摘要；公开导出若获用户批准，拟公开产物必须先过反向扫描门禁（授权只是必要条件）。
+2. Rules product-manifest 内嵌渲染器仓库提交、merged manifest 增加自身 build_id 与构建提交，消除对应缺口。
+3. pending 548 项逐项审查节奏待定；全程 sing review 隔离、公开导出关闭。
+- CI 首跑记录：validate Run 53159694849 failure（10 秒，annotations 仅 exit code 1，无步骤日志可查）；本地新增 11 项测试重复 20 次与不同 PYTHONHASHSEED 均通过，公开摘要扫描规则对新增摘要与 pending548 摘要复算均无违规。疑似外部下载步骤或偶发失败，推送本记录触发 CI 复跑确认；若复跑仍失败，再按失败步骤定位修复，不带病合并。
+
+## 2027-01-01：P1 matcher-equal-residual 430 项成批批准（收紧门禁）
+
+### 推进详情
+- 用户批准按推荐执行，独立审查后采纳更严门禁：本批仅批准 P1 430 项；P2 前导点 54 项暂缓先定 canonical 策略与三客户端行为测试；P3 62 项暂缓重新分档（与原推荐不同，以审查门禁为准）；P4 2 项永久分开。收紧不扩大批准范围。
+- 新增批准类别 matcher-equal-residual（机制含 matcher-subset-small 但本批未批准）：eligibility 从 canonical 记录复算且与 classification P1 逐项一致才可批；430/430 全量机器验证（matcher 集相等不做前导点归一化、属性残差方向、stable/unstable、来源快照哈希/pin）+ 分层抽样 46 项（small-diff 全查、特殊属性覆盖，种子=evidence SHA256），0 错误。首轮审计因独立输入缺来源快照字段全批暂停未写入，改以 canonical-full 分族复算后通过，如实记录。
+- append-only 新批 stage2-matcher-equal-residual-v2-20270101（items_sha256 f338b001…）：active 1,484→1,914，pending 548→118（P2 54/P3 62/P4 2）；三字段解耦（approved/review/false），明细只存内部，公开树只摘要。
+- 合并 snapshot 重建 210,912（251,107−40,195，保留 sing 88,827 恰为 pending 118 范围），移除范围验证不连带未批准/v2fly；内部备份+恢复演练通过（active=1,914）。
+- 勾稽审计适配新类别并复跑：37 项检查全过；审计工具补强反向扫描二进制盲区、manifest 全集校验（licenses 合法侧车放行）、路径穿越拒绝。分类独立审计、build_id 统一列后续 PR。
+- Claude 线索核实：Rules stage_raw 的 build_id 未校验可删任意目录属实，已在副本修复+回归（Rules 侧单独 PR）；Database 审计脚本缺口属实并已补强。
+
+### 当前进度
+- active 1,914、pending 118；公开导出仍关闭，sing review 隔离。
+- 遗留：P2 策略、P3 重新分档、Snapshot CI 403、真机抽查、公开导出单独批准。
+
+### 是否成功、失败与修复
+- 成功。失败记录：首轮审计输入口径错误致整批暂停（未写入），修正后 430/430 通过；备份首版漏子目录致 MANIFEST 核验失败，改整树备份后恢复演练通过。
+
+### 测试结果
+- 本地全量测试与 CI 以本 PR checks 为准；勾稽审计 37 项 pass。
+
+### 后续安排
+1. P2 canonical 前导点策略与三客户端行为测试；P3 阈值与候选名单重新分档后再决策。
+2. PR#14 补强剩余：分类独立审计、build_id 统一。
+
+## 2027-01-01：110 项 disjoint 证据自动分组
+
+- Actions Run：53192221187
+- 自动分组报告：reports/GEOSITE_DISJOINT_DECISION_CLASSIFICATION_001.md
+- 仅分类 matcher/value、rule_attributes、label_attribute、include chain；不批准、不 override、不开放公开导出。

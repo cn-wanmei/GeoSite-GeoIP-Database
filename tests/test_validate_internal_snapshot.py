@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from validate_internal_snapshot import validate_snapshot
+from validate_internal_snapshot import LOYAL_ATTRIBUTION, validate_snapshot
 
 PINS = {
     "geosite.v2fly.domain-list-community": ("v2fly/domain-list-community", "MIT", "repository", "a" * 40),
@@ -18,6 +18,7 @@ PINS = {
     "geoip.ipverse.geo-ip-blocks": ("ipverse/geo-ip-blocks", "CC0-1.0", "repository", "e" * 40),
     "geosite.felixonmars.dnsmasq-china-list": ("felixonmars/dnsmasq-china-list", "WTFPL", "repository", "9" * 40),
     "geoip.dbip.lite": ("DB-IP official download portal", "CC-BY-4.0", "dataset", None),
+    "geoip.loyalsoldier.geoip": ("Loyalsoldier/geoip", "CC-BY-SA-4.0 AND GPL-3.0-only", "repository", "5" * 40),
 }
 PRODUCT_SEMANTICS = {
     "as-ip-blocks": ["asn-origin-metadata", "asn-origin-prefix"],
@@ -145,15 +146,48 @@ def build_fixture(root: Path) -> dict:
     (root / "geoip" / "dbip-country-lite-summary.json").write_text(
         '{"category": "geoip-country"}\n')
 
+    # Loyalsoldier geoip-service records (4 categories, 5 CIDRs)
+    loyal_records = []
+    loyal_source_files = []
+    for category, prefix, family in (
+            ("google", "192.0.2.0/24", 4), ("google", "2001:db8::/32", 6),
+            ("netflix", "198.51.100.0/24", 4),
+            ("telegram", "203.0.113.0/24", 4),
+            ("twitter", "2001:db8:1::/48", 6)):
+        file_id = hashlib.sha256(
+            f"geoip.loyalsoldier.geoip\0202612310016\0{category}"
+            .encode()).hexdigest()
+        if category not in {e["category"] for e in loyal_source_files}:
+            loyal_source_files.append({
+                "source_file_id": file_id,
+                "source_id": "geoip.loyalsoldier.geoip",
+                "category": category,
+                "license": "CC-BY-SA-4.0 AND GPL-3.0-only",
+                "release": "202612310016",
+                "attribution": LOYAL_ATTRIBUTION})
+        loyal_records.append({
+            "dataset_kind": "ip-prefix", "semantics": "service-prefix",
+            "category": category, "prefix": prefix,
+            "address_family": family, "country_code": None,
+            "source_file_id": file_id})
+    write_jsonl(root / "geoip" / "loyalsoldier-geoip-service.source-files.jsonl",
+                loyal_source_files)
+    write_jsonl(root / "geoip" / "loyalsoldier-geoip-service.records.jsonl",
+                loyal_records)
+    (root / "geoip" / "loyalsoldier-geoip-service-summary.json").write_text(
+        '{"category": "geoip-service"}\n')
+
     sources = []
     license_files = []
     for source_id, (repository, license_name, scope, commit) in PINS.items():
         is_v2fly = source_id == "geosite.v2fly.domain-list-community"
         is_china = source_id == "geosite.felixonmars.dnsmasq-china-list"
         is_dbip = source_id == "geoip.dbip.lite"
+        is_loyal = source_id == "geoip.loyalsoldier.geoip"
         license_path = ("licenses/v2fly-LICENSE" if is_v2fly else
                         "licenses/china-list-LICENSE" if is_china else
                         "licenses/dbip-CC-BY-4.0-LICENSE" if is_dbip else
+                        "licenses/loyalsoldier-CC-BY-SA-4.0-LICENSE" if is_loyal else
                         f"licenses/ipverse-{source_id.rsplit('.', 1)[-1]}-LICENSE")
         target = root / license_path
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -168,7 +202,7 @@ def build_fixture(root: Path) -> dict:
                 "license_evidence_url": f"https://github.com/{repository}/blob/{commit}/LICENSE",
                 "attribution_text": f"{repository} ({license_name})",
                 "captured_at": "2027-01-01T00:00:00Z",
-                "file_count": 2 if is_v2fly else 3 if is_china else 1,
+                "file_count": 2 if is_v2fly else 3 if is_china else 4 if is_loyal else 1,
                 "total_bytes": 100,
                 "license_file_sha256": digest,
             }
@@ -180,10 +214,23 @@ def build_fixture(root: Path) -> dict:
                 "https://db-ip.com/db/download/ip-to-country-lite"
         else:
             source_entry["upstream_commit"] = commit
+        if is_loyal:
+            source_entry["upstream_release"] = "202612310016"
+            source_entry["attribution_text"] = LOYAL_ATTRIBUTION
         sources.append(source_entry)
         license_files.append(
             {"path": license_path, "source_id": source_id, "size_bytes": target.stat().st_size, "sha256": digest}
         )
+        if is_loyal:
+            gpl_path = "licenses/loyalsoldier-GPL-3.0-LICENSE"
+            gpl_target = root / gpl_path
+            gpl_target.write_text("GPL 3.0 fixture license text\n",
+                                  encoding="utf-8")
+            license_files.append({
+                "path": gpl_path, "source_id": source_id,
+                "size_bytes": gpl_target.stat().st_size,
+                "sha256": hashlib.sha256(
+                    gpl_target.read_bytes()).hexdigest()})
 
     data_files = [
         file_entry(root, "geosite/v2fly-canonical.jsonl", "geosite-canonical",
@@ -215,9 +262,15 @@ def build_fixture(root: Path) -> dict:
                                  "geoip.dbip.lite", "schemas/geoip-dbip-source-file.schema.json"))
     data_files.append(file_entry(root, "geoip/dbip-country-lite-summary.json", "geoip-summary",
                                  "geoip.dbip.lite", None))
+    data_files.append(file_entry(root, "geoip/loyalsoldier-geoip-service.records.jsonl", "geoip-records",
+                                 "geoip.loyalsoldier.geoip", "schemas/geoip-source-record.schema.json"))
+    data_files.append(file_entry(root, "geoip/loyalsoldier-geoip-service.source-files.jsonl", "geoip-source-files",
+                                 "geoip.loyalsoldier.geoip", "schemas/geoip-loyalsoldier-source-file.schema.json"))
+    data_files.append(file_entry(root, "geoip/loyalsoldier-geoip-service-summary.json", "geoip-summary",
+                                 "geoip.loyalsoldier.geoip", None))
 
     manifest = {
-        "schema_version": "1.3.0",
+        "schema_version": "1.4.0",
         "snapshot_kind": "internal-production",
         "build_id": "20270101-0123456789abcdef",
         "generated_at": "2027-01-01T00:00:00Z",
@@ -262,6 +315,13 @@ def build_fixture(root: Path) -> dict:
                 "cidr_count_ipv4": 1, "cidr_count_ipv6": 1, "country_count": 2,
                 "unknown_zz_ranges": 1, "unknown_zz_cidrs": 1,
                 "cn_ranges": 1, "cn_cidrs": 1,
+            },
+            "loyalsoldier_geoip_service": {
+                "source_files": 4, "canonical_records": 5,
+                "cidr_count_ipv4": 3, "cidr_count_ipv6": 2,
+                "category_count": 4, "google_records": 2,
+                "netflix_records": 1, "telegram_records": 1,
+                "twitter_records": 1,
             },
             "ipverse": {
                 "source_files": 4,

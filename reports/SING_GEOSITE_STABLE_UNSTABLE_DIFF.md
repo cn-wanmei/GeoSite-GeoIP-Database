@@ -21,4 +21,4 @@ CI：Run 52985496842，success；66/66 tests。
 
 Artifact：18337384218，4,260,192 bytes，expires 2027-03-31。
 
-> 文档治理（2027-01-02）：本报告的正确拼写路径为 `reports/SING_GEOSITE_STABLE_UNSTABLE_DIFF.md`。旧拼写文件 `reports/SING_GEBSITE_STABLE_UNSTABLE_DIFF.md` 仍被 `.github/workflows/parse-sing-geosite-srs.yml` 作为生成输出路径引用；在 Workflows 写权限（403）解决并同步 workflow 前保留旧文件，避免 CI 生成路径断裂，届时删除旧文件并只保留本路径。
+> 文档治理（2027-01-02 清理）：本报告的正确拼写路径为 `reports/SING_GEOSITE_STABLE_UNSTABLE_DIFF.md`。旧拼写文件已删除，`.github/workflows/parse-sing-geosite-srs.yml` 生成输出路径已同步为本路径；历史日志中的旧路径为当时记录。

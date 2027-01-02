@@ -121,6 +121,12 @@ def build_fixture_source(root: Path) -> None:
     # --- Loyalsoldier GEOIP service sets (CC-BY-SA/GPL + MaxMind) ---
     loyal = root / "sources/geoip/loyalsoldier/service/202612310016"
     loyal_data = {
+        "cloudflare": b"192.0.3.0/24\n",
+        "cloudfront": b"192.0.4.0/24\n",
+        "facebook": b"192.0.5.0/24\n",
+        "fastly": b"192.0.6.0/24\n",
+        "private": b"10.0.0.0/8\n",
+        "tor": b"192.0.7.0/24\n",
         "google": b"192.0.2.0/24\n2001:db8::/32\n",
         "netflix": b"198.51.100.0/24\n",
         "telegram": b"203.0.113.0/24\n",
@@ -153,8 +159,8 @@ def build_fixture_source(root: Path) -> None:
         "license_status": "approved-with-obligations",
         "attribution": LOYAL_ATTRIBUTION,
         "captured_at": "2027-01-02T00:00:00Z",
-        "file_count": 4,
-        "total_records": 5,
+        "file_count": 10,
+        "total_records": 11,
         "license_files": [
             {"path": "LICENSE-CC-BY-SA-4.0.txt",
              "sha256": hashlib.sha256(loyal_cc).hexdigest(),
@@ -276,10 +282,13 @@ class BuildInternalSnapshotTests(unittest.TestCase):
         self.assertTrue((snapshot / "licenses" / "loyalsoldier-CC-BY-SA-4.0-LICENSE").is_file())
         self.assertTrue((snapshot / "licenses" / "loyalsoldier-GPL-3.0-LICENSE").is_file())
         self.assertEqual(manifest["counts"]["loyalsoldier_geoip_service"], {
-            "source_files": 4, "canonical_records": 5,
-            "cidr_count_ipv4": 3, "cidr_count_ipv6": 2,
-            "category_count": 4, "google_records": 2,
-            "netflix_records": 1, "telegram_records": 1,
+            "source_files": 10, "canonical_records": 11,
+            "cidr_count_ipv4": 9, "cidr_count_ipv6": 2,
+            "category_count": 10, "cloudflare_records": 1,
+            "cloudfront_records": 1, "facebook_records": 1,
+            "fastly_records": 1, "google_records": 2,
+            "netflix_records": 1, "private_records": 1,
+            "telegram_records": 1, "tor_records": 1,
             "twitter_records": 1,
         })
         loyal_source = next(s for s in manifest["sources"]

@@ -26,7 +26,7 @@ ip-geolocation-country), strictly separate from rir-country (RIR
 registration country), and the DB-IP attribution text plus CC BY 4.0
 legalcode must ship in the snapshot or the build fails.
 CC-BY-SA-4.0 AND GPL-3.0-only is approved-with-obligations for the
-Loyalsoldier/geoip google/netflix/telegram/twitter service sets only
+Loyalsoldier/geoip service sets (10 categories) only
 (user decision 2027-01-02): records form the geoip-service category
 (semantics service-prefix), strictly separate from geoip-country and
 rir-country, both license texts plus the MaxMind attribution must
@@ -195,16 +195,22 @@ PINNED_COUNTS = {
         "cn_ranges": 9970,
         "cn_cidrs": 15353,
     },
-    # Loyalsoldier/geoip 202612310016 service sets: 6,887 CIDRs.
+    # Loyalsoldier/geoip 202612310016 service sets: 9,039 CIDRs.
     "loyalsoldier_geoip_service": {
-        "source_files": 4,
-        "canonical_records": 6887,
-        "cidr_count_ipv4": 3097,
-        "cidr_count_ipv6": 3790,
-        "category_count": 4,
+        "source_files": 10,
+        "canonical_records": 9039,
+        "cidr_count_ipv4": 5010,
+        "cidr_count_ipv6": 4029,
+        "category_count": 10,
+        "cloudflare_records": 917,
+        "cloudfront_records": 249,
+        "facebook_records": 124,
+        "fastly_records": 95,
         "google_records": 6733,
         "netflix_records": 122,
+        "private_records": 28,
         "telegram_records": 12,
+        "tor_records": 739,
         "twitter_records": 20,
     },
     "ipverse": {

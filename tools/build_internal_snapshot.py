@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the internal production snapshot (v2fly MIT + china-list WTFPL
-+ ipverse CC0 + DB-IP Country Lite CC BY 4.0).
++ ipverse CC0 + DB-IP Country Lite CC BY 4.0 + Loyalsoldier/geoip
+GEOIP service sets CC-BY-SA-4.0/GPL-3.0 with MaxMind attribution).
 
 Orchestrates the existing parse/expand/canonicalize (v2fly-only) and
 parse_ipverse tools as subprocesses into a staging directory, writes
@@ -11,7 +12,7 @@ switches the `current` symlink (temporary symlink + os.replace, then
 parent-directory fsync; see tools/atomic_publish.py, R6). Any failure
 renames staging to `.failed-<build_id>-<timestamp>` for inspection and leaves
 the previous snapshot and `current` untouched. Public export stays disabled:
-the manifest schema pins public_export=false and only the seven
+the manifest schema pins public_export=false and only the eight
 approved sources below may enter; sing/review data is never read. WTFPL is
 approved for the felixonmars dnsmasq-china-list source only (user
 decision 2027-01-02) and its records form three separate categories:
@@ -24,6 +25,13 @@ form the geoip-country category (IP geolocation country, semantics
 ip-geolocation-country), strictly separate from rir-country (RIR
 registration country), and the DB-IP attribution text plus CC BY 4.0
 legalcode must ship in the snapshot or the build fails.
+CC-BY-SA-4.0 AND GPL-3.0-only is approved-with-obligations for the
+Loyalsoldier/geoip google/netflix/telegram/twitter service sets only
+(user decision 2027-01-02): records form the geoip-service category
+(semantics service-prefix), strictly separate from geoip-country and
+rir-country, both license texts plus the MaxMind attribution must
+ship, and only the latest version is distributed (superseded
+versions destroyed within 30 days; Source docs/GEOIP_SERVICE.md).
 
 build_id is deterministic for a given UTC date: sha256 over the sorted
 upstream source pins plus the builder and manifest-schema file hashes.
@@ -64,6 +72,20 @@ CHINA_PIN = {
     "upstream_commit": "1353593db277f38fc4fad54ead95b9671183c342",
     "license": "WTFPL",
     "license_scope": "repository",
+}
+LOYAL_SOURCE_ID = "geoip.loyalsoldier.geoip"
+LOYAL_LICENSE = "CC-BY-SA-4.0 AND GPL-3.0-only"
+LOYAL_ATTRIBUTION = (
+    "GeoIP service prefix sets by Loyalsoldier/geoip "
+    "(CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data "
+    "created by MaxMind, available from https://www.maxmind.com.")
+LOYAL_PIN = {
+    "upstream_repository": "Loyalsoldier/geoip",
+    "upstream_release": "202612310016",
+    "release_commit": "5f9d62ce7792bc54d7ce7597baed6194d9519b3a",
+    "license": LOYAL_LICENSE,
+    "license_scope": "repository",
+    "attribution_text": LOYAL_ATTRIBUTION,
 }
 DBIP_SOURCE_ID = "geoip.dbip.lite"
 DBIP_PIN = {
@@ -173,6 +195,18 @@ PINNED_COUNTS = {
         "cn_ranges": 9970,
         "cn_cidrs": 15353,
     },
+    # Loyalsoldier/geoip 202612310016 service sets: 6,887 CIDRs.
+    "loyalsoldier_geoip_service": {
+        "source_files": 4,
+        "canonical_records": 6887,
+        "cidr_count_ipv4": 3097,
+        "cidr_count_ipv6": 3790,
+        "category_count": 4,
+        "google_records": 6733,
+        "netflix_records": 122,
+        "telegram_records": 12,
+        "twitter_records": 20,
+    },
     "ipverse": {
         "source_files": 294767,
         "normalized_records": 1698102,
@@ -215,7 +249,8 @@ def compute_build_id(now: datetime) -> str:
     pins = sorted(
         [f"{V2FLY_SOURCE_ID}@{V2FLY_PIN['upstream_commit']}",
          f"{CHINA_SOURCE_ID}@{CHINA_PIN['upstream_commit']}",
-         f"{DBIP_SOURCE_ID}@{DBIP_PIN['upstream_release']}"]
+         f"{DBIP_SOURCE_ID}@{DBIP_PIN['upstream_release']}",
+         f"{LOYAL_SOURCE_ID}@{LOYAL_PIN['upstream_release']}"]
         + [f"{pin['source_id']}@{pin['upstream_commit']}" for pin in IPVERSE_PINS.values()]
     )
     material = {
@@ -294,6 +329,33 @@ def load_dbip_manifest(source_root: Path) -> dict:
                 f"DB-IP manifest {key}={manifest.get(key)!r}, expected "
                 f"{expected!r} (pin/license/attribution drift refused; "
                 "CC-BY-4.0 approval covers this source only)")
+    return manifest
+
+
+def load_loyal_manifest(source_root: Path) -> dict:
+    path = (source_root
+            / "sources/geoip/loyalsoldier/service/202612310016"
+            / "UPSTREAM_MANIFEST.json")
+    if not path.is_file():
+        raise BuildError(f"Loyalsoldier UPSTREAM_MANIFEST.json missing: {path}")
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    checks = {
+        "source_id": LOYAL_SOURCE_ID,
+        "upstream_repository": LOYAL_PIN["upstream_repository"],
+        "release": LOYAL_PIN["upstream_release"],
+        "release_commit_sha": LOYAL_PIN["release_commit"],
+        "license": LOYAL_LICENSE,
+        "license_scope": "repository",
+        "license_status": "approved-with-obligations",
+        "attribution": LOYAL_ATTRIBUTION,
+    }
+    for key, expected in checks.items():
+        if manifest.get(key) != expected:
+            raise BuildError(
+                f"Loyalsoldier manifest {key}={manifest.get(key)!r}, expected "
+                f"{expected!r} (pin/license/attribution drift refused; "
+                "CC-BY-SA/GPL approval covers the four service "
+                "categories of this release only)")
     return manifest
 
 
@@ -388,6 +450,7 @@ def build_snapshot(
     v2fly_manifest = load_v2fly_manifest(source_root)
     china_manifest = load_china_manifest(source_root)
     dbip_manifest = load_dbip_manifest(source_root)
+    loyal_manifest = load_loyal_manifest(source_root)
     ipverse_summaries = load_ipverse_summaries(source_root)
 
     source_commit = source_commit or git_head(source_root)
@@ -410,6 +473,7 @@ def build_snapshot(
             V2FLY_SOURCE_ID: V2FLY_PIN["upstream_commit"],
             CHINA_SOURCE_ID: CHINA_PIN["upstream_commit"],
             DBIP_SOURCE_ID: DBIP_PIN["upstream_release"],
+            LOYAL_SOURCE_ID: LOYAL_PIN["upstream_release"],
             **{pin["source_id"]: pin["upstream_commit"] for pin in IPVERSE_PINS.values()},
         }
         if not pins_match:
@@ -432,6 +496,8 @@ def build_snapshot(
     v2fly_root = source_root / "sources/geosite/v2fly/domain-list-community"
     china_root = source_root / "sources/geosite/felixonmars/dnsmasq-china-list"
     dbip_root = source_root / "sources/geoip/dbip/country-lite/2027-01"
+    loyal_root = (source_root
+                  / "sources/geoip/loyalsoldier/service/202612310016")
     try:
         steps = [
             ("parse-v2fly",
@@ -525,6 +591,11 @@ def build_snapshot(
               "--data-root", str(dbip_root),
               "--output-dir", str(staging / "geoip")],
              "python tools/parse_dbip_country_lite.py --data-root <source-root>/sources/geoip/dbip/country-lite/2027-01 --output-dir <staging>/geoip  # geoip-country only; never rir-country"),
+            ("parse-loyalsoldier-geoip-service",
+             [python, str(ROOT / "tools/parse_loyalsoldier_geoip_service.py"),
+              "--data-root", str(loyal_root),
+              "--output-dir", str(staging / "geoip")],
+             "python tools/parse_loyalsoldier_geoip_service.py --data-root <source-root>/sources/geoip/loyalsoldier/service/202612310016 --output-dir <staging>/geoip  # geoip-service only; never geoip-country/rir-country"),
         ]
         for name, argv, display in steps:
             run_step(name, argv, commands, display)
@@ -593,6 +664,19 @@ def build_snapshot(
                 "DB-IP summary must be geoip-country/ip-geolocation-country "
                 "with DB-IP attribution and public_export_allowed=false")
 
+        loyal_summary = json.loads(
+            (staging / "geoip/loyalsoldier-geoip-service-summary.json")
+            .read_text(encoding="utf-8"))
+        if loyal_summary.get("category") != "geoip-service" \
+                or loyal_summary.get("semantics") != "service-prefix" \
+                or loyal_summary.get("attribution") != LOYAL_ATTRIBUTION \
+                or loyal_summary.get("license") != LOYAL_LICENSE \
+                or loyal_summary.get("public_export_allowed") is not False:
+            raise BuildError(
+                "Loyalsoldier summary must be geoip-service/"
+                "service-prefix with CC-BY-SA/GPL + MaxMind "
+                "attribution and public_export_allowed=false")
+
         by_product: dict[str, int] = {}
         by_semantics: Counter = Counter()
         source_files_total = 0
@@ -646,6 +730,10 @@ def build_snapshot(
                 key: dbip_summary[key]
                 for key in PINNED_COUNTS["dbip_country_lite"]
             },
+            "loyalsoldier_geoip_service": {
+                key: loyal_summary[key]
+                for key in PINNED_COUNTS["loyalsoldier_geoip_service"]
+            },
             "ipverse": {
                 "source_files": source_files_total,
                 "normalized_records": sum(by_product.values()),
@@ -668,6 +756,14 @@ def build_snapshot(
                              "licenses/dbip-CC-BY-4.0-LICENSE",
                              dbip_manifest.get("license_sha256")),
         }
+        # Dual license: both texts ship; the second file is added
+        # as an extra license_files entry for the same source below.
+        license_sources[LOYAL_SOURCE_ID] = (
+            loyal_root / "LICENSE-CC-BY-SA-4.0.txt",
+            "licenses/loyalsoldier-CC-BY-SA-4.0-LICENSE",
+            next(f["sha256"] for f in loyal_manifest["license_files"]
+                 if f["path"] == "LICENSE-CC-BY-SA-4.0.txt"),
+        )
         for product, pin in IPVERSE_PINS.items():
             license_sources[pin["source_id"]] = (
                 source_root / f"sources/geoip/ipverse/{product}/{pin['upstream_commit']}/LICENSE",
@@ -687,6 +783,22 @@ def build_snapshot(
             license_sha[source_id] = digest
             license_files.append({"path": relative, "source_id": source_id,
                                   "size_bytes": destination.stat().st_size, "sha256": digest})
+        gpl_origin = loyal_root / "LICENSE-GPL-3.0.txt"
+        gpl_relative = "licenses/loyalsoldier-GPL-3.0-LICENSE"
+        if not gpl_origin.is_file():
+            raise BuildError(f"license file missing for {LOYAL_SOURCE_ID}: {gpl_origin}")
+        shutil.copyfile(gpl_origin, staging / gpl_relative)
+        gpl_digest = sha256_file(staging / gpl_relative)
+        gpl_expected = next(f["sha256"] for f in loyal_manifest["license_files"]
+                            if f["path"] == "LICENSE-GPL-3.0.txt")
+        if gpl_digest != gpl_expected:
+            raise BuildError(
+                f"{LOYAL_SOURCE_ID}: GPL LICENSE sha256 {gpl_digest} "
+                f"!= manifest {gpl_expected}")
+        license_files.append({
+            "path": gpl_relative, "source_id": LOYAL_SOURCE_ID,
+            "size_bytes": (staging / gpl_relative).stat().st_size,
+            "sha256": gpl_digest})
 
         sources = [{
             "source_id": V2FLY_SOURCE_ID,
@@ -739,6 +851,28 @@ def build_snapshot(
             "total_bytes": dbip_manifest["files"][0]["size_bytes"],
             "license_file_sha256": license_sha[DBIP_SOURCE_ID],
         })
+        sources.append({
+            "source_id": LOYAL_SOURCE_ID,
+            "upstream_repository": LOYAL_PIN["upstream_repository"],
+            "upstream_commit": LOYAL_PIN["release_commit"],
+            "upstream_release": LOYAL_PIN["upstream_release"],
+            "license": LOYAL_LICENSE,
+            "license_scope": "repository",
+            # Obligations (dual license texts, MaxMind attribution,
+            # share-alike, latest-only/30-day destruction) are
+            # satisfied by this manifest entry, the shipped license
+            # texts and the Rules attribution chain; the validator
+            # rejects the snapshot without the exact attribution.
+            "license_status": "approved",
+            "license_evidence_url": "https://github.com/Loyalsoldier/geoip/blob/master/README.md",
+            "attribution_text": LOYAL_ATTRIBUTION,
+            "attribution_url": "https://www.maxmind.com",
+            "captured_at": loyal_manifest.get("captured_at", ""),
+            "file_count": loyal_manifest["file_count"],
+            "total_bytes": sum(f["size_bytes"]
+                               for f in loyal_manifest["files"]),
+            "license_file_sha256": license_sha[LOYAL_SOURCE_ID],
+        })
         for product, pin in IPVERSE_PINS.items():
             summary = ipverse_summaries[product]
             sources.append({
@@ -783,7 +917,7 @@ def build_snapshot(
         except Exception:
             jsonschema_version = "unknown"
         manifest = {
-            "schema_version": "1.3.0",
+            "schema_version": "1.4.0",
             "snapshot_kind": "internal-production",
             "build_id": build_id,
             "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -856,6 +990,7 @@ def build_snapshot(
           f"google_cn={counts['google_cn']['canonical_records']} "
           f"apple_cn={counts['apple_cn']['canonical_records']} "
           f"dbip_geoip_country={counts['dbip_country_lite']['canonical_records']} "
+          f"geoip_service={counts['loyalsoldier_geoip_service']['canonical_records']} "
           f"ipverse={counts['ipverse']['normalized_records']}; "
           "public_export=false", flush=True)
     return {"build_id": build_id, "path": str(target), "idempotent": False,

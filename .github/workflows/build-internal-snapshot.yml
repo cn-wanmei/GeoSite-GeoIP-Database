@@ -115,7 +115,7 @@ permissions:
   contents: read
 
 env:
-  SOURCE_COMMIT: "5d3643bc28021cb61406f6f9ba4d239c7c8c44db"
+  SOURCE_COMMIT: "f26d6ea532e123cace927bcb0b237feb2d9bd2ef"
   SNAPSHOT_ROOT: "build/snapshots"
 
 concurrency:

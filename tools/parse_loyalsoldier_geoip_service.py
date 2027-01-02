@@ -6,7 +6,7 @@ Input is the pinned Source archive
 GPL-3.0 dual license with MaxMind GeoLite2 attribution/EULA
 obligations, user-approved 2027-01-02). Each upstream CIDR line
 becomes one ip-prefix record with semantics ``service-prefix`` and
-category google/netflix/telegram/twitter. This is a service prefix
+category cloudflare/cloudfront/facebook/fastly/google/netflix/private/telegram/tor/twitter. This is a service prefix
 set: strictly separate from geoip-country (DB-IP IP geolocation
 country) and rir-country (RIR registration country); the three
 semantics, namespaces and directories must never merge or
@@ -38,7 +38,7 @@ ATTRIBUTION = (
     "(CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data "
     "created by MaxMind, available from https://www.maxmind.com.")
 SEMANTICS = "service-prefix"
-CATEGORIES = ("google", "netflix", "telegram", "twitter")
+CATEGORIES = ("cloudflare", "cloudfront", "facebook", "fastly", "google", "netflix", "private", "telegram", "tor", "twitter")
 
 
 def sha256(data: bytes) -> str:
@@ -81,7 +81,7 @@ def load_manifest(data_root: Path) -> dict:
     if sorted(f.get("category") for f in files) != sorted(CATEGORIES):
         raise ValueError(
             "Loyalsoldier manifest must list exactly the four "
-            "service categories google/netflix/telegram/twitter")
+            "service categories (10)")
     return manifest
 
 
@@ -208,10 +208,8 @@ def parse(data_root: Path, output_dir: Path) -> dict:
         "cidr_count_ipv6": families[6],
         "category_count": len(CATEGORIES),
         "by_category": per_category,
-        "google_records": per_category["google"]["canonical_records"],
-        "netflix_records": per_category["netflix"]["canonical_records"],
-        "telegram_records": per_category["telegram"]["canonical_records"],
-        "twitter_records": per_category["twitter"]["canonical_records"],
+        **{f"{c}_records": per_category[c]["canonical_records"]
+           for c in CATEGORIES},
         "public_export_allowed": False,
     }
     (output_dir / "loyalsoldier-geoip-service-summary.json").write_text(

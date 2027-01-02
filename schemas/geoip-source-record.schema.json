@@ -98,9 +98,15 @@
         "null"
       ],
       "enum": [
+        "cloudflare",
+        "cloudfront",
+        "facebook",
+        "fastly",
         "google",
         "netflix",
+        "private",
         "telegram",
+        "tor",
         "twitter",
         null
       ]

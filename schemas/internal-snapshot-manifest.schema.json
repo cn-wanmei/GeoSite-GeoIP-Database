@@ -410,6 +410,30 @@
             "twitter_records": {
               "minimum": 0,
               "type": "integer"
+            },
+            "cloudflare_records": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "cloudfront_records": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "facebook_records": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "fastly_records": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "private_records": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "tor_records": {
+              "minimum": 0,
+              "type": "integer"
             }
           },
           "required": [
@@ -418,9 +442,15 @@
             "cidr_count_ipv4",
             "cidr_count_ipv6",
             "category_count",
+            "cloudflare_records",
+            "cloudfront_records",
+            "facebook_records",
+            "fastly_records",
             "google_records",
             "netflix_records",
+            "private_records",
             "telegram_records",
+            "tor_records",
             "twitter_records"
           ],
           "type": "object"

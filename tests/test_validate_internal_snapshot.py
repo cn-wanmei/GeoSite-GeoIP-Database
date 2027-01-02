@@ -146,14 +146,20 @@ def build_fixture(root: Path) -> dict:
     (root / "geoip" / "dbip-country-lite-summary.json").write_text(
         '{"category": "geoip-country"}\n')
 
-    # Loyalsoldier geoip-service records (4 categories, 5 CIDRs)
+    # Loyalsoldier geoip-service records (10 categories, 11 CIDRs)
     loyal_records = []
     loyal_source_files = []
     for category, prefix, family in (
             ("google", "192.0.2.0/24", 4), ("google", "2001:db8::/32", 6),
             ("netflix", "198.51.100.0/24", 4),
             ("telegram", "203.0.113.0/24", 4),
-            ("twitter", "2001:db8:1::/48", 6)):
+            ("twitter", "2001:db8:1::/48", 6),
+            ("cloudflare", "192.0.3.0/24", 4),
+            ("cloudfront", "192.0.4.0/24", 4),
+            ("facebook", "192.0.5.0/24", 4),
+            ("fastly", "192.0.6.0/24", 4),
+            ("private", "10.0.0.0/8", 4),
+            ("tor", "192.0.7.0/24", 4)):
         file_id = hashlib.sha256(
             f"geoip.loyalsoldier.geoip\0202612310016\0{category}"
             .encode()).hexdigest()
@@ -202,7 +208,7 @@ def build_fixture(root: Path) -> dict:
                 "license_evidence_url": f"https://github.com/{repository}/blob/{commit}/LICENSE",
                 "attribution_text": f"{repository} ({license_name})",
                 "captured_at": "2027-01-01T00:00:00Z",
-                "file_count": 2 if is_v2fly else 3 if is_china else 4 if is_loyal else 1,
+                "file_count": 2 if is_v2fly else 3 if is_china else 10 if is_loyal else 1,
                 "total_bytes": 100,
                 "license_file_sha256": digest,
             }
@@ -317,10 +323,13 @@ def build_fixture(root: Path) -> dict:
                 "cn_ranges": 1, "cn_cidrs": 1,
             },
             "loyalsoldier_geoip_service": {
-                "source_files": 4, "canonical_records": 5,
-                "cidr_count_ipv4": 3, "cidr_count_ipv6": 2,
-                "category_count": 4, "google_records": 2,
-                "netflix_records": 1, "telegram_records": 1,
+                "source_files": 10, "canonical_records": 11,
+                "cidr_count_ipv4": 9, "cidr_count_ipv6": 2,
+                "category_count": 10, "cloudflare_records": 1,
+                "cloudfront_records": 1, "facebook_records": 1,
+                "fastly_records": 1, "google_records": 2,
+                "netflix_records": 1, "private_records": 1,
+                "telegram_records": 1, "tor_records": 1,
                 "twitter_records": 1,
             },
             "ipverse": {

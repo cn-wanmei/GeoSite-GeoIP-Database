@@ -46,7 +46,7 @@ LOYAL_ATTRIBUTION = (
     "GeoIP service prefix sets by Loyalsoldier/geoip "
     "(CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data "
     "created by MaxMind, available from https://www.maxmind.com.")
-LOYAL_CATEGORIES = ("google", "netflix", "telegram", "twitter")
+LOYAL_CATEGORIES = ("cloudflare", "cloudfront", "facebook", "fastly", "google", "netflix", "private", "telegram", "tor", "twitter")
 PRODUCTS = ("as-ip-blocks", "as-metadata", "country-ip-blocks", "geo-ip-blocks")
 PRODUCT_SEMANTICS = {
     "as-ip-blocks": {"asn-origin-prefix", "asn-origin-metadata"},
@@ -581,7 +581,7 @@ def validate_snapshot(snapshot_dir: Path, schema_path: Path = DEFAULT_SCHEMA) ->
     if len(loyal_file_ids) != loyal_source["file_count"] \
             or set(loyal_file_ids.values()) != set(LOYAL_CATEGORIES):
         errors.append(
-            "loyalsoldier source-files must cover exactly the four "
+            "loyalsoldier source-files must cover exactly the ten "
             "service categories")
     loyal_seen = 0
     loyal_by_family = {4: 0, 6: 0}

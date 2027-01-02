@@ -158,3 +158,13 @@
 ### 回填（2027-01-02，PR/CI/合并）
 - Database PR #38（分支 `muse/sing-ac-pending30-20270102`，提交 `bf0f7e88e1a04a5e5fcf61f289f426d1ccb708a6`，7 文件）；PR CI Validate Database manifest Run 53244923750 **success**；已合并 `4becd2c7f0b9216b9009526914beab284be6946d`。
 - Rules PR #45 同步合并（见 Rules 日志）；dist 未发布，仍 tag `rules-20270102-r7`，派生类别等统一分发生效。pending 30 结论分布：永久分开 8（P2 TLD 6 + P4 2）、保持 pending 22（P3 large 21 + expanding 1）、新批准 0；active 2,005 不变。
+
+## 2027-01-02：geoip-service 补齐上游全部服务类（4→10 类，Database 阶段）
+
+### 推进详情
+- 用户批准补齐：同一固定发行 202612310016 新增 cloudflare 917、cloudfront 249、facebook 124、fastly 95、tor 739、private 28，合计 9,039 CIDR（v4 5,010/v6 4,029）。
+- parse CATEGORIES、validate LOYAL_CATEGORIES、PINNED_COUNTS、两 schema category 枚举与 counts 字段、workflow 摘要、README/docs 同步十类；snapshot schema 保持 1.4.0（counts 字段增补）、八来源不变。
+- 许可证/署名/保留口径不变：CC-BY-SA-4.0 AND GPL-3.0-only + MaxMind 署名，仅最新版、旧版 30 天销毁。
+
+### 当前进度 / 后续
+- PR/CI/合并 SHA 于回填节核对；Rules 全客户端渲染、逐条对账后重新分发，失败保留上一版。

@@ -42,7 +42,7 @@ name: Build internal snapshot (v2fly + china-list/google-cn/apple-cn + ipverse +
 #   canonical 1,318,583 CIDRs. Source PR #24.
 # - 5d3643bc28021cb61406f6f9ba4d239c7c8c44db: GEOIP service stage
 #   (2027-01-02): Loyalsoldier/geoip 202612310016 four service sets
-#   (6,887 CIDRs, CC-BY-SA-4.0/GPL-3.0 + MaxMind attribution,
+#   (9,039 CIDRs, CC-BY-SA-4.0/GPL-3.0 + MaxMind attribution,
 #   latest only); snapshot schema 1.4.0, eight sources. Source PR #29.
 # - 80d1014789dec0d153d2e1f03ef8fba788f72dd1: china-list stage
 #   (2027-01-02): felixonmars pin cec9ce1e -> 1353593d (107,645 entries,

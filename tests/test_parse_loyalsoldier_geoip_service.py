@@ -12,6 +12,12 @@ from parse_loyalsoldier_geoip_service import (  # noqa: E402
     ATTRIBUTION, parse)
 
 DATA = {
+        "cloudflare": b"192.0.3.0/24\n",
+        "cloudfront": b"192.0.4.0/24\n",
+        "facebook": b"192.0.5.0/24\n",
+        "fastly": b"192.0.6.0/24\n",
+        "private": b"10.0.0.0/8\n",
+        "tor": b"192.0.7.0/24\n",
     "google": b"192.0.2.0/24\n2001:db8::/32\n",
     "netflix": b"198.51.100.0/24\n",
     "telegram": b"203.0.113.0/24\n",
@@ -44,8 +50,8 @@ def build_archive(root: Path, manifest_mutate=None) -> Path:
         "license_status": "approved-with-obligations",
         "attribution": ATTRIBUTION,
         "captured_at": "2027-01-02T00:00:00Z",
-        "file_count": 4,
-        "total_records": 5,
+        "file_count": 10,
+        "total_records": 11,
         "license_files": [
             {"path": "LICENSE-CC-BY-SA-4.0.txt", "sha256": "a" * 64},
             {"path": "LICENSE-GPL-3.0.txt", "sha256": "b" * 64},
@@ -67,7 +73,7 @@ class ParseLoyalsoldierGeoipServiceTests(unittest.TestCase):
             summary = parse(archive, out)
             self.assertEqual(summary["category"], "geoip-service")
             self.assertEqual(summary["semantics"], "service-prefix")
-            self.assertEqual(summary["canonical_records"], 5)
+            self.assertEqual(summary["canonical_records"], 11)
             self.assertEqual(summary["google_records"], 2)
             self.assertIn("MaxMind", summary["attribution"])
             records = [json.loads(line) for line in
@@ -75,7 +81,10 @@ class ParseLoyalsoldierGeoipServiceTests(unittest.TestCase):
                        .read_text(encoding="utf-8").splitlines()]
             self.assertEqual(
                 {(r["category"], r["prefix"]) for r in records},
-                {("google", "192.0.2.0/24"), ("google", "2001:db8::/32"),
+                {("cloudflare", "192.0.3.0/24"), ("cloudfront", "192.0.4.0/24"),
+                 ("facebook", "192.0.5.0/24"), ("fastly", "192.0.6.0/24"),
+                 ("private", "10.0.0.0/8"), ("tor", "192.0.7.0/24"),
+                 ("google", "192.0.2.0/24"), ("google", "2001:db8::/32"),
                  ("netflix", "198.51.100.0/24"),
                  ("telegram", "203.0.113.0/24"),
                  ("twitter", "2001:db8:1::/48")})
@@ -86,7 +95,7 @@ class ParseLoyalsoldierGeoipServiceTests(unittest.TestCase):
                             (out / "loyalsoldier-geoip-service"
                              ".source-files.jsonl")
                             .read_text(encoding="utf-8").splitlines()]
-            self.assertEqual(len(source_files), 4)
+            self.assertEqual(len(source_files), 10)
             self.assertTrue(all(
                 len(e["license_files"]) == 2 for e in source_files))
 

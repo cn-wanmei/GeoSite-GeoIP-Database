@@ -17,6 +17,7 @@ PINS = {
     "geoip.ipverse.country-ip-blocks": ("ipverse/country-ip-blocks", "CC0-1.0", "dataset", "d" * 40),
     "geoip.ipverse.geo-ip-blocks": ("ipverse/geo-ip-blocks", "CC0-1.0", "repository", "e" * 40),
     "geosite.felixonmars.dnsmasq-china-list": ("felixonmars/dnsmasq-china-list", "WTFPL", "repository", "9" * 40),
+    "geoip.dbip.lite": ("DB-IP official download portal", "CC-BY-4.0", "dataset", None),
 }
 PRODUCT_SEMANTICS = {
     "as-ip-blocks": ["asn-origin-metadata", "asn-origin-prefix"],
@@ -108,23 +109,43 @@ def build_fixture(root: Path) -> dict:
         for semantics in semantics_list:
             by_semantics[semantics] += 1
 
+    # DB-IP geoip-country records (2 CIDRs: CN + ZZ)
+    dbip_file_id = hashlib.sha256(b"geoip.dbip.lite\02027-01\0fixture").hexdigest()
+    write_jsonl(
+        root / "geoip" / "dbip-country-lite.source-files.jsonl",
+        [{"source_file_id": dbip_file_id, "source_id": "geoip.dbip.lite",
+          "license": "CC-BY-4.0", "release": "2027-01",
+          "attribution": "IP Geolocation by DB-IP — https://db-ip.com"}],
+    )
+    write_jsonl(
+        root / "geoip" / "dbip-country-lite.records.jsonl",
+        [{"dataset_kind": "ip-prefix", "semantics": "ip-geolocation-country",
+          "prefix": "192.0.2.0/24", "address_family": 4, "country_code": "CN",
+          "source_file_id": dbip_file_id},
+         {"dataset_kind": "ip-prefix", "semantics": "ip-geolocation-country",
+          "prefix": "2001:db8::/112", "address_family": 6, "country_code": "ZZ",
+          "source_file_id": dbip_file_id}],
+    )
+    (root / "geoip" / "dbip-country-lite-summary.json").write_text(
+        '{"category": "geoip-country"}\n')
+
     sources = []
     license_files = []
     for source_id, (repository, license_name, scope, commit) in PINS.items():
         is_v2fly = source_id == "geosite.v2fly.domain-list-community"
         is_china = source_id == "geosite.felixonmars.dnsmasq-china-list"
+        is_dbip = source_id == "geoip.dbip.lite"
         license_path = ("licenses/v2fly-LICENSE" if is_v2fly else
                         "licenses/china-list-LICENSE" if is_china else
+                        "licenses/dbip-CC-BY-4.0-LICENSE" if is_dbip else
                         f"licenses/ipverse-{source_id.rsplit('.', 1)[-1]}-LICENSE")
         target = root / license_path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(f"{license_name} fixture license text for {repository}\n", encoding="utf-8")
         digest = hashlib.sha256(target.read_bytes()).hexdigest()
-        sources.append(
-            {
+        source_entry = {
                 "source_id": source_id,
                 "upstream_repository": repository,
-                "upstream_commit": commit,
                 "license": license_name,
                 "license_scope": scope,
                 "license_status": "approved",
@@ -135,7 +156,15 @@ def build_fixture(root: Path) -> dict:
                 "total_bytes": 100,
                 "license_file_sha256": digest,
             }
-        )
+        if is_dbip:
+            source_entry["upstream_release"] = "2027-01"
+            source_entry["attribution_text"] = \
+                "IP Geolocation by DB-IP — https://db-ip.com"
+            source_entry["license_evidence_url"] = \
+                "https://db-ip.com/db/download/ip-to-country-lite"
+        else:
+            source_entry["upstream_commit"] = commit
+        sources.append(source_entry)
         license_files.append(
             {"path": license_path, "source_id": source_id, "size_bytes": target.stat().st_size, "sha256": digest}
         )
@@ -156,9 +185,15 @@ def build_fixture(root: Path) -> dict:
                                      f"geoip.ipverse.{product}", "schemas/geoip-source-record.schema.json"))
         data_files.append(file_entry(root, f"geoip/{product}.source-files.jsonl", "geoip-source-files",
                                      f"geoip.ipverse.{product}", "schemas/geoip-source-file.schema.json"))
+    data_files.append(file_entry(root, "geoip/dbip-country-lite.records.jsonl", "geoip-records",
+                                 "geoip.dbip.lite", "schemas/geoip-source-record.schema.json"))
+    data_files.append(file_entry(root, "geoip/dbip-country-lite.source-files.jsonl", "geoip-source-files",
+                                 "geoip.dbip.lite", "schemas/geoip-dbip-source-file.schema.json"))
+    data_files.append(file_entry(root, "geoip/dbip-country-lite-summary.json", "geoip-summary",
+                                 "geoip.dbip.lite", None))
 
     manifest = {
-        "schema_version": "1.1.0",
+        "schema_version": "1.2.0",
         "snapshot_kind": "internal-production",
         "build_id": "20270101-0123456789abcdef",
         "generated_at": "2027-01-01T00:00:00Z",
@@ -184,6 +219,13 @@ def build_fixture(root: Path) -> dict:
                 "comment_lines": 1, "parsed_records": 1, "unique_domains": 1,
                 "duplicate_records": 0, "canonical_records": 1,
                 "single_label_domains": 0,
+            },
+            "dbip_country_lite": {
+                "source_files": 1, "range_records": 2, "range_count_ipv4": 1,
+                "range_count_ipv6": 1, "canonical_records": 2,
+                "cidr_count_ipv4": 1, "cidr_count_ipv6": 1, "country_count": 2,
+                "unknown_zz_ranges": 1, "unknown_zz_cidrs": 1,
+                "cn_ranges": 1, "cn_cidrs": 1,
             },
             "ipverse": {
                 "source_files": 4,

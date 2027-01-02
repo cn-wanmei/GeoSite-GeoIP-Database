@@ -1,9 +1,11 @@
-name: Build internal snapshot (v2fly + china-list + ipverse)
+name: Build internal snapshot (v2fly + china-list + ipverse + DB-IP geoip-country)
 
 # Stage-1 internal production snapshot CI.
 #
 # Scope and bottom lines (do not weaken without a reviewed PR + user decision):
 # - Data: v2fly (MIT) + felixonmars china-list (WTFPL, approved for that
+#   source only) + DB-IP Country Lite 2027-01 (CC BY 4.0, geoip-country
+#   IP geolocation, attribution mandatory, separate from rir-country)
 #   source only, own category, never cn/geolocation-cn) + ipverse (CC0).
 #   sing/review data is never checked
 #   out into this job, so it cannot enter the artifact.
@@ -34,6 +36,10 @@ name: Build internal snapshot (v2fly + china-list + ipverse)
 #   summaries). ipverse data is fetched from immutable Release assets
 #   (storage policy), v2fly from Git, sing never enters this job.
 #   --assert-pinned-counts fails the build on any count drift.
+# - 4fb47f3f393bc2fccea5e230401e6191475eb4a8: DB-IP stage (2027-01-02):
+#   DB-IP Country Lite 2027-01 archive (664,531 ranges, CC BY 4.0) +
+#   task5/6 docs; snapshot schema 1.2.0, seven sources, geoip-country
+#   canonical 1,318,583 CIDRs. Source PR #24.
 # - 80d1014789dec0d153d2e1f03ef8fba788f72dd1: china-list stage
 #   (2027-01-02): felixonmars pin cec9ce1e -> 1353593d (107,645 entries,
 #   WTFPL approved for that source only); v2fly/ipverse pins unchanged.
@@ -48,6 +54,7 @@ on:
       - "tools/atomic_publish.py"
       - "tools/parse_v2fly_geosite.py"
       - "tools/parse_china_list.py"
+      - "tools/parse_dbip_country_lite.py"
       - "tools/expand_v2fly_includes.py"
       - "tools/canonicalize_geosite_candidates.py"
       - "tools/parse_ipverse_geoip.py"
@@ -59,9 +66,11 @@ on:
       - "schemas/geosite-canonical-candidate.schema.json"
       - "schemas/geoip-source-record.schema.json"
       - "schemas/geoip-source-file.schema.json"
+      - "schemas/geoip-dbip-source-file.schema.json"
       - "tests/test_build_internal_snapshot.py"
       - "tests/test_validate_internal_snapshot.py"
       - "tests/test_parse_china_list.py"
+      - "tests/test_parse_dbip_country_lite.py"
       - "requirements-dev.txt"
   pull_request:
     paths:
@@ -71,6 +80,7 @@ on:
       - "tools/atomic_publish.py"
       - "tools/parse_v2fly_geosite.py"
       - "tools/parse_china_list.py"
+      - "tools/parse_dbip_country_lite.py"
       - "tools/expand_v2fly_includes.py"
       - "tools/canonicalize_geosite_candidates.py"
       - "tools/parse_ipverse_geoip.py"
@@ -82,9 +92,11 @@ on:
       - "schemas/geosite-canonical-candidate.schema.json"
       - "schemas/geoip-source-record.schema.json"
       - "schemas/geoip-source-file.schema.json"
+      - "schemas/geoip-dbip-source-file.schema.json"
       - "tests/test_build_internal_snapshot.py"
       - "tests/test_validate_internal_snapshot.py"
       - "tests/test_parse_china_list.py"
+      - "tests/test_parse_dbip_country_lite.py"
       - "requirements-dev.txt"
   # Manual runs build exactly the pinned Source commit; no inputs by design.
   workflow_dispatch:
@@ -93,7 +105,7 @@ permissions:
   contents: read
 
 env:
-  SOURCE_COMMIT: "80d1014789dec0d153d2e1f03ef8fba788f72dd1"
+  SOURCE_COMMIT: "4fb47f3f393bc2fccea5e230401e6191475eb4a8"
   SNAPSHOT_ROOT: "build/snapshots"
 
 concurrency:
@@ -108,7 +120,7 @@ jobs:
       - name: Checkout Database
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # Sparse checkout: ipverse summary JSON + v2fly + china-list trees only.
+      # Sparse checkout: ipverse summary JSON + v2fly + china-list + DB-IP trees only.
       # ipverse data files come from immutable Release assets (below);
       # no other Source dataset (sing included) is fetched into this job.
       - name: Checkout pinned Source archive (sparse)
@@ -122,6 +134,7 @@ jobs:
             manifests/generated/geoip/ipverse
             sources/geosite/v2fly/domain-list-community
             sources/geosite/felixonmars/dnsmasq-china-list
+            sources/geoip/dbip/country-lite/2027-01
           sparse-checkout-cone-mode: true
 
       - name: Download pinned ipverse Release assets (r2)
@@ -229,6 +242,10 @@ jobs:
               f"{counts['china_list']['parsed_records']} parsed, "
               f"canonical {counts['china_list']['canonical_records']} "
               f"(duplicates {counts['china_list']['duplicate_records']})",
+              f"- dbip geoip-country: {counts['dbip_country_lite']['range_records']} ranges, "
+              f"canonical {counts['dbip_country_lite']['canonical_records']} CIDRs, "
+              f"{counts['dbip_country_lite']['country_count']} countries "
+              f"(CC BY 4.0, IP Geolocation by DB-IP — https://db-ip.com)",
               f"- ipverse: {counts['ipverse']['source_files']} files, "
               f"{counts['ipverse']['normalized_records']} normalized records "
               f"(as-ip-blocks {counts['ipverse']['by_product']['as-ip-blocks']}, "

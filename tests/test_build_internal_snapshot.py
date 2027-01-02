@@ -1,3 +1,4 @@
+import gzip
 import hashlib
 import json
 import sys
@@ -73,6 +74,40 @@ def build_fixture_source(root: Path) -> None:
         "captured_at": "2027-01-02T00:00:00Z",
         "file_count": 1,
         "files": [manifest_item("accelerated-domains.china.conf", china_data)],
+    }).encode())
+
+    # --- DB-IP Country Lite (CC BY 4.0, geoip-country) ---
+    dbip = root / "sources/geoip/dbip/country-lite/2027-01"
+    dbip_csv = (b"1.0.0.0,1.0.0.255,AU\n1.0.1.0,1.0.3.255,CN\n"
+                b"2001:db8::,2001:db8::ffff,ZZ\n")
+    dbip_gz = gzip.compress(dbip_csv, mtime=0)
+    write(dbip / "dbip-country-lite-2027-01.csv.gz", dbip_gz)
+    dbip_license = write(dbip / "LICENSE-CC-BY-4.0.txt",
+                         b"CC BY 4.0 fixture legalcode\n")
+    write(dbip / "UPSTREAM_MANIFEST.json", json.dumps({
+        "schema_version": "1.0.0",
+        "source_id": "geoip.dbip.lite",
+        "upstream_repository": "DB-IP official download portal",
+        "download_url": "https://download.db-ip.com/free/dbip-country-lite-2027-01.csv.gz",
+        "release": "2027-01",
+        "license": "CC-BY-4.0",
+        "license_scope": "dataset",
+        "license_status": "approved-with-obligations",
+        "attribution": "IP Geolocation by DB-IP — https://db-ip.com",
+        "captured_at": "2027-01-02T00:00:00Z",
+        "official_md5": hashlib.md5(dbip_csv).hexdigest(),
+        "official_sha1": hashlib.sha1(dbip_csv).hexdigest(),
+        "license_file": "LICENSE-CC-BY-4.0.txt",
+        "license_sha256": hashlib.sha256(dbip_license).hexdigest(),
+        "file_count": 1,
+        "files": [{
+            "path": "dbip-country-lite-2027-01.csv.gz",
+            "sha256": hashlib.sha256(dbip_gz).hexdigest(),
+            "size_bytes": len(dbip_gz),
+            "decompressed_sha256": hashlib.sha256(dbip_csv).hexdigest(),
+            "decompressed_size_bytes": len(dbip_csv),
+            "record_count": 3, "country_count": 3, "cidr_count": 4,
+        }],
     }).encode())
 
     # --- ipverse four products, one structured file each (+ alternatives) ---
@@ -168,7 +203,7 @@ class BuildInternalSnapshotTests(unittest.TestCase):
         manifest = json.loads((snapshot / "manifest.json").read_text(encoding="utf-8"))
         self.assertIs(manifest["public_export"], False)
         self.assertEqual(manifest["publication_target"], "internal")
-        self.assertEqual(len(manifest["sources"]), 6)
+        self.assertEqual(len(manifest["sources"]), 7)
         self.assertTrue(all(s["license_status"] == "approved" for s in manifest["sources"]))
         self.assertEqual(manifest["counts"]["v2fly"], {
             "source_files": 2, "parsed_records": 4, "include_refs": 1,
@@ -181,7 +216,21 @@ class BuildInternalSnapshotTests(unittest.TestCase):
         self.assertFalse((snapshot / "work").exists(), "intermediates must not be published")
         self.assertTrue((snapshot / "licenses" / "v2fly-LICENSE").is_file())
         self.assertTrue((snapshot / "licenses" / "china-list-LICENSE").is_file())
-        self.assertEqual(manifest["schema_version"], "1.1.0")
+        self.assertTrue((snapshot / "licenses" / "dbip-CC-BY-4.0-LICENSE").is_file())
+        self.assertEqual(manifest["counts"]["dbip_country_lite"], {
+            "source_files": 1, "range_records": 3, "range_count_ipv4": 2,
+            "range_count_ipv6": 1, "canonical_records": 4,
+            "cidr_count_ipv4": 3, "cidr_count_ipv6": 1, "country_count": 3,
+            "unknown_zz_ranges": 1, "unknown_zz_cidrs": 1,
+            "cn_ranges": 1, "cn_cidrs": 2,
+        })
+        dbip_source = next(s for s in manifest["sources"]
+                           if s["source_id"] == "geoip.dbip.lite")
+        self.assertEqual(dbip_source["license"], "CC-BY-4.0")
+        self.assertEqual(dbip_source["upstream_release"], "2027-01")
+        self.assertEqual(dbip_source["attribution_text"],
+                         "IP Geolocation by DB-IP — https://db-ip.com")
+        self.assertEqual(manifest["schema_version"], "1.2.0")
         self.assertEqual(manifest["counts"]["china_list"], {
             "source_files": 1, "total_lines": 4, "blank_lines": 0,
             "comment_lines": 1, "parsed_records": 3, "unique_domains": 2,

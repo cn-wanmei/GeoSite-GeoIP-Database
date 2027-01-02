@@ -34,7 +34,8 @@
         "asn-registration-metadata",
         "asn-origin-metadata",
         "rir-delegated-country-metadata",
-        "network-registration-country-metadata"
+        "network-registration-country-metadata",
+        "ip-geolocation-country"
       ]
     },
     "prefix": {

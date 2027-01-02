@@ -33,3 +33,29 @@
 - PR CI 2/2 success：Validate Database manifest Run 53220875728、Parse pinned sing-geosite SRS snapshots Run 53220875759（workflow 生成路径已同步为正确拼写，旧拼写文件删除后全量解析仍通过）；本地文档治理守卫测试 3/3 OK、归档相对链接校验无断链。
 - 分支删除：按清单删除 27 个已合并/已进入 main 的 `muse/*` 分支（删除前逐一复核 tip SHA 与清单一致），清理 PR 自身分支一并删除；回读剩余分支为 `main`、保留的 `muse/docs-governance-20270102`（PR #18 关闭未合并，待单独决策）与并发新建的在途分支（不在本轮范围）。清单执行状态已同步更新。
 - `public_export=false`、sing review 隔离不变。
+### 回填（2027-01-02，任务 6 合并）
+- Database PR #29（分支 `muse/issue-templates-20270102`，head `d95637abc7a1141b32ed20492ae3fc65ddef4024`）已合并，合并提交 `f0971b3bc743f0fcf442e655a031f7097c5a77ac`；无 CI check runs（文档/模板路径未触发 workflow），不宣称 CI 通过。
+- Rules PR #29 合并 `3eff168176d09334751e1c5a09638aacfcfae23f`（PR CI Run 53220162370、main Run 53220287113 均 success）、Source PR #22 合并 `c6a95724ab27994e8bff6c38c5bbaff282459a35`；三仓模板已在 main 核对存在。
+
+## 2027-01-02：DB-IP Country Lite 解析（Database 阶段，geoip-country / CC BY 4.0）
+
+> 注：本节最初随 PR #32 提交（基于 `af69f263`，PR CI Validate Run 53220979559 + Build internal snapshot Run 53220979586 均 success）；并行仓库清理推进 main 至 `260482a` 后 PR 出现冲突，已重基到新 main（README 现代化版补入 geoip-country 当前状态行，日志归档结构保留），重新推送后以新 CI 为准。
+
+### 推进详情
+- 任务4 全链第二阶段：消费 Source pin（main `4fb47f3f393bc2fccea5e230401e6191475eb4a8`，PR #24，CI Run 53220702747 success）归档的 DB-IP Country Lite 2027-01 CSV。
+- 新增 `tools/parse_dbip_country_lite.py`：区间 → 最小 CIDR 分解，semantics=`ip-geolocation-country`，类别 `geoip-country`，与 `rir-country`（RIR 注册国家）命名/目录严格分开；ZZ 未知保留。fail-closed：manifest pin/许可证/署名漂移、归档哈希、官方 MD5/SHA1、区间重叠/倒置、国家代码非法、(CC,CIDR) 重复均拒绝。
+- 计数：区间 664,531（IPv4 373,805 / IPv6 290,726）→ canonical 1,318,583 CIDR（IPv4 612,591 / IPv6 705,992），251 个国家/地区代码，CN 9,970→15,353，ZZ 18→18；钉版计数入 PINNED_COUNTS，`--assert-pinned-counts` 守卫。
+- snapshot schema 1.1.0 → 1.2.0：七来源 allowlist（CC-BY-4.0 仅 DB-IP）、counts.dbip_country_lite、data_files 新增 records/source-files/summary、license_files 7 份；DB-IP 来源以 `upstream_release=2027-01` 钉版（不伪造 git commit），manifest 强制署名文本 `IP Geolocation by DB-IP — https://db-ip.com` + attribution_url，CC BY 4.0 legalcode 随 snapshot（licenses/dbip-CC-BY-4.0-LICENSE）；校验器逐条复核 semantics/CIDR/国家/重复/计数勾稽。
+- build-internal-snapshot workflow：SOURCE_COMMIT 升级至 `4fb47f3f…`，sparse checkout 增加 DB-IP 树，paths 增加新工具/schema/测试，summary 增加 geoip-country 行。
+- 文档：docs/DBIP_COUNTRY_LITE.md 新增，README 语义隔离段更新。
+
+### 当前进度
+- 本地测试：parse/validate/build fixture 子集 21 tests OK（含新增 test_parse_dbip_country_lite 3 项）；全量 snapshot 由 PR CI build-internal-snapshot 以钉版计数断言验证，结果回填。
+- public_export=false 不变，sing review 隔离不变。
+
+### 是否成功、失败与修复
+- 本地 /tmp tmpfs 放不下全量 records.jsonl（约 567 MB），本地只做 fixture 与流式计数复算，全量以 CI 为准，不宣称本地全量通过。
+
+### 后续安排
+1. Rules 各客户端渲染 geoip-country（能力矩阵/unsupported 登记）+ 署名全链（文件头/catalog/README/manifest/ATTRIBUTION）。
+2. 重新分发 dist 新 tag，逐条对账 rendered+unsupported=canonical，Raw 回验。

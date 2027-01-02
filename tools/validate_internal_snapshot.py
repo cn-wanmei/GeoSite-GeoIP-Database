@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Validate an internal production snapshot (v2fly MIT + china-list WTFPL + ipverse CC0).
+"""Validate an internal production snapshot (v2fly MIT + china-list WTFPL
++ ipverse CC0 + DB-IP Country Lite CC BY 4.0).
 
 Fail-closed checks: manifest JSON Schema (publication_target/public_export are
-const), exact six-source allowlist with approved licenses only (WTFPL only for
-the felixonmars dnsmasq-china-list source; china-list category only,
-never cn/geolocation-cn), data file
+const), exact seven-source allowlist with approved licenses only (WTFPL only
+for the felixonmars dnsmasq-china-list source, china-list category only,
+never cn/geolocation-cn; CC-BY-4.0 only for DB-IP Country Lite, geoip-country
+category only, attribution mandatory, strictly separate from rir-country
+RIR registration semantics), data file
 existence/size/SHA256/record_count, counts reconciliation, canonical records
 (public_export_allowed=false, approved source snapshots), GeoIP
 source_file_id referential integrity and semantics tallies, and license text
@@ -31,7 +34,10 @@ ALLOWLIST = {
     "geoip.ipverse.as-metadata": ("ipverse/as-metadata", "CC0-1.0", "dataset"),
     "geoip.ipverse.country-ip-blocks": ("ipverse/country-ip-blocks", "CC0-1.0", "dataset"),
     "geoip.ipverse.geo-ip-blocks": ("ipverse/geo-ip-blocks", "CC0-1.0", "repository"),
+    "geoip.dbip.lite": ("DB-IP official download portal", "CC-BY-4.0", "dataset"),
 }
+DBIP_SOURCE_ID = "geoip.dbip.lite"
+DBIP_ATTRIBUTION = "IP Geolocation by DB-IP — https://db-ip.com"
 PRODUCTS = ("as-ip-blocks", "as-metadata", "country-ip-blocks", "geo-ip-blocks")
 PRODUCT_SEMANTICS = {
     "as-ip-blocks": {"asn-origin-prefix", "asn-origin-metadata"},
@@ -62,6 +68,14 @@ EXPECTED_DATA_FILES = {
         None,
     ),
     "geoip/source-snapshots.json": ("geoip-source-snapshots", None, None),
+    "geoip/dbip-country-lite.records.jsonl": (
+        "geoip-records", DBIP_SOURCE_ID,
+        "schemas/geoip-source-record.schema.json"),
+    "geoip/dbip-country-lite.source-files.jsonl": (
+        "geoip-source-files", DBIP_SOURCE_ID,
+        "schemas/geoip-dbip-source-file.schema.json"),
+    "geoip/dbip-country-lite-summary.json": (
+        "geoip-summary", DBIP_SOURCE_ID, None),
 }
 for _product in PRODUCTS:
     EXPECTED_DATA_FILES[f"geoip/{_product}.records.jsonl"] = (
@@ -153,7 +167,7 @@ def validate_snapshot(snapshot_dir: Path, schema_path: Path = DEFAULT_SCHEMA) ->
     sources = {item["source_id"]: item for item in manifest["sources"]}
     if set(sources) != set(ALLOWLIST) or len(manifest["sources"]) != len(ALLOWLIST):
         errors.append(
-            "sources must be exactly the six approved v2fly/china-list/ipverse snapshots; "
+            "sources must be exactly the seven approved v2fly/china-list/ipverse/DB-IP snapshots; "
             f"got {sorted(sources)}"
         )
     for source_id, item in sources.items():
@@ -168,6 +182,17 @@ def validate_snapshot(snapshot_dir: Path, schema_path: Path = DEFAULT_SCHEMA) ->
             errors.append(f"{source_id}: license must be {license_name} ({scope})")
         if item["license_status"] != "approved":
             errors.append(f"{source_id}: license_status must be approved")
+        if source_id == DBIP_SOURCE_ID:
+            # CC BY 4.0 obligations are part of the gate, not metadata:
+            # no attribution text / release pin, no snapshot.
+            if item.get("attribution_text") != DBIP_ATTRIBUTION:
+                errors.append(
+                    "geoip.dbip.lite: attribution_text must be "
+                    f"{DBIP_ATTRIBUTION!r}")
+            if not item.get("upstream_release"):
+                errors.append("geoip.dbip.lite: upstream_release is required")
+        elif not item.get("upstream_commit"):
+            errors.append(f"{source_id}: upstream_commit is required")
 
     # --- data files -------------------------------------------------------
     data_files = {item["path"]: item for item in manifest["data_files"]}
@@ -205,7 +230,7 @@ def validate_snapshot(snapshot_dir: Path, schema_path: Path = DEFAULT_SCHEMA) ->
     # --- license files ------------------------------------------------------
     license_files = {item["source_id"]: item for item in manifest["license_files"]}
     if set(license_files) != set(ALLOWLIST):
-        errors.append("license_files must cover exactly the six allowlisted sources")
+        errors.append("license_files must cover exactly the seven allowlisted sources")
     for source_id, item in license_files.items():
         target = snapshot_dir / item["path"]
         if not target.is_file():
@@ -356,6 +381,97 @@ def validate_snapshot(snapshot_dir: Path, schema_path: Path = DEFAULT_SCHEMA) ->
                 f"counts.ipverse.by_semantics.{semantics}={expected_count} actual={semantics_tally.get(semantics, 0)}"
             )
 
+    # --- DB-IP geoip-country records --------------------------------------
+    # True IP geolocation country only: any other semantics, a missing
+    # country code, a non-canonical CIDR or a duplicate (country, CIDR)
+    # means registration data or corruption crept in; reject. Counts
+    # must reconcile ranges -> canonical CIDRs per family/country.
+    import ipaddress as _ipaddress
+    dbip_counts = counts["dbip_country_lite"]
+    dbip_source = sources[DBIP_SOURCE_ID]
+    dbip_file_ids: set[str] = set()
+    dbip_files_seen = 0
+    for entry in iter_jsonl(
+            snapshot_dir / "geoip" / "dbip-country-lite.source-files.jsonl",
+            errors):
+        dbip_files_seen += 1
+        dbip_file_ids.add(entry.get("source_file_id"))
+        if entry.get("source_id") != DBIP_SOURCE_ID \
+                or entry.get("license") != "CC-BY-4.0" \
+                or entry.get("attribution") != DBIP_ATTRIBUTION:
+            errors.append("dbip source-file entry with wrong source/license/attribution")
+            break
+        if entry.get("release") != dbip_source.get("upstream_release"):
+            errors.append("dbip source-file release differs from manifest upstream_release")
+            break
+    if dbip_files_seen != dbip_source["file_count"]:
+        errors.append(
+            f"dbip source-files count {dbip_files_seen} != source file_count "
+            f"{dbip_source['file_count']}")
+    dbip_seen = 0
+    dbip_by_family = {4: 0, 6: 0}
+    dbip_countries: set[str] = set()
+    dbip_cn = dbip_zz = 0
+    dbip_pairs: set[tuple[str, str]] = set()
+    for record in iter_jsonl(
+            snapshot_dir / "geoip" / "dbip-country-lite.records.jsonl",
+            errors):
+        dbip_seen += 1
+        if record.get("source_file_id") not in dbip_file_ids:
+            errors.append("dbip record with dangling source_file_id reference")
+            break
+        if record.get("dataset_kind") != "ip-prefix" \
+                or record.get("semantics") != "ip-geolocation-country":
+            errors.append(
+                "dbip record must be ip-prefix/ip-geolocation-country "
+                f"(geoip-country only), got {record.get('dataset_kind')!r}/"
+                f"{record.get('semantics')!r}")
+            break
+        country = record.get("country_code")
+        prefix = record.get("prefix")
+        if not isinstance(country, str) or len(country) != 2 \
+                or not country.isalpha() or country != country.upper():
+            errors.append(f"dbip record invalid country_code {country!r}")
+            break
+        try:
+            network = _ipaddress.ip_network(prefix, strict=True)
+        except (ValueError, TypeError):
+            errors.append(f"dbip record non-canonical CIDR {prefix!r}")
+            break
+        if record.get("address_family") != network.version:
+            errors.append("dbip record address_family mismatch")
+            break
+        pair = (country, prefix)
+        if pair in dbip_pairs:
+            errors.append(f"dbip duplicate canonical record {pair}")
+            break
+        dbip_pairs.add(pair)
+        dbip_by_family[network.version] += 1
+        dbip_countries.add(country)
+        if country == "CN":
+            dbip_cn += 1
+        elif country == "ZZ":
+            dbip_zz += 1
+    if dbip_seen != dbip_counts["canonical_records"]:
+        errors.append(
+            f"counts.dbip_country_lite.canonical_records="
+            f"{dbip_counts['canonical_records']} actual={dbip_seen}")
+    if dbip_by_family[4] != dbip_counts["cidr_count_ipv4"] \
+            or dbip_by_family[6] != dbip_counts["cidr_count_ipv6"]:
+        errors.append("counts.dbip_country_lite cidr family split mismatch")
+    if len(dbip_countries) != dbip_counts["country_count"]:
+        errors.append("counts.dbip_country_lite.country_count mismatch")
+    if dbip_cn != dbip_counts["cn_cidrs"] or dbip_zz != dbip_counts["unknown_zz_cidrs"]:
+        errors.append("counts.dbip_country_lite CN/ZZ cidr counts mismatch")
+    if dbip_counts["range_count_ipv4"] + dbip_counts["range_count_ipv6"] \
+            != dbip_counts["range_records"]:
+        errors.append("counts.dbip_country_lite range family split mismatch")
+    if dbip_counts["cidr_count_ipv4"] + dbip_counts["cidr_count_ipv6"] \
+            != dbip_counts["canonical_records"]:
+        errors.append("counts.dbip_country_lite canonical split mismatch")
+    if dbip_counts["source_files"] != dbip_source["file_count"]:
+        errors.append("counts.dbip_country_lite.source_files differs from source file_count")
+
     # --- excluded_from_client reconciliation --------------------------------
     excluded = {item["semantics"]: item["record_count"] for item in manifest["excluded_from_client"]}
     if excluded.get("asn-origin-prefix") != ipverse_counts["by_semantics"]["asn-origin-prefix"]:
@@ -386,7 +502,8 @@ def main() -> int:
         f"canonical={manifest['counts']['v2fly']['canonical_records']} "
         f"china_list={manifest['counts']['china_list']['canonical_records']} "
         f"ipverse_records={manifest['counts']['ipverse']['normalized_records']} "
-        f"ipverse_source_files={manifest['counts']['ipverse']['source_files']}; "
+        f"ipverse_source_files={manifest['counts']['ipverse']['source_files']} "
+        f"dbip_geoip_country={manifest['counts']['dbip_country_lite']['canonical_records']}; "
         "public_export=false"
     )
     return 0

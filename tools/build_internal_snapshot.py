@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build the internal production snapshot (v2fly MIT + china-list WTFPL + ipverse CC0).
+"""Build the internal production snapshot (v2fly MIT + china-list WTFPL
++ ipverse CC0 + DB-IP Country Lite CC BY 4.0).
 
 Orchestrates the existing parse/expand/canonicalize (v2fly-only) and
 parse_ipverse tools as subprocesses into a staging directory, writes
@@ -10,11 +11,16 @@ switches the `current` symlink (temporary symlink + os.replace, then
 parent-directory fsync; see tools/atomic_publish.py, R6). Any failure
 renames staging to `.failed-<build_id>-<timestamp>` for inspection and leaves
 the previous snapshot and `current` untouched. Public export stays disabled:
-the manifest schema pins public_export=false and only the six approved
-sources below may enter; sing/review data is never read. WTFPL is
+the manifest schema pins public_export=false and only the seven
+approved sources below may enter; sing/review data is never read. WTFPL is
 approved for the felixonmars dnsmasq-china-list source only (user
 decision 2027-01-02) and its records form the separate china-list
-category (domain_suffix), never merged into cn/geolocation-cn.
+category (domain_suffix), never merged into cn/geolocation-cn. CC-BY-4.0
+is approved-with-obligations for DB-IP Country Lite only: its records
+form the geoip-country category (IP geolocation country, semantics
+ip-geolocation-country), strictly separate from rir-country (RIR
+registration country), and the DB-IP attribution text plus CC BY 4.0
+legalcode must ship in the snapshot or the build fails.
 
 build_id is deterministic for a given UTC date: sha256 over the sorted
 upstream source pins plus the builder and manifest-schema file hashes.
@@ -55,6 +61,14 @@ CHINA_PIN = {
     "upstream_commit": "1353593db277f38fc4fad54ead95b9671183c342",
     "license": "WTFPL",
     "license_scope": "repository",
+}
+DBIP_SOURCE_ID = "geoip.dbip.lite"
+DBIP_PIN = {
+    "upstream_repository": "DB-IP official download portal",
+    "upstream_release": "2027-01",
+    "license": "CC-BY-4.0",
+    "license_scope": "dataset",
+    "attribution_text": "IP Geolocation by DB-IP — https://db-ip.com",
 }
 # product -> pinned upstream snapshot (changing a pin requires a reviewed PR)
 IPVERSE_PINS = {
@@ -114,6 +128,22 @@ PINNED_COUNTS = {
         "canonical_records": 107645,
         "single_label_domains": 6,
     },
+    # DB-IP Country Lite 2027-01 CSV: 664,531 ranges -> 1,318,583
+    # minimal CIDRs, 251 country codes (ZZ unknown preserved).
+    "dbip_country_lite": {
+        "source_files": 1,
+        "range_records": 664531,
+        "range_count_ipv4": 373805,
+        "range_count_ipv6": 290726,
+        "canonical_records": 1318583,
+        "cidr_count_ipv4": 612591,
+        "cidr_count_ipv6": 705992,
+        "country_count": 251,
+        "unknown_zz_ranges": 18,
+        "unknown_zz_cidrs": 18,
+        "cn_ranges": 9970,
+        "cn_cidrs": 15353,
+    },
     "ipverse": {
         "source_files": 294767,
         "normalized_records": 1698102,
@@ -155,7 +185,8 @@ def git_head(path: Path) -> str | None:
 def compute_build_id(now: datetime) -> str:
     pins = sorted(
         [f"{V2FLY_SOURCE_ID}@{V2FLY_PIN['upstream_commit']}",
-         f"{CHINA_SOURCE_ID}@{CHINA_PIN['upstream_commit']}"]
+         f"{CHINA_SOURCE_ID}@{CHINA_PIN['upstream_commit']}",
+         f"{DBIP_SOURCE_ID}@{DBIP_PIN['upstream_release']}"]
         + [f"{pin['source_id']}@{pin['upstream_commit']}" for pin in IPVERSE_PINS.values()]
     )
     material = {
@@ -210,6 +241,30 @@ def load_china_manifest(source_root: Path) -> dict:
     status = manifest.get("license_status")
     if status is not None and status != "approved":
         raise BuildError(f"china-list license_status={status!r}, expected 'approved'")
+    return manifest
+
+
+def load_dbip_manifest(source_root: Path) -> dict:
+    path = (source_root
+            / "sources/geoip/dbip/country-lite/2027-01/UPSTREAM_MANIFEST.json")
+    if not path.is_file():
+        raise BuildError(f"DB-IP UPSTREAM_MANIFEST.json missing: {path}")
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    checks = {
+        "source_id": DBIP_SOURCE_ID,
+        "upstream_repository": DBIP_PIN["upstream_repository"],
+        "release": DBIP_PIN["upstream_release"],
+        "license": "CC-BY-4.0",
+        "license_scope": "dataset",
+        "license_status": "approved-with-obligations",
+        "attribution": DBIP_PIN["attribution_text"],
+    }
+    for key, expected in checks.items():
+        if manifest.get(key) != expected:
+            raise BuildError(
+                f"DB-IP manifest {key}={manifest.get(key)!r}, expected "
+                f"{expected!r} (pin/license/attribution drift refused; "
+                "CC-BY-4.0 approval covers this source only)")
     return manifest
 
 
@@ -303,6 +358,7 @@ def build_snapshot(
 
     v2fly_manifest = load_v2fly_manifest(source_root)
     china_manifest = load_china_manifest(source_root)
+    dbip_manifest = load_dbip_manifest(source_root)
     ipverse_summaries = load_ipverse_summaries(source_root)
 
     source_commit = source_commit or git_head(source_root)
@@ -319,9 +375,12 @@ def build_snapshot(
         if errors:
             raise BuildError(f"existing snapshot {build_id} failed validation, refusing to overwrite: {errors}")
         existing = json.loads((target / "manifest.json").read_text(encoding="utf-8"))
-        pins_match = {s["source_id"]: s["upstream_commit"] for s in existing["sources"]} == {
+        pins_match = {
+            s["source_id"]: s.get("upstream_commit") or s.get("upstream_release")
+            for s in existing["sources"]} == {
             V2FLY_SOURCE_ID: V2FLY_PIN["upstream_commit"],
             CHINA_SOURCE_ID: CHINA_PIN["upstream_commit"],
+            DBIP_SOURCE_ID: DBIP_PIN["upstream_release"],
             **{pin["source_id"]: pin["upstream_commit"] for pin in IPVERSE_PINS.values()},
         }
         if not pins_match:
@@ -343,6 +402,7 @@ def build_snapshot(
     python = sys.executable
     v2fly_root = source_root / "sources/geosite/v2fly/domain-list-community"
     china_root = source_root / "sources/geosite/felixonmars/dnsmasq-china-list"
+    dbip_root = source_root / "sources/geoip/dbip/country-lite/2027-01"
     try:
         steps = [
             ("parse-v2fly",
@@ -404,6 +464,11 @@ def build_snapshot(
               "--schema", str(ROOT / "schemas/geoip-source-record.schema.json"),
               "--source-file-schema", str(ROOT / "schemas/geoip-source-file.schema.json")],
              "python tools/parse_ipverse_geoip.py --source-root <source-root> --summary-dir <source-root>/manifests/generated/geoip/ipverse --output-dir <staging>/geoip --schema schemas/geoip-source-record.schema.json --source-file-schema schemas/geoip-source-file.schema.json"),
+            ("parse-dbip-country-lite",
+             [python, str(ROOT / "tools/parse_dbip_country_lite.py"),
+              "--data-root", str(dbip_root),
+              "--output-dir", str(staging / "geoip")],
+             "python tools/parse_dbip_country_lite.py --data-root <source-root>/sources/geoip/dbip/country-lite/2027-01 --output-dir <staging>/geoip  # geoip-country only; never rir-country"),
         ]
         for name, argv, display in steps:
             run_step(name, argv, commands, display)
@@ -451,6 +516,17 @@ def build_snapshot(
                 if line.strip():
                     labels.add(json.loads(line)["target_label"])
 
+        dbip_summary = json.loads(
+            (staging / "geoip/dbip-country-lite-summary.json")
+            .read_text(encoding="utf-8"))
+        if dbip_summary.get("category") != "geoip-country" \
+                or dbip_summary.get("semantics") != "ip-geolocation-country" \
+                or dbip_summary.get("attribution") != DBIP_PIN["attribution_text"] \
+                or dbip_summary.get("public_export_allowed") is not False:
+            raise BuildError(
+                "DB-IP summary must be geoip-country/ip-geolocation-country "
+                "with DB-IP attribution and public_export_allowed=false")
+
         by_product: dict[str, int] = {}
         by_semantics: Counter = Counter()
         source_files_total = 0
@@ -486,6 +562,10 @@ def build_snapshot(
                 "canonical_records": china_canonical_summary["canonical_record_count"],
                 "single_label_domains": china_parse_summary["single_label_count"],
             },
+            "dbip_country_lite": {
+                key: dbip_summary[key]
+                for key in PINNED_COUNTS["dbip_country_lite"]
+            },
             "ipverse": {
                 "source_files": source_files_total,
                 "normalized_records": sum(by_product.values()),
@@ -504,6 +584,9 @@ def build_snapshot(
             V2FLY_SOURCE_ID: (v2fly_root / "LICENSE", "licenses/v2fly-LICENSE", None),
             CHINA_SOURCE_ID: (china_root / "LICENSE", "licenses/china-list-LICENSE",
                               china_manifest.get("license_sha256")),
+            DBIP_SOURCE_ID: (dbip_root / "LICENSE-CC-BY-4.0.txt",
+                             "licenses/dbip-CC-BY-4.0-LICENSE",
+                             dbip_manifest.get("license_sha256")),
         }
         for product, pin in IPVERSE_PINS.items():
             license_sources[pin["source_id"]] = (
@@ -555,6 +638,25 @@ def build_snapshot(
             "total_bytes": china_parse_summary["source_bytes"],
             "license_file_sha256": license_sha[CHINA_SOURCE_ID],
         })
+        sources.append({
+            "source_id": DBIP_SOURCE_ID,
+            "upstream_repository": DBIP_PIN["upstream_repository"],
+            "upstream_release": DBIP_PIN["upstream_release"],
+            "license": "CC-BY-4.0",
+            "license_scope": "dataset",
+            # Obligations (attribution + link) are satisfied by this
+            # manifest entry, the shipped legalcode and the Rules
+            # attribution chain; the validator rejects the snapshot
+            # without the exact attribution text.
+            "license_status": "approved",
+            "license_evidence_url": "https://db-ip.com/db/download/ip-to-country-lite",
+            "attribution_text": DBIP_PIN["attribution_text"],
+            "attribution_url": "https://db-ip.com",
+            "captured_at": dbip_manifest.get("captured_at", ""),
+            "file_count": 1,
+            "total_bytes": dbip_manifest["files"][0]["size_bytes"],
+            "license_file_sha256": license_sha[DBIP_SOURCE_ID],
+        })
         for product, pin in IPVERSE_PINS.items():
             summary = ipverse_summaries[product]
             sources.append({
@@ -599,7 +701,7 @@ def build_snapshot(
         except Exception:
             jsonschema_version = "unknown"
         manifest = {
-            "schema_version": "1.1.0",
+            "schema_version": "1.2.0",
             "snapshot_kind": "internal-production",
             "build_id": build_id,
             "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -669,6 +771,7 @@ def build_snapshot(
     print(f"[build] published {build_id} at {target} ({total_bytes} bytes, {elapsed}s); "
           f"canonical={counts['v2fly']['canonical_records']} "
           f"china_list={counts['china_list']['canonical_records']} "
+          f"dbip_geoip_country={counts['dbip_country_lite']['canonical_records']} "
           f"ipverse={counts['ipverse']['normalized_records']}; "
           "public_export=false", flush=True)
     return {"build_id": build_id, "path": str(target), "idempotent": False,

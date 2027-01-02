@@ -1,24 +1,24 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "summary-1.0.0",
+  "summary_only": true,
+  "r4_decision": "Claude review fix A (2027-01-02): per-item sing review detail was removed from the public tree; the public file keeps counts and SHA256 only. The original detail is held in internal storage outside the public repository. Detail published before this fix remains in Git history/forks/clones and cannot be erased by summarizing the current tree. public_export_allowed=false is a data field, not access control.",
   "review_type": "geosite-disjoint-parallel-source-review",
   "review_date": "2027-01-01",
-  "artifact": {
-    "artifact_id": "18380389283",
-    "workflow_run_id": "53088664433"
-  },
-  "canonical_jsonl": {
-    "sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
-    "record_count": 251107
-  },
-  "mapping_id": "label-map-candidate:4a470107429d0fa1319eac34b82ee9162c37755b093918e764638cab9f31c533",
-  "queue_position": 69,
-  "candidate": {
-    "sing_source_label": "thelinuxfoundation@cn",
-    "v2fly_base_label": "thelinuxfoundation",
-    "attribute": "cn",
-    "mapping_type": "attribute-variant-to-base-label",
-    "review_class": "disjoint",
-    "priority": "high"
+  "mapping_type": "attribute-variant-to-base-label",
+  "review_class": "disjoint",
+  "rule_counts": {
+    "v2fly": {
+      "rule_count": 1,
+      "matcher_type_counts": {
+        "domain": 1
+      }
+    },
+    "sing": {
+      "rule_count": 1,
+      "matcher_type_counts": {
+        "domain_suffix": 1
+      }
+    }
   },
   "candidate_counts": {
     "v2fly": 1,
@@ -27,185 +27,13 @@
     "v2fly_only": 1,
     "sing_only": 1
   },
-  "matcher_comparison": {
-    "v2fly_matcher_counts": {
-      "domain": 1
-    },
-    "sing_matcher_counts": {
-      "domain_suffix": 1
-    },
-    "typed_matcher_overlap": 0,
-    "same_value_overlap_ignoring_matcher_type": 1,
-    "v2fly_rule_attributes": [
-      "cn"
-    ],
-    "sing_label_attributes": [
-      "cn"
-    ]
-  },
-  "provenance": {
-    "include_chain_count": 1,
-    "include_chains": [
-      {
-        "canonical_id": "geosite-canonical:a8becde0a076c41db9dbabb6f1a2924870b2b34241401fa860df9e813f9c76e1",
-        "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:amp:6",
-        "include_chain": [
-          {
-            "attributes": [],
-            "from_label": "thelinuxfoundation",
-            "include_line": 3,
-            "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:thelinuxfoundation:3",
-            "to_label": "openjsfoundation"
-          },
-          {
-            "attributes": [],
-            "from_label": "openjsfoundation",
-            "include_line": 1,
-            "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openjsfoundation:1",
-            "to_label": "amp"
-          }
-        ]
-      }
-    ],
-    "unique_source_file_count": 3
-  },
-  "source_license_evidence": {
-    "geosite.v2fly.domain-list-community": {
-      "declared_license": "MIT",
-      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-      "license_file_present": true,
-      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
-      "license_scope": "repository"
-    },
-    "geosite.sagernet.sing-geosite-stable": {
-      "declared_license": "GPL-3.0-or-later",
-      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
-      "license_file_present": true,
-      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
-      "license_scope": "repository"
-    },
-    "geosite.sagernet.sing-geosite-unstable": {
-      "declared_license": "GPL-3.0-or-later",
-      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
-      "license_file_present": true,
-      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
-      "license_scope": "repository"
-    }
-  },
-  "source_file_integrity": "verified_against_pinned_Source_manifests",
-  "source_file_refs": [
-    {
-      "source_id": "geosite.sagernet.sing-geosite-stable",
-      "source_path": "geosite-thelinuxfoundation@cn.srs"
-    },
-    {
-      "source_id": "geosite.sagernet.sing-geosite-unstable",
-      "source_path": "geosite-thelinuxfoundation@cn.srs"
-    },
-    {
-      "source_id": "geosite.v2fly.domain-list-community",
-      "source_path": "data/amp"
-    }
-  ],
-  "rules": {
-    "v2fly": [
-      {
-        "canonical_id": "geosite-canonical:a8becde0a076c41db9dbabb6f1a2924870b2b34241401fa860df9e813f9c76e1",
-        "target_label": "thelinuxfoundation",
-        "matcher_type": "domain",
-        "matcher_value": "cdn.ampproject.org",
-        "label_attribute": null,
-        "rule_attributes": [
-          "cn"
-        ],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [
-              {
-                "attributes": [],
-                "from_label": "thelinuxfoundation",
-                "include_line": 3,
-                "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:thelinuxfoundation:3",
-                "to_label": "openjsfoundation"
-              },
-              {
-                "attributes": [],
-                "from_label": "openjsfoundation",
-                "include_line": 1,
-                "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:openjsfoundation:1",
-                "to_label": "amp"
-              }
-            ],
-            "origin_label": "amp",
-            "raw_line": "full:cdn.ampproject.org @cn",
-            "source_line": 6,
-            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:amp:6"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "a586cbb380b62a4c7f21c4c8c78bd5e5ca895a2f13c5e14266f2ec75be473ea6",
-            "git_blob_sha": "060156fd2c4e824f2b139ce963ae72db60d33f16",
-            "source_id": "geosite.v2fly.domain-list-community",
-            "source_path": "data/amp",
-            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-            "upstream_repository": "v2fly/domain-list-community"
-          }
-        ]
-      }
-    ],
-    "sing": [
-      {
-        "canonical_id": "geosite-canonical:4b1eee2a538ea04f16d8da98f96d698a824a11c7dffb5fce3548fd71acc70069",
-        "target_label": "thelinuxfoundation@cn",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "cdn.ampproject.org",
-        "label_attribute": "cn",
-        "rule_attributes": [],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "thelinuxfoundation@cn",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:thelinuxfoundation@cn:0:domain:0"
-          },
-          {
-            "include_chain": [],
-            "origin_label": "thelinuxfoundation@cn",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:thelinuxfoundation@cn:0:domain:0"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "1eb2f340cd88873b6788ad1d1ef05bf537c083bb51ee1003fb07597e0be37f39",
-            "git_blob_sha": "b1f50679c45f511059102c54c5fa3cf87a47e960",
-            "source_id": "geosite.sagernet.sing-geosite-stable",
-            "source_path": "geosite-thelinuxfoundation@cn.srs",
-            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
-            "upstream_repository": "SagerNet/sing-geosite"
-          },
-          {
-            "content_sha256": "eda67f0c81afc5ddebd10830e257bd8cb6822567db2cefb2c1a951d154b2cba3",
-            "git_blob_sha": "38642a28a0d6d803ef078f5a480cf147fb662176",
-            "source_id": "geosite.sagernet.sing-geosite-unstable",
-            "source_path": "geosite-thelinuxfoundation@cn.srs",
-            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
-            "upstream_repository": "SagerNet/sing-geosite"
-          }
-        ]
-      }
-    ]
-  },
   "review_status": "pending",
   "approved": false,
-  "review_decision": null,
+  "license_status": "review",
   "public_export_allowed": false,
-  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+  "internal_detail_file": {
+    "sha256": "9e237c9654d1d8a5bf612f6535d8c3a6166b910b4025dfdf9c18b2cb59230e49",
+    "byte_size": 8094,
+    "storage": "internal storage outside the public repository (identified by sha256 only)"
+  }
 }

@@ -19,6 +19,7 @@ from mapping_approval import (  # noqa: E402
     refuse_public_detail_path, scan_public_mapping_detail)
 
 PUBLIC_DIR = ROOT / "reports/mapping-approvals"
+REPORTS_DIR = ROOT / "reports"
 
 
 def load(name):
@@ -182,6 +183,58 @@ class CliRefusesPublicDetailPathTests(unittest.TestCase):
                                   capture_output=True, text=True)
             self.assertEqual(proc.returncode, 2, argv)
             self.assertIn("summaries only", proc.stderr, argv)
+
+
+class ReportsWideGateTests(unittest.TestCase):
+    """Claude review fix A (2027-01-02): evidence/batch/disjoint sing
+    detail under reports/ escaped the mapping-approvals-only gate
+    (149 files / 5,203 sing rules). The gate now covers all of reports/.
+    """
+
+    def test_whole_reports_tree_passes_gate(self):
+        self.assertEqual(check_public_summaries(REPORTS_DIR), [])
+
+    def test_planted_sing_rule_detail_json_rejected(self):
+        detail = {"summary_only": False, "public_export_allowed": False,
+                  "rules": {"sing": [{"canonical_id": "geosite-canonical:" + "0" * 64,
+                                       "matcher_type": "domain_suffix",
+                                       "matcher_value": "example.invalid"}],
+                            "v2fly": []}}
+        self.assertTrue(scan_public_mapping_detail(detail))
+        with tempfile.TemporaryDirectory() as tmp:
+            sub = Path(tmp, "geosite-mapping-review-evidence-v3")
+            sub.mkdir()
+            (sub / "tiktok.json").write_text(json.dumps(detail),
+                                             encoding="utf-8")
+            self.assertTrue(check_public_summaries(Path(tmp)))
+
+    def test_planted_sing_detail_markdown_and_jsonl_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "report.md").write_text(
+                'detail: {"matcher_value": "example.invalid"}\n',
+                encoding="utf-8")
+            self.assertTrue(check_public_summaries(Path(tmp)))
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "detail.jsonl").write_text(
+                json.dumps({"sing_source_label": "a",
+                            "matcher_value": "example.invalid"}) + "\n",
+                encoding="utf-8")
+            self.assertTrue(check_public_summaries(Path(tmp)))
+
+    def test_counts_hashes_and_rules_product_block_allowed(self):
+        ok = {"candidate_count": 2035,
+              "review_class_counts": {"disjoint": 6},
+              "rules": {"product_count": 3, "file_count": 10},
+              "rule_counts": {"sing": {"rule_count": 44}},
+              "internal_detail_file": {"sha256": "0" * 64, "byte_size": 1},
+              "public_export_allowed": False}
+        self.assertEqual(scan_public_mapping_detail(ok), [])
+
+    def test_cli_refuses_detail_anywhere_under_reports(self):
+        self.assertTrue(is_public_mapping_path(
+            "reports/geosite-mapping-review-evidence-v3/tiktok.json"))
+        self.assertTrue(is_public_mapping_path("reports/anything.json"))
+        self.assertFalse(is_public_mapping_path("/internal/evidence.json"))
 
 
 if __name__ == "__main__":

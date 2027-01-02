@@ -1,24 +1,24 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "summary-1.0.0",
+  "summary_only": true,
+  "r4_decision": "Claude review fix A (2027-01-02): per-item sing review detail was removed from the public tree; the public file keeps counts and SHA256 only. The original detail is held in internal storage outside the public repository. Detail published before this fix remains in Git history/forks/clones and cannot be erased by summarizing the current tree. public_export_allowed=false is a data field, not access control.",
   "review_type": "geosite-disjoint-parallel-source-review",
   "review_date": "2027-01-01",
-  "artifact": {
-    "artifact_id": "18380389283",
-    "workflow_run_id": "53088664433"
-  },
-  "canonical_jsonl": {
-    "sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
-    "record_count": 251107
-  },
-  "mapping_id": "label-map-candidate:55adeb6ecd97859df32ff2f8bd5bcc3c9e494eef17573ae5ba4797cd7468dc95",
-  "queue_position": 68,
-  "candidate": {
-    "sing_source_label": "spotify@ads",
-    "v2fly_base_label": "spotify",
-    "attribute": "ads",
-    "mapping_type": "attribute-variant-to-base-label",
-    "review_class": "disjoint",
-    "priority": "high"
+  "mapping_type": "attribute-variant-to-base-label",
+  "review_class": "disjoint",
+  "rule_counts": {
+    "v2fly": {
+      "rule_count": 3,
+      "matcher_type_counts": {
+        "domain": 3
+      }
+    },
+    "sing": {
+      "rule_count": 3,
+      "matcher_type_counts": {
+        "domain_suffix": 3
+      }
+    }
   },
   "candidate_counts": {
     "v2fly": 3,
@@ -27,299 +27,13 @@
     "v2fly_only": 3,
     "sing_only": 3
   },
-  "matcher_comparison": {
-    "v2fly_matcher_counts": {
-      "domain": 3
-    },
-    "sing_matcher_counts": {
-      "domain_suffix": 3
-    },
-    "typed_matcher_overlap": 0,
-    "same_value_overlap_ignoring_matcher_type": 3,
-    "v2fly_rule_attributes": [
-      "ads"
-    ],
-    "sing_label_attributes": [
-      "ads"
-    ]
-  },
-  "provenance": {
-    "include_chain_count": 0,
-    "include_chains": [],
-    "unique_source_file_count": 3
-  },
-  "source_license_evidence": {
-    "geosite.v2fly.domain-list-community": {
-      "declared_license": "MIT",
-      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-      "license_file_present": true,
-      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
-      "license_scope": "repository"
-    },
-    "geosite.sagernet.sing-geosite-stable": {
-      "declared_license": "GPL-3.0-or-later",
-      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
-      "license_file_present": true,
-      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
-      "license_scope": "repository"
-    },
-    "geosite.sagernet.sing-geosite-unstable": {
-      "declared_license": "GPL-3.0-or-later",
-      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
-      "license_file_present": true,
-      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
-      "license_scope": "repository"
-    }
-  },
-  "source_file_integrity": "verified_against_pinned_Source_manifests",
-  "source_file_refs": [
-    {
-      "source_id": "geosite.sagernet.sing-geosite-stable",
-      "source_path": "geosite-spotify@ads.srs"
-    },
-    {
-      "source_id": "geosite.sagernet.sing-geosite-unstable",
-      "source_path": "geosite-spotify@ads.srs"
-    },
-    {
-      "source_id": "geosite.v2fly.domain-list-community",
-      "source_path": "data/spotify"
-    }
-  ],
-  "rules": {
-    "v2fly": [
-      {
-        "canonical_id": "geosite-canonical:73bbc7f2431ba07e45a10c9ecfa7a84137dabfc7ee2d3f18ce0b98462fc3682c",
-        "target_label": "spotify",
-        "matcher_type": "domain",
-        "matcher_value": "adeventtracker.spotify.com",
-        "label_attribute": null,
-        "rule_attributes": [
-          "ads"
-        ],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "spotify",
-            "raw_line": "full:adeventtracker.spotify.com @ads",
-            "source_line": 29,
-            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:spotify:29"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "02c79e71b22805e1dafa156c9370760bd7e6295af30eaf1c9004a1be2b35065b",
-            "git_blob_sha": "e39114062f95c68035a44a25965649c93a89a831",
-            "source_id": "geosite.v2fly.domain-list-community",
-            "source_path": "data/spotify",
-            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-            "upstream_repository": "v2fly/domain-list-community"
-          }
-        ]
-      },
-      {
-        "canonical_id": "geosite-canonical:955b7fb16fe195e7231bdaf77abcbc8e411e3039c347ff8f59589a137af8b94b",
-        "target_label": "spotify",
-        "matcher_type": "domain",
-        "matcher_value": "adstudio-assets.scdn.co",
-        "label_attribute": null,
-        "rule_attributes": [
-          "ads"
-        ],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "spotify",
-            "raw_line": "full:adstudio-assets.scdn.co @ads",
-            "source_line": 30,
-            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:spotify:30"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "02c79e71b22805e1dafa156c9370760bd7e6295af30eaf1c9004a1be2b35065b",
-            "git_blob_sha": "e39114062f95c68035a44a25965649c93a89a831",
-            "source_id": "geosite.v2fly.domain-list-community",
-            "source_path": "data/spotify",
-            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-            "upstream_repository": "v2fly/domain-list-community"
-          }
-        ]
-      },
-      {
-        "canonical_id": "geosite-canonical:471874e1970ba225b8268ab43b82f4ef0e3093235f6070da2b28202003d37693",
-        "target_label": "spotify",
-        "matcher_type": "domain",
-        "matcher_value": "bloodhound.spotify.com",
-        "label_attribute": null,
-        "rule_attributes": [
-          "ads"
-        ],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "spotify",
-            "raw_line": "full:bloodhound.spotify.com @ads",
-            "source_line": 31,
-            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:spotify:31"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "02c79e71b22805e1dafa156c9370760bd7e6295af30eaf1c9004a1be2b35065b",
-            "git_blob_sha": "e39114062f95c68035a44a25965649c93a89a831",
-            "source_id": "geosite.v2fly.domain-list-community",
-            "source_path": "data/spotify",
-            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-            "upstream_repository": "v2fly/domain-list-community"
-          }
-        ]
-      }
-    ],
-    "sing": [
-      {
-        "canonical_id": "geosite-canonical:105ac982a117187aa6b31741321c4d84c698294e3f3068bfc5b089765725be3b",
-        "target_label": "spotify@ads",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "adeventtracker.spotify.com",
-        "label_attribute": "ads",
-        "rule_attributes": [],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "spotify@ads",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:spotify@ads:0:domain:0"
-          },
-          {
-            "include_chain": [],
-            "origin_label": "spotify@ads",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:spotify@ads:0:domain:0"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "b67451da7d0a2edb8f2fe229a01b8a5ca1a868c6c23f5485a9bf81d026859288",
-            "git_blob_sha": "566c4420e934a210a4a6255c3bc83ed55c876071",
-            "source_id": "geosite.sagernet.sing-geosite-stable",
-            "source_path": "geosite-spotify@ads.srs",
-            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
-            "upstream_repository": "SagerNet/sing-geosite"
-          },
-          {
-            "content_sha256": "e765268788ad710b7bb65bc38355f8d51ac9d4704042096a473ad49c9c21b5e7",
-            "git_blob_sha": "8a8004ab3c671ae0dde664c111179113ec3e5116",
-            "source_id": "geosite.sagernet.sing-geosite-unstable",
-            "source_path": "geosite-spotify@ads.srs",
-            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
-            "upstream_repository": "SagerNet/sing-geosite"
-          }
-        ]
-      },
-      {
-        "canonical_id": "geosite-canonical:7db9797ffd4a85b028b2b0b05b8259ad5b0e85a24c467a7ae0a2fd97d2c11fb9",
-        "target_label": "spotify@ads",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "adstudio-assets.scdn.co",
-        "label_attribute": "ads",
-        "rule_attributes": [],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "spotify@ads",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:spotify@ads:0:domain:1"
-          },
-          {
-            "include_chain": [],
-            "origin_label": "spotify@ads",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:spotify@ads:0:domain:1"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "b67451da7d0a2edb8f2fe229a01b8a5ca1a868c6c23f5485a9bf81d026859288",
-            "git_blob_sha": "566c4420e934a210a4a6255c3bc83ed55c876071",
-            "source_id": "geosite.sagernet.sing-geosite-stable",
-            "source_path": "geosite-spotify@ads.srs",
-            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
-            "upstream_repository": "SagerNet/sing-geosite"
-          },
-          {
-            "content_sha256": "e765268788ad710b7bb65bc38355f8d51ac9d4704042096a473ad49c9c21b5e7",
-            "git_blob_sha": "8a8004ab3c671ae0dde664c111179113ec3e5116",
-            "source_id": "geosite.sagernet.sing-geosite-unstable",
-            "source_path": "geosite-spotify@ads.srs",
-            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
-            "upstream_repository": "SagerNet/sing-geosite"
-          }
-        ]
-      },
-      {
-        "canonical_id": "geosite-canonical:0033da7c50493408fa5563c43bd9ce00cf103c03591732f2a6b5a89b76aecf2d",
-        "target_label": "spotify@ads",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "bloodhound.spotify.com",
-        "label_attribute": "ads",
-        "rule_attributes": [],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "spotify@ads",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:spotify@ads:0:domain:2"
-          },
-          {
-            "include_chain": [],
-            "origin_label": "spotify@ads",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:spotify@ads:0:domain:2"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "b67451da7d0a2edb8f2fe229a01b8a5ca1a868c6c23f5485a9bf81d026859288",
-            "git_blob_sha": "566c4420e934a210a4a6255c3bc83ed55c876071",
-            "source_id": "geosite.sagernet.sing-geosite-stable",
-            "source_path": "geosite-spotify@ads.srs",
-            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
-            "upstream_repository": "SagerNet/sing-geosite"
-          },
-          {
-            "content_sha256": "e765268788ad710b7bb65bc38355f8d51ac9d4704042096a473ad49c9c21b5e7",
-            "git_blob_sha": "8a8004ab3c671ae0dde664c111179113ec3e5116",
-            "source_id": "geosite.sagernet.sing-geosite-unstable",
-            "source_path": "geosite-spotify@ads.srs",
-            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
-            "upstream_repository": "SagerNet/sing-geosite"
-          }
-        ]
-      }
-    ]
-  },
   "review_status": "pending",
   "approved": false,
-  "review_decision": null,
+  "license_status": "review",
   "public_export_allowed": false,
-  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+  "internal_detail_file": {
+    "sha256": "a2b0a686d2772c838514813216956f42431fc5e4a177c76045a31370585c3478",
+    "byte_size": 12831,
+    "storage": "internal storage outside the public repository (identified by sha256 only)"
+  }
 }

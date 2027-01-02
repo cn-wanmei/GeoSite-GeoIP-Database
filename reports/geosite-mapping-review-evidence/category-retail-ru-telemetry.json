@@ -1,24 +1,24 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "summary-1.0.0",
+  "summary_only": true,
+  "r4_decision": "Claude review fix A (2027-01-02): per-item sing review detail was removed from the public tree; the public file keeps counts and SHA256 only. The original detail is held in internal storage outside the public repository. Detail published before this fix remains in Git history/forks/clones and cannot be erased by summarizing the current tree. public_export_allowed=false is a data field, not access control.",
   "review_type": "geosite-disjoint-parallel-source-review",
   "review_date": "2027-01-01",
-  "artifact": {
-    "artifact_id": "18380389283",
-    "workflow_run_id": "53088664433"
-  },
-  "canonical_jsonl": {
-    "sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
-    "record_count": 251107
-  },
-  "mapping_id": "label-map-candidate:42558df610e3b03a8cb280f74fde1b4b579988c69322d9486170e8444e2a2689",
-  "queue_position": 29,
-  "candidate": {
-    "sing_source_label": "category-retail-ru@telemetry",
-    "v2fly_base_label": "category-retail-ru",
-    "attribute": "telemetry",
-    "mapping_type": "attribute-variant-to-base-label",
-    "review_class": "disjoint",
-    "priority": "high"
+  "mapping_type": "attribute-variant-to-base-label",
+  "review_class": "disjoint",
+  "rule_counts": {
+    "v2fly": {
+      "rule_count": 1,
+      "matcher_type_counts": {
+        "domain": 1
+      }
+    },
+    "sing": {
+      "rule_count": 1,
+      "matcher_type_counts": {
+        "domain_suffix": 1
+      }
+    }
   },
   "candidate_counts": {
     "v2fly": 1,
@@ -27,173 +27,13 @@
     "v2fly_only": 1,
     "sing_only": 1
   },
-  "matcher_comparison": {
-    "v2fly_matcher_counts": {
-      "domain": 1
-    },
-    "sing_matcher_counts": {
-      "domain_suffix": 1
-    },
-    "typed_matcher_overlap": 0,
-    "same_value_overlap_ignoring_matcher_type": 1,
-    "v2fly_rule_attributes": [
-      "ads",
-      "telemetry"
-    ],
-    "sing_label_attributes": [
-      "telemetry"
-    ]
-  },
-  "provenance": {
-    "include_chain_count": 1,
-    "include_chains": [
-      {
-        "canonical_id": "geosite-canonical:5f29655220d60d40f90d5be7113a46652e400600a3f8a5ff4f320d7c49448fdb",
-        "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:x5:37",
-        "include_chain": [
-          {
-            "attributes": [],
-            "from_label": "category-retail-ru",
-            "include_line": 77,
-            "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-retail-ru:77",
-            "to_label": "x5"
-          }
-        ]
-      }
-    ],
-    "unique_source_file_count": 3
-  },
-  "source_license_evidence": {
-    "geosite.v2fly.domain-list-community": {
-      "declared_license": "MIT",
-      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-      "license_file_present": true,
-      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
-      "license_scope": "repository"
-    },
-    "geosite.sagernet.sing-geosite-stable": {
-      "declared_license": "GPL-3.0-or-later",
-      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
-      "license_file_present": true,
-      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
-      "license_scope": "repository"
-    },
-    "geosite.sagernet.sing-geosite-unstable": {
-      "declared_license": "GPL-3.0-or-later",
-      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
-      "license_file_present": true,
-      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
-      "license_scope": "repository"
-    }
-  },
-  "source_file_integrity": "verified_against_pinned_Source_manifests",
-  "source_file_refs": [
-    {
-      "source_id": "geosite.sagernet.sing-geosite-stable",
-      "source_path": "geosite-category-retail-ru@telemetry.srs"
-    },
-    {
-      "source_id": "geosite.sagernet.sing-geosite-unstable",
-      "source_path": "geosite-category-retail-ru@telemetry.srs"
-    },
-    {
-      "source_id": "geosite.v2fly.domain-list-community",
-      "source_path": "data/x5"
-    }
-  ],
-  "rules": {
-    "v2fly": [
-      {
-        "canonical_id": "geosite-canonical:5f29655220d60d40f90d5be7113a46652e400600a3f8a5ff4f320d7c49448fdb",
-        "target_label": "category-retail-ru",
-        "matcher_type": "domain",
-        "matcher_value": "sentry.x5.ru",
-        "label_attribute": null,
-        "rule_attributes": [
-          "ads",
-          "telemetry"
-        ],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [
-              {
-                "attributes": [],
-                "from_label": "category-retail-ru",
-                "include_line": 77,
-                "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:category-retail-ru:77",
-                "to_label": "x5"
-              }
-            ],
-            "origin_label": "x5",
-            "raw_line": "full:sentry.x5.ru @ads @telemetry",
-            "source_line": 37,
-            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:x5:37"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "51108b9c385b47019effce0f566b4cb6ea229e03be7ab28aca56a848d01eed5c",
-            "git_blob_sha": "1f026bc1ab2cc9941d50a8fa3d3b87ca6988ae9b",
-            "source_id": "geosite.v2fly.domain-list-community",
-            "source_path": "data/x5",
-            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-            "upstream_repository": "v2fly/domain-list-community"
-          }
-        ]
-      }
-    ],
-    "sing": [
-      {
-        "canonical_id": "geosite-canonical:b22c736205d8edeec4dffd259d78b31c3ca7ce070682178213f40b5cd21738f7",
-        "target_label": "category-retail-ru@telemetry",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "sentry.x5.ru",
-        "label_attribute": "telemetry",
-        "rule_attributes": [],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "category-retail-ru@telemetry",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:category-retail-ru@telemetry:0:domain:0"
-          },
-          {
-            "include_chain": [],
-            "origin_label": "category-retail-ru@telemetry",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:category-retail-ru@telemetry:0:domain:0"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "6d8f9d6cd40b89b3e6898e673dfb8a07ebeeab7c24a7a1257b7c2ba61a7690d2",
-            "git_blob_sha": "efe953961922c07c17e913ff58baf2e71c5ee484",
-            "source_id": "geosite.sagernet.sing-geosite-stable",
-            "source_path": "geosite-category-retail-ru@telemetry.srs",
-            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
-            "upstream_repository": "SagerNet/sing-geosite"
-          },
-          {
-            "content_sha256": "cbc9072b828dfa32e2c5db2aee0f0fb85faa7e54245df3df042b18d4e9b59092",
-            "git_blob_sha": "0de56f66a050aadbbac737ec7fddb751f4c4ba92",
-            "source_id": "geosite.sagernet.sing-geosite-unstable",
-            "source_path": "geosite-category-retail-ru@telemetry.srs",
-            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
-            "upstream_repository": "SagerNet/sing-geosite"
-          }
-        ]
-      }
-    ]
-  },
   "review_status": "pending",
   "approved": false,
-  "review_decision": null,
+  "license_status": "review",
   "public_export_allowed": false,
-  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+  "internal_detail_file": {
+    "sha256": "f2ba6a7198287cdce8372f17ce67cc883df1762d13c9ec046ce641771e27dba9",
+    "byte_size": 7555,
+    "storage": "internal storage outside the public repository (identified by sha256 only)"
+  }
 }

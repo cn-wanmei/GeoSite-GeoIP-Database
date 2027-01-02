@@ -1,220 +1,29 @@
 {
-  "schema_version": "1.0.0",
-  "mapping_id": "label-map-candidate:7feef1cc24346e0e05d49f2bd0bfeb8d0aa050c788a7cbc2e5bdae9814863acb",
-  "review_scope": "single high-priority disjoint mapping candidate",
+  "schema_version": "summary-1.0.0",
+  "summary_only": true,
+  "r4_decision": "Claude review fix A (2027-01-02): per-item sing review detail was removed from the public tree; the public file keeps counts and SHA256 only. The original detail is held in internal storage outside the public repository. Detail published before this fix remains in Git history/forks/clones and cannot be erased by summarizing the current tree. public_export_allowed=false is a data field, not access control.",
+  "review_type": null,
+  "review_date": null,
+  "mapping_type": "attribute-variant-to-base-label",
+  "review_class": "disjoint",
+  "rule_counts": {
+    "v2fly": {
+      "rule_count": 0,
+      "matcher_type_counts": {}
+    },
+    "sing": {
+      "rule_count": 0,
+      "matcher_type_counts": {}
+    }
+  },
+  "candidate_counts": null,
   "review_status": "pending",
-  "review_stage": "source-level technical evidence review",
-  "review_decision": null,
   "approved": false,
+  "license_status": "review",
   "public_export_allowed": false,
-  "candidate": {
-    "mapping_type": "attribute-variant-to-base-label",
-    "sing_source_label": "alphabet@telemetry",
-    "v2fly_base_label": "alphabet",
-    "attribute": "telemetry",
-    "review_class": "disjoint",
-    "priority": "high",
-    "rule_counts": {
-      "v2fly": 5,
-      "sing": 5,
-      "exact_overlap": 0,
-      "v2fly_only": 5,
-      "sing_only": 5
-    }
-  },
-  "v2fly": {
-    "repository": "v2fly/domain-list-community",
-    "commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-    "source_file": {
-      "path": "data/firebase",
-      "git_blob_sha": "2f5fabdcb9a80298a606ef92f00480b5ed00d0d5",
-      "content_sha256": "816b85c8cf0e9f686ab3ba332029b3f3ab8f602b01b930a42e4c4bdfee4b07fa",
-      "rules": [
-        {
-          "line": 10,
-          "raw_rule": "full:crashlyticsreports-pa.googleapis.com @cn @telemetry",
-          "canonical_id": "geosite-canonical:d9f6424e277adc893325b3bed716b71a5057a464b1cb0fe54b6c254522958c7c",
-          "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:firebase:10",
-          "rule_attributes": [
-            "cn",
-            "telemetry"
-          ]
-        },
-        {
-          "line": 11,
-          "raw_rule": "full:firebase-settings.crashlytics.com @cn @telemetry",
-          "canonical_id": "geosite-canonical:e1f482cd888187862c1af8181143d022eb059e57b8053270997237fc4fbc19b7",
-          "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:firebase:11",
-          "rule_attributes": [
-            "cn",
-            "telemetry"
-          ]
-        },
-        {
-          "line": 21,
-          "raw_rule": "full:firebaselogging-pa.googleapis.com @telemetry",
-          "canonical_id": "geosite-canonical:d77efc8b8ecd5086a2266a9f30ea059d142c483abddaa85ce5f685db99c6d9e5",
-          "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:firebase:21",
-          "rule_attributes": [
-            "telemetry"
-          ]
-        },
-        {
-          "line": 22,
-          "raw_rule": "full:firebaselogging.googleapis.com @telemetry",
-          "canonical_id": "geosite-canonical:52a6c8b23d22478802b80e69e69c16857900adf3ddd816567fe09326e967b779",
-          "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:firebase:22",
-          "rule_attributes": [
-            "telemetry"
-          ]
-        },
-        {
-          "line": 25,
-          "raw_rule": "full:update.crashlytics.com @cn @telemetry",
-          "canonical_id": "geosite-canonical:11ba6818d67e6067289922774b61f921807619ab140a856d304bc23ef7452ccc",
-          "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:firebase:25",
-          "rule_attributes": [
-            "cn",
-            "telemetry"
-          ]
-        }
-      ]
-    },
-    "include_chain": [
-      {
-        "from_label": "alphabet",
-        "to_label": "google",
-        "source_path": "data/alphabet",
-        "line": 4,
-        "git_blob_sha": "e05894e78543a8c5c481d73786fe216934582fbc",
-        "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:alphabet:4"
-      },
-      {
-        "from_label": "google",
-        "to_label": "firebase",
-        "source_path": "data/google",
-        "line": 6,
-        "git_blob_sha": "414ceafe639961932fe4d4024c83bc6b37c9a7ba",
-        "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:google:6"
-      }
-    ],
-    "matcher": {
-      "type": "domain",
-      "values": [
-        "crashlyticsreports-pa.googleapis.com",
-        "firebase-settings.crashlytics.com",
-        "firebaselogging-pa.googleapis.com",
-        "firebaselogging.googleapis.com",
-        "update.crashlytics.com"
-      ]
-    },
-    "attribute_distribution": {
-      "cn+telemetry": 3,
-      "telemetry_only": 2
-    },
-    "invert": false,
-    "license_evidence": {
-      "status": "repository-license-confirmed-at-pinned-commit",
-      "path": "LICENSE",
-      "license": "MIT",
-      "license_blob_sha": "1f086538ba3a1d26f46ec44cfda12c2a0c4753a6"
-    }
-  },
-  "sing_geosite": {
-    "repository": "SagerNet/sing-geosite",
-    "stable": {
-      "commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
-      "path": "geosite-alphabet@telemetry.srs",
-      "git_blob_sha": "1970ef60f37521e2ff1481f2c8513a50ce880e94",
-      "content_sha256": "acf101ad33f19c79694bfb396c5b624e9f0c0fda3de751f42605869d0dca9434",
-      "size_bytes": 139,
-      "format_version": 1
-    },
-    "unstable": {
-      "commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
-      "path": "geosite-alphabet@telemetry.srs",
-      "git_blob_sha": "4a35afa129427d98c63921f0f044dd8591842238",
-      "content_sha256": "c246b855e4ccc48e945c97e6268f76334f27801a7cff9483790d9972bc294bcd",
-      "size_bytes": 139,
-      "format_version": 2
-    },
-    "source_record_ids": [
-      {
-        "stable": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alphabet@telemetry:0:domain:0",
-        "unstable": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alphabet@telemetry:0:domain:0"
-      },
-      {
-        "stable": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alphabet@telemetry:0:domain:1",
-        "unstable": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alphabet@telemetry:0:domain:1"
-      },
-      {
-        "stable": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alphabet@telemetry:0:domain:2",
-        "unstable": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alphabet@telemetry:0:domain:2"
-      },
-      {
-        "stable": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alphabet@telemetry:0:domain:3",
-        "unstable": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alphabet@telemetry:0:domain:3"
-      },
-      {
-        "stable": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alphabet@telemetry:0:domain:4",
-        "unstable": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alphabet@telemetry:0:domain:4"
-      }
-    ],
-    "canonical_ids": [
-      "geosite-canonical:569ccb7388e5e2a76ef5b8f4da69114b0e33b65a06e7ce9b4b267e231aa091be",
-      "geosite-canonical:93f58723101350247c4358a7542f1c6635308c64b2c329236c6b6ff1574a430a",
-      "geosite-canonical:ff5680a315aa787b70d94271e68f7530e22467a214093985d3d227a4e68b81cb",
-      "geosite-canonical:91eb9abeff9be71d94c10cda4079090e7c57ce8e4851af7e47450a3408c987dd",
-      "geosite-canonical:36c1f8a6b008c111fedca20c7a87e9c9a064d340cca3b85e5a8e54bcff271830"
-    ],
-    "matcher": {
-      "type": "domain_suffix",
-      "values": [
-        "crashlyticsreports-pa.googleapis.com",
-        "firebase-settings.crashlytics.com",
-        "firebaselogging-pa.googleapis.com",
-        "firebaselogging.googleapis.com",
-        "update.crashlytics.com"
-      ]
-    },
-    "label_attribute": "telemetry",
-    "rule_attributes": [],
-    "invert": false,
-    "license_evidence": {
-      "status": "unresolved-at-pinned-snapshots",
-      "stable_license_path_http_status": 404,
-      "unstable_license_path_http_status": 404,
-      "note": "LICENSE absent at both pinned commits; later repository license cannot prove historical SRS licensing."
-    }
-  },
-  "findings": [
-    {
-      "code": "MATCHER_SEMANTICS_DIFFER",
-      "severity": "blocking",
-      "detail": "All five domain strings match textually, but v2fly uses domain exact-match and sing uses domain_suffix matching, which also covers subdomains."
-    },
-    {
-      "code": "PER_RULE_ATTRIBUTE_LOSS",
-      "severity": "blocking",
-      "detail": "Three v2fly rules carry both cn and telemetry, while two carry telemetry only. The sing label alphabet@telemetry expresses only the label attribute telemetry; the canonical candidate representation does not preserve the additional cn attribute on those three records. Do not silently flatten this distinction."
-    },
-    {
-      "code": "INCLUDE_CHAIN_PROVENANCE",
-      "severity": "review",
-      "detail": "alphabet includes google via data/alphabet line 4; google includes firebase via data/google line 6. All five v2fly source records originate from data/firebase, lines 10,11,21,22,25."
-    },
-    {
-      "code": "SING_STABLE_UNSTABLE_SNAPSHOT_DIFFERS",
-      "severity": "informational",
-      "detail": "Stable and unstable SRS files have distinct SHA256 values and SRS format versions (v1 and v2); preserve immutable snapshots separately."
-    },
-    {
-      "code": "SING_LICENSE_AT_PINNED_COMMIT_UNRESOLVED",
-      "severity": "blocking",
-      "detail": "LICENSE path returned 404 at both pinned commits; file-level license evidence unresolved."
-    }
-  ],
-  "disposition": "Keep pending. No mapping approval, override, merge, or public export.",
-  "evidence_checked_at": "2027-01-01",
-  "reviewer_type": "automated source-level technical review; human approval not performed"
+  "internal_detail_file": {
+    "sha256": "fc7c4fe72f0545aa891e2195ae5e28881647d2494062481af3297744ee6a3971",
+    "byte_size": 9817,
+    "storage": "internal storage outside the public repository (identified by sha256 only)"
+  }
 }

@@ -1,24 +1,24 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "summary-1.0.0",
+  "summary_only": true,
+  "r4_decision": "Claude review fix A (2027-01-02): per-item sing review detail was removed from the public tree; the public file keeps counts and SHA256 only. The original detail is held in internal storage outside the public repository. Detail published before this fix remains in Git history/forks/clones and cannot be erased by summarizing the current tree. public_export_allowed=false is a data field, not access control.",
   "review_type": "geosite-disjoint-parallel-source-review",
   "review_date": "2027-01-01",
-  "artifact": {
-    "artifact_id": "18380389283",
-    "workflow_run_id": "53088664433"
-  },
-  "canonical_jsonl": {
-    "sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
-    "record_count": 251107
-  },
-  "mapping_id": "label-map-candidate:70f3917588c12627b5fe0bd51fe7f2c9832c0b0f0fd9cfe7b469a41fb10d5fbc",
-  "queue_position": 74,
-  "candidate": {
-    "sing_source_label": "wordpress@telemetry",
-    "v2fly_base_label": "wordpress",
-    "attribute": "telemetry",
-    "mapping_type": "attribute-variant-to-base-label",
-    "review_class": "disjoint",
-    "priority": "high"
+  "mapping_type": "attribute-variant-to-base-label",
+  "review_class": "disjoint",
+  "rule_counts": {
+    "v2fly": {
+      "rule_count": 2,
+      "matcher_type_counts": {
+        "domain": 2
+      }
+    },
+    "sing": {
+      "rule_count": 2,
+      "matcher_type_counts": {
+        "domain_suffix": 2
+      }
+    }
   },
   "candidate_counts": {
     "v2fly": 2,
@@ -27,224 +27,13 @@
     "v2fly_only": 2,
     "sing_only": 2
   },
-  "matcher_comparison": {
-    "v2fly_matcher_counts": {
-      "domain": 2
-    },
-    "sing_matcher_counts": {
-      "domain_suffix": 2
-    },
-    "typed_matcher_overlap": 0,
-    "same_value_overlap_ignoring_matcher_type": 2,
-    "v2fly_rule_attributes": [
-      "telemetry"
-    ],
-    "sing_label_attributes": [
-      "telemetry"
-    ]
-  },
-  "provenance": {
-    "include_chain_count": 0,
-    "include_chains": [],
-    "unique_source_file_count": 3
-  },
-  "source_license_evidence": {
-    "geosite.v2fly.domain-list-community": {
-      "declared_license": "MIT",
-      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-      "license_file_present": true,
-      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
-      "license_scope": "repository"
-    },
-    "geosite.sagernet.sing-geosite-stable": {
-      "declared_license": "GPL-3.0-or-later",
-      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
-      "license_file_present": true,
-      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
-      "license_scope": "repository"
-    },
-    "geosite.sagernet.sing-geosite-unstable": {
-      "declared_license": "GPL-3.0-or-later",
-      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
-      "license_file_present": true,
-      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
-      "license_scope": "repository"
-    }
-  },
-  "source_file_integrity": "verified_against_pinned_Source_manifests",
-  "source_file_refs": [
-    {
-      "source_id": "geosite.sagernet.sing-geosite-stable",
-      "source_path": "geosite-wordpress@telemetry.srs"
-    },
-    {
-      "source_id": "geosite.sagernet.sing-geosite-unstable",
-      "source_path": "geosite-wordpress@telemetry.srs"
-    },
-    {
-      "source_id": "geosite.v2fly.domain-list-community",
-      "source_path": "data/wordpress"
-    }
-  ],
-  "rules": {
-    "v2fly": [
-      {
-        "canonical_id": "geosite-canonical:ad9d5c63b975ca3c818cc3b558d6756eb893c74da4e39a35df058b62b76a0c2d",
-        "target_label": "wordpress",
-        "matcher_type": "domain",
-        "matcher_value": "stats.wordpress.com",
-        "label_attribute": null,
-        "rule_attributes": [
-          "telemetry"
-        ],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "wordpress",
-            "raw_line": "full:stats.wordpress.com @telemetry",
-            "source_line": 12,
-            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:wordpress:12"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "f8daef9020d9b01da5e79b0dc4722f80f9e4c40c733aefb2527d40d8301c2e23",
-            "git_blob_sha": "2d6c9076e30f44f937e44aac93d4659982fdf1f5",
-            "source_id": "geosite.v2fly.domain-list-community",
-            "source_path": "data/wordpress",
-            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-            "upstream_repository": "v2fly/domain-list-community"
-          }
-        ]
-      },
-      {
-        "canonical_id": "geosite-canonical:1ef4b8772da681914a84a89897d274ba721f263ff5c8c259dc35fb04bddf5b14",
-        "target_label": "wordpress",
-        "matcher_type": "domain",
-        "matcher_value": "stats.wp.com",
-        "label_attribute": null,
-        "rule_attributes": [
-          "telemetry"
-        ],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "wordpress",
-            "raw_line": "full:stats.wp.com @telemetry",
-            "source_line": 13,
-            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:wordpress:13"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "f8daef9020d9b01da5e79b0dc4722f80f9e4c40c733aefb2527d40d8301c2e23",
-            "git_blob_sha": "2d6c9076e30f44f937e44aac93d4659982fdf1f5",
-            "source_id": "geosite.v2fly.domain-list-community",
-            "source_path": "data/wordpress",
-            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-            "upstream_repository": "v2fly/domain-list-community"
-          }
-        ]
-      }
-    ],
-    "sing": [
-      {
-        "canonical_id": "geosite-canonical:7d9a6077531643ae769d482cb529d93c24885697119b1f398ac3a8015fb5757a",
-        "target_label": "wordpress@telemetry",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "stats.wordpress.com",
-        "label_attribute": "telemetry",
-        "rule_attributes": [],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "wordpress@telemetry",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:wordpress@telemetry:0:domain:0"
-          },
-          {
-            "include_chain": [],
-            "origin_label": "wordpress@telemetry",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:wordpress@telemetry:0:domain:0"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "0133500421d998b9a88121e9c3d5fbd0c10a74b0545126c8f2eccad831c65c90",
-            "git_blob_sha": "536d965a1ae89b6cf51d75b6e0691cd9c8651857",
-            "source_id": "geosite.sagernet.sing-geosite-stable",
-            "source_path": "geosite-wordpress@telemetry.srs",
-            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
-            "upstream_repository": "SagerNet/sing-geosite"
-          },
-          {
-            "content_sha256": "0739abbf817651e39f2a627c38ce724c6f3ee7844ed5584bc28580747675ae38",
-            "git_blob_sha": "98fe618cecdd35ce8e18f7fb753216ffe4a97fa4",
-            "source_id": "geosite.sagernet.sing-geosite-unstable",
-            "source_path": "geosite-wordpress@telemetry.srs",
-            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
-            "upstream_repository": "SagerNet/sing-geosite"
-          }
-        ]
-      },
-      {
-        "canonical_id": "geosite-canonical:b67af8ccc1da16a4f772d087e4fbbd514849e1b23b982844dbc5326e68a835dd",
-        "target_label": "wordpress@telemetry",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "stats.wp.com",
-        "label_attribute": "telemetry",
-        "rule_attributes": [],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "wordpress@telemetry",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:wordpress@telemetry:0:domain:1"
-          },
-          {
-            "include_chain": [],
-            "origin_label": "wordpress@telemetry",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:wordpress@telemetry:0:domain:1"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "0133500421d998b9a88121e9c3d5fbd0c10a74b0545126c8f2eccad831c65c90",
-            "git_blob_sha": "536d965a1ae89b6cf51d75b6e0691cd9c8651857",
-            "source_id": "geosite.sagernet.sing-geosite-stable",
-            "source_path": "geosite-wordpress@telemetry.srs",
-            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
-            "upstream_repository": "SagerNet/sing-geosite"
-          },
-          {
-            "content_sha256": "0739abbf817651e39f2a627c38ce724c6f3ee7844ed5584bc28580747675ae38",
-            "git_blob_sha": "98fe618cecdd35ce8e18f7fb753216ffe4a97fa4",
-            "source_id": "geosite.sagernet.sing-geosite-unstable",
-            "source_path": "geosite-wordpress@telemetry.srs",
-            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
-            "upstream_repository": "SagerNet/sing-geosite"
-          }
-        ]
-      }
-    ]
-  },
   "review_status": "pending",
   "approved": false,
-  "review_decision": null,
+  "license_status": "review",
   "public_export_allowed": false,
-  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+  "internal_detail_file": {
+    "sha256": "330b529675bbd0091c78a8d0491edfbb87a1dcf807b13da5022db32dd20db846",
+    "byte_size": 9771,
+    "storage": "internal storage outside the public repository (identified by sha256 only)"
+  }
 }

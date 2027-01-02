@@ -1,24 +1,24 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "summary-1.0.0",
+  "summary_only": true,
+  "r4_decision": "Claude review fix A (2027-01-02): per-item sing review detail was removed from the public tree; the public file keeps counts and SHA256 only. The original detail is held in internal storage outside the public repository. Detail published before this fix remains in Git history/forks/clones and cannot be erased by summarizing the current tree. public_export_allowed=false is a data field, not access control.",
   "review_type": "geosite-disjoint-parallel-source-review",
   "review_date": "2027-01-01",
-  "artifact": {
-    "artifact_id": 18389848552,
-    "workflow_run_id": 53110042532
-  },
-  "canonical_jsonl": {
-    "sha256": "8a000cb7919ea3d59db009a2a9a062ba0d134b84043988e9fa8905d35bd2bdd4",
-    "record_count": 251107
-  },
-  "mapping_id": "label-map-candidate:95bb3669c66c970d0bb3855706d16786d52e6ac0aed9443408d55c97c37cf56c",
-  "queue_position": 9,
-  "candidate": {
-    "sing_source_label": "clearbit",
-    "v2fly_base_label": "clearbit",
-    "attribute": null,
-    "mapping_type": "same-name-base-label",
-    "review_class": "disjoint",
-    "priority": "high"
+  "mapping_type": "same-name-base-label",
+  "review_class": "disjoint",
+  "rule_counts": {
+    "v2fly": {
+      "rule_count": 3,
+      "matcher_type_counts": {
+        "domain_suffix": 3
+      }
+    },
+    "sing": {
+      "rule_count": 3,
+      "matcher_type_counts": {
+        "domain_suffix": 3
+      }
+    }
   },
   "candidate_counts": {
     "v2fly": 3,
@@ -27,297 +27,13 @@
     "v2fly_only": 3,
     "sing_only": 3
   },
-  "matcher_comparison": {
-    "v2fly_matcher_counts": {
-      "domain_suffix": 3
-    },
-    "sing_matcher_counts": {
-      "domain_suffix": 3
-    },
-    "typed_matcher_overlap": 3,
-    "same_value_overlap_ignoring_matcher_type": 3,
-    "v2fly_rule_attributes": [
-      "ads"
-    ],
-    "sing_label_attributes": []
-  },
-  "provenance": {
-    "include_chain_count": 0,
-    "include_chains": [],
-    "unique_source_file_count": 3
-  },
-  "source_license_evidence": {
-    "geosite.v2fly.domain-list-community": {
-      "declared_license": "MIT",
-      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-      "license_file_present": true,
-      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
-      "license_scope": "repository"
-    },
-    "geosite.sagernet.sing-geosite-stable": {
-      "declared_license": "GPL-3.0-or-later",
-      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
-      "license_file_present": true,
-      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
-      "license_scope": "repository"
-    },
-    "geosite.sagernet.sing-geosite-unstable": {
-      "declared_license": "GPL-3.0-or-later",
-      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
-      "license_file_present": true,
-      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
-      "license_scope": "repository"
-    }
-  },
-  "source_file_integrity": "verified_against_pinned_Source_manifests",
-  "source_file_refs": [
-    {
-      "source_id": "geosite.sagernet.sing-geosite-stable",
-      "source_path": "geosite-clearbit.srs"
-    },
-    {
-      "source_id": "geosite.sagernet.sing-geosite-unstable",
-      "source_path": "geosite-clearbit.srs"
-    },
-    {
-      "source_id": "geosite.v2fly.domain-list-community",
-      "source_path": "data/clearbit"
-    }
-  ],
-  "rules": {
-    "v2fly": [
-      {
-        "canonical_id": "geosite-canonical:5c5695ddcd80a2efb4ab5c38961b2c043714dd833fb2e630d94a1547fee4c364",
-        "target_label": "clearbit",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "clearbit.com",
-        "label_attribute": null,
-        "rule_attributes": [
-          "ads"
-        ],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "clearbit",
-            "raw_line": "clearbit.com @ads",
-            "source_line": 1,
-            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:clearbit:1"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "1f402216341db3b09f0f4acc0e2e49e41c019402bb216f85f441449c9dea73d4",
-            "git_blob_sha": "6df6e36415279b1c567caa1908b69e1de93567b5",
-            "source_id": "geosite.v2fly.domain-list-community",
-            "source_path": "data/clearbit",
-            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-            "upstream_repository": "v2fly/domain-list-community"
-          }
-        ]
-      },
-      {
-        "canonical_id": "geosite-canonical:9d52976f7511bfa949668f74ea0d7a613fd7d85d1a8e3d14d223163b207fdf85",
-        "target_label": "clearbit",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "clearbitjs.com",
-        "label_attribute": null,
-        "rule_attributes": [
-          "ads"
-        ],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "clearbit",
-            "raw_line": "clearbitjs.com @ads",
-            "source_line": 2,
-            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:clearbit:2"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "1f402216341db3b09f0f4acc0e2e49e41c019402bb216f85f441449c9dea73d4",
-            "git_blob_sha": "6df6e36415279b1c567caa1908b69e1de93567b5",
-            "source_id": "geosite.v2fly.domain-list-community",
-            "source_path": "data/clearbit",
-            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-            "upstream_repository": "v2fly/domain-list-community"
-          }
-        ]
-      },
-      {
-        "canonical_id": "geosite-canonical:ffa29803d8980dd4acac3404d7a9300ed798dee69cda820f4a0e6cdeed8a57c7",
-        "target_label": "clearbit",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "clearbitscripts.com",
-        "label_attribute": null,
-        "rule_attributes": [
-          "ads"
-        ],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "clearbit",
-            "raw_line": "clearbitscripts.com @ads",
-            "source_line": 3,
-            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:clearbit:3"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "1f402216341db3b09f0f4acc0e2e49e41c019402bb216f85f441449c9dea73d4",
-            "git_blob_sha": "6df6e36415279b1c567caa1908b69e1de93567b5",
-            "source_id": "geosite.v2fly.domain-list-community",
-            "source_path": "data/clearbit",
-            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-            "upstream_repository": "v2fly/domain-list-community"
-          }
-        ]
-      }
-    ],
-    "sing": [
-      {
-        "canonical_id": "geosite-canonical:28fb77650a08f2249ceac70680f14894632799627d891d4492ac7d94ba43e7c2",
-        "target_label": "clearbit",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "clearbit.com",
-        "label_attribute": null,
-        "rule_attributes": [],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "clearbit",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:clearbit:0:domain_suffix:0"
-          },
-          {
-            "include_chain": [],
-            "origin_label": "clearbit",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:clearbit:0:domain_suffix:0"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "0e049997f867faab794af1817db2225cac918e7f3e0230c1f151b799a0f7cd4f",
-            "git_blob_sha": "6be2b0f5c2cb7dca9f21fbf3637203163884101a",
-            "source_id": "geosite.sagernet.sing-geosite-unstable",
-            "source_path": "geosite-clearbit.srs",
-            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
-            "upstream_repository": "SagerNet/sing-geosite"
-          },
-          {
-            "content_sha256": "a85044c6539bbac760e590fa992d08577252cb6242c36a83574a6feadb45e09c",
-            "git_blob_sha": "2ff2503b9edc016420707d229f2659743456fd11",
-            "source_id": "geosite.sagernet.sing-geosite-stable",
-            "source_path": "geosite-clearbit.srs",
-            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
-            "upstream_repository": "SagerNet/sing-geosite"
-          }
-        ]
-      },
-      {
-        "canonical_id": "geosite-canonical:f53e9edf0855bd2c0c5f0217b5561e5540ae21ec60c11f40e46146b2914ab4f0",
-        "target_label": "clearbit",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "clearbitjs.com",
-        "label_attribute": null,
-        "rule_attributes": [],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "clearbit",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:clearbit:0:domain_suffix:1"
-          },
-          {
-            "include_chain": [],
-            "origin_label": "clearbit",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:clearbit:0:domain_suffix:1"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "0e049997f867faab794af1817db2225cac918e7f3e0230c1f151b799a0f7cd4f",
-            "git_blob_sha": "6be2b0f5c2cb7dca9f21fbf3637203163884101a",
-            "source_id": "geosite.sagernet.sing-geosite-unstable",
-            "source_path": "geosite-clearbit.srs",
-            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
-            "upstream_repository": "SagerNet/sing-geosite"
-          },
-          {
-            "content_sha256": "a85044c6539bbac760e590fa992d08577252cb6242c36a83574a6feadb45e09c",
-            "git_blob_sha": "2ff2503b9edc016420707d229f2659743456fd11",
-            "source_id": "geosite.sagernet.sing-geosite-stable",
-            "source_path": "geosite-clearbit.srs",
-            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
-            "upstream_repository": "SagerNet/sing-geosite"
-          }
-        ]
-      },
-      {
-        "canonical_id": "geosite-canonical:8c04e4a5cf4731db64a0bb4632a94d6a479e7d32bd6105c8560b2197b9879d3b",
-        "target_label": "clearbit",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "clearbitscripts.com",
-        "label_attribute": null,
-        "rule_attributes": [],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "clearbit",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:clearbit:0:domain_suffix:2"
-          },
-          {
-            "include_chain": [],
-            "origin_label": "clearbit",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:clearbit:0:domain_suffix:2"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "0e049997f867faab794af1817db2225cac918e7f3e0230c1f151b799a0f7cd4f",
-            "git_blob_sha": "6be2b0f5c2cb7dca9f21fbf3637203163884101a",
-            "source_id": "geosite.sagernet.sing-geosite-unstable",
-            "source_path": "geosite-clearbit.srs",
-            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
-            "upstream_repository": "SagerNet/sing-geosite"
-          },
-          {
-            "content_sha256": "a85044c6539bbac760e590fa992d08577252cb6242c36a83574a6feadb45e09c",
-            "git_blob_sha": "2ff2503b9edc016420707d229f2659743456fd11",
-            "source_id": "geosite.sagernet.sing-geosite-stable",
-            "source_path": "geosite-clearbit.srs",
-            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
-            "upstream_repository": "SagerNet/sing-geosite"
-          }
-        ]
-      }
-    ]
-  },
   "review_status": "pending",
   "approved": false,
-  "review_decision": null,
+  "license_status": "review",
   "public_export_allowed": false,
-  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+  "internal_detail_file": {
+    "sha256": "5da51a84dbb7da94691ee88c51c95582231ab51231dd0a6b34e62c6ee4eaa049",
+    "byte_size": 12707,
+    "storage": "internal storage outside the public repository (identified by sha256 only)"
+  }
 }

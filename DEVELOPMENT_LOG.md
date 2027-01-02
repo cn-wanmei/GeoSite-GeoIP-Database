@@ -135,3 +135,22 @@
 - Database PR #36 已合并 `fc09f6a1405b58b720d38de17da6ac917dcc11dc`（CI Validate Run 53233383194 + Build internal snapshot Run 53233383192 success，schema 1.4.0 八来源全量构建与逐条校验）。CI 修复记录：schema sources/license_files 计数与 upstream_release 模式、fixture IPv6 家族计数、幂等 pins_match release_commit。
 - Source PR #29 合并 `5d3643bc`、Rules PR #42 合并 `3814beca`，dist 新 tag `rules-20270102-r7` 发布成功（dist `6db49450`，24,548 文件，build_id `20270102-654598712ac16bcc`），GEOIP 四类别八客户端条数 Raw 回验一致。Database description/topics 已设置（此前为空）。
 - 遗留：上游新版时全链升级 pin；旧 dist tag 按 30 天口径 2027-02-01 前删除；真机抽查未做。
+
+## 2027-01-02：sing A+C 派生补齐 + pending 30 收尾（Database）
+
+### 推进详情
+- 用户决策 **A+C**：sing-geosite 数据不放行（`license_status=review`、`public_export_allowed=false` 不变，继续隔离）；属性变体类别由 v2fly（MIT）canonical `rule_attributes` 派生补齐。先核实真实数量：sing 463 个单属性变体中 363 个与既有分发变体同名，**100 个不存在**（734 条规则）——根因是此前变体按属性精确集合命名（`label@ads+telemetry`），这些标签的单属性规则全部带第二属性，无 `label@ads` 文件；另有 101 个已有单属性变体少收多属性规则（2,444 个值），与 geosite.dat 属性过滤语义不一致。
+- 派生规则（可证明）：`label@a` = label 中属性含 `a` 的全部规则；`label@a+b` = 属性集恰为 {a,b} 的既有精确集合变体（保留，无文件删除）；基础标签不变。新增 `tools/attribute_variant_derivation.py`（只读 v2fly canonical、绝不读 sing 数据）+ `reports/attribute-variants/summary.json`（只计数/哈希）+ `docs/ATTRIBUTE_VARIANT_DERIVATION.md`。工具内证明断言：单属性变体 ⊆ 基础标签、精确集合并集 = 单属性并集（按标签标注）、精确集合变体 ⊆ 其命名的每个单属性变体，任一失败 fail-closed。
+- pin 2027-01-02 量化（v2fly `6b562c47`，canonical 122,094 条）：基础标签 1,572；精确集合变体 502（11,418 值）；单属性派生变体 484（13,010 值，@cn 171/@ads 136/@telemetry 111/@!cn 66，覆盖全部 463 个 sing 变体名 + 21 个 v2fly 独有）；新增 100 类别（@telemetry 68/@ads 25/@!cn 4/@cn 3，734 条）；扩充已有 101 类别（+2,444 值）；变体类别总数 502 → **602**。覆盖关系只用标签名计数核对，未把 sing 明细写入公开树。
+- **pending 30 逐项收尾**（任务 6）：active 2,005 / pending 30 / 候选 2,035，逐项结论归档内部存储（明细只存内部，公开 `reports/mapping-approvals/pending30-closure-summary.json` 只计数/哈希，内部明细以 SHA256 `8cef1203…` 标识，MANIFEST 已更新并备份）：P2 全前导点 TLD 集 6 + P4 双向真实差异 2 = **永久分开 8**；P3 large 21 + P3 small-expanding 1 = **保持 pending 22**；本次新批准 **0**。理由与重开条件见 `docs/PENDING30_CLOSURE.md`：结论绑定 pin 2027-01-02 与 semantic-signature/2 + canonical-leading-dot/1，pin 升级须重新取证复算，永久分开默认不重开，保持 pending 项落入可批分档仍须走既有批量批准策略、不得自动批准。A+C 后 pending 结论只影响内部合并 snapshot 去重口径，不影响公开分发。
+- 测试：新增 `tests/test_attribute_variant_derivation.py` 4 项（派生计数/证明、pin 摘要真值、pending30 摘要分布、reports 全树 R4 门禁）；本地全量 **260 tests OK**。
+
+### 当前进度 / 是否成功
+- Database 侧完成；Rules 侧 IR 派生 + 全客户端渲染 + canonical 门禁派生证明同步推进（见 Rules DEVELOPMENT_LOG 同日条目）。**不发布 dist**（仍为 tag `rules-20270102-r7`），等统一分发时生效：新增 100 类别 ×各客户端、101 类别内容扩充、无路径删除。PR 号/CI/合并 SHA 于回填节记录。
+
+### 失败与修复
+- 无。本地克隆为 fresh clone（旧 `~/workspace/github-review` 未运行）；推送走 PAT helper 通道。
+
+### 后续安排
+1. 统一分发时验证新增/扩充类别逐条对账与上一版比较（纯新增+扩充）。
+2. 上游 pin 升级时重跑派生摘要与 pending 复算；sing 放行仍须用户单独决策。

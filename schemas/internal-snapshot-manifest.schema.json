@@ -613,8 +613,8 @@
         ],
         "type": "object"
       },
-      "maxItems": 7,
-      "minItems": 7,
+      "maxItems": 9,
+      "minItems": 9,
       "type": "array"
     },
     "public_export": {
@@ -721,7 +721,7 @@
             "type": "string"
           },
           "upstream_release": {
-            "pattern": "^[0-9]{4}-[0-9]{2}$",
+            "pattern": "^([0-9]{4}-[0-9]{2}|[0-9]{12})$",
             "type": "string"
           },
           "attribution_url": {
@@ -755,8 +755,8 @@
           }
         ]
       },
-      "maxItems": 7,
-      "minItems": 7,
+      "maxItems": 8,
+      "minItems": 8,
       "type": "array"
     },
     "validation": {

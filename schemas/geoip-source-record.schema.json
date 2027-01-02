@@ -35,7 +35,8 @@
         "asn-origin-metadata",
         "rir-delegated-country-metadata",
         "network-registration-country-metadata",
-        "ip-geolocation-country"
+        "ip-geolocation-country",
+        "service-prefix"
       ]
     },
     "prefix": {
@@ -90,6 +91,19 @@
     "source_file_id": {
       "type": "string",
       "pattern": "^[0-9a-f]{64}$"
+    },
+    "category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "google",
+        "netflix",
+        "telegram",
+        "twitter",
+        null
+      ]
     }
   },
   "allOf": [

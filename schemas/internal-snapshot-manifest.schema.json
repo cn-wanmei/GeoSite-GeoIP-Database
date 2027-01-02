@@ -2,7 +2,7 @@
   "$id": "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Database/main/schemas/internal-snapshot-manifest.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "Manifest for the internal snapshot (schema 1.2.0 adds DB-IP Country Lite geoip-country, CC BY 4.0 with mandatory DB-IP attribution; 1.1.0 added china-list). publication_target and public_export are const: opening public export requires a new schema version and a separate user decision, never a flag flip. Sources are restricted to the seven approved snapshots: v2fly (MIT), dnsmasq-china-list (WTFPL, that source only), ipverse (CC0-1.0) and DB-IP Country Lite (CC-BY-4.0, that source only, attribution required); the validator enforces the exact allowlist mapping. geoip-country is IP geolocation country, strictly separate from rir-country (RIR registration country).",
+  "description": "Manifest for the internal snapshot (schema 1.3.0 adds google-cn/apple-cn domain/full-exact categories from felixonmars google.china.conf/apple.china.conf, MetaCubeX-equivalent; 1.2.0 added DB-IP Country Lite geoip-country; 1.1.0 added china-list). publication_target and public_export are const: opening public export requires a new schema version and a separate user decision, never a flag flip. Sources are restricted to the seven approved snapshots: v2fly (MIT), dnsmasq-china-list (WTFPL, that source only), ipverse (CC0-1.0) and DB-IP Country Lite (CC-BY-4.0, that source only, attribution required); the validator enforces the exact allowlist mapping. china-list/google-cn/apple-cn are their own categories, never cn/geolocation-cn or google/apple. geoip-country is IP geolocation country, strictly separate from rir-country (RIR registration country).",
   "properties": {
     "build_id": {
       "pattern": "^[0-9]{8}-[0-9a-f]{16}$",
@@ -265,11 +265,119 @@
             "cn_cidrs"
           ],
           "type": "object"
+        },
+        "google_cn": {
+          "additionalProperties": false,
+          "properties": {
+            "blank_lines": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "canonical_records": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "comment_lines": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "duplicate_records": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "parsed_records": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "single_label_domains": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "source_files": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "total_lines": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "unique_domains": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "source_files",
+            "total_lines",
+            "blank_lines",
+            "comment_lines",
+            "parsed_records",
+            "unique_domains",
+            "duplicate_records",
+            "canonical_records",
+            "single_label_domains"
+          ],
+          "type": "object"
+        },
+        "apple_cn": {
+          "additionalProperties": false,
+          "properties": {
+            "blank_lines": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "canonical_records": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "comment_lines": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "duplicate_records": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "parsed_records": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "single_label_domains": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "source_files": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "total_lines": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "unique_domains": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "source_files",
+            "total_lines",
+            "blank_lines",
+            "comment_lines",
+            "parsed_records",
+            "unique_domains",
+            "duplicate_records",
+            "canonical_records",
+            "single_label_domains"
+          ],
+          "type": "object"
         }
       },
       "required": [
         "v2fly",
         "china_list",
+        "google_cn",
+        "apple_cn",
         "ipverse",
         "dbip_country_lite"
       ],
@@ -460,7 +568,7 @@
       "const": "internal"
     },
     "schema_version": {
-      "const": "1.2.0"
+      "const": "1.3.0"
     },
     "snapshot_kind": {
       "const": "internal-production"
@@ -632,6 +740,6 @@
     "generation",
     "validation"
   ],
-  "title": "Internal Production Snapshot Manifest (v2fly + china-list + ipverse + DB-IP geoip-country, public export disabled)",
+  "title": "Internal Production Snapshot Manifest (v2fly + felixonmars china-list/google-cn/apple-cn + ipverse + DB-IP, public export disabled)",
   "type": "object"
 }

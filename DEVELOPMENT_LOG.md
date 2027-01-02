@@ -130,3 +130,8 @@
 ### 后续安排
 1. PR 合并后 Rules 更新 Source/Database pin 并 dispatch publish-dist 新 tag，走新门禁全量验证（逐条对账/类别集合/dat 解码/上一版比较），Raw 回验 GEOIP 四类别条数；失败保留 r6。
 2. 上游新版发布时按 30 天口径升级 pin 并移除旧归档/旧 dist tag。
+
+### 回填（2027-01-02，GEOIP 全链收口）
+- Database PR #36 已合并 `fc09f6a1405b58b720d38de17da6ac917dcc11dc`（CI Validate Run 53233383194 + Build internal snapshot Run 53233383192 success，schema 1.4.0 八来源全量构建与逐条校验）。CI 修复记录：schema sources/license_files 计数与 upstream_release 模式、fixture IPv6 家族计数、幂等 pins_match release_commit。
+- Source PR #29 合并 `5d3643bc`、Rules PR #42 合并 `3814beca`，dist 新 tag `rules-20270102-r7` 发布成功（dist `6db49450`，24,548 文件，build_id `20270102-654598712ac16bcc`），GEOIP 四类别八客户端条数 Raw 回验一致。Database description/topics 已设置（此前为空）。
+- 遗留：上游新版时全链升级 pin；旧 dist tag 按 30 天口径 2027-02-01 前删除；真机抽查未做。

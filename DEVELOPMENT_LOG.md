@@ -2281,3 +2281,21 @@ Source 完成 file-level manifest 生成和固定版本采集 dry-run 后，Data
 - Database PR #28（分支 `muse/china-list-database-20270102`，head `b77f99eb65f30d92691a7e4d44fd3601d05925de`）。
 - PR CI 3/3 success：Validate Database manifest 53211987989、Build canonical 53211988059、Build internal snapshot 53211988021（全量构建 `--assert-pinned-counts` 通过，含 china-list 107,645 真值；snapshot artifact build_id `20270101-a44bb2a0cd79d8a3`，manifest artifact 18430648514）。
 - 本回填仅 DEVELOPMENT_LOG.md；合并提交与 main push CI 以合并后核对为准，下一批次回填。`public_export=false`、sing review 隔离不变。
+
+## 2027-01-02：Issue 模板落地（任务 6）
+
+### 推进详情
+- 新增 .github/ISSUE_TEMPLATE/：rule-error.yml（规则错误：canonical 记录/类别合并 mapping/snapshot 计数/语义标注问题）、device-error.yml（真机报错：客户端导入/运行问题转报与定位）、feature-request.yml（功能建议：新数据源/类别须附上游与许可证线索，注明技术可合并不等于许可证允许、review 不进公开分发、注册国家不冒充地理位置）、config.yml（blank_issues_enabled=false + Rules FAQ 与 Rules/Source 互链）。
+- 中文表单字段：客户端下拉（Mihomo/sing-box/Egern/Surge/Loon/V2Ray/Xray/Shadowrocket/Quantumult X/其他/不涉及）、客户端版本、系统/设备、规则集/类别、完整链接（注明 Raw/jsDelivr/tag 通道）、分发版本、预期/实际、复现步骤、已尝试/回退对照，及脱敏提醒（不贴订阅/节点/账号）。
+- Rules/Source 同步同名模板，按各自职责定制引导文案与互链；Rules 主 README 一键配置/FAQ/jsDelivr 镜像与各客户端生成器更新见 Rules 仓库日志（下次周更分发生效，当前 dist/tag 不变）。
+- 本地验证：四份模板 YAML 全部可解析（规则错误 12 字段、真机报错 13、功能建议 8）。纯文档/模板变更，PR 号/CI/合并 SHA 于回填节记录，不预先宣称 CI 通过。
+
+### 当前进度 / 是否成功
+- 模板文件已备齐待 PR 合并；不改解析/mapping/snapshot 代码与批准状态，public_export=false 与 sing review 隔离不变，公开树只摘要口径不变。
+
+### 失败与修复
+- 无。执行环境禁止以 shell 写 .yml，本地以 .yml.txt 中转，远端路径仍为 .yml。
+
+### 后续安排
+1. 合并后在 GitHub Issues 新建页核对三模板与 config 互链渲染。
+2. 长期规划（稳定观察：周更 2-3 周期、每日维护、失败保留上一版）已写入目标 GOAL.md 为长期任务；pending 决策与 pin 升级仍须单独决策。

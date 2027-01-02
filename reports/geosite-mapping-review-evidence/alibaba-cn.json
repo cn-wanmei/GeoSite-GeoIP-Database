@@ -1,149 +1,29 @@
 {
-  "schema_version": "1.0.0",
-  "mapping_id": "label-map-candidate:07cc2dfec423fa3d0b23a15a2ee62560c77d8ca2b8a1a2a6f2f4353fe31ea14d",
-  "review_scope": "single high-priority disjoint mapping candidate",
+  "schema_version": "summary-1.0.0",
+  "summary_only": true,
+  "r4_decision": "Claude review fix A (2027-01-02): per-item sing review detail was removed from the public tree; the public file keeps counts and SHA256 only. The original detail is held in internal storage outside the public repository. Detail published before this fix remains in Git history/forks/clones and cannot be erased by summarizing the current tree. public_export_allowed=false is a data field, not access control.",
+  "review_type": null,
+  "review_date": null,
+  "mapping_type": "attribute-variant-to-base-label",
+  "review_class": "disjoint",
+  "rule_counts": {
+    "v2fly": {
+      "rule_count": 0,
+      "matcher_type_counts": {}
+    },
+    "sing": {
+      "rule_count": 0,
+      "matcher_type_counts": {}
+    }
+  },
+  "candidate_counts": null,
   "review_status": "pending",
-  "review_stage": "source-level technical evidence review",
-  "review_decision": null,
   "approved": false,
+  "license_status": "review",
   "public_export_allowed": false,
-  "candidate": {
-    "mapping_type": "attribute-variant-to-base-label",
-    "sing_source_label": "alibaba@cn",
-    "v2fly_base_label": "alibaba",
-    "attribute": "cn",
-    "review_class": "disjoint",
-    "rule_counts": {
-      "v2fly": 4,
-      "sing": 4,
-      "exact_overlap": 0,
-      "v2fly_only": 4,
-      "sing_only": 4
-    }
-  },
-  "v2fly": {
-    "repository": "v2fly/domain-list-community",
-    "commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-    "base_label_file": {
-      "path": "data/alibaba",
-      "git_blob_sha": "89445d3753ca64a3ec6ec0b9892a9f84e53413ce",
-      "relevant_line": 13,
-      "relevant_directive": "include:alibabacloud",
-      "note": "The alibaba label includes alibabacloud; the four candidate rules originate from data/alibabacloud, not from the parent file's direct rule list."
-    },
-    "source_file": {
-      "path": "data/alibabacloud",
-      "git_blob_sha": "e58462595980c15d4d5b23b35877701914a6bec1",
-      "content_sha256": "8e47f4b1c344c9b6836346a331d1f06129630e8eb2b5af8aa0c76443c7357b3d",
-      "raw_rules": [
-        "full:account-cn.alibabacloud.com @cn",
-        "full:api.alibabacloud.com @cn",
-        "full:cn.alibabacloud.com @cn",
-        "full:status.alibabacloud.com @cn"
-      ],
-      "source_lines": [
-        11,
-        12,
-        13,
-        14
-      ]
-    },
-    "canonical_ids": [
-      "geosite-canonical:d023c2af1a19e0e17731f53c3e07ff6f705ec64c36f17e7b4a7499a21612c3e1",
-      "geosite-canonical:d492c61a73848bcdddd3622a78680a5ec0f423ee4ea798b8597ff8f1ef5e232b",
-      "geosite-canonical:34b0ad92ee1c9479776110af42877e995ae2a077f83d9b8ea5926f977217b339",
-      "geosite-canonical:a5ea5206994910592bb6c97e7350886e7cace35a222da75449b64e423b9df791"
-    ],
-    "matcher": {
-      "type": "domain",
-      "values": [
-        "account-cn.alibabacloud.com",
-        "api.alibabacloud.com",
-        "cn.alibabacloud.com",
-        "status.alibabacloud.com"
-      ]
-    },
-    "rule_attributes": [
-      "cn"
-    ],
-    "license_evidence": {
-      "status": "repository-license-confirmed-at-pinned-commit",
-      "path": "LICENSE",
-      "license": "MIT",
-      "license_blob_sha": "1f086538ba3a1d26f46ec44cfda12c2a0c4753a6"
-    }
-  },
-  "sing_geosite": {
-    "repository": "SagerNet/sing-geosite",
-    "stable": {
-      "commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
-      "path": "geosite-alibaba@cn.srs",
-      "git_blob_sha": "a195c77648653e6239d5039216b75124504babe9",
-      "content_sha256": "011454a999aac46e895da52d77f31ec638805fb1c076b70aed424132cb8e0968",
-      "size_bytes": 79
-    },
-    "unstable": {
-      "commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
-      "path": "geosite-alibaba@cn.srs",
-      "git_blob_sha": "f22232779e86b4691c2ef821f5d2f8f6af01ee17",
-      "content_sha256": "4aad848bbd3fc303e0f5b64c3911802bd5fd4d5b5cb38981f358c4190ae2e284",
-      "size_bytes": 79
-    },
-    "source_record_ids": [
-      "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alibaba@cn:0:domain:0",
-      "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alibaba@cn:0:domain:0"
-    ],
-    "canonical_ids": [
-      "geosite-canonical:993bcf3e52fec119b45a69556a4a115370fcc7453e09bf61290cc106d74226df",
-      "geosite-canonical:95ce9254feeb196c1210218a37f3b201c875fceac355d9b9298ab283b99a48c8",
-      "geosite-canonical:1a9bbc956f97ebab8b65773a0908c930502754a6c0e5b88b1ba6464a2a9f5a78",
-      "geosite-canonical:87136a48e9cc9ce70d066691f348b415e11ba5b05af97d96e54b217ad4511203"
-    ],
-    "matcher": {
-      "type": "domain_suffix",
-      "values": [
-        "account-cn.alibabacloud.com",
-        "api.alibabacloud.com",
-        "cn.alibabacloud.com",
-        "status.alibabacloud.com"
-      ]
-    },
-    "label_attribute": "cn",
-    "rule_attributes": [],
-    "provenance": "Both stable and unstable snapshots are retained separately; both raw SRS files were fetched and independently SHA256-verified against the canonical manifest.",
-    "license_evidence": {
-      "status": "unresolved-at-pinned-snapshots",
-      "note": "LICENSE path returned 404 at both pinned commits. A later repository LICENSE cannot be used to infer the license applicable to these historical SRS files."
-    }
-  },
-  "findings": [
-    {
-      "code": "MATCHER_SEMANTICS_DIFFER",
-      "severity": "blocking",
-      "detail": "v2fly full: rules compile as exact domain matching, while sing SRS records use domain_suffix. Identical domain strings do not imply identical matching scope; suffix matching also covers subdomains."
-    },
-    {
-      "code": "INCLUDE_CHAIN_REQUIRES_PROVENANCE",
-      "severity": "informational",
-      "detail": "The candidate's v2fly records are inherited through alibaba -> include:alibabacloud. Preserve the parent include edge and the child source file as separate provenance facts."
-    },
-    {
-      "code": "ATTRIBUTE_REPRESENTATION_DIFFERS",
-      "severity": "review",
-      "detail": "v2fly records carry @cn as rule_attributes; sing represents cn in the label name alibaba@cn. Do not discard either representation during normalization."
-    },
-    {
-      "code": "SING_LICENSE_AT_PINNED_COMMIT_UNRESOLVED",
-      "severity": "blocking",
-      "detail": "LICENSE was absent at both pinned stable and unstable commits; file-level license evidence remains unresolved."
-    },
-    {
-      "code": "STABLE_UNSTABLE_CONTENT_DIFFERS",
-      "severity": "informational",
-      "detail": "Stable and unstable SRS files have distinct SHA256 values and Git blob SHAs; retain both snapshots."
-    }
-  ],
-  "disposition": "Keep pending. No mapping approval, override, merge, or public export.",
-  "evidence_checked_at": "2027-01-01",
-  "reviewer_type": "automated source-level technical review; human approval not performed"
+  "internal_detail_file": {
+    "sha256": "5b54836978c10f74841647139a4e1bf999127852b0d1daceef7c7d08a9eaaa5c",
+    "byte_size": 6183,
+    "storage": "internal storage outside the public repository (identified by sha256 only)"
+  }
 }

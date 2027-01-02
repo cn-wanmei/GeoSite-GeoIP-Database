@@ -1737,12 +1737,30 @@ PUBLIC_MAPPING_DIR_PARTS = ("reports", "mapping-approvals")
 # public summary file means detail leaked back into the public tree.
 FORBIDDEN_PUBLIC_DETAIL_KEYS = frozenset({
     "aliases", "items", "sample_mapping_keys", "partial_tiers", "disjoint",
-    "sing_source_label", "v2fly_base_label", "mapping_key",
+    "sing_source_label", "v2fly_base_label", "mapping_key", "mapping_id",
     "sing_matcher_counts", "v2fly_matcher_counts", "semantic_sha256",
     "sing_semantic_sha256", "v2fly_semantic_sha256", "overlap_semantic_sha256",
     "v2fly_matcher_sha256", "sing_matcher_sha256", "source_snapshot_sha256",
-    "proof_sha256", "matcher_value",
+    "proof_sha256", "matcher_value", "canonical_id", "source_labels",
+    "candidates", "entries", "rules",
 })
+# Container keys are detail only when they actually hold entries (e.g.
+# review_class_counts.disjoint / candidate_count are counts, not detail);
+# "rules" is detail only when it holds per-side rule lists (a Rules-repo
+# product summary block named "rules" is not rule detail).
+PUBLIC_DETAIL_CONTAINER_KEYS = frozenset({
+    "aliases", "items", "sample_mapping_keys", "partial_tiers", "disjoint",
+    "candidates", "entries"})
+# JSON-shaped detail markers in text reports (Markdown/JSONL). Prose that
+# merely names a field is not detail; a serialized field/value pair is.
+PUBLIC_DETAIL_TEXT_PATTERNS = (
+    re.compile(r'"matcher_value"\s*:'),
+    re.compile(r'"canonical_id"\s*:'),
+    re.compile(r'"sing_source_label"\s*:'),
+    re.compile(r'"v2fly_base_label"\s*:'),
+    re.compile(r"geosite-canonical:[0-9a-f]{64}"),
+    re.compile(r'"rules"\s*:\s*\{\s*"(?:sing|v2fly)"\s*:\s*\[\s*\{'),
+)
 R4_DECISION_NOTE = (
     "R4 user decision A (2027-01-01): public repository keeps counts, batch "
     "ids, hashes and conclusion summaries only; per-item mapping detail is "
@@ -1752,16 +1770,17 @@ R4_DECISION_NOTE = (
     "tree. public_export_allowed=false is a data field, not access control.")
 
 def is_public_mapping_path(path) -> bool:
-    parts = Path(path).parts
-    return any(parts[i:i + 2] == PUBLIC_MAPPING_DIR_PARTS
-               for i in range(len(parts) - 1))
+    # Claude review fix A (2027-01-02): the whole public reports/ tree is
+    # summaries-only, not just reports/mapping-approvals/.
+    return "reports" in Path(path).parts
 
 def refuse_public_detail_path(path, what: str) -> None:
     """Detail output must never be written into the public summary tree (R4)."""
     if is_public_mapping_path(path):
         raise ValueError(
             f"refusing to write {what} detail to public path {path}: "
-            "reports/mapping-approvals/ holds summaries only (R4 decision A); "
+            "reports/ holds summaries only (R4 decision A, extended "
+            "2027-01-02 to the whole reports tree); "
             "write detail to internal storage and run summarize-public")
 
 def scan_public_mapping_detail(obj, where: str = "$") -> list:
@@ -1772,10 +1791,17 @@ def scan_public_mapping_detail(obj, where: str = "$") -> list:
             # Container keys are detail only when they actually hold entries
             # (e.g. review_class_counts.disjoint is a count, not detail);
             # label/hash keys are per-item detail by themselves.
-            container = key in ("aliases", "items", "sample_mapping_keys",
-                                "partial_tiers", "disjoint")
+            container = key in PUBLIC_DETAIL_CONTAINER_KEYS
+            rules_detail = key == "rules" and (
+                (isinstance(value, dict) and any(
+                    isinstance(value.get(side), list) and value[side]
+                    for side in ("sing", "v2fly")))
+                or (isinstance(value, list) and bool(value)))
             if key in FORBIDDEN_PUBLIC_DETAIL_KEYS and (
-                    not container or (isinstance(value, (list, dict)) and value)):
+                    rules_detail
+                    or (key != "rules" and (
+                        not container
+                        or (isinstance(value, (list, dict)) and value)))):
                 errors.append(f"{where}.{key}: per-item mapping detail field "
                               "forbidden in public summaries (R4)")
             errors.extend(scan_public_mapping_detail(value, f"{where}.{key}"))
@@ -1795,21 +1821,63 @@ def scan_public_mapping_detail(obj, where: str = "$") -> list:
     return errors
 
 def check_public_summaries(directory: Path) -> list:
-    """Scan every JSON file under the public mapping-approvals tree."""
+    """Scan the whole public reports tree for per-item sing review detail.
+
+    Claude review fix A (2027-01-02): evidence/batch/disjoint detail lived
+    under reports/ outside mapping-approvals/ and escaped the R4 gate.
+    Every JSON/JSONL/Markdown/text file under the given directory (the
+    full reports/ tree in CI) is scanned; counts, hashes and conclusions
+    stay allowed.
+    """
     errors = []
-    files = sorted(Path(directory).rglob("*.json"))
+    root = Path(directory)
+    files = sorted(p for p in root.rglob("*")
+                   if p.is_file() and p.suffix in (".json", ".jsonl", ".md", ".txt"))
     if not files:
-        return [f"no JSON summaries found under {directory}"]
+        return [f"no report files found under {directory}"]
+    # The mapping-approvals summaries must each pin public_export_allowed
+    # false; elsewhere in reports/ the field is enforced when present
+    # (some count/hash summaries predate the field).
+    strict_export = root.name == "mapping-approvals"
     for path in files:
+        rel = path.relative_to(root).as_posix()
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
-            errors.append(f"{path}: unreadable JSON: {exc}")
+            text = path.read_text(encoding="utf-8")
+        except OSError as exc:
+            errors.append(f"{rel}: unreadable: {exc}")
             continue
-        errors.extend(f"{path.name}: {e}"
-                      for e in scan_public_mapping_detail(data))
-        if isinstance(data, dict) and data.get("public_export_allowed") is not False:
-            errors.append(f"{path.name}: public_export_allowed must be false")
+        if path.suffix == ".json":
+            try:
+                data = json.loads(text)
+            except json.JSONDecodeError as exc:
+                errors.append(f"{rel}: unreadable JSON: {exc}")
+                continue
+            errors.extend(f"{rel}: {e}"
+                          for e in scan_public_mapping_detail(data))
+            if isinstance(data, dict) and (
+                    (strict_export
+                     and data.get("public_export_allowed") is not False)
+                    or ("public_export_allowed" in data
+                        and data["public_export_allowed"] is not False)):
+                errors.append(f"{rel}: public_export_allowed must be false")
+        elif path.suffix == ".jsonl":
+            for i, line in enumerate(text.splitlines()):
+                if not line.strip():
+                    continue
+                try:
+                    data = json.loads(line)
+                except json.JSONDecodeError as exc:
+                    errors.append(f"{rel}[{i}]: unreadable JSONL: {exc}")
+                    continue
+                errors.extend(f"{rel}[{i}]: {e}"
+                              for e in scan_public_mapping_detail(data))
+        else:
+            for pattern in PUBLIC_DETAIL_TEXT_PATTERNS:
+                if pattern.search(text):
+                    errors.append(
+                        f"{rel}: serialized per-item sing review detail "
+                        f"({pattern.pattern}) forbidden in public reports "
+                        "(R4, extended 2027-01-02)")
     return errors
 
 def _internal_detail_ref(filename: str, raw: bytes) -> dict:
@@ -1998,7 +2066,7 @@ def main() -> int:
     sp.add_argument("--output-dir", type=Path, required=True)
     cp = sub.add_parser("check-public-summaries",
                         help="R4 gate: reject per-item detail in public summaries")
-    cp.add_argument("--dir", type=Path, default=Path("reports/mapping-approvals"))
+    cp.add_argument("--dir", type=Path, default=Path("reports"))
     a = p.parse_args()
     try:
         # R4: every detail-producing command refuses the public summary tree.

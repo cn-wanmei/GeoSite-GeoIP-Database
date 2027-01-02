@@ -1,20 +1,25 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "summary-1.0.0",
+  "summary_only": true,
+  "r4_decision": "Claude review fix A (2027-01-02): per-item sing review detail was removed from the public tree; the public file keeps counts and SHA256 only. The original detail is held in internal storage outside the public repository. Detail published before this fix remains in Git history/forks/clones and cannot be erased by summarizing the current tree. public_export_allowed=false is a data field, not access control.",
   "review_type": "geosite-disjoint-source-review",
   "review_date": "2027-01-01",
-  "mapping_id": "label-map-candidate:e5e10944b7bd03a47e31ede947789615bcd0e06545f35682e0f6f670cd6e1558",
   "mapping_type": "attribute-variant-to-base-label",
-  "candidate": {
-    "sing_source_label": "apple-music@cn",
-    "v2fly_base_label": "apple-music",
-    "attribute": "cn",
-    "review_class": "disjoint",
-    "priority": "high"
+  "review_class": "disjoint",
+  "rule_counts": {
+    "v2fly": {
+      "rule_count": 8,
+      "matcher_type_counts": {
+        "domain": 8
+      }
+    },
+    "sing": {
+      "rule_count": 8,
+      "matcher_type_counts": {
+        "domain_suffix": 8
+      }
+    }
   },
-  "review_status": "pending",
-  "approved": false,
-  "review_decision": null,
-  "public_export_allowed": false,
   "candidate_counts": {
     "v2fly": 8,
     "sing": 8,
@@ -22,272 +27,13 @@
     "v2fly_only": 8,
     "sing_only": 8
   },
-  "canonical_jsonl": {
-    "artifact_id": "18380389283",
-    "sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
-    "canonical_record_count": 251107
-  },
-  "source_snapshots": {
-    "v2fly": {
-      "repository": "v2fly/domain-list-community",
-      "commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-      "path": "data/apple-music",
-      "git_blob_sha": "b21186110c925d528d29422406579353165faf23",
-      "content_sha256": "1c0d05ca8bb82644c9da541cf30e57b16747da3d6e0b0f80d046729b6f725d15",
-      "license": {
-        "path": "LICENSE",
-        "git_blob_sha": "1f086538ba3a1d26f46ec44cfda12c2a0c4753a6",
-        "declared": "MIT",
-        "status": "found"
-      }
-    },
-    "sing_stable": {
-      "repository": "SagerNet/sing-geosite",
-      "commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
-      "path": "geosite-apple-music@cn.srs",
-      "git_blob_sha": "2b910d34b27ff1df6fb36a28505fe0e88cbddbe9",
-      "content_sha256": "21e69784e983ddddddd8bf74d1b2a461188fa949af9ee20cc262c5df4571214d",
-      "format": "SRS v1",
-      "license": {
-        "path": "LICENSE",
-        "status": "not_found_at_pinned_commit"
-      }
-    },
-    "sing_unstable": {
-      "repository": "SagerNet/sing-geosite",
-      "commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
-      "path": "geosite-apple-music@cn.srs",
-      "git_blob_sha": "7370b53abbe45a16b15d51cf4e8043ee17ca706c",
-      "content_sha256": "e1d46ce26051490b95fd4ebadd90c305d73d72bf1829f2647c89f4743854bbd3",
-      "format": "SRS v2",
-      "license": {
-        "path": "LICENSE",
-        "status": "not_found_at_pinned_commit"
-      }
-    }
-  },
-  "rules": {
-    "v2fly": [
-      {
-        "canonical_id": "geosite-canonical:12f2e7ea4c49bb9ddcd6eab4e3f083c546e1c710263b70b9d5953d61364e326a",
-        "matcher_type": "domain",
-        "matcher_value": "amp-api-edge.media.apple.com",
-        "rule_attributes": [
-          "cn"
-        ],
-        "source_line": 15,
-        "raw_line": "full:amp-api-edge.media.apple.com @cn",
-        "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:apple-music:15",
-        "include_chain": []
-      },
-      {
-        "canonical_id": "geosite-canonical:f68d30471e00464650873856d93813efabac0b33e554e4c74f188e261ba2e53f",
-        "matcher_type": "domain",
-        "matcher_value": "amp-api-edge.music.apple.com",
-        "rule_attributes": [
-          "cn"
-        ],
-        "source_line": 16,
-        "raw_line": "full:amp-api-edge.music.apple.com @cn",
-        "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:apple-music:16",
-        "include_chain": []
-      },
-      {
-        "canonical_id": "geosite-canonical:1b0354770046266ef4e201e28b53a550706bf2bc354e870b3d2438c197673dc5",
-        "matcher_type": "domain",
-        "matcher_value": "amp-api.music.apple.com",
-        "rule_attributes": [
-          "cn"
-        ],
-        "source_line": 17,
-        "raw_line": "full:amp-api.music.apple.com @cn",
-        "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:apple-music:17",
-        "include_chain": []
-      },
-      {
-        "canonical_id": "geosite-canonical:e3fc966baecbc73d8e98911fb1a143ce6df0e57eef895a2431b28bf1eec87577",
-        "matcher_type": "domain",
-        "matcher_value": "js-cdn.music.apple.com",
-        "rule_attributes": [
-          "cn"
-        ],
-        "source_line": 18,
-        "raw_line": "full:js-cdn.music.apple.com @cn",
-        "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:apple-music:18",
-        "include_chain": []
-      },
-      {
-        "canonical_id": "geosite-canonical:9668c941dcdcbe6704fb97944ef454db63b2f25f43270662ca79530ec064ed7a",
-        "matcher_type": "domain",
-        "matcher_value": "music.apple.com",
-        "rule_attributes": [
-          "cn"
-        ],
-        "source_line": 19,
-        "raw_line": "full:music.apple.com @cn",
-        "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:apple-music:19",
-        "include_chain": []
-      },
-      {
-        "canonical_id": "geosite-canonical:915f9b61b9d9ca19b162a48521dc6d721495f232e6a5db7ac884109ed23180e4",
-        "matcher_type": "domain",
-        "matcher_value": "musicstatus.music.apple.com",
-        "rule_attributes": [
-          "cn"
-        ],
-        "source_line": 20,
-        "raw_line": "full:musicstatus.music.apple.com @cn",
-        "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:apple-music:20",
-        "include_chain": []
-      },
-      {
-        "canonical_id": "geosite-canonical:dbd048efb80c9e8423b57b83d4db74a6321f8ed411d0e4d82d435bcda8f1cdae",
-        "matcher_type": "domain",
-        "matcher_value": "play.music.apple.com",
-        "rule_attributes": [
-          "cn"
-        ],
-        "source_line": 21,
-        "raw_line": "full:play.music.apple.com @cn",
-        "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:apple-music:21",
-        "include_chain": []
-      },
-      {
-        "canonical_id": "geosite-canonical:36d3fa24f1c1baa226658c36ca58d45b8a092cfd88af1f1815b38d443a05a108",
-        "matcher_type": "domain",
-        "matcher_value": "speedysub.music.apple.com",
-        "rule_attributes": [
-          "cn"
-        ],
-        "source_line": 22,
-        "raw_line": "full:speedysub.music.apple.com @cn",
-        "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:apple-music:22",
-        "include_chain": []
-      }
-    ],
-    "sing": [
-      {
-        "canonical_id": "geosite-canonical:632384ccb0141f4bfca8882d6114eeabc8ea625d34746354d9056b4450f5b0a2",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "amp-api-edge.media.apple.com",
-        "label_attribute": "cn",
-        "rule_attributes": [],
-        "source_record_ids": [
-          "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:apple-music@cn:0:domain:0",
-          "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:apple-music@cn:0:domain:0"
-        ],
-        "include_chain": []
-      },
-      {
-        "canonical_id": "geosite-canonical:10e1e8109b0b9547ffdf59120ebdef5c86f16a588caa3f658ba1c91c06baa307",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "amp-api-edge.music.apple.com",
-        "label_attribute": "cn",
-        "rule_attributes": [],
-        "source_record_ids": [
-          "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:apple-music@cn:0:domain:1",
-          "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:apple-music@cn:0:domain:1"
-        ],
-        "include_chain": []
-      },
-      {
-        "canonical_id": "geosite-canonical:cf1b176640229c6f1cd1db113be369194fd4d8a77da53a7801d09be5d2e75045",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "amp-api.music.apple.com",
-        "label_attribute": "cn",
-        "rule_attributes": [],
-        "source_record_ids": [
-          "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:apple-music@cn:0:domain:2",
-          "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:apple-music@cn:0:domain:2"
-        ],
-        "include_chain": []
-      },
-      {
-        "canonical_id": "geosite-canonical:b5e8743331c8b930ce864bf162b690f3a9565bc3ffb1e227684eba362035efd3",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "js-cdn.music.apple.com",
-        "label_attribute": "cn",
-        "rule_attributes": [],
-        "source_record_ids": [
-          "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:apple-music@cn:0:domain:3",
-          "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:apple-music@cn:0:domain:3"
-        ],
-        "include_chain": []
-      },
-      {
-        "canonical_id": "geosite-canonical:893495a8b7fc8c8604cdf8ff4324b1533a85dc61d0fcb6da53ff20f1e83b1504",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "music.apple.com",
-        "label_attribute": "cn",
-        "rule_attributes": [],
-        "source_record_ids": [
-          "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:apple-music@cn:0:domain:4",
-          "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:apple-music@cn:0:domain:4"
-        ],
-        "include_chain": []
-      },
-      {
-        "canonical_id": "geosite-canonical:2cc91e47b55092e4a2fcaa4f2ab12f9909e8d689682a263356a2f506d5d79334",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "musicstatus.music.apple.com",
-        "label_attribute": "cn",
-        "rule_attributes": [],
-        "source_record_ids": [
-          "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:apple-music@cn:0:domain:5",
-          "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:apple-music@cn:0:domain:5"
-        ],
-        "include_chain": []
-      },
-      {
-        "canonical_id": "geosite-canonical:82795b751b3506eb09e99388073bc16e451fce1ed9eb4c9bad02a1df6aa7289f",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "play.music.apple.com",
-        "label_attribute": "cn",
-        "rule_attributes": [],
-        "source_record_ids": [
-          "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:apple-music@cn:0:domain:6",
-          "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:apple-music@cn:0:domain:6"
-        ],
-        "include_chain": []
-      },
-      {
-        "canonical_id": "geosite-canonical:e510e26bcddfadca5d284eaac806f5f792299835b3b8e9ecf5091cc6aaa2b707",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "speedysub.music.apple.com",
-        "label_attribute": "cn",
-        "rule_attributes": [],
-        "source_record_ids": [
-          "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:apple-music@cn:0:domain:7",
-          "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:apple-music@cn:0:domain:7"
-        ],
-        "include_chain": []
-      }
-    ]
-  },
-  "findings": [
-    "v2fly and sing each contain 8 candidate rules; exact overlap is 0.",
-    "All eight matcher values are textually identical, but v2fly uses domain (exact match) while sing uses domain_suffix (suffix match); these semantics are not interchangeable.",
-    "v2fly expresses cn as a per-rule rule_attributes value; sing expresses cn as the label_attribute on apple-music@cn.",
-    "The mapping is scoped to eight cn-tagged full-domain records only; data/apple-music also contains other base-label domain_suffix entries that are outside this candidate.",
-    "sing stable and unstable files are distinct pinned snapshots with SRS v1 and SRS v2 respectively and different content hashes.",
-    "The v2fly pinned commit LICENSE is MIT. LICENSE is absent (404) at both sing pinned commits; do not infer the historical license from another revision.",
-    "All include chains are empty."
-  ],
-  "disposition": {
-    "status": "pending",
-    "approved": false,
-    "override_created": false,
-    "merge_authorized": false,
-    "public_export_allowed": false,
-    "blockers": [
-      "matcher semantics mismatch: domain vs domain_suffix",
-      "sing pinned-commit license evidence unresolved",
-      "manual semantic mapping decision required"
-    ]
-  },
-  "next_actions": [
-    "continue with next item in fixed disjoint queue",
-    "resolve sing pinned snapshot license evidence or exclude from redistributable materialization",
-    "do not approve or merge until matcher semantics and attribute mapping are explicitly reviewed"
-  ]
+  "review_status": "pending",
+  "approved": false,
+  "license_status": "review",
+  "public_export_allowed": false,
+  "internal_detail_file": {
+    "sha256": "01a006aa453cb71ea802f9615c0afd308aa17cd33ca84712607916ccd70ec335",
+    "byte_size": 13059,
+    "storage": "internal storage outside the public repository (identified by sha256 only)"
+  }
 }

@@ -80,3 +80,27 @@
 ### 后续安排
 1. Rules 渲染全客户端（mihomo/sing-box/egern/surge/loon/quantumult-x/v2ray/xray geosite.dat；Shadowrocket 维持现状不分发）+ 逐条对账门禁，pin 升级至本批 Database 合并提交。
 2. dispatch publish-dist 新 tag（rN 递增），Raw 回验 google-cn 112 / apple-cn 165 各客户端条数；失败保留上一版 dist。
+
+## 2027-01-02：Claude 审查修复 A 线（Database：reports/ sing 明细摘要化与门禁扩围）
+
+### 核实结论（先独立核实，不照单全收）
+- Claude 指控**属实**：以远端 main `686be673e11269c39a18840f36fda5664deb2436` 为准经 GitHub API 逐文件核对，`reports/geosite-mapping-review-evidence{,-v2,-v3}/` 共 158 个 JSON，其中 **149 个含 sing 规则明细、合计 5,203 条 sing 规则**（含 matcher 值与 canonical_id），与 Claude 所述 149/5,203 精确一致；示例 `reports/geosite-mapping-review-evidence-v3/tiktok.json` 含 sing 44 条。
+- 另查出同类存量：其余 9 个 evidence JSON（标签级明细）、`reports/geosite-mapping-review-batch-004/{exact-set,partial-overlap}.{json,md}`（1,654+354 逐项候选）、`reports/geosite-disjoint-decision-queue.json`（110 项）与 8 份 disjoint 分类/分诊/审查 MD（逐项标签/分组）。原 R4 门禁 `check_public_summaries` 只扫 `reports/mapping-approvals/`，上述明细全部在门禁之外公开可读。
+
+### 推进详情
+- 上述 171 个文件全部改为**摘要版**（计数/matcher 类型计数/原文件 SHA256/字节数/license_status=review/public_export_allowed=false），不含 matcher 值、canonical_id 与逐项标签对；原明细全文（reports/ 195 文件）移入内部存储 `hidden_files/internal-mapping-details/public-reports-sing-detail-20270102/`，MANIFEST 已更新（aggregate SHA256 `9166223745b2…`）并独立备份至 `hidden_files/backups/internal-mapping-details-claude-fix-a-20270102/`。
+- **门禁扩围**：`tools/mapping_approval.py` 的 `check_public_summaries` 改为扫描整个 `reports/`（JSON/JSONL/MD/TXT），新增 sing 明细结构检测（rules.sing/v2fly 规则列表、matcher_value、canonical_id、mapping_id、candidates/entries 逐项列表、序列化明细文本标记）；计数/哈希与 Rules 产品摘要块不误杀。CLI 明细输出拒绝路径由 `reports/mapping-approvals/` 扩至整个 `reports/**`。
+- **CI 接入**：`validate-database-manifest.yml` push/PR 路径新增 `reports/**`，新增步骤 `check-public-summaries --dir reports`。
+- **回归测试**：`tests/test_public_mapping_summaries.py` 新增 5 项（全 reports 树过门禁、植入 sing 明细 JSON/MD/JSONL 样本应被拒、计数哈希放行、CLI 拒绝 reports/**）。
+- **Actions 产物清理**：核实 Database 未过期产物 112 个，确含 sing 明细的 39 个删除（sing-geosite-parsed-rules 8、geosite-canonical-candidate-snapshot 17、geosite-mapping-materialization-005 4、mapping-review-exact-set 5、mapping-review-partial-overlap 5；内容性质经抽样下载核对文件名/大小确认）；摘要类、v2fly（MIT）、internal-snapshot（无 sing）、ipverse、label-index（仅标签元数据）保留。删除清单与结果见回填节。
+- 历史说明：明细已存在于 Git 历史/forks/clones，摘要化当前树不能抹除；不改写 Git 历史（底线）。public_export_allowed=false 是数据字段、非访问控制。
+
+### 当前进度 / 是否成功
+- 变更已备齐待 PR/CI；本地未运行仓库测试（执行环境限制，见回填），以 PR CI 全量 unittest + reports 门禁为准，不预先宣称通过。批准状态、snapshot 与分发范围未改动，sing review 隔离与公开导出范围不变。
+
+### 失败与修复
+- 无（PR 号、CI、合并 SHA、产物删除结果于回填节记录）。
+
+### 后续安排
+1. PR 合并后回读 main 确认 reports/ 摘要化与门禁生效，删除已合并分支。
+2. 后续任何 workflow 回推 reports/ 明细将被 validate 门禁在 push 后检出（fail-closed 告警）；新明细只进内部存储。

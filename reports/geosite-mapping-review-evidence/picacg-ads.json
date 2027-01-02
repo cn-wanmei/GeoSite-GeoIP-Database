@@ -1,24 +1,24 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "summary-1.0.0",
+  "summary_only": true,
+  "r4_decision": "Claude review fix A (2027-01-02): per-item sing review detail was removed from the public tree; the public file keeps counts and SHA256 only. The original detail is held in internal storage outside the public repository. Detail published before this fix remains in Git history/forks/clones and cannot be erased by summarizing the current tree. public_export_allowed=false is a data field, not access control.",
   "review_type": "geosite-disjoint-parallel-source-review",
   "review_date": "2027-01-01",
-  "artifact": {
-    "artifact_id": "18380389283",
-    "workflow_run_id": "53088664433"
-  },
-  "canonical_jsonl": {
-    "sha256": "bc69a4af5e9a90df31862107fb1a2e7fbe58a450e3b34424b0ed2c5add9b3de6",
-    "record_count": 251107
-  },
-  "mapping_id": "label-map-candidate:a9378bfbbc0525b1ec393ba8dd38a523e760445b815cba580ea6edfccfe21125",
-  "queue_position": 63,
-  "candidate": {
-    "sing_source_label": "picacg@ads",
-    "v2fly_base_label": "picacg",
-    "attribute": "ads",
-    "mapping_type": "attribute-variant-to-base-label",
-    "review_class": "disjoint",
-    "priority": "high"
+  "mapping_type": "attribute-variant-to-base-label",
+  "review_class": "disjoint",
+  "rule_counts": {
+    "v2fly": {
+      "rule_count": 2,
+      "matcher_type_counts": {
+        "domain": 2
+      }
+    },
+    "sing": {
+      "rule_count": 2,
+      "matcher_type_counts": {
+        "domain_suffix": 2
+      }
+    }
   },
   "candidate_counts": {
     "v2fly": 2,
@@ -27,224 +27,13 @@
     "v2fly_only": 2,
     "sing_only": 2
   },
-  "matcher_comparison": {
-    "v2fly_matcher_counts": {
-      "domain": 2
-    },
-    "sing_matcher_counts": {
-      "domain_suffix": 2
-    },
-    "typed_matcher_overlap": 0,
-    "same_value_overlap_ignoring_matcher_type": 2,
-    "v2fly_rule_attributes": [
-      "ads"
-    ],
-    "sing_label_attributes": [
-      "ads"
-    ]
-  },
-  "provenance": {
-    "include_chain_count": 0,
-    "include_chains": [],
-    "unique_source_file_count": 3
-  },
-  "source_license_evidence": {
-    "geosite.v2fly.domain-list-community": {
-      "declared_license": "MIT",
-      "license_commit_sha": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-      "license_file_present": true,
-      "license_file_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
-      "license_scope": "repository"
-    },
-    "geosite.sagernet.sing-geosite-stable": {
-      "declared_license": "GPL-3.0-or-later",
-      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
-      "license_file_present": true,
-      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
-      "license_scope": "repository"
-    },
-    "geosite.sagernet.sing-geosite-unstable": {
-      "declared_license": "GPL-3.0-or-later",
-      "license_commit_sha": "dd64ae0ebf2ee69166c0510042b3e96c085f27df",
-      "license_file_present": true,
-      "license_file_sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
-      "license_scope": "repository"
-    }
-  },
-  "source_file_integrity": "verified_against_pinned_Source_manifests",
-  "source_file_refs": [
-    {
-      "source_id": "geosite.sagernet.sing-geosite-stable",
-      "source_path": "geosite-picacg@ads.srs"
-    },
-    {
-      "source_id": "geosite.sagernet.sing-geosite-unstable",
-      "source_path": "geosite-picacg@ads.srs"
-    },
-    {
-      "source_id": "geosite.v2fly.domain-list-community",
-      "source_path": "data/picacg"
-    }
-  ],
-  "rules": {
-    "v2fly": [
-      {
-        "canonical_id": "geosite-canonical:cadbb8ec79a2178f29e0ee034c71e8314db11c896b9642fe9f7d052b15c055dd",
-        "target_label": "picacg",
-        "matcher_type": "domain",
-        "matcher_value": "ad-channel.diwodiwo.xyz",
-        "label_attribute": null,
-        "rule_attributes": [
-          "ads"
-        ],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "picacg",
-            "raw_line": "full:ad-channel.diwodiwo.xyz @ads",
-            "source_line": 16,
-            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:picacg:16"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "bc5aeb8c20b925c942c82e931a5f5747046b513b642e76164b09bbe85a5fa1bc",
-            "git_blob_sha": "a14883526551877da259f66972f882e216cd78bc",
-            "source_id": "geosite.v2fly.domain-list-community",
-            "source_path": "data/picacg",
-            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-            "upstream_repository": "v2fly/domain-list-community"
-          }
-        ]
-      },
-      {
-        "canonical_id": "geosite-canonical:987e82e18073557a9bc14ad465695e78419908ae418362b6063b241e90bea055",
-        "target_label": "picacg",
-        "matcher_type": "domain",
-        "matcher_value": "ad-display.diwodiwo.xyz",
-        "label_attribute": null,
-        "rule_attributes": [
-          "ads"
-        ],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "picacg",
-            "raw_line": "full:ad-display.diwodiwo.xyz @ads",
-            "source_line": 17,
-            "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:picacg:17"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "bc5aeb8c20b925c942c82e931a5f5747046b513b642e76164b09bbe85a5fa1bc",
-            "git_blob_sha": "a14883526551877da259f66972f882e216cd78bc",
-            "source_id": "geosite.v2fly.domain-list-community",
-            "source_path": "data/picacg",
-            "upstream_commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-            "upstream_repository": "v2fly/domain-list-community"
-          }
-        ]
-      }
-    ],
-    "sing": [
-      {
-        "canonical_id": "geosite-canonical:06a918c2f4379790fc5576d0c466a11cbc46fe5b5f3c82460128df0329bb4bc5",
-        "target_label": "picacg@ads",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "ad-channel.diwodiwo.xyz",
-        "label_attribute": "ads",
-        "rule_attributes": [],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "picacg@ads",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:picacg@ads:0:domain:0"
-          },
-          {
-            "include_chain": [],
-            "origin_label": "picacg@ads",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:picacg@ads:0:domain:0"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "2da8d62204e1c967ff9c46a5cf9814dabd8ca89f28148c42782198ea7c976f3b",
-            "git_blob_sha": "b83f385f10e3ccd02d8be8c8b76e1212f339631f",
-            "source_id": "geosite.sagernet.sing-geosite-unstable",
-            "source_path": "geosite-picacg@ads.srs",
-            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
-            "upstream_repository": "SagerNet/sing-geosite"
-          },
-          {
-            "content_sha256": "e7af583a293c5bc122c4a9e05facae23f453facf3a1c8ee1987e1d6bc177aa74",
-            "git_blob_sha": "30951b13a81ef436a417d6cf7e220d9bfc7f4096",
-            "source_id": "geosite.sagernet.sing-geosite-stable",
-            "source_path": "geosite-picacg@ads.srs",
-            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
-            "upstream_repository": "SagerNet/sing-geosite"
-          }
-        ]
-      },
-      {
-        "canonical_id": "geosite-canonical:f13f64b14a0e62ce8f8d57e7a4570e847b609635a3074c610dae54a90f213c84",
-        "target_label": "picacg@ads",
-        "matcher_type": "domain_suffix",
-        "matcher_value": "ad-display.diwodiwo.xyz",
-        "label_attribute": "ads",
-        "rule_attributes": [],
-        "logical_context": [],
-        "invert": false,
-        "provenance": [
-          {
-            "include_chain": [],
-            "origin_label": "picacg@ads",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:picacg@ads:0:domain:1"
-          },
-          {
-            "include_chain": [],
-            "origin_label": "picacg@ads",
-            "raw_line": null,
-            "source_line": null,
-            "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:picacg@ads:0:domain:1"
-          }
-        ],
-        "source_snapshots": [
-          {
-            "content_sha256": "2da8d62204e1c967ff9c46a5cf9814dabd8ca89f28148c42782198ea7c976f3b",
-            "git_blob_sha": "b83f385f10e3ccd02d8be8c8b76e1212f339631f",
-            "source_id": "geosite.sagernet.sing-geosite-unstable",
-            "source_path": "geosite-picacg@ads.srs",
-            "upstream_commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
-            "upstream_repository": "SagerNet/sing-geosite"
-          },
-          {
-            "content_sha256": "e7af583a293c5bc122c4a9e05facae23f453facf3a1c8ee1987e1d6bc177aa74",
-            "git_blob_sha": "30951b13a81ef436a417d6cf7e220d9bfc7f4096",
-            "source_id": "geosite.sagernet.sing-geosite-stable",
-            "source_path": "geosite-picacg@ads.srs",
-            "upstream_commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
-            "upstream_repository": "SagerNet/sing-geosite"
-          }
-        ]
-      }
-    ]
-  },
   "review_status": "pending",
   "approved": false,
-  "review_decision": null,
+  "license_status": "review",
   "public_export_allowed": false,
-  "decision_note": "已完成 canonical 记录及 Source 固定归档原始文件的哈希、大小、属性、matcher 和 include provenance 批量技术核验；技术核验不等于跨源语义等价或许可证法律批准。"
+  "internal_detail_file": {
+    "sha256": "4714586fd45f0f09b403f4fc855e495d3eb6d28d6428b68d15564561a0e3d0bb",
+    "byte_size": 9579,
+    "storage": "internal storage outside the public repository (identified by sha256 only)"
+  }
 }

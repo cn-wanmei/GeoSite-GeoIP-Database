@@ -1,102 +1,29 @@
 {
-  "schema_version": "1.0.0",
-  "mapping_id": "label-map-candidate:28d26bea7c6e3f06f17f9242355a64cfb3d2b128e0099dcaece66896a1d8eee6",
-  "review_scope": "single high-priority disjoint mapping candidate",
+  "schema_version": "summary-1.0.0",
+  "summary_only": true,
+  "r4_decision": "Claude review fix A (2027-01-02): per-item sing review detail was removed from the public tree; the public file keeps counts and SHA256 only. The original detail is held in internal storage outside the public repository. Detail published before this fix remains in Git history/forks/clones and cannot be erased by summarizing the current tree. public_export_allowed=false is a data field, not access control.",
+  "review_type": null,
+  "review_date": null,
+  "mapping_type": "attribute-variant-to-base-label",
+  "review_class": "disjoint",
+  "rule_counts": {
+    "v2fly": {
+      "rule_count": 0,
+      "matcher_type_counts": {}
+    },
+    "sing": {
+      "rule_count": 0,
+      "matcher_type_counts": {}
+    }
+  },
+  "candidate_counts": null,
   "review_status": "pending",
-  "review_stage": "source-level technical evidence review",
-  "review_decision": null,
   "approved": false,
+  "license_status": "review",
   "public_export_allowed": false,
-  "candidate": {
-    "mapping_type": "attribute-variant-to-base-label",
-    "sing_source_label": "acfun@telemetry",
-    "v2fly_base_label": "acfun",
-    "attribute": "telemetry",
-    "review_class": "disjoint",
-    "rule_counts": {
-      "v2fly": 1,
-      "sing": 1,
-      "exact_overlap": 0,
-      "v2fly_only": 1,
-      "sing_only": 1
-    }
-  },
-  "v2fly": {
-    "repository": "v2fly/domain-list-community",
-    "commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-    "path": "data/acfun",
-    "git_blob_sha": "e1425a1ab5906c43c8c197e95c4b0aa3d3225311",
-    "content_sha256": "8830180640b2d91017d76651bd8f95adcbbbe36acfe87b0ca621290cb47405b5",
-    "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:acfun:12",
-    "line": 12,
-    "raw_rule": "full:apilog-web.acfun.cn @ads @telemetry",
-    "canonical_id": "geosite-canonical:8ffd4a117de15fc770947726843d8e33ce939ecec2d19a89d850dcac6532dbe0",
-    "matcher": {
-      "type": "domain",
-      "value": "apilog-web.acfun.cn"
-    },
-    "rule_attributes": [
-      "ads",
-      "telemetry"
-    ],
-    "license_evidence": {
-      "status": "repository-license-confirmed-at-pinned-commit",
-      "path": "LICENSE",
-      "license": "MIT",
-      "license_blob_sha": "1f086538ba3a1d26f46ec44cfda12c2a0c4753a6"
-    }
-  },
-  "sing_geosite": {
-    "repository": "SagerNet/sing-geosite",
-    "stable": {
-      "commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
-      "path": "geosite-acfun@telemetry.srs",
-      "git_blob_sha": "c14afa57c77f4a86280bae18fbde8c4894ed4721",
-      "content_sha256": "f8cbe5674d4b41dae8c392b7ff4ba2b1c4a920148fbe8c4351b1bec31338f24b"
-    },
-    "unstable": {
-      "commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
-      "path": "geosite-acfun@telemetry.srs",
-      "git_blob_sha": "ef491bf2c3433536b306d5788ea68140ed5b43d3",
-      "content_sha256": "43e9c25bcf64905bc15dfae9356376abba18c0f83439e7f51f68aa8798e64626"
-    },
-    "source_record_id": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:acfun@telemetry:0:domain:0",
-    "canonical_id": "geosite-canonical:c2ce5fcc9d02f44d085caa4956d9167da4f0a30111d743da56701063477f91fe",
-    "matcher": {
-      "type": "domain_suffix",
-      "value": "apilog-web.acfun.cn"
-    },
-    "label_attribute": "telemetry",
-    "rule_attributes": [],
-    "provenance": "Stable and unstable files were fetched independently. Their SHA256 values match the canonical manifest. The corresponding acfun@ads SRS artifacts have the same byte hashes at each snapshot, despite distinct labels."
-  },
-  "license_evidence": {
-    "status": "unresolved-at-pinned-snapshots",
-    "note": "LICENSE path is absent at both pinned commits. A GPL-3.0 LICENSE exists at later commit dd64ae0ebf2ee69166c0510042b3e96c085f27df (blob 3e3e29e359d205307555aa41f19fb2a8415de885), but does not establish historical license applicability."
-  },
-  "findings": [
-    {
-      "code": "MATCHER_SEMANTICS_DIFFER",
-      "severity": "blocking",
-      "detail": "v2fly domain exact-match vs sing domain_suffix suffix-match."
-    },
-    {
-      "code": "ATTRIBUTE_SCOPE_RETAINED",
-      "severity": "blocking",
-      "detail": "v2fly rule carries both ads and telemetry; this candidate is only the telemetry label. Do not remove the ads attribute from the source rule."
-    },
-    {
-      "code": "SRS_BYTES_SHARED_ACROSS_LABELS",
-      "severity": "informational",
-      "detail": "For each fixed snapshot, acfun@ads and acfun@telemetry SRS files have identical content SHA256. This is evidence of shared matcher payload, not proof that labels or policy semantics are interchangeable."
-    },
-    {
-      "code": "SING_LICENSE_AT_PINNED_COMMIT_UNRESOLVED",
-      "severity": "blocking",
-      "detail": "Historical license evidence remains unresolved."
-    }
-  ],
-  "disposition": "Keep pending. No mapping approval, override, merge, or public export.",
-  "evidence_checked_at": "2027-01-01",
-  "reviewer_type": "automated source-level technical review; human approval not performed"
+  "internal_detail_file": {
+    "sha256": "55b7bc0b186c8a490898f61498f60df75a01588ef04f2f9259939dafc24dc9a5",
+    "byte_size": 4446,
+    "storage": "internal storage outside the public repository (identified by sha256 only)"
+  }
 }

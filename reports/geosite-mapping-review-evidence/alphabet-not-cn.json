@@ -1,249 +1,29 @@
 {
-  "schema_version": "1.0.0",
-  "mapping_id": "label-map-candidate:92b98543c61e184da3065fe1636e1110cb15f8e3aa476d1a6ba89d78b9048d79",
-  "review_scope": "single high-priority disjoint mapping candidate",
+  "schema_version": "summary-1.0.0",
+  "summary_only": true,
+  "r4_decision": "Claude review fix A (2027-01-02): per-item sing review detail was removed from the public tree; the public file keeps counts and SHA256 only. The original detail is held in internal storage outside the public repository. Detail published before this fix remains in Git history/forks/clones and cannot be erased by summarizing the current tree. public_export_allowed=false is a data field, not access control.",
+  "review_type": null,
+  "review_date": null,
+  "mapping_type": "attribute-variant-to-base-label",
+  "review_class": "disjoint",
+  "rule_counts": {
+    "v2fly": {
+      "rule_count": 0,
+      "matcher_type_counts": {}
+    },
+    "sing": {
+      "rule_count": 0,
+      "matcher_type_counts": {}
+    }
+  },
+  "candidate_counts": null,
   "review_status": "pending",
-  "review_stage": "source-level technical evidence review",
-  "review_decision": null,
   "approved": false,
+  "license_status": "review",
   "public_export_allowed": false,
-  "candidate": {
-    "mapping_type": "attribute-variant-to-base-label",
-    "sing_source_label": "alphabet@!cn",
-    "v2fly_base_label": "alphabet",
-    "attribute": "!cn",
-    "review_class": "disjoint",
-    "priority": "high",
-    "rule_counts": {
-      "v2fly": 7,
-      "sing": 7,
-      "exact_overlap": 0,
-      "v2fly_only": 7,
-      "sing_only": 7
-    }
-  },
-  "audit_artifact": {
-    "repository": "cn-wanmei/GeoSite-GeoIP-Database",
-    "artifact_id": 18380389283,
-    "workflow_run_id": 53088664433,
-    "sha256": "e56de6e26540abff2ea341cc3e73c84e0d89744d28e49760f4d650eb6b029aa5",
-    "size_bytes": 22730087,
-    "queue_position": 5
-  },
-  "v2fly": {
-    "repository": "v2fly/domain-list-community",
-    "commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
-    "source_file": {
-      "path": "data/googlefcm",
-      "git_blob_sha": "85b35de8a7f1a490cc8ecd9cf77832718683a93c",
-      "content_sha256": "6611d2b58eda9737b00e14cebdebb52918709df1fc8b39b95a2966b55a1cfc7b",
-      "raw_rule_lines": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        11
-      ],
-      "rules": [
-        {
-          "line": 1,
-          "raw_rule": "full:alt1-mtalk.google.com @!cn",
-          "canonical_id": "geosite-canonical:9e98c6b3b9c05692e7eb4e55e15d055f8942564cca498f08d7a103de48ad2968",
-          "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:googlefcm:1"
-        },
-        {
-          "line": 2,
-          "raw_rule": "full:alt2-mtalk.google.com @!cn",
-          "canonical_id": "geosite-canonical:f8bf3f90a02681753571f53cae5e6d7f5a2cb4e4b93f889e5708f4d3f7ea5ea1",
-          "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:googlefcm:2"
-        },
-        {
-          "line": 3,
-          "raw_rule": "full:alt3-mtalk.google.com @!cn",
-          "canonical_id": "geosite-canonical:493f3299774c824810f94d07c397b15773dea6fbcfb493dbd3119b754e973bf8",
-          "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:googlefcm:3"
-        },
-        {
-          "line": 4,
-          "raw_rule": "full:alt4-mtalk.google.com @!cn",
-          "canonical_id": "geosite-canonical:48fdcd92fc6af11b0dafeb26a49f74aadaec7b8c64a4d0a380006a20b842a2fc",
-          "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:googlefcm:4"
-        },
-        {
-          "line": 5,
-          "raw_rule": "full:alt5-mtalk.google.com @!cn",
-          "canonical_id": "geosite-canonical:2b46d57e27b63996de418742b174a0192a2e097d46c40961935e04e90500ffb8",
-          "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:googlefcm:5"
-        },
-        {
-          "line": 6,
-          "raw_rule": "full:alt6-mtalk.google.com @!cn",
-          "canonical_id": "geosite-canonical:797a23a8db9d2b968a4e8846e98517865915dd0a8f866287a0017fb3d3ad7545",
-          "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:googlefcm:6"
-        },
-        {
-          "line": 11,
-          "raw_rule": "full:mtalk.google.com @!cn",
-          "canonical_id": "geosite-canonical:59b711eb76d876961eaa38df22913e435e598b735fadcf615fc8e4b6e3699ad5",
-          "source_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:googlefcm:11"
-        }
-      ]
-    },
-    "include_chain": [
-      {
-        "from_label": "alphabet",
-        "to_label": "google",
-        "source_path": "data/alphabet",
-        "line": 4,
-        "git_blob_sha": "e05894e78543a8c5c481d73786fe216934582fbc",
-        "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:alphabet:4"
-      },
-      {
-        "from_label": "google",
-        "to_label": "googlefcm",
-        "source_path": "data/google",
-        "line": 14,
-        "git_blob_sha": "414ceafe639961932fe4d4024c83bc6b37c9a7ba",
-        "include_record_id": "geosite-rule:geosite.v2fly.domain-list-community:a54b319844636541ebe75d7b0d35cf390cd631a6:google:14"
-      }
-    ],
-    "matcher": {
-      "type": "domain",
-      "values": [
-        "alt1-mtalk.google.com",
-        "alt2-mtalk.google.com",
-        "alt3-mtalk.google.com",
-        "alt4-mtalk.google.com",
-        "alt5-mtalk.google.com",
-        "alt6-mtalk.google.com",
-        "mtalk.google.com"
-      ]
-    },
-    "rule_attributes": [
-      "!cn"
-    ],
-    "invert": false,
-    "license_evidence": {
-      "status": "repository-license-confirmed-at-pinned-commit",
-      "path": "LICENSE",
-      "license": "MIT",
-      "license_blob_sha": "1f086538ba3a1d26f46ec44cfda12c2a0c4753a6"
-    }
-  },
-  "sing_geosite": {
-    "repository": "SagerNet/sing-geosite",
-    "stable": {
-      "commit": "5bc9041258ec02e28d4a92d26524bdb3cbb3097f",
-      "path": "geosite-alphabet@!cn.srs",
-      "git_blob_sha": "8192e8272db8d515b1df7e989e449671939ac12d",
-      "content_sha256": "bcf22e0c0fca3cac6aba25e672808005e064ee853ce43b0afe29c36a57ec6dfd",
-      "size_bytes": 72,
-      "format_version": 1
-    },
-    "unstable": {
-      "commit": "8faf00604aab4e74f42767c5d8a221d75e1c47c6",
-      "path": "geosite-alphabet@!cn.srs",
-      "git_blob_sha": "607b85d648e067bb7426f45e5ea62c7ca9f900a3",
-      "content_sha256": "e4aa25a26e59058630fd9bf9e4c3f846ebc118de9fd4ab233dc05ed87b678ff0",
-      "size_bytes": 72,
-      "format_version": 2
-    },
-    "source_record_ids": [
-      {
-        "stable": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alphabet@!cn:0:domain:0",
-        "unstable": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alphabet@!cn:0:domain:0"
-      },
-      {
-        "stable": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alphabet@!cn:0:domain:1",
-        "unstable": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alphabet@!cn:0:domain:1"
-      },
-      {
-        "stable": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alphabet@!cn:0:domain:2",
-        "unstable": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alphabet@!cn:0:domain:2"
-      },
-      {
-        "stable": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alphabet@!cn:0:domain:3",
-        "unstable": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alphabet@!cn:0:domain:3"
-      },
-      {
-        "stable": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alphabet@!cn:0:domain:4",
-        "unstable": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alphabet@!cn:0:domain:4"
-      },
-      {
-        "stable": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alphabet@!cn:0:domain:5",
-        "unstable": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alphabet@!cn:0:domain:5"
-      },
-      {
-        "stable": "sing-geosite-rule:geosite.sagernet.sing-geosite-stable:5bc9041258ec02e28d4a92d26524bdb3cbb3097f:alphabet@!cn:0:domain:6",
-        "unstable": "sing-geosite-rule:geosite.sagernet.sing-geosite-unstable:8faf00604aab4e74f42767c5d8a221d75e1c47c6:alphabet@!cn:0:domain:6"
-      }
-    ],
-    "canonical_ids": [
-      "geosite-canonical:19375daf5794ec888e1656be4992359dd0c446968401b50340a186dff513e964",
-      "geosite-canonical:5267087865632184f735273501f669cc271ca19db6eae7da0c9a56d4e4038dc1",
-      "geosite-canonical:49b4ed6fd8134e778888c1f38a7cff5ffd487ec1d4bdfb73f5bfa294036dc33e",
-      "geosite-canonical:73e3bae455bf9aece25c0466361f724b8cacd538d8f8bd937eafe7ca38b50f99",
-      "geosite-canonical:eecfc817cbba9c030ad62f1c2163ac0a6077a9502422cbd716e1b74b87f60f74",
-      "geosite-canonical:b040be7158093ede5419af16dab8e585aa0e156b82222d6f7892f011b2c57067",
-      "geosite-canonical:40b45b8a7fcc6ea2ed21b88ffea166b1254b09ed02c1a33e7d5059d6815d8283"
-    ],
-    "matcher": {
-      "type": "domain_suffix",
-      "values": [
-        "alt1-mtalk.google.com",
-        "alt2-mtalk.google.com",
-        "alt3-mtalk.google.com",
-        "alt4-mtalk.google.com",
-        "alt5-mtalk.google.com",
-        "alt6-mtalk.google.com",
-        "mtalk.google.com"
-      ]
-    },
-    "label_attribute": "!cn",
-    "rule_attributes": [],
-    "invert": false,
-    "license_evidence": {
-      "status": "unresolved-at-pinned-snapshots",
-      "stable_license_path_http_status": 404,
-      "unstable_license_path_http_status": 404,
-      "note": "LICENSE path returned 404 at both pinned commits. Later repository license files cannot establish the license applicable to these historical SRS artifacts."
-    }
-  },
-  "findings": [
-    {
-      "code": "MATCHER_SEMANTICS_DIFFER",
-      "severity": "blocking",
-      "detail": "The seven domain strings are identical, but v2fly uses domain exact-match while sing uses domain_suffix; suffix matching includes subdomains and is not equivalent."
-    },
-    {
-      "code": "NEGATED_ATTRIBUTE_MUST_BE_PRESERVED",
-      "severity": "blocking",
-      "detail": "The attribute is literally !cn, not cn. v2fly stores it in rule_attributes on each exact rule; sing encodes it in the label name alphabet@!cn. Do not strip the exclamation mark or treat it as a positive cn attribute."
-    },
-    {
-      "code": "INCLUDE_CHAIN_PROVENANCE",
-      "severity": "review",
-      "detail": "The effective alphabet label includes google at data/alphabet line 4, and google includes googlefcm at data/google line 14. The seven selected records originate in data/googlefcm lines 1-6 and 11. Preserve both include edges and the leaf source file."
-    },
-    {
-      "code": "SING_STABLE_UNSTABLE_SNAPSHOT_DIFFERS",
-      "severity": "informational",
-      "detail": "Stable and unstable SRS have distinct content SHA256 values and format versions (SRS v1 versus v2). Keep them as separate immutable snapshots."
-    },
-    {
-      "code": "SING_LICENSE_AT_PINNED_COMMIT_UNRESOLVED",
-      "severity": "blocking",
-      "detail": "LICENSE is absent at both pinned stable and unstable commits; file-level license evidence remains unresolved."
-    },
-    {
-      "code": "NON_CANDIDATE_RULES_PRESENT_IN_LEAF_FILE",
-      "severity": "informational",
-      "detail": "data/googlefcm also contains alt7, alt8, mtalk-dev, mtalk-staging and mtalk4 records without !cn, plus other un-attributed entries. The !cn variant candidate consists of the seven records enumerated in this evidence only."
-    }
-  ],
-  "disposition": "Keep pending. No mapping approval, override, merge, or public export.",
-  "evidence_checked_at": "2027-01-01",
-  "reviewer_type": "automated source-level technical review; human approval not performed"
+  "internal_detail_file": {
+    "sha256": "36a4ebd1931cfaf8dbcf4b03bba3fa6b6370d2dbddf8df0828d3a062e1c3e9e5",
+    "byte_size": 11522,
+    "storage": "internal storage outside the public repository (identified by sha256 only)"
+  }
 }

@@ -1,0 +1,36 @@
+{
+  "active_total": 2005,
+  "candidate_total": 2035,
+  "conclusion_distribution": {
+    "p2_tld_permanent_separate": 6,
+    "p3_large_keep_pending": 21,
+    "p3_small_expanding_keep_pending": 1,
+    "p4_permanent_separate": 2
+  },
+  "conclusions": {
+    "approved_in_this_closure": 0,
+    "keep_pending": 22,
+    "permanent_separate": 8
+  },
+  "date": "2027-01-02",
+  "evidence_sha256": "6a8054de8f5894980e74bb4e068535de08a844ef4618a57d41dd03c16d0e3198",
+  "internal_detail_file": {
+    "byte_size": 30628,
+    "filename": "pending30-closure-20270102.json",
+    "sha256": "8cef120374167243f275976a965289861c0cf672598cc7f9f29896218ac8afb9",
+    "storage": "internal storage outside the public repository (identified by sha256 only; no detail in public tree)"
+  },
+  "license_status": "review",
+  "pending_total": 30,
+  "public_export_allowed": false,
+  "rationale_summary": {
+    "p2_tld": "all-leading-dot TLD sets: sing form is subdomain-only, v2fly form is bare-root (self+subdomains); formally non-equivalent, permanently separate",
+    "p3_large": "sing matcher set is a subset but beyond the small-tier thresholds (>20 or >5% normalized difference); approving would narrow/widen label semantics, keep pending",
+    "p3_small_expanding": "uncovered v2fly-only matchers remain; approving would expand coverage, keep pending",
+    "p4": "bidirectional real differences after normalization; merging would change either side's semantics, permanently separate"
+  },
+  "reopen_policy": "conclusions bind to the 2027-01-02 pins and semantic-signature/2 + canonical-leading-dot/1; an upstream pin upgrade requires fresh evidence and recomputation, permanent-separate items stay closed unless upstream semantics change and a new decision is taken",
+  "schema_version": "1.0.0",
+  "scope": "pending mapping closure, pin 2027-01-02",
+  "summary_only": true
+}

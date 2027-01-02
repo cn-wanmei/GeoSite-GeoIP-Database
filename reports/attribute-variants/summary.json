@@ -1,0 +1,43 @@
+{
+  "base_label_count": 1572,
+  "canonical_record_count": 122094,
+  "canonical_sha256": "52f88a0135779469a25d80c2a5a3ab20df0ce92fe9481624ed60577c44cbc992",
+  "decision": "sing A+C (2027-01-02): sing data not released (review-isolated); variants derived from v2fly MIT canonical rule_attributes only",
+  "derivation": "attribute-variant-derivation/1",
+  "derived_variant_names_sha256": "ed1b309f0d5c330b1c14fe7ab3d104ad690372bda9eaadccad245107081a877e",
+  "exact_set_variant_count": 502,
+  "exact_set_variant_rule_count": 11418,
+  "grown_single_attribute_added_value_count": 2444,
+  "grown_single_attribute_variant_count": 101,
+  "license": "MIT",
+  "new_single_attribute_variant_count": 100,
+  "new_single_attribute_variant_rule_count": 734,
+  "new_variant_names_sha256": "094337cd7e10af6ea35b9357e280d5652b0599bc2801b0287adea1a698b1df74",
+  "new_variants_by_attribute": {
+    "!cn": 4,
+    "ads": 25,
+    "cn": 3,
+    "telemetry": 68
+  },
+  "proofs": [
+    "single-attribute variant subset of base label",
+    "exact-set union == single-attribute union (labelled)",
+    "exact-set variant subset of each named single variant"
+  ],
+  "schema_version": "1.0.0",
+  "sing_data_read": false,
+  "single_attribute_variant_count": 484,
+  "single_attribute_variant_rule_count": 13010,
+  "single_attribute_variants_by_attribute": {
+    "!cn": 66,
+    "ads": 136,
+    "cn": 171,
+    "telemetry": 111
+  },
+  "source": "geosite.v2fly.domain-list-community",
+  "summary_only": true,
+  "upstream_commit": "6b562c47662274fd1c274e0ff6add469d31e3d14",
+  "variant_category_count_after": 602,
+  "variant_category_count_before": 502,
+  "variant_values_sha256": "34906b38d3facb8b33d8d441f603499002c00a7f1e35070f4d3e3aa90f4cb545"
+}

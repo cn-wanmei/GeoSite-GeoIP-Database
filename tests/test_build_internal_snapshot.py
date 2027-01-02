@@ -129,7 +129,7 @@ def build_fixture_source(root: Path) -> None:
     loyal_files = []
     for category, data in loyal_data.items():
         write(loyal / "text" / f"{category}.txt", data)
-        v6 = data.count(b":")
+        v6 = sum(1 for line in data.splitlines() if b":" in line)
         loyal_files.append({
             "category": category, "path": f"text/{category}.txt",
             "sha256": hashlib.sha256(data).hexdigest(),

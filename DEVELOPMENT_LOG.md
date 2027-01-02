@@ -59,3 +59,24 @@
 ### 后续安排
 1. Rules 各客户端渲染 geoip-country（能力矩阵/unsupported 登记）+ 署名全链（文件头/catalog/README/manifest/ATTRIBUTION）。
 2. 重新分发 dist 新 tag，逐条对账 rendered+unsupported=canonical，Raw 回验。
+
+## 2027-01-02：google-cn / apple-cn 全链补齐（Database 阶段，full/精确语义）
+
+### 推进详情
+- 背景：用户现用上游 MetaCubeX/meta-rules-dat，其 google-cn/apple-cn 来自 felixonmars dnsmasq-china-list 的 google.china.conf（117 行）/apple.china.conf（165 行），Meta 按 `full:` 精确匹配编译。此前 docs/CHINA_LIST.md 将两厂商表列为范围外、另设类别；本次用户要求补齐即批准另设。Source 已归档两文件+manifest（WTFPL，用户已放行该来源，pin `1353593d…`）。
+- 语义决策：google-cn/apple-cn matcher 全部为 `domain`（full/精确），与 Meta 等量；刻意窄于 dnsmasq `server=/domain/` 的后缀原义（改 domain_suffix 会扩大到未列出子域、与 Meta 集不等量），差异已在 docs/CHINA_LIST.md 与解析器 docstring 明示。china-list 保持 domain_suffix 不变。三类别互不合并，也不并入 cn/geolocation-cn、google/apple。
+- `tools/parse_china_list.py` 新增 `--category china-list|google-cn|apple-cn`（默认 china-list 向后兼容）；schema `china-list-rule-record` 以 allOf 钉死 label↔rule_type↔source_path 配对；canonicalize 增加 label↔matcher 门禁（google/apple-cn 出现 domain_suffix 即拒绝）。
+- snapshot schema 1.2.0 → 1.3.0（七来源不变，含并行合入的 DB-IP geoip-country，不回退）：counts 新增 google_cn/apple_cn，data_files 新增两类别 canonical+summary（canonical 三文件独立），felixonmars source file_count=3、total_bytes 为三文件之和；validator 逐条复核三类别标签/matcher/WTFPL 与计数勾稽。
+- 逐条对账（pin 1353593d 实测 + grep/sed/sort 第二实现复算）：google 117 行 = 3 空 + 2 注释 + 112 条，唯一 112、重复 0、canonical 112；apple 165 行 = 165 条，唯一 165、重复 0、canonical 165；resolver 全为 114.114.114.114。钉版计数入 PINNED_COUNTS，`--assert-pinned-counts` 守卫。注意 117 是 google 文件行数、条目 112。
+- 文档：docs/CHINA_LIST.md、README 当前状态、build-internal-snapshot workflow summary 同步。
+
+### 当前进度 / 是否成功
+- 本地：全量 248 tests OK（parse/build/validate/canonicalize 子集 43 tests）（新增 google/apple 精确语义、schema allOf 反例、validator 扩大拒绝等）；真实 Source 文件三类别 parse+schema+canonical 实测计数如上。全量 snapshot 以 PR CI build-internal-snapshot 钉版计数断言为准，结果回填。
+- `public_export=false` 不变，sing review 隔离不变，DB-IP geoip-country 不回退。
+
+### 失败与修复
+- 并行 DB-IP 已推进 Database main 至 `5bb0e06`（schema 1.2.0/七来源），与任务描述的六来源基线不同；本批以最新 main 为基、schema 顺延 1.3.0，未回退 DB-IP。
+
+### 后续安排
+1. Rules 渲染全客户端（mihomo/sing-box/egern/surge/loon/quantumult-x/v2ray/xray geosite.dat；Shadowrocket 维持现状不分发）+ 逐条对账门禁，pin 升级至本批 Database 合并提交。
+2. dispatch publish-dist 新 tag（rN 递增），Raw 回验 google-cn 112 / apple-cn 165 各客户端条数；失败保留上一版 dist。

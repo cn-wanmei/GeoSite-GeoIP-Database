@@ -6,7 +6,8 @@ from collections import defaultdict
 from pathlib import Path
 V2FLY_TYPE_MAP={"domain":"domain_suffix","full":"domain","keyword":"domain_keyword","regexp":"domain_regex"}
 SING_TYPE_MAP={"domain":"domain","domain_suffix":"domain_suffix","domain_keyword":"domain_keyword","domain_regex":"domain_regex"}
-CHINA_LIST_TYPE_MAP={"domain_suffix":"domain_suffix"}
+CHINA_LIST_TYPE_MAP={"domain_suffix":"domain_suffix","domain":"domain"}
+CHINA_LIST_LABEL_MATCHERS={"china-list":"domain_suffix","google-cn":"domain","apple-cn":"domain"}
 def norm_value(kind,value):
  if not isinstance(value,str) or not value.strip():raise ValueError("empty rule value")
  value=value.strip()
@@ -36,7 +37,8 @@ def convert(record,kind):
   raw_line=origin.get("raw_line")
  elif kind=="china-list":
   snap=record["source_snapshot"];source_label=record["source_label"];raw_type=record["rule_type"]
-  if source_label!="china-list":raise ValueError(f"china-list record label must be china-list, got {source_label!r}")
+  if source_label not in CHINA_LIST_LABEL_MATCHERS:raise ValueError(f"china-list record label must be china-list/google-cn/apple-cn, got {source_label!r}")
+  if record["rule_type"]!=CHINA_LIST_LABEL_MATCHERS[source_label]:raise ValueError(f"{source_label} records must be {CHINA_LIST_LABEL_MATCHERS[source_label]}, got {record['rule_type']!r} (google-cn/apple-cn are exact/full, china-list is suffix)")
   label_attribute=None;attrs=record.get("attributes",[]);logical=[];invert=False
   source_record_id=record["record_id"];chain=[];raw_line=record.get("raw_line")
  elif kind=="sing":
@@ -103,11 +105,11 @@ def canonicalize(v2fly_jsonl:Path|None=None,sing_jsonl:Path|None=None,china_list
   "cross_source_exact_candidate_group_count":len(cross_groups),
   "cross_source_auto_merge_performed":False,"public_export_allowed":False,"input_families":input_families,
   "normalization":{"v2fly_domain":"domain_suffix","v2fly_full":"domain","v2fly_keyword":"domain_keyword","v2fly_regexp":"domain_regex",
-   "sing_domain":"domain","sing_domain_suffix":"domain_suffix","sing_domain_keyword":"domain_keyword","sing_domain_regex":"domain_regex","china_list_server":"domain_suffix (category china-list; not cn/geolocation-cn)"},
-  "scope_note":"Exact deduplication only within source family, target label, matcher, value, attributes and logical semantics. Stable/unstable identical records merge with both snapshots retained. v2fly, sing and china-list families remain isolated; china-list is its own category and is never merged into cn/geolocation-cn; no cross-source auto merge or publication approval."}
+   "sing_domain":"domain","sing_domain_suffix":"domain_suffix","sing_domain_keyword":"domain_keyword","sing_domain_regex":"domain_regex","china_list_server":"domain_suffix (category china-list; not cn/geolocation-cn)","google_cn_server":"domain (full/exact, MetaCubeX-equivalent; not google)","apple_cn_server":"domain (full/exact, MetaCubeX-equivalent; not apple)"},
+  "scope_note":"Exact deduplication only within source family, target label, matcher, value, attributes and logical semantics. Stable/unstable identical records merge with both snapshots retained. v2fly, sing and china-list families remain isolated; china-list/google-cn/apple-cn are their own categories and are never merged into cn/geolocation-cn or google/apple; no cross-source auto merge or publication approval."}
  return output,summary
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument("--v2fly",type=Path,default=None,help="v2fly expanded JSONL; omit only for china-list-only builds");p.add_argument("--sing",type=Path,default=None,help="Optional sing-geosite JSONL; omit for v2fly-only internal builds");p.add_argument("--china-list",type=Path,default=None,help="Optional felixonmars dnsmasq-china-list JSONL (category china-list, domain_suffix)");p.add_argument("--output",type=Path,required=True);p.add_argument("--summary",type=Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument("--v2fly",type=Path,default=None,help="v2fly expanded JSONL; omit only for china-list-only builds");p.add_argument("--sing",type=Path,default=None,help="Optional sing-geosite JSONL; omit for v2fly-only internal builds");p.add_argument("--china-list",type=Path,default=None,help="Optional felixonmars dnsmasq-china-list JSONL (china-list domain_suffix, or google-cn/apple-cn domain/full exact; one category per file in snapshot builds)");p.add_argument("--output",type=Path,required=True);p.add_argument("--summary",type=Path,required=True);a=p.parse_args()
  try:records,summary=canonicalize(a.v2fly,a.sing,a.china_list)
  except (OSError,KeyError,TypeError,ValueError) as exc:print(f"ERROR: {exc}",file=sys.stderr);return 2
  a.output.parent.mkdir(parents=True,exist_ok=True)

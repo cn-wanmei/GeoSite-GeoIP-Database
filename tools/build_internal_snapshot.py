@@ -14,8 +14,11 @@ the previous snapshot and `current` untouched. Public export stays disabled:
 the manifest schema pins public_export=false and only the seven
 approved sources below may enter; sing/review data is never read. WTFPL is
 approved for the felixonmars dnsmasq-china-list source only (user
-decision 2027-01-02) and its records form the separate china-list
-category (domain_suffix), never merged into cn/geolocation-cn. CC-BY-4.0
+decision 2027-01-02) and its records form three separate categories:
+china-list (domain_suffix) plus google-cn/apple-cn (domain, i.e.
+full/exact, MetaCubeX meta-rules-dat equivalent; narrower than the
+dnsmasq suffix semantics of the vendor files), never merged into
+cn/geolocation-cn or google/apple. CC-BY-4.0
 is approved-with-obligations for DB-IP Country Lite only: its records
 form the geoip-country category (IP geolocation country, semantics
 ip-geolocation-country), strictly separate from rir-country (RIR
@@ -127,6 +130,32 @@ PINNED_COUNTS = {
         "duplicate_records": 0,
         "canonical_records": 107645,
         "single_label_domains": 6,
+    },
+    # google.china.conf: 117 lines = 3 blank + 2 comments + 112
+    # server=/ entries, all unique, canonical 112 (domain/full exact).
+    "google_cn": {
+        "source_files": 1,
+        "total_lines": 117,
+        "blank_lines": 3,
+        "comment_lines": 2,
+        "parsed_records": 112,
+        "unique_domains": 112,
+        "duplicate_records": 0,
+        "canonical_records": 112,
+        "single_label_domains": 0,
+    },
+    # apple.china.conf: 165 lines, all server=/ entries, all unique,
+    # canonical 165 (domain/full exact).
+    "apple_cn": {
+        "source_files": 1,
+        "total_lines": 165,
+        "blank_lines": 0,
+        "comment_lines": 0,
+        "parsed_records": 165,
+        "unique_domains": 165,
+        "duplicate_records": 0,
+        "canonical_records": 165,
+        "single_label_domains": 0,
     },
     # DB-IP Country Lite 2027-01 CSV: 664,531 ranges -> 1,318,583
     # minimal CIDRs, 251 country codes (ZZ unknown preserved).
@@ -454,6 +483,33 @@ def build_snapshot(
              [python, str(ROOT / "tools/validate_geosite_canonical_candidates.py"),
               str(staging / "geosite/china-list-canonical.jsonl")],
              "python tools/validate_geosite_canonical_candidates.py <staging>/geosite/china-list-canonical.jsonl"),
+            *[(step_name, argv, display)
+              for label in ("google-cn", "apple-cn")
+              for step_name, argv, display in (
+                  (f"parse-{label}",
+                   [python, str(ROOT / "tools/parse_china_list.py"),
+                    "--category", label,
+                    "--data-root", str(china_root),
+                    "--manifest", str(china_root / "UPSTREAM_MANIFEST.json"),
+                    "--output", str(work / f"{label}-rules.jsonl"),
+                    "--summary", str(work / f"{label}-parse-summary.json")],
+                   f"python tools/parse_china_list.py --category {label} --data-root <source-root>/sources/geosite/felixonmars/dnsmasq-china-list --manifest <source-root>/sources/geosite/felixonmars/dnsmasq-china-list/UPSTREAM_MANIFEST.json --output <staging>/work/{label}-rules.jsonl --summary <staging>/work/{label}-parse-summary.json  # domain/full exact, MetaCubeX-equivalent"),
+                  (f"validate-{label}-records",
+                   [python, str(ROOT / "tools/validate_geosite_rule_records.py"),
+                    "--schema", str(ROOT / "schemas/china-list-rule-record.schema.json"),
+                    str(work / f"{label}-rules.jsonl")],
+                   f"python tools/validate_geosite_rule_records.py --schema schemas/china-list-rule-record.schema.json <staging>/work/{label}-rules.jsonl"),
+                  (f"canonicalize-{label}",
+                   [python, str(ROOT / "tools/canonicalize_geosite_candidates.py"),
+                    "--china-list", str(work / f"{label}-rules.jsonl"),
+                    "--output", str(staging / f"geosite/{label}-canonical.jsonl"),
+                    "--summary", str(work / f"{label}-canonical-summary.json")],
+                   f"python tools/canonicalize_geosite_candidates.py --china-list <staging>/work/{label}-rules.jsonl --output <staging>/geosite/{label}-canonical.jsonl --summary <staging>/work/{label}-canonical-summary.json  # category {label} only, independent canonical"),
+                  (f"validate-{label}-canonical",
+                   [python, str(ROOT / "tools/validate_geosite_canonical_candidates.py"),
+                    str(staging / f"geosite/{label}-canonical.jsonl")],
+                   f"python tools/validate_geosite_canonical_candidates.py <staging>/geosite/{label}-canonical.jsonl"),
+              )],
             ("parse-ipverse",
              [python, str(ROOT / "tools/parse_ipverse_geoip.py"),
               "--source-root", str(source_root),
@@ -486,24 +542,34 @@ def build_snapshot(
             encoding="utf-8",
         )
 
-        china_parse_summary = json.loads(
-            (work / "china-list-parse-summary.json").read_text(encoding="utf-8"))
-        china_canonical_summary = json.loads(
-            (work / "china-list-canonical-summary.json").read_text(encoding="utf-8"))
-        if china_canonical_summary.get("input_families") != ["felixonmars/dnsmasq-china-list"]:
-            raise BuildError(
-                "china-list canonical input_families must be china-list-only, "
-                f"got {china_canonical_summary.get('input_families')}")
-        if china_canonical_summary.get("public_export_allowed") is not False:
-            raise BuildError("china-list canonical public_export_allowed must be false")
-        if china_parse_summary.get("category") != "china-list":
-            raise BuildError("china-list parse category must be china-list")
-        (staging / "geosite/china-list-summary.json").write_text(
-            json.dumps({"parse": china_parse_summary,
-                        "canonical": china_canonical_summary},
-                       ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
+        felixonmars_summaries = {}
+        for label in ("china-list", "google-cn", "apple-cn"):
+            parse_summary_cat = json.loads(
+                (work / f"{label}-parse-summary.json").read_text(encoding="utf-8"))
+            canonical_summary_cat = json.loads(
+                (work / f"{label}-canonical-summary.json").read_text(encoding="utf-8"))
+            if canonical_summary_cat.get("input_families") != ["felixonmars/dnsmasq-china-list"]:
+                raise BuildError(
+                    f"{label} canonical input_families must be felixonmars-only, "
+                    f"got {canonical_summary_cat.get('input_families')}")
+            if canonical_summary_cat.get("public_export_allowed") is not False:
+                raise BuildError(f"{label} canonical public_export_allowed must be false")
+            expected_matcher = "domain_suffix" if label == "china-list" else "domain"
+            if parse_summary_cat.get("category") != label \
+                    or parse_summary_cat.get("matcher_type") != expected_matcher:
+                raise BuildError(
+                    f"{label} parse category/matcher must be "
+                    f"{label}/{expected_matcher}, got "
+                    f"{parse_summary_cat.get('category')}/"
+                    f"{parse_summary_cat.get('matcher_type')}")
+            (staging / f"geosite/{label}-summary.json").write_text(
+                json.dumps({"parse": parse_summary_cat,
+                            "canonical": canonical_summary_cat},
+                           ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+            felixonmars_summaries[label] = (parse_summary_cat, canonical_summary_cat)
+        china_parse_summary, china_canonical_summary = felixonmars_summaries["china-list"]
 
         expanded_with_attributes = 0
         with (work / "v2fly-expanded.jsonl").open(encoding="utf-8") as stream:
@@ -561,6 +627,20 @@ def build_snapshot(
                 "duplicate_records": china_parse_summary["duplicate_record_count"],
                 "canonical_records": china_canonical_summary["canonical_record_count"],
                 "single_label_domains": china_parse_summary["single_label_count"],
+            },
+            **{
+                label.replace("-", "_"): {
+                    "source_files": 1,
+                    "total_lines": felixonmars_summaries[label][0]["total_lines"],
+                    "blank_lines": felixonmars_summaries[label][0]["blank_lines"],
+                    "comment_lines": felixonmars_summaries[label][0]["comment_lines"],
+                    "parsed_records": felixonmars_summaries[label][0]["parsed_record_count"],
+                    "unique_domains": felixonmars_summaries[label][0]["unique_domain_count"],
+                    "duplicate_records": felixonmars_summaries[label][0]["duplicate_record_count"],
+                    "canonical_records": felixonmars_summaries[label][1]["canonical_record_count"],
+                    "single_label_domains": felixonmars_summaries[label][0]["single_label_count"],
+                }
+                for label in ("google-cn", "apple-cn")
             },
             "dbip_country_lite": {
                 key: dbip_summary[key]
@@ -634,8 +714,10 @@ def build_snapshot(
                 f"/blob/{CHINA_PIN['upstream_commit']}/LICENSE"),
             "attribution_text": "dnsmasq-china-list by Felix Yan and contributors (WTFPL)",
             "captured_at": china_manifest.get("captured_at", ""),
-            "file_count": 1,
-            "total_bytes": china_parse_summary["source_bytes"],
+            "file_count": 3,
+            "total_bytes": sum(
+                felixonmars_summaries[label][0]["source_bytes"]
+                for label in ("china-list", "google-cn", "apple-cn")),
             "license_file_sha256": license_sha[CHINA_SOURCE_ID],
         })
         sources.append({
@@ -701,7 +783,7 @@ def build_snapshot(
         except Exception:
             jsonschema_version = "unknown"
         manifest = {
-            "schema_version": "1.2.0",
+            "schema_version": "1.3.0",
             "snapshot_kind": "internal-production",
             "build_id": build_id,
             "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -771,6 +853,8 @@ def build_snapshot(
     print(f"[build] published {build_id} at {target} ({total_bytes} bytes, {elapsed}s); "
           f"canonical={counts['v2fly']['canonical_records']} "
           f"china_list={counts['china_list']['canonical_records']} "
+          f"google_cn={counts['google_cn']['canonical_records']} "
+          f"apple_cn={counts['apple_cn']['canonical_records']} "
           f"dbip_geoip_country={counts['dbip_country_lite']['canonical_records']} "
           f"ipverse={counts['ipverse']['normalized_records']}; "
           "public_export=false", flush=True)

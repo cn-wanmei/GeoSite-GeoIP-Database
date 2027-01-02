@@ -1,6 +1,8 @@
-# china-list 类别（felixonmars/dnsmasq-china-list）
+# china-list / google-cn / apple-cn 类别（felixonmars/dnsmasq-china-list）
 
-2027-01-02 用户批准：新增 `china-list` 类别，WTFPL 对该来源放行。
+2027-01-02 用户批准：新增 `china-list` 类别，WTFPL 对该来源放行；
+同日用户要求补齐 `google-cn` / `apple-cn`（此前范围外、另设类别，
+本次批准另设），与用户现用 MetaCubeX/meta-rules-dat 配置等量。
 本文是 Database 侧的接口约定；Source 侧采集与 Rules 侧渲染按此对接。
 
 ## 语义（不冒充、不合并）
@@ -21,24 +23,33 @@
 - 单标签条目（`cn`、`top`、`wang`、`xn--55qx5d`、`xn--fiqs8s`、
   `xn--io0a7i`，共 6 条）是上游原样条目，作为 domain_suffix 保留，
   表示整个 TLD 后缀；不删除、不改写。
-- 范围外：`apple.china.conf` / `google.china.conf`（可选厂商表）、
-  `bogus-nxdomain.china.conf`（NXDOMAIN 劫持地址，非域名）不进入
-  china-list；如需接入须另行决策、另设类别。
+- **`google-cn` / `apple-cn`（2027-01-02 补齐）**：来源分别为
+  `google.china.conf` / `apple.china.conf`（可选厂商表），另设独立
+  类别，**不并入 china-list，也不并入 v2fly `google`/`apple`**。
+  matcher 全部为 **`domain`（full/精确）**，与 MetaCubeX
+  meta-rules-dat 把两表按 `full:` 编译一致：只匹配列出的主机名本身，
+  不匹配其子域。**语义差异决策**：dnsmasq `server=/domain/` 原义是
+  后缀（本身+子域），china-list 按原义取 domain_suffix；但
+  google-cn/apple-cn 的等量目标是用户现用 Meta 配置，改成
+  domain_suffix 会扩大到未列出子域、与 Meta 集不等量，故此处
+  刻意取更窄的精确语义并在此明示，不冒充 dnsmasq 原义。
+- 范围外：`bogus-nxdomain.china.conf`（NXDOMAIN 劫持地址，非域名）
+  不进入任何类别。
 
 ## 接口约定
 
 | 项 | 值 |
 |---|---|
-| source_id | `geosite.felixonmars.dnsmasq-china-list`（含 `china-list`） |
+| source_id | `geosite.felixonmars.dnsmasq-china-list`（含三类别） |
 | upstream_repository | `felixonmars/dnsmasq-china-list` |
-| 类别名（target_label） | `china-list` |
-| matcher_type | `domain_suffix`（无属性、无 invert、无逻辑上下文） |
+| 类别名（target_label） | `china-list` / `google-cn` / `apple-cn` |
+| matcher_type | china-list=`domain_suffix`；google-cn/apple-cn=`domain`（full/精确）（均无属性、无 invert、无逻辑上下文） |
 | source_family | `felixonmars/dnsmasq-china-list` |
 | license / scope / status | `WTFPL` / `repository` / `approved`（仅此来源，2027-01-02 用户批准） |
 | Source 路径 | `sources/geosite/felixonmars/dnsmasq-china-list/`（`UPSTREAM_MANIFEST.json` + 数据文件 + `LICENSE`） |
-| snapshot 数据文件 | `geosite/china-list-canonical.jsonl` + `geosite/china-list-summary.json` |
-| snapshot counts | `counts.china_list`（见下） |
-| manifest schema | `internal-snapshot-manifest` **1.1.0**（六来源；旧 1.0.0 snapshot 不再被新 validator 接受，历史 artifact 以其自身 manifest 为准） |
+| snapshot 数据文件 | `geosite/{china-list,google-cn,apple-cn}-canonical.jsonl` + 各自 `-summary.json`（canonical 三文件独立） |
+| snapshot counts | `counts.china_list` / `counts.google_cn` / `counts.apple_cn`（见下） |
+| manifest schema | `internal-snapshot-manifest` **1.3.0**（七来源，含 DB-IP；1.2.0 为 DB-IP 批次，1.1.0 为 china-list 批次，旧 snapshot 不再被新 validator 接受，历史 artifact 以其自身 manifest 为准） |
 
 Source manifest 若带 `license_status` 字段必须为 `approved`，否则
 fail-closed；当前 Source manifest 未带该字段，批准状态由 Database
@@ -49,23 +60,26 @@ allowlist 是 source_id → (repository, license, scope) 精确映射。
 ## 管线
 
 ```text
-Source UPSTREAM_MANIFEST.json + accelerated-domains.china.conf
-  → tools/parse_china_list.py
+Source UPSTREAM_MANIFEST.json + accelerated/google/apple .china.conf
+  → tools/parse_china_list.py [--category china-list|google-cn|apple-cn]
       （manifest 身份/许可证/commit 门禁；文件 size/SHA256/Git blob 校验；
         逐行 server=/domain/resolver，非法行 fail-closed；
         输出 rule records + 对账 summary）
   → validate_geosite_rule_records.py --schema schemas/china-list-rule-record.schema.json
-  → canonicalize_geosite_candidates.py --china-list
-      （独立 source family 去重，provenance 合并；不与 v2fly/sing 合并）
+  → canonicalize_geosite_candidates.py --china-list（每类别单独调用）
+      （独立 source family 去重，provenance 合并；不与 v2fly/sing 合并；
+        label↔matcher 配对门禁：china-list=suffix、google/apple-cn=domain）
   → validate_geosite_canonical_candidates.py
-  → build_internal_snapshot.py 并入内部 snapshot（六来源）
-      （counts.china_list、licenses/china-list-LICENSE、manifest sources）
+  → build_internal_snapshot.py 并入内部 snapshot（七来源，schema 1.3.0）
+      （counts.china_list/google_cn/apple_cn、licenses/china-list-LICENSE、
+        manifest sources 中 felixonmars file_count=3）
   → validate_internal_snapshot.py
-      （allowlist、china-list 标签/matcher/WTFPL 逐条门禁、计数勾稽）
+      （allowlist、三类别标签/matcher/WTFPL 逐条门禁、计数勾稽）
 ```
 
-canonical-full（v2fly+sing，mapping evidence 用）**不**包含 china-list，
-避免污染既有 mapping 证据与批准批次；china-list canonical 独立成文件。
+canonical-full（v2fly+sing，mapping evidence 用）**不**包含
+china-list/google-cn/apple-cn，避免污染既有 mapping 证据与批准批次；
+三类别 canonical 各自独立成文件。
 
 ## 逐条对账（pin 1353593d，2027-01-02 实测）
 
@@ -94,9 +108,30 @@ snapshot workflow 的 Source pin 已同步至该 commit，v2fly/ipverse pin
 107,645、重复域名 0，与解析器/canonical 逐条一致。
 `--assert-pinned-counts` 对以上真值 fail-closed。
 
+### google-cn / apple-cn 逐条对账（同 pin 1353593d，2027-01-02 实测）
+
+| 口径 | google-cn | apple-cn |
+|---|---:|---:|
+| 文件 | `google.china.conf` | `apple.china.conf` |
+| 文件总行数 | 117 | 165 |
+| 空行 / 注释行 | 3 / 2 | 0 / 0 |
+| `server=/domain/resolver` 解析条数 | 112 | 165 |
+| 唯一域名 / 重复 | 112 / 0 | 165 / 0 |
+| canonical 去重后（domain/full） | 112 | 165 |
+| 单标签条目 | 0 | 0 |
+| resolver | 全部 `114.114.114.114` | 全部 `114.114.114.114` |
+
+恒等式：117 = 3 + 2 + 112；165 = 0 + 0 + 165。google 文件 SHA256
+`ac6d5a7f…`、Git blob `7d0ccfef…`、5,219 bytes；apple SHA256
+`5b85e3fe…`、Git blob `21c50b97…`、8,055 bytes，均与 Source
+manifest 一致（其 entry_count/unique 亦为 112/112、165/165）。
+独立复算（grep/sed/sort 第二实现）与解析器/canonical 逐条一致；
+`--assert-pinned-counts` 对以上真值 fail-closed。注意：117 是
+google 文件总行数，条目数是 112，不要把行数当条数对外宣称。
+
 ## 底线
 
-- `public_export=false` 不变：china-list 进入内部 snapshot 不等于
+- `public_export=false` 不变：三类别进入内部 snapshot 不等于
   公开导出批准；公开分发仍须单独决策（WTFPL 放行解决的是许可证
   门禁，不是发布门禁）。
 - review/restricted 数据不因此获得任何权利；sing 隔离不变。

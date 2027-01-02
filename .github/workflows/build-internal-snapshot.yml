@@ -1,4 +1,4 @@
-name: Build internal snapshot (v2fly + china-list + ipverse + DB-IP geoip-country)
+name: Build internal snapshot (v2fly + china-list/google-cn/apple-cn + ipverse + DB-IP geoip-country)
 
 # Stage-1 internal production snapshot CI.
 #
@@ -242,6 +242,14 @@ jobs:
               f"{counts['china_list']['parsed_records']} parsed, "
               f"canonical {counts['china_list']['canonical_records']} "
               f"(duplicates {counts['china_list']['duplicate_records']})",
+              f"- google-cn: {counts['google_cn']['total_lines']} lines, "
+              f"{counts['google_cn']['parsed_records']} parsed, "
+              f"canonical {counts['google_cn']['canonical_records']} "
+              f"(domain/full exact, MetaCubeX-equivalent)",
+              f"- apple-cn: {counts['apple_cn']['total_lines']} lines, "
+              f"{counts['apple_cn']['parsed_records']} parsed, "
+              f"canonical {counts['apple_cn']['canonical_records']} "
+              f"(domain/full exact, MetaCubeX-equivalent)",
               f"- dbip geoip-country: {counts['dbip_country_lite']['range_records']} ranges, "
               f"canonical {counts['dbip_country_lite']['canonical_records']} CIDRs, "
               f"{counts['dbip_country_lite']['country_count']} countries "

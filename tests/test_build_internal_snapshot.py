@@ -62,6 +62,12 @@ def build_fixture_source(root: Path) -> None:
     china_data = (b"# fixture\nserver=/example.com/114.114.114.114\n"
                   b"server=/example.com/114.114.114.114\nserver=/cn/114.114.114.114\n")
     write(china / "accelerated-domains.china.conf", china_data)
+    google_data = (b"\n\n# Google\nserver=/www.gstatic.com/114.114.114.114\n"
+                   b"server=/265.com/114.114.114.114\n")
+    write(china / "google.china.conf", google_data)
+    apple_data = (b"server=/apps.apple.com/114.114.114.114\n"
+                  b"server=/a1.mzstatic.com/114.114.114.114\n")
+    write(china / "apple.china.conf", apple_data)
     china_license = write(china / "LICENSE", b"WTFPL fixture license\n")
     write(china / "UPSTREAM_MANIFEST.json", json.dumps({
         "schema_version": "1.0.0",
@@ -72,8 +78,10 @@ def build_fixture_source(root: Path) -> None:
         "license_scope": "repository",
         "license_sha256": hashlib.sha256(china_license).hexdigest(),
         "captured_at": "2027-01-02T00:00:00Z",
-        "file_count": 1,
-        "files": [manifest_item("accelerated-domains.china.conf", china_data)],
+        "file_count": 3,
+        "files": [manifest_item("accelerated-domains.china.conf", china_data),
+                  manifest_item("google.china.conf", google_data),
+                  manifest_item("apple.china.conf", apple_data)],
     }).encode())
 
     # --- DB-IP Country Lite (CC BY 4.0, geoip-country) ---
@@ -230,13 +238,37 @@ class BuildInternalSnapshotTests(unittest.TestCase):
         self.assertEqual(dbip_source["upstream_release"], "2027-01")
         self.assertEqual(dbip_source["attribution_text"],
                          "IP Geolocation by DB-IP — https://db-ip.com")
-        self.assertEqual(manifest["schema_version"], "1.2.0")
+        self.assertEqual(manifest["schema_version"], "1.3.0")
         self.assertEqual(manifest["counts"]["china_list"], {
             "source_files": 1, "total_lines": 4, "blank_lines": 0,
             "comment_lines": 1, "parsed_records": 3, "unique_domains": 2,
             "duplicate_records": 1, "canonical_records": 2,
             "single_label_domains": 1,
         })
+        self.assertEqual(manifest["counts"]["google_cn"], {
+            "source_files": 1, "total_lines": 5, "blank_lines": 2,
+            "comment_lines": 1, "parsed_records": 2, "unique_domains": 2,
+            "duplicate_records": 0, "canonical_records": 2,
+            "single_label_domains": 0,
+        })
+        self.assertEqual(manifest["counts"]["apple_cn"], {
+            "source_files": 1, "total_lines": 2, "blank_lines": 0,
+            "comment_lines": 0, "parsed_records": 2, "unique_domains": 2,
+            "duplicate_records": 0, "canonical_records": 2,
+            "single_label_domains": 0,
+        })
+        felixonmars_source = next(
+            s for s in manifest["sources"]
+            if s["source_id"] == "geosite.felixonmars.dnsmasq-china-list")
+        self.assertEqual(felixonmars_source["file_count"], 3)
+        for label in ("google-cn", "apple-cn"):
+            vendor_records = [json.loads(line) for line in
+                              (snapshot / f"geosite/{label}-canonical.jsonl")
+                              .read_text(encoding="utf-8").splitlines() if line.strip()]
+            self.assertEqual({r["target_label"] for r in vendor_records}, {label})
+            # Exact/full only: domain, never domain_suffix widening.
+            self.assertEqual({r["matcher_type"] for r in vendor_records}, {"domain"})
+            self.assertTrue((snapshot / f"geosite/{label}-summary.json").is_file())
         china_records = [json.loads(line) for line in
                          (snapshot / "geosite/china-list-canonical.jsonl")
                          .read_text(encoding="utf-8").splitlines() if line.strip()]

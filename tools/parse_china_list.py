@@ -1,21 +1,36 @@
 #!/usr/bin/env python3
-"""Parse felixonmars/dnsmasq-china-list accelerated domains into rule records.
+"""Parse felixonmars/dnsmasq-china-list domains into rule records.
 
-Semantics (user decision 2027-01-02): the upstream
-``accelerated-domains.china.conf`` list becomes its own GeoSite category
-``china-list`` with ``domain_suffix`` matchers. dnsmasq
-``server=/<domain>/<resolver>`` means "this domain and its subdomains use
-the given resolver", which is exactly domain_suffix matching; the resolver
-address itself carries no routing semantics and is preserved only in
-provenance (``resolver`` field / raw line).
+Semantics (user decisions 2027-01-02): three separate categories from
+one upstream source, never merged into each other or into v2fly labels:
 
-``china-list`` is NOT ``cn`` and NOT ``geolocation-cn``: those v2fly
-categories are curated include trees, while china-list is the upstream
-"accelerated in mainland China" domain list (NS/resolution based). The
-categories overlap but neither contains the other by construction; this
-parser never merges, renames or substitutes them. ``apple.china.conf`` /
-``google.china.conf`` (optional vendor lists) and ``bogus-nxdomain``
-(NXDOMAIN hijack addresses, not domains) are deliberately out of scope.
+- ``accelerated-domains.china.conf`` -> ``china-list``,
+  ``domain_suffix`` matchers. dnsmasq ``server=/<domain>/<resolver>``
+  means "this domain and its subdomains use the given resolver", which
+  is exactly domain_suffix matching.
+- ``google.china.conf`` -> ``google-cn`` and ``apple.china.conf`` ->
+  ``apple-cn``, ``domain`` (full/exact) matchers. This deliberately
+  follows MetaCubeX/meta-rules-dat, which compiles these two vendor
+  lists as ``full:`` exact entries: the user's MetaCubeX-based config
+  is the equivalence target, so google-cn/apple-cn must match exactly
+  the listed hostnames and NOT their subdomains. That is narrower
+  than the dnsmasq suffix semantics of the source files (a documented,
+  deliberate divergence: widening to domain_suffix would match
+  unlisted subdomains and would not be equivalent to the MetaCubeX
+  google-cn/apple-cn sets users already route on). china-list keeps
+  suffix semantics because MetaCubeX has no equivalent accelerated
+  list category and dnsmasq semantics are the faithful reading there.
+
+The resolver address carries no routing semantics and is preserved
+only in provenance (``resolver`` field / raw line).
+
+``china-list`` is NOT ``cn`` and NOT ``geolocation-cn``; ``google-cn``
+is NOT ``google``/``google@cn`` and ``apple-cn`` is NOT ``apple``:
+those v2fly categories are curated include trees, while these are the
+upstream vendor/accelerated lists. The categories overlap but neither
+contains the other by construction; this parser never merges, renames
+or substitutes them. ``bogus-nxdomain`` (NXDOMAIN hijack addresses,
+not domains) stays out of scope.
 
 License gate: WTFPL (repository scope) is approved for this source only
 (user decision 2027-01-02). Any other license, source identity, commit
@@ -37,6 +52,14 @@ SOURCE_ID = "geosite.felixonmars.dnsmasq-china-list"
 REPOSITORY = "felixonmars/dnsmasq-china-list"
 CATEGORY = "china-list"
 DATA_FILE = "accelerated-domains.china.conf"
+# category -> (upstream file, canonical matcher_type). google-cn /
+# apple-cn are exact (domain/full) to stay equivalent to MetaCubeX
+# meta-rules-dat; see module docstring for the semantics decision.
+CATEGORIES = {
+    "china-list": (DATA_FILE, "domain_suffix"),
+    "google-cn": ("google.china.conf", "domain"),
+    "apple-cn": ("apple.china.conf", "domain"),
+}
 LICENSE = "WTFPL"
 LICENSE_SCOPE = "repository"
 LICENSE_URL = "https://github.com/felixonmars/dnsmasq-china-list/blob/{commit}/LICENSE"
@@ -77,7 +100,8 @@ def parse_line(line: str) -> tuple[str, str] | None:
     return domain, resolver
 
 
-def load_manifest(manifest_path: Path) -> tuple[dict, dict]:
+def load_manifest(manifest_path: Path,
+                  category: str = CATEGORY) -> tuple[dict, dict]:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     checks = {
         "source_id": SOURCE_ID,
@@ -102,31 +126,37 @@ def load_manifest(manifest_path: Path) -> tuple[dict, dict]:
     entries = manifest.get("files")
     if not isinstance(entries, list):
         raise ValueError("china-list manifest files must be a list")
-    matches = [item for item in entries if item.get("path") == DATA_FILE]
+    data_file = CATEGORIES[category][0]
+    matches = [item for item in entries if item.get("path") == data_file]
     if len(matches) != 1:
-        raise ValueError(f"china-list manifest must list {DATA_FILE} exactly once, got {len(matches)}")
+        raise ValueError(f"china-list manifest must list {data_file} exactly once, got {len(matches)}")
     return manifest, matches[0]
 
 
-def parse_tree(data_root: Path, manifest_path: Path) -> tuple[list[dict], dict]:
-    manifest, entry = load_manifest(manifest_path)
+def parse_tree(data_root: Path, manifest_path: Path,
+               category: str = CATEGORY) -> tuple[list[dict], dict]:
+    if category not in CATEGORIES:
+        raise ValueError(f"unknown china-list category: {category!r} "
+                         f"(expected one of {sorted(CATEGORIES)})")
+    data_file, matcher_type = CATEGORIES[category]
+    manifest, entry = load_manifest(manifest_path, category)
     commit = manifest["commit_sha"]
-    data_path = data_root / DATA_FILE
+    data_path = data_root / data_file
     if not data_path.is_file():
         raise ValueError(f"china-list data file missing: {data_path}")
     payload = data_path.read_bytes()
     sha256 = hashlib.sha256(payload).hexdigest()
     blob = git_blob_sha(payload)
     if len(payload) != entry.get("size_bytes"):
-        raise ValueError(f"size mismatch: {DATA_FILE}")
+        raise ValueError(f"size mismatch: {data_file}")
     if sha256 != entry.get("sha256"):
-        raise ValueError(f"SHA256 mismatch: {DATA_FILE}")
+        raise ValueError(f"SHA256 mismatch: {data_file}")
     if blob != entry.get("git_blob_sha"):
-        raise ValueError(f"Git blob SHA mismatch: {DATA_FILE}")
+        raise ValueError(f"Git blob SHA mismatch: {data_file}")
     try:
         content = payload.decode("utf-8")
     except UnicodeDecodeError as exc:
-        raise ValueError(f"non-UTF-8 file: {DATA_FILE}") from exc
+        raise ValueError(f"non-UTF-8 file: {data_file}") from exc
 
     records: list[dict] = []
     resolvers: Counter = Counter()
@@ -143,17 +173,17 @@ def parse_tree(data_root: Path, manifest_path: Path) -> tuple[list[dict], dict]:
         try:
             parsed = parse_line(line)
         except ValueError as exc:
-            raise ValueError(f"{DATA_FILE}:{line_no}: {exc}") from exc
+            raise ValueError(f"{data_file}:{line_no}: {exc}") from exc
         assert parsed is not None
         domain, resolver = parsed
         resolvers[resolver] += 1
         records.append({
             "schema_version": "1.0.0",
-            "record_id": f"geosite-rule:{SOURCE_ID}:{commit}:{CATEGORY}:{line_no}",
+            "record_id": f"geosite-rule:{SOURCE_ID}:{commit}:{category}:{line_no}",
             "dataset_kind": "geosite",
             "record_kind": "domain-rule",
-            "source_label": CATEGORY,
-            "rule_type": "domain_suffix",
+            "source_label": category,
+            "rule_type": matcher_type,
             "rule_value": domain,
             "resolver": resolver,
             "attributes": [],
@@ -161,7 +191,7 @@ def parse_tree(data_root: Path, manifest_path: Path) -> tuple[list[dict], dict]:
                 "source_id": SOURCE_ID,
                 "upstream_repository": REPOSITORY,
                 "upstream_commit": commit,
-                "source_path": DATA_FILE,
+                "source_path": data_file,
                 "line_number": line_no,
                 "git_blob_sha": blob,
                 "content_sha256": sha256,
@@ -180,9 +210,9 @@ def parse_tree(data_root: Path, manifest_path: Path) -> tuple[list[dict], dict]:
         "source_id": SOURCE_ID,
         "upstream_repository": REPOSITORY,
         "upstream_commit": commit,
-        "category": CATEGORY,
-        "matcher_type": "domain_suffix",
-        "source_file": DATA_FILE,
+        "category": category,
+        "matcher_type": matcher_type,
+        "source_file": data_file,
         "source_bytes": len(payload),
         "content_sha256": sha256,
         "git_blob_sha": blob,
@@ -198,11 +228,15 @@ def parse_tree(data_root: Path, manifest_path: Path) -> tuple[list[dict], dict]:
         "git_blob_sha_verified": True,
         "public_export_allowed": False,
         "scope_note": (
-            "china-list is the felixonmars accelerated-domains list as its own "
-            "domain_suffix category; it is not cn/geolocation-cn and is never "
-            "merged into them. apple/google vendor lists and bogus-nxdomain "
-            "are out of scope. WTFPL approved for this source only "
-            "(user decision 2027-01-02)."
+            "china-list (accelerated-domains, domain_suffix), google-cn "
+            "(google.china.conf, domain/full exact) and apple-cn "
+            "(apple.china.conf, domain/full exact) are separate "
+            "felixonmars categories, never merged into cn/geolocation-cn "
+            "or google/apple. google-cn/apple-cn exact semantics follow "
+            "MetaCubeX/meta-rules-dat full: compilation (equivalence "
+            "target), narrower than dnsmasq suffix semantics. "
+            "bogus-nxdomain is out of scope. WTFPL approved for this "
+            "source only (user decision 2027-01-02)."
         ),
     }
     # Reconciliation identity: every upstream line is accounted for.
@@ -213,15 +247,19 @@ def parse_tree(data_root: Path, manifest_path: Path) -> tuple[list[dict], dict]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--category", choices=sorted(CATEGORIES),
+                        default=CATEGORY,
+                        help="china-list (default, domain_suffix), "
+                             "google-cn or apple-cn (domain/full exact)")
     parser.add_argument("--data-root", type=Path, required=True,
-                        help="Source tree dir containing accelerated-domains.china.conf")
+                        help="Source tree dir containing the .china.conf files")
     parser.add_argument("--manifest", type=Path, required=True,
                         help="Source UPSTREAM_MANIFEST.json for dnsmasq-china-list")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--summary", type=Path, required=True)
     args = parser.parse_args()
     try:
-        records, summary = parse_tree(args.data_root, args.manifest)
+        records, summary = parse_tree(args.data_root, args.manifest, args.category)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open("w", encoding="utf-8") as stream:
             for record in records:
@@ -233,9 +271,11 @@ def main() -> int:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
     print(
-        f"OK: {summary['parsed_record_count']} china-list domain_suffix records "
+        f"OK: {summary['parsed_record_count']} {summary['category']} "
+        f"{summary['matcher_type']} records "
         f"({summary['unique_domain_count']} unique, "
-        f"{summary['duplicate_record_count']} duplicates) from {DATA_FILE}; "
+        f"{summary['duplicate_record_count']} duplicates) "
+        f"from {summary['source_file']}; "
         "export disabled"
     )
     return 0

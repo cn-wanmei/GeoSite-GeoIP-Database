@@ -4,8 +4,9 @@
 
 Fail-closed checks: manifest JSON Schema (publication_target/public_export are
 const), exact seven-source allowlist with approved licenses only (WTFPL only
-for the felixonmars dnsmasq-china-list source, china-list category only,
-never cn/geolocation-cn; CC-BY-4.0 only for DB-IP Country Lite, geoip-country
+for the felixonmars dnsmasq-china-list source, china-list
+domain_suffix and google-cn/apple-cn domain/full-exact categories
+only, never cn/geolocation-cn or google/apple; CC-BY-4.0 only for DB-IP Country Lite, geoip-country
 category only, attribution mandatory, strictly separate from rir-country
 RIR registration semantics), data file
 existence/size/SHA256/record_count, counts reconciliation, canonical records
@@ -63,6 +64,26 @@ EXPECTED_DATA_FILES = {
         "schemas/geosite-canonical-candidate.schema.json",
     ),
     "geosite/china-list-summary.json": (
+        "geosite-summary",
+        "geosite.felixonmars.dnsmasq-china-list",
+        None,
+    ),
+    "geosite/google-cn-canonical.jsonl": (
+        "geosite-canonical",
+        "geosite.felixonmars.dnsmasq-china-list",
+        "schemas/geosite-canonical-candidate.schema.json",
+    ),
+    "geosite/google-cn-summary.json": (
+        "geosite-summary",
+        "geosite.felixonmars.dnsmasq-china-list",
+        None,
+    ),
+    "geosite/apple-cn-canonical.jsonl": (
+        "geosite-canonical",
+        "geosite.felixonmars.dnsmasq-china-list",
+        "schemas/geosite-canonical-candidate.schema.json",
+    ),
+    "geosite/apple-cn-summary.json": (
         "geosite-summary",
         "geosite.felixonmars.dnsmasq-china-list",
         None,
@@ -280,52 +301,74 @@ def validate_snapshot(snapshot_dir: Path, schema_path: Path = DEFAULT_SCHEMA) ->
     if counts["v2fly"]["source_files"] != v2fly_source["file_count"]:
         errors.append("counts.v2fly.source_files differs from v2fly source file_count")
 
-    # --- china-list canonical records ---------------------------------------
-    # Own category only: any cn/geolocation-cn label, non-suffix matcher or
-    # non-WTFPL snapshot here means semantic merging crept in; reject.
-    china_counts = counts["china_list"]
-    china_seen = 0
-    china_values: set[str] = set()
-    for record in iter_jsonl(snapshot_dir / "geosite" / "china-list-canonical.jsonl", errors):
-        china_seen += 1
-        if record.get("public_export_allowed") is not False:
-            errors.append("china-list canonical record with public_export_allowed != false")
-            break
-        if record.get("source_family") != "felixonmars/dnsmasq-china-list":
-            errors.append(f"china-list record from wrong family: {record.get('source_family')}")
-            break
-        if record.get("target_label") != "china-list":
+    # --- felixonmars canonical records (china-list/google-cn/apple-cn) ---
+    # Own categories only, matcher pinned per label: china-list is
+    # domain_suffix; google-cn/apple-cn are domain (full/exact,
+    # MetaCubeX-equivalent). Any cn/geolocation-cn/google/apple label,
+    # wrong matcher or non-WTFPL snapshot means semantic merging or
+    # widening crept in; reject.
+    felixonmars_categories = (
+        ("china_list", "china-list", "domain_suffix",
+         "geosite/china-list-canonical.jsonl"),
+        ("google_cn", "google-cn", "domain",
+         "geosite/google-cn-canonical.jsonl"),
+        ("apple_cn", "apple-cn", "domain",
+         "geosite/apple-cn-canonical.jsonl"),
+    )
+    felixonmars_source_files = 0
+    for counts_key, label, matcher, rel_path in felixonmars_categories:
+        cat_counts = counts[counts_key]
+        felixonmars_source_files += cat_counts["source_files"]
+        seen = 0
+        values: set[str] = set()
+        for record in iter_jsonl(snapshot_dir / rel_path, errors):
+            seen += 1
+            if record.get("public_export_allowed") is not False:
+                errors.append(f"{label} canonical record with public_export_allowed != false")
+                break
+            if record.get("source_family") != "felixonmars/dnsmasq-china-list":
+                errors.append(f"{label} record from wrong family: {record.get('source_family')}")
+                break
+            if record.get("target_label") != label:
+                errors.append(
+                    f"{label} record label must be {label} "
+                    f"(never cn/geolocation-cn/google/apple), "
+                    f"got {record.get('target_label')!r}")
+                break
+            if record.get("matcher_type") != matcher:
+                errors.append(
+                    f"{label} matcher must be {matcher}, "
+                    f"got {record.get('matcher_type')!r}")
+                break
+            if record.get("rule_attributes"):
+                errors.append(f"{label} records must not carry rule_attributes")
+                break
+            snapshots = record.get("source_snapshots") or []
+            if not snapshots or any(
+                snap.get("license_status") != "approved" or snap.get("license") != "WTFPL"
+                or snap.get("source_id") != "geosite.felixonmars.dnsmasq-china-list"
+                for snap in snapshots
+            ):
+                errors.append(f"{label} source_snapshots must all be WTFPL/approved felixonmars")
+                break
+            if record.get("matcher_value"):
+                values.add(record["matcher_value"])
+        if seen != cat_counts["canonical_records"]:
             errors.append(
-                f"china-list record label must be china-list (never cn/geolocation-cn), "
-                f"got {record.get('target_label')!r}")
-            break
-        if record.get("matcher_type") != "domain_suffix":
-            errors.append(f"china-list matcher must be domain_suffix, got {record.get('matcher_type')!r}")
-            break
-        snapshots = record.get("source_snapshots") or []
-        if not snapshots or any(
-            snap.get("license_status") != "approved" or snap.get("license") != "WTFPL"
-            or snap.get("source_id") != "geosite.felixonmars.dnsmasq-china-list"
-            for snap in snapshots
-        ):
-            errors.append("china-list source_snapshots must all be WTFPL/approved china-list")
-            break
-        if record.get("matcher_value"):
-            china_values.add(record["matcher_value"])
-    if china_seen != china_counts["canonical_records"]:
-        errors.append(
-            f"counts.china_list.canonical_records={china_counts['canonical_records']} actual={china_seen}")
-    if len(china_values) != china_counts["unique_domains"]:
-        errors.append(
-            f"counts.china_list.unique_domains={china_counts['unique_domains']} actual={len(china_values)}")
-    if china_counts["parsed_records"] - china_counts["canonical_records"] != china_counts["duplicate_records"]:
-        errors.append("counts.china_list parsed-canonical must equal duplicate_records")
-    if (china_counts["blank_lines"] + china_counts["comment_lines"]
-            + china_counts["parsed_records"] != china_counts["total_lines"]):
-        errors.append("counts.china_list blank+comment+parsed must equal total_lines")
+                f"counts.{counts_key}.canonical_records={cat_counts['canonical_records']} actual={seen}")
+        if len(values) != cat_counts["unique_domains"]:
+            errors.append(
+                f"counts.{counts_key}.unique_domains={cat_counts['unique_domains']} actual={len(values)}")
+        if cat_counts["parsed_records"] - cat_counts["canonical_records"] != cat_counts["duplicate_records"]:
+            errors.append(f"counts.{counts_key} parsed-canonical must equal duplicate_records")
+        if (cat_counts["blank_lines"] + cat_counts["comment_lines"]
+                + cat_counts["parsed_records"] != cat_counts["total_lines"]):
+            errors.append(f"counts.{counts_key} blank+comment+parsed must equal total_lines")
     china_source = sources["geosite.felixonmars.dnsmasq-china-list"]
-    if china_counts["source_files"] != china_source["file_count"]:
-        errors.append("counts.china_list.source_files differs from china-list source file_count")
+    if felixonmars_source_files != china_source["file_count"]:
+        errors.append(
+            "counts china_list+google_cn+apple_cn source_files "
+            "differs from felixonmars source file_count")
 
     # --- GeoIP records: referential integrity + semantics -------------------
     semantics_tally: Counter = Counter()
@@ -501,6 +544,8 @@ def main() -> int:
         f"OK: internal snapshot {manifest['build_id']} validated; "
         f"canonical={manifest['counts']['v2fly']['canonical_records']} "
         f"china_list={manifest['counts']['china_list']['canonical_records']} "
+        f"google_cn={manifest['counts']['google_cn']['canonical_records']} "
+        f"apple_cn={manifest['counts']['apple_cn']['canonical_records']} "
         f"ipverse_records={manifest['counts']['ipverse']['normalized_records']} "
         f"ipverse_source_files={manifest['counts']['ipverse']['source_files']} "
         f"dbip_geoip_country={manifest['counts']['dbip_country_lite']['canonical_records']}; "

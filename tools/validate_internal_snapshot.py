@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Validate an internal production snapshot (v2fly MIT + china-list WTFPL
-+ ipverse CC0 + DB-IP Country Lite CC BY 4.0).
++ ipverse CC0 + DB-IP Country Lite CC BY 4.0 + Loyalsoldier/geoip
+GEOIP service sets CC-BY-SA-4.0/GPL-3.0 + MaxMind attribution).
 
 Fail-closed checks: manifest JSON Schema (publication_target/public_export are
-const), exact seven-source allowlist with approved licenses only (WTFPL only
+const), exact eight-source allowlist with approved licenses only (WTFPL only
 for the felixonmars dnsmasq-china-list source, china-list
 domain_suffix and google-cn/apple-cn domain/full-exact categories
 only, never cn/geolocation-cn or google/apple; CC-BY-4.0 only for DB-IP Country Lite, geoip-country
@@ -36,9 +37,16 @@ ALLOWLIST = {
     "geoip.ipverse.country-ip-blocks": ("ipverse/country-ip-blocks", "CC0-1.0", "dataset"),
     "geoip.ipverse.geo-ip-blocks": ("ipverse/geo-ip-blocks", "CC0-1.0", "repository"),
     "geoip.dbip.lite": ("DB-IP official download portal", "CC-BY-4.0", "dataset"),
+    "geoip.loyalsoldier.geoip": ("Loyalsoldier/geoip", "CC-BY-SA-4.0 AND GPL-3.0-only", "repository"),
 }
 DBIP_SOURCE_ID = "geoip.dbip.lite"
 DBIP_ATTRIBUTION = "IP Geolocation by DB-IP — https://db-ip.com"
+LOYAL_SOURCE_ID = "geoip.loyalsoldier.geoip"
+LOYAL_ATTRIBUTION = (
+    "GeoIP service prefix sets by Loyalsoldier/geoip "
+    "(CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data "
+    "created by MaxMind, available from https://www.maxmind.com.")
+LOYAL_CATEGORIES = ("google", "netflix", "telegram", "twitter")
 PRODUCTS = ("as-ip-blocks", "as-metadata", "country-ip-blocks", "geo-ip-blocks")
 PRODUCT_SEMANTICS = {
     "as-ip-blocks": {"asn-origin-prefix", "asn-origin-metadata"},
@@ -97,6 +105,14 @@ EXPECTED_DATA_FILES = {
         "schemas/geoip-dbip-source-file.schema.json"),
     "geoip/dbip-country-lite-summary.json": (
         "geoip-summary", DBIP_SOURCE_ID, None),
+    "geoip/loyalsoldier-geoip-service.records.jsonl": (
+        "geoip-records", "geoip.loyalsoldier.geoip",
+        "schemas/geoip-source-record.schema.json"),
+    "geoip/loyalsoldier-geoip-service.source-files.jsonl": (
+        "geoip-source-files", "geoip.loyalsoldier.geoip",
+        "schemas/geoip-loyalsoldier-source-file.schema.json"),
+    "geoip/loyalsoldier-geoip-service-summary.json": (
+        "geoip-summary", "geoip.loyalsoldier.geoip", None),
 }
 for _product in PRODUCTS:
     EXPECTED_DATA_FILES[f"geoip/{_product}.records.jsonl"] = (
@@ -188,7 +204,7 @@ def validate_snapshot(snapshot_dir: Path, schema_path: Path = DEFAULT_SCHEMA) ->
     sources = {item["source_id"]: item for item in manifest["sources"]}
     if set(sources) != set(ALLOWLIST) or len(manifest["sources"]) != len(ALLOWLIST):
         errors.append(
-            "sources must be exactly the seven approved v2fly/china-list/ipverse/DB-IP snapshots; "
+            "sources must be exactly the eight approved v2fly/china-list/ipverse/DB-IP/Loyalsoldier snapshots; "
             f"got {sorted(sources)}"
         )
     for source_id, item in sources.items():
@@ -214,6 +230,16 @@ def validate_snapshot(snapshot_dir: Path, schema_path: Path = DEFAULT_SCHEMA) ->
                 errors.append("geoip.dbip.lite: upstream_release is required")
         elif not item.get("upstream_commit"):
             errors.append(f"{source_id}: upstream_commit is required")
+        if source_id == LOYAL_SOURCE_ID:
+            # Dual license + MaxMind obligations are part of the
+            # gate: no exact attribution / release pin, no snapshot.
+            if item.get("attribution_text") != LOYAL_ATTRIBUTION:
+                errors.append(
+                    "geoip.loyalsoldier.geoip: attribution_text must "
+                    f"be {LOYAL_ATTRIBUTION!r}")
+            if not item.get("upstream_release"):
+                errors.append(
+                    "geoip.loyalsoldier.geoip: upstream_release is required")
 
     # --- data files -------------------------------------------------------
     data_files = {item["path"]: item for item in manifest["data_files"]}
@@ -251,8 +277,18 @@ def validate_snapshot(snapshot_dir: Path, schema_path: Path = DEFAULT_SCHEMA) ->
     # --- license files ------------------------------------------------------
     license_files = {item["source_id"]: item for item in manifest["license_files"]}
     if set(license_files) != set(ALLOWLIST):
-        errors.append("license_files must cover exactly the seven allowlisted sources")
-    for source_id, item in license_files.items():
+        errors.append("license_files must cover exactly the eight allowlisted sources")
+    loyal_license_paths = sorted(
+        item["path"] for item in manifest["license_files"]
+        if item["source_id"] == LOYAL_SOURCE_ID)
+    if loyal_license_paths != [
+            "licenses/loyalsoldier-CC-BY-SA-4.0-LICENSE",
+            "licenses/loyalsoldier-GPL-3.0-LICENSE"]:
+        errors.append(
+            "loyalsoldier dual license texts (CC-BY-SA-4.0 + GPL-3.0) "
+            f"must both ship, got {loyal_license_paths}")
+    for item in manifest["license_files"]:
+        source_id = item["source_id"]
         target = snapshot_dir / item["path"]
         if not target.is_file():
             errors.append(f"license file missing for {source_id}: {item['path']}")
@@ -262,7 +298,12 @@ def validate_snapshot(snapshot_dir: Path, schema_path: Path = DEFAULT_SCHEMA) ->
         if sha256_file(target) != item["sha256"]:
             errors.append(f"{item['path']}: license sha256 mismatch")
         source = sources.get(source_id)
-        if source and source.get("license_file_sha256") and source["license_file_sha256"] != item["sha256"]:
+        # license_file_sha256 pins the primary (CC-BY-SA) text for
+        # the dual-license loyalsoldier source; the GPL text is
+        # pinned by path set above + its own sha256 entry.
+        if source and source.get("license_file_sha256") \
+                and source["license_file_sha256"] != item["sha256"] \
+                and not item["path"].endswith("GPL-3.0-LICENSE"):
             errors.append(f"{item['path']}: sha256 differs from source license_file_sha256")
 
     if errors:
@@ -514,6 +555,95 @@ def validate_snapshot(snapshot_dir: Path, schema_path: Path = DEFAULT_SCHEMA) ->
         errors.append("counts.dbip_country_lite canonical split mismatch")
     if dbip_counts["source_files"] != dbip_source["file_count"]:
         errors.append("counts.dbip_country_lite.source_files differs from source file_count")
+
+    # --- Loyalsoldier geoip-service records ------------------------------
+    # Service prefix sets only: any other semantics/category, a
+    # missing MaxMind attribution or a count drift rejects. Never
+    # geoip-country (geolocation) or rir-country (registration).
+    loyal_counts = counts["loyalsoldier_geoip_service"]
+    loyal_source = sources[LOYAL_SOURCE_ID]
+    loyal_file_ids: dict[str, str] = {}
+    for entry in iter_jsonl(
+            snapshot_dir / "geoip"
+            / "loyalsoldier-geoip-service.source-files.jsonl", errors):
+        loyal_file_ids[entry.get("source_file_id")] = entry.get("category")
+        if entry.get("source_id") != LOYAL_SOURCE_ID \
+                or entry.get("license") != "CC-BY-SA-4.0 AND GPL-3.0-only" \
+                or entry.get("attribution") != LOYAL_ATTRIBUTION \
+                or entry.get("category") not in LOYAL_CATEGORIES:
+            errors.append(
+                "loyalsoldier source-file entry with wrong "
+                "source/license/attribution/category")
+        if entry.get("release") != loyal_source.get("upstream_release"):
+            errors.append(
+                "loyalsoldier source-file release differs from "
+                "manifest upstream_release")
+    if len(loyal_file_ids) != loyal_source["file_count"] \
+            or set(loyal_file_ids.values()) != set(LOYAL_CATEGORIES):
+        errors.append(
+            "loyalsoldier source-files must cover exactly the four "
+            "service categories")
+    loyal_seen = 0
+    loyal_by_family = {4: 0, 6: 0}
+    loyal_by_category: Counter = Counter()
+    loyal_pairs: set[tuple[str, str]] = set()
+    for record in iter_jsonl(
+            snapshot_dir / "geoip"
+            / "loyalsoldier-geoip-service.records.jsonl", errors):
+        loyal_seen += 1
+        category = record.get("category")
+        if loyal_file_ids.get(record.get("source_file_id")) != category:
+            errors.append(
+                "loyalsoldier record source_file_id/category mismatch")
+            break
+        if record.get("dataset_kind") != "ip-prefix" \
+                or record.get("semantics") != "service-prefix" \
+                or category not in LOYAL_CATEGORIES \
+                or record.get("country_code") is not None:
+            errors.append(
+                "loyalsoldier record must be ip-prefix/"
+                "service-prefix with a service category and no "
+                f"country_code, got {record.get('dataset_kind')!r}/"
+                f"{record.get('semantics')!r}/{category!r}")
+            break
+        prefix = record.get("prefix")
+        try:
+            network = _ipaddress.ip_network(prefix, strict=True)
+        except (ValueError, TypeError):
+            errors.append(
+                f"loyalsoldier record non-canonical CIDR {prefix!r}")
+            break
+        if str(network) != prefix \
+                or record.get("address_family") != network.version:
+            errors.append(
+                "loyalsoldier record CIDR form/family mismatch")
+            break
+        pair = (category, prefix)
+        if pair in loyal_pairs:
+            errors.append(f"loyalsoldier duplicate record {pair}")
+            break
+        loyal_pairs.add(pair)
+        loyal_by_family[network.version] += 1
+        loyal_by_category[category] += 1
+    if loyal_seen != loyal_counts["canonical_records"]:
+        errors.append(
+            "counts.loyalsoldier_geoip_service.canonical_records="
+            f"{loyal_counts['canonical_records']} actual={loyal_seen}")
+    if loyal_by_family[4] != loyal_counts["cidr_count_ipv4"] \
+            or loyal_by_family[6] != loyal_counts["cidr_count_ipv6"]:
+        errors.append(
+            "counts.loyalsoldier_geoip_service family split mismatch")
+    for category in LOYAL_CATEGORIES:
+        if loyal_by_category.get(category, 0) != loyal_counts[
+                f"{category}_records"]:
+            errors.append(
+                f"counts.loyalsoldier_geoip_service.{category}_records "
+                "mismatch")
+    if loyal_counts["source_files"] != loyal_source["file_count"] \
+            or loyal_counts["category_count"] != len(LOYAL_CATEGORIES):
+        errors.append(
+            "counts.loyalsoldier_geoip_service source_files/"
+            "category_count mismatch")
 
     # --- excluded_from_client reconciliation --------------------------------
     excluded = {item["semantics"]: item["record_count"] for item in manifest["excluded_from_client"]}

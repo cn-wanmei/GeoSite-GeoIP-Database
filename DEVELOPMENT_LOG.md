@@ -154,3 +154,7 @@
 ### 后续安排
 1. 统一分发时验证新增/扩充类别逐条对账与上一版比较（纯新增+扩充）。
 2. 上游 pin 升级时重跑派生摘要与 pending 复算；sing 放行仍须用户单独决策。
+
+### 回填（2027-01-02，PR/CI/合并）
+- Database PR #38（分支 `muse/sing-ac-pending30-20270102`，提交 `bf0f7e88e1a04a5e5fcf61f289f426d1ccb708a6`，7 文件）；PR CI Validate Database manifest Run 53244923750 **success**；已合并 `4becd2c7f0b9216b9009526914beab284be6946d`。
+- Rules PR #45 同步合并（见 Rules 日志）；dist 未发布，仍 tag `rules-20270102-r7`，派生类别等统一分发生效。pending 30 结论分布：永久分开 8（P2 TLD 6 + P4 2）、保持 pending 22（P3 large 21 + expanding 1）、新批准 0；active 2,005 不变。

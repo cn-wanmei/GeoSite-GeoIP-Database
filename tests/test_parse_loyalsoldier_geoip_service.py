@@ -26,7 +26,7 @@ def build_archive(root: Path, manifest_mutate=None) -> Path:
         path = archive / "text" / f"{category}.txt"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
-        v6 = data.count(b":")
+        v6 = sum(1 for line in data.splitlines() if b":" in line)
         files.append({
             "category": category, "path": f"text/{category}.txt",
             "sha256": hashlib.sha256(data).hexdigest(),

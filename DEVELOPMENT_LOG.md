@@ -104,3 +104,8 @@
 ### 后续安排
 1. PR 合并后回读 main 确认 reports/ 摘要化与门禁生效，删除已合并分支。
 2. 后续任何 workflow 回推 reports/ 明细将被 validate 门禁在 push 后检出（fail-closed 告警）；新明细只进内部存储。
+
+### 回填（2027-01-02，PR/CI/产物删除结果）
+- Database PR #35（分支 `muse/claude-fix-a-reports-gate-20270102`，提交 `46fe1c379743cbeeb9fa01188502fe88de2a325f`，175 文件）；PR CI Validate Database manifest Run 53230411396 success（含全量 unittest 与新增 reports 门禁步骤）。本地未运行仓库测试：本地克隆内容触发执行风险检查，按限制改走 GitHub API 核实 + CI 全量验证，如实记录、不宣称本地通过。
+- Actions 产物删除完成：39/39 删除成功（HTTP 204），Database 未过期产物 112 → 73。清单（名称×数量）：geosite-canonical-candidate-snapshot×17、sing-geosite-parsed-rules×8、mapping-review-exact-set×5、mapping-review-partial-overlap×5、geosite-mapping-materialization-005×4；逐个 ID/大小/过期时间清单存内部存储（public-reports-sing-detail-20270102/_deleted-artifacts.json）。保留：摘要类、geosite-v2fly-parsed-rules（MIT）、internal-snapshot（无 sing）、ipverse、geosite-label-index-full（仅标签元数据）、metacubex 审计摘要。注意：已归档 workflow 中引用被删 artifact-id（如 materialize 的 18390642608）的手动重跑将 fail-closed 失败，属预期；如需重跑须重新生成并只进内部存储。
+- Source 侧存量登记见 Source PR（docs/PUBLIC_REVIEW_STOCK_REGISTER.md）；sing SRS 4,064 不删除、不改写历史。

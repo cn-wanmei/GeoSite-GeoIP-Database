@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from build_internal_snapshot import BuildError, CHINA_PIN, IPVERSE_PINS, V2FLY_PIN, build_snapshot, prune
+from build_internal_snapshot import BuildError, CHINA_PIN, IPVERSE_PINS, LOYAL_ATTRIBUTION, LOYAL_PIN, V2FLY_PIN, build_snapshot, prune
 from validate_internal_snapshot import validate_snapshot
 
 NOW = datetime(2027, 1, 1, tzinfo=timezone.utc)
@@ -118,6 +118,54 @@ def build_fixture_source(root: Path) -> None:
         }],
     }).encode())
 
+    # --- Loyalsoldier GEOIP service sets (CC-BY-SA/GPL + MaxMind) ---
+    loyal = root / "sources/geoip/loyalsoldier/service/202612310016"
+    loyal_data = {
+        "google": b"192.0.2.0/24\n2001:db8::/32\n",
+        "netflix": b"198.51.100.0/24\n",
+        "telegram": b"203.0.113.0/24\n",
+        "twitter": b"2001:db8:1::/48\n",
+    }
+    loyal_files = []
+    for category, data in loyal_data.items():
+        write(loyal / "text" / f"{category}.txt", data)
+        v6 = sum(1 for line in data.splitlines() if b":" in line)
+        loyal_files.append({
+            "category": category, "path": f"text/{category}.txt",
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "size_bytes": len(data),
+            "record_count": data.count(b"\n"),
+            "cidr_count_ipv4": data.count(b"\n") - v6,
+            "cidr_count_ipv6": v6,
+        })
+    loyal_cc = write(loyal / "LICENSE-CC-BY-SA-4.0.txt",
+                     b"CC BY-SA 4.0 fixture legalcode\n")
+    loyal_gpl = write(loyal / "LICENSE-GPL-3.0.txt",
+                      b"GPL 3.0 fixture license\n")
+    write(loyal / "UPSTREAM_MANIFEST.json", json.dumps({
+        "schema_version": "1.0.0",
+        "source_id": "geoip.loyalsoldier.geoip",
+        "upstream_repository": "Loyalsoldier/geoip",
+        "release": LOYAL_PIN["upstream_release"],
+        "release_commit_sha": LOYAL_PIN["release_commit"],
+        "license": "CC-BY-SA-4.0 AND GPL-3.0-only",
+        "license_scope": "repository",
+        "license_status": "approved-with-obligations",
+        "attribution": LOYAL_ATTRIBUTION,
+        "captured_at": "2027-01-02T00:00:00Z",
+        "file_count": 4,
+        "total_records": 5,
+        "license_files": [
+            {"path": "LICENSE-CC-BY-SA-4.0.txt",
+             "sha256": hashlib.sha256(loyal_cc).hexdigest(),
+             "size_bytes": len(loyal_cc)},
+            {"path": "LICENSE-GPL-3.0.txt",
+             "sha256": hashlib.sha256(loyal_gpl).hexdigest(),
+             "size_bytes": len(loyal_gpl)},
+        ],
+        "files": loyal_files,
+    }).encode())
+
     # --- ipverse four products, one structured file each (+ alternatives) ---
     prefix_doc = lambda extra: json.dumps({**extra, "prefixes": {"ipv4": ["192.0.2.0/24"], "ipv6": []}}).encode()
     product_files = {
@@ -211,7 +259,7 @@ class BuildInternalSnapshotTests(unittest.TestCase):
         manifest = json.loads((snapshot / "manifest.json").read_text(encoding="utf-8"))
         self.assertIs(manifest["public_export"], False)
         self.assertEqual(manifest["publication_target"], "internal")
-        self.assertEqual(len(manifest["sources"]), 7)
+        self.assertEqual(len(manifest["sources"]), 8)
         self.assertTrue(all(s["license_status"] == "approved" for s in manifest["sources"]))
         self.assertEqual(manifest["counts"]["v2fly"], {
             "source_files": 2, "parsed_records": 4, "include_refs": 1,
@@ -225,6 +273,21 @@ class BuildInternalSnapshotTests(unittest.TestCase):
         self.assertTrue((snapshot / "licenses" / "v2fly-LICENSE").is_file())
         self.assertTrue((snapshot / "licenses" / "china-list-LICENSE").is_file())
         self.assertTrue((snapshot / "licenses" / "dbip-CC-BY-4.0-LICENSE").is_file())
+        self.assertTrue((snapshot / "licenses" / "loyalsoldier-CC-BY-SA-4.0-LICENSE").is_file())
+        self.assertTrue((snapshot / "licenses" / "loyalsoldier-GPL-3.0-LICENSE").is_file())
+        self.assertEqual(manifest["counts"]["loyalsoldier_geoip_service"], {
+            "source_files": 4, "canonical_records": 5,
+            "cidr_count_ipv4": 3, "cidr_count_ipv6": 2,
+            "category_count": 4, "google_records": 2,
+            "netflix_records": 1, "telegram_records": 1,
+            "twitter_records": 1,
+        })
+        loyal_source = next(s for s in manifest["sources"]
+                            if s["source_id"] == "geoip.loyalsoldier.geoip")
+        self.assertEqual(loyal_source["license"],
+                         "CC-BY-SA-4.0 AND GPL-3.0-only")
+        self.assertEqual(loyal_source["upstream_release"], "202612310016")
+        self.assertIn("MaxMind", loyal_source["attribution_text"])
         self.assertEqual(manifest["counts"]["dbip_country_lite"], {
             "source_files": 1, "range_records": 3, "range_count_ipv4": 2,
             "range_count_ipv6": 1, "canonical_records": 4,
@@ -238,7 +301,7 @@ class BuildInternalSnapshotTests(unittest.TestCase):
         self.assertEqual(dbip_source["upstream_release"], "2027-01")
         self.assertEqual(dbip_source["attribution_text"],
                          "IP Geolocation by DB-IP — https://db-ip.com")
-        self.assertEqual(manifest["schema_version"], "1.3.0")
+        self.assertEqual(manifest["schema_version"], "1.4.0")
         self.assertEqual(manifest["counts"]["china_list"], {
             "source_files": 1, "total_lines": 4, "blank_lines": 0,
             "comment_lines": 1, "parsed_records": 3, "unique_domains": 2,

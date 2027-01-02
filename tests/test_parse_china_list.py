@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from parse_china_list import DATA_FILE, parse_line, parse_tree
+from parse_china_list import CATEGORIES, DATA_FILE, parse_line, parse_tree
 from validate_geosite_rule_records import validate_jsonl
 
 COMMIT = "c" * 40
@@ -87,6 +87,59 @@ class ParseChinaListTests(unittest.TestCase):
         count, errors = validate_jsonl(jsonl, ROOT / "schemas/china-list-rule-record.schema.json")
         self.assertEqual(count, 4)
         self.assertEqual(errors, [])
+
+    def test_google_apple_cn_are_exact_domain(self):
+        # Vendor lists: google-cn/apple-cn, domain (full/exact) only,
+        # MetaCubeX-equivalent; never domain_suffix widening.
+        contents = {
+            "google-cn": "\n\n# Google\nserver=/www.gstatic.com/114.114.114.114\n"
+                         "server=/265.com/114.114.114.114\n",
+            "apple-cn": "server=/apps.apple.com/114.114.114.114\n"
+                        "server=/a1.mzstatic.com/114.114.114.114\n",
+        }
+        files = []
+        for category, content in contents.items():
+            data = content.encode()
+            (self.root / CATEGORIES[category][0]).write_bytes(data)
+            files.append({"path": CATEGORIES[category][0],
+                          "git_blob_sha": blob_sha(data),
+                          "sha256": hashlib.sha256(data).hexdigest(),
+                          "size_bytes": len(data)})
+        manifest = {
+            "source_id": "geosite.felixonmars.dnsmasq-china-list",
+            "upstream_repository": "felixonmars/dnsmasq-china-list",
+            "commit_sha": COMMIT, "license": "WTFPL",
+            "license_scope": "repository", "files": files,
+        }
+        manifest_path = self.root / "UPSTREAM_MANIFEST.json"
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        for category, expected_lines in (("google-cn", 5), ("apple-cn", 2)):
+            records, summary = parse_tree(self.root, manifest_path, category)
+            self.assertEqual(summary["category"], category)
+            self.assertEqual(summary["matcher_type"], "domain")
+            self.assertEqual(summary["total_lines"], expected_lines)
+            self.assertEqual(summary["parsed_record_count"], 2)
+            self.assertEqual(summary["unique_domain_count"], 2)
+            for record in records:
+                self.assertEqual(record["source_label"], category)
+                self.assertNotIn(record["source_label"],
+                                 {"cn", "geolocation-cn", "google", "apple"})
+                self.assertEqual(record["rule_type"], "domain")
+            jsonl = self.root / f"{category}.jsonl"
+            jsonl.write_text("".join(json.dumps(r) + "\n" for r in records),
+                             encoding="utf-8")
+            count, errors = validate_jsonl(
+                jsonl, ROOT / "schemas/china-list-rule-record.schema.json")
+            self.assertEqual((count, errors), (2, []))
+            # Schema allOf: widening google-cn to domain_suffix fails.
+            widened = [dict(r, rule_type="domain_suffix") for r in records]
+            jsonl.write_text("".join(json.dumps(r) + "\n" for r in widened),
+                             encoding="utf-8")
+            _count, errors = validate_jsonl(
+                jsonl, ROOT / "schemas/china-list-rule-record.schema.json")
+            self.assertTrue(errors)
+        with self.assertRaisesRegex(ValueError, "unknown china-list category"):
+            parse_tree(self.root, manifest_path, "bogus-nxdomain")
 
     def test_wtfpl_gate_rejects_other_license(self):
         data_root, manifest = write_fixture(self.root, license="MIT")

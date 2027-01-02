@@ -1,4 +1,4 @@
-name: Build internal snapshot (v2fly + china-list/google-cn/apple-cn + ipverse + DB-IP geoip-country)
+name: Build internal snapshot (v2fly + china-list/google-cn/apple-cn + ipverse + DB-IP geoip-country + Loyalsoldier geoip-service)
 
 # Stage-1 internal production snapshot CI.
 #
@@ -40,6 +40,10 @@ name: Build internal snapshot (v2fly + china-list/google-cn/apple-cn + ipverse +
 #   DB-IP Country Lite 2027-01 archive (664,531 ranges, CC BY 4.0) +
 #   task5/6 docs; snapshot schema 1.2.0, seven sources, geoip-country
 #   canonical 1,318,583 CIDRs. Source PR #24.
+# - 5d3643bc28021cb61406f6f9ba4d239c7c8c44db: GEOIP service stage
+#   (2027-01-02): Loyalsoldier/geoip 202612310016 four service sets
+#   (6,887 CIDRs, CC-BY-SA-4.0/GPL-3.0 + MaxMind attribution,
+#   latest only); snapshot schema 1.4.0, eight sources. Source PR #29.
 # - 80d1014789dec0d153d2e1f03ef8fba788f72dd1: china-list stage
 #   (2027-01-02): felixonmars pin cec9ce1e -> 1353593d (107,645 entries,
 #   WTFPL approved for that source only); v2fly/ipverse pins unchanged.
@@ -55,6 +59,7 @@ on:
       - "tools/parse_v2fly_geosite.py"
       - "tools/parse_china_list.py"
       - "tools/parse_dbip_country_lite.py"
+      - "tools/parse_loyalsoldier_geoip_service.py"
       - "tools/expand_v2fly_includes.py"
       - "tools/canonicalize_geosite_candidates.py"
       - "tools/parse_ipverse_geoip.py"
@@ -67,10 +72,12 @@ on:
       - "schemas/geoip-source-record.schema.json"
       - "schemas/geoip-source-file.schema.json"
       - "schemas/geoip-dbip-source-file.schema.json"
+      - "schemas/geoip-loyalsoldier-source-file.schema.json"
       - "tests/test_build_internal_snapshot.py"
       - "tests/test_validate_internal_snapshot.py"
       - "tests/test_parse_china_list.py"
       - "tests/test_parse_dbip_country_lite.py"
+      - "tests/test_parse_loyalsoldier_geoip_service.py"
       - "requirements-dev.txt"
   pull_request:
     paths:
@@ -81,6 +88,7 @@ on:
       - "tools/parse_v2fly_geosite.py"
       - "tools/parse_china_list.py"
       - "tools/parse_dbip_country_lite.py"
+      - "tools/parse_loyalsoldier_geoip_service.py"
       - "tools/expand_v2fly_includes.py"
       - "tools/canonicalize_geosite_candidates.py"
       - "tools/parse_ipverse_geoip.py"
@@ -93,10 +101,12 @@ on:
       - "schemas/geoip-source-record.schema.json"
       - "schemas/geoip-source-file.schema.json"
       - "schemas/geoip-dbip-source-file.schema.json"
+      - "schemas/geoip-loyalsoldier-source-file.schema.json"
       - "tests/test_build_internal_snapshot.py"
       - "tests/test_validate_internal_snapshot.py"
       - "tests/test_parse_china_list.py"
       - "tests/test_parse_dbip_country_lite.py"
+      - "tests/test_parse_loyalsoldier_geoip_service.py"
       - "requirements-dev.txt"
   # Manual runs build exactly the pinned Source commit; no inputs by design.
   workflow_dispatch:
@@ -105,7 +115,7 @@ permissions:
   contents: read
 
 env:
-  SOURCE_COMMIT: "4fb47f3f393bc2fccea5e230401e6191475eb4a8"
+  SOURCE_COMMIT: "5d3643bc28021cb61406f6f9ba4d239c7c8c44db"
   SNAPSHOT_ROOT: "build/snapshots"
 
 concurrency:
@@ -135,6 +145,7 @@ jobs:
             sources/geosite/v2fly/domain-list-community
             sources/geosite/felixonmars/dnsmasq-china-list
             sources/geoip/dbip/country-lite/2027-01
+            sources/geoip/loyalsoldier/service/202612310016
           sparse-checkout-cone-mode: true
 
       - name: Download pinned ipverse Release assets (r2)
@@ -254,6 +265,13 @@ jobs:
               f"canonical {counts['dbip_country_lite']['canonical_records']} CIDRs, "
               f"{counts['dbip_country_lite']['country_count']} countries "
               f"(CC BY 4.0, IP Geolocation by DB-IP — https://db-ip.com)",
+              f"- loyalsoldier geoip-service: "
+              f"{counts['loyalsoldier_geoip_service']['canonical_records']} CIDRs "
+              f"(google {counts['loyalsoldier_geoip_service']['google_records']}, "
+              f"netflix {counts['loyalsoldier_geoip_service']['netflix_records']}, "
+              f"telegram {counts['loyalsoldier_geoip_service']['telegram_records']}, "
+              f"twitter {counts['loyalsoldier_geoip_service']['twitter_records']}) "
+              f"(CC-BY-SA-4.0/GPL-3.0, MaxMind attribution, latest only)",
               f"- ipverse: {counts['ipverse']['source_files']} files, "
               f"{counts['ipverse']['normalized_records']} normalized records "
               f"(as-ip-blocks {counts['ipverse']['by_product']['as-ip-blocks']}, "

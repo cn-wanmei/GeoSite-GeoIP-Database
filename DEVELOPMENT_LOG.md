@@ -27,3 +27,9 @@
 ### 后续安排
 1. 清理 PR 合并后按清单删除分支并回读核对，更新清单执行状态。
 2. 保留分支（PR 未合并）是否删除待单独决策。
+
+### 回填（2027-01-02，清理 PR 合并与分支删除）
+- Database PR #31（分支 `muse/cleanup-database-20270102`，head `b7627aa20828ab1d30ac1cb4e90aed63b83a389d`）已合并，合并提交 `2b21db7c21a7b34f0a7c5e02eae36d811354ec1b`。
+- PR CI 2/2 success：Validate Database manifest Run 53220875728、Parse pinned sing-geosite SRS snapshots Run 53220875759（workflow 生成路径已同步为正确拼写，旧拼写文件删除后全量解析仍通过）；本地文档治理守卫测试 3/3 OK、归档相对链接校验无断链。
+- 分支删除：按清单删除 27 个已合并/已进入 main 的 `muse/*` 分支（删除前逐一复核 tip SHA 与清单一致），清理 PR 自身分支一并删除；回读剩余分支为 `main`、保留的 `muse/docs-governance-20270102`（PR #18 关闭未合并，待单独决策）与并发新建的在途分支（不在本轮范围）。清单执行状态已同步更新。
+- `public_export=false`、sing review 隔离不变。

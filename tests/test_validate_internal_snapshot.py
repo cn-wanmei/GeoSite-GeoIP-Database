@@ -79,6 +79,22 @@ def build_fixture(root: Path) -> dict:
     }]
     write_jsonl(root / "geosite" / "china-list-canonical.jsonl", china_canonical)
     (root / "geosite" / "china-list-summary.json").write_text('{"parse": {}, "canonical": {}}\n')
+    for label, value in (("google-cn", "www.gstatic.com"),
+                         ("apple-cn", "apps.apple.com")):
+        write_jsonl(root / "geosite" / f"{label}-canonical.jsonl", [{
+            "canonical_id": "geosite-canonical:" + "4" * 64,
+            "source_family": "felixonmars/dnsmasq-china-list",
+            "target_label": label,
+            "matcher_type": "domain",
+            "matcher_value": value,
+            "public_export_allowed": False,
+            "source_snapshots": [{
+                "source_id": "geosite.felixonmars.dnsmasq-china-list",
+                "license": "WTFPL", "license_status": "approved",
+            }],
+        }])
+        (root / "geosite" / f"{label}-summary.json").write_text(
+            '{"parse": {}, "canonical": {}}\n')
     (root / "geosite" / "v2fly-summary.json").write_text('{"parse": {}, "expand": {}, "canonical": {}}\n')
     (root / "geoip").mkdir(parents=True, exist_ok=True)
     (root / "geoip" / "source-snapshots.json").write_text('{"schema_version": "1.0.0", "sources": []}\n')
@@ -152,7 +168,7 @@ def build_fixture(root: Path) -> dict:
                 "license_evidence_url": f"https://github.com/{repository}/blob/{commit}/LICENSE",
                 "attribution_text": f"{repository} ({license_name})",
                 "captured_at": "2027-01-01T00:00:00Z",
-                "file_count": 2 if is_v2fly else 1,
+                "file_count": 2 if is_v2fly else 3 if is_china else 1,
                 "total_bytes": 100,
                 "license_file_sha256": digest,
             }
@@ -178,6 +194,14 @@ def build_fixture(root: Path) -> dict:
                    "geosite.felixonmars.dnsmasq-china-list", "schemas/geosite-canonical-candidate.schema.json"),
         file_entry(root, "geosite/china-list-summary.json", "geosite-summary",
                    "geosite.felixonmars.dnsmasq-china-list", None),
+        file_entry(root, "geosite/google-cn-canonical.jsonl", "geosite-canonical",
+                   "geosite.felixonmars.dnsmasq-china-list", "schemas/geosite-canonical-candidate.schema.json"),
+        file_entry(root, "geosite/google-cn-summary.json", "geosite-summary",
+                   "geosite.felixonmars.dnsmasq-china-list", None),
+        file_entry(root, "geosite/apple-cn-canonical.jsonl", "geosite-canonical",
+                   "geosite.felixonmars.dnsmasq-china-list", "schemas/geosite-canonical-candidate.schema.json"),
+        file_entry(root, "geosite/apple-cn-summary.json", "geosite-summary",
+                   "geosite.felixonmars.dnsmasq-china-list", None),
         file_entry(root, "geoip/source-snapshots.json", "geoip-source-snapshots", None, None),
     ]
     for product in PRODUCT_SEMANTICS:
@@ -193,7 +217,7 @@ def build_fixture(root: Path) -> dict:
                                  "geoip.dbip.lite", None))
 
     manifest = {
-        "schema_version": "1.2.0",
+        "schema_version": "1.3.0",
         "snapshot_kind": "internal-production",
         "build_id": "20270101-0123456789abcdef",
         "generated_at": "2027-01-01T00:00:00Z",
@@ -217,6 +241,18 @@ def build_fixture(root: Path) -> dict:
             "china_list": {
                 "source_files": 1, "total_lines": 2, "blank_lines": 0,
                 "comment_lines": 1, "parsed_records": 1, "unique_domains": 1,
+                "duplicate_records": 0, "canonical_records": 1,
+                "single_label_domains": 0,
+            },
+            "google_cn": {
+                "source_files": 1, "total_lines": 1, "blank_lines": 0,
+                "comment_lines": 0, "parsed_records": 1, "unique_domains": 1,
+                "duplicate_records": 0, "canonical_records": 1,
+                "single_label_domains": 0,
+            },
+            "apple_cn": {
+                "source_files": 1, "total_lines": 1, "blank_lines": 0,
+                "comment_lines": 0, "parsed_records": 1, "unique_domains": 1,
                 "duplicate_records": 0, "canonical_records": 1,
                 "single_label_domains": 0,
             },
@@ -313,6 +349,22 @@ class ValidateInternalSnapshotTests(unittest.TestCase):
         self.rewrite_manifest(mutate)
         errors = validate_snapshot(self.root)
         self.assertTrue(any("never cn/geolocation-cn" in e for e in errors), errors)
+
+    def test_google_cn_suffix_widening_rejected(self):
+        path = self.root / "geosite" / "google-cn-canonical.jsonl"
+        record = json.loads(path.read_text(encoding="utf-8"))
+        record["matcher_type"] = "domain_suffix"
+        path.write_text(json.dumps(record) + "\n", encoding="utf-8")
+        def mutate(m):
+            for item in m["data_files"]:
+                if item["path"] == "geosite/google-cn-canonical.jsonl":
+                    data = path.read_bytes()
+                    item["size_bytes"] = len(data)
+                    item["sha256"] = hashlib.sha256(data).hexdigest()
+        self.rewrite_manifest(mutate)
+        errors = validate_snapshot(self.root)
+        self.assertTrue(any("google-cn matcher must be domain" in e
+                            for e in errors), errors)
 
     def test_sha_tamper_rejected(self):
         target = self.root / "geoip" / "as-metadata.records.jsonl"
